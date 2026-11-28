@@ -185,7 +185,10 @@
      given one by guesswork -- they keep their SVG character above. tests/test_agent_art_assets_exist.py
      fails if a name here points at a missing file. */
   var ART_DIR = '/assets/agents/';
-  var ART = { Sovereign: 'sovereign-leo', Oracle: 'oracle-scorpio', Sentinel: 'sentinel-aries' };
+  var ART = {
+    Sovereign: 'sovereign-leo', Oracle: 'oracle-scorpio', Sentinel: 'sentinel-aries',
+    Auditor: 'auditor-virgo', Proxy: 'proxy-libra', Beacon: 'beacon-sagittarius'
+  };
 
   function paint(agent) {
     var base = ART[agent.name];

@@ -137,7 +137,7 @@ works this list top-down: it builds one LOW-RISK `PROPOSED` item per run and re-
 
 | id | source | idea | evidence |
 |---|---|---|---|
-| G01 | GAP_ANALYSIS.md S | painted agent portraits exist for 6 of the 12 agents; the other six have none in the repo, and the concept vi… | GAP_ANALYSIS.md section S |
+| G01 | GAP_ANALYSIS.md S | six of the 12 agent portraits are AI-painted; the other six are drawn in code and are visibly lower fidelity;… | GAP_ANALYSIS.md section S |
 | G02 | GAP_ANALYSIS.md S | `terms.html` has no financial, investment or tax disclaimer, and the notice shipped for the money pages has n… | GAP_ANALYSIS.md section S |
 | G07 | GAP_ANALYSIS.md S | about 30 canvases still draw at 1x on dense screens (after waves 5-7, `docs/fixes/2026-11-24-hidpi-wave7-vaul… | GAP_ANALYSIS.md section S |
 | G09 | GAP_ANALYSIS.md S | the 3-D layer's data bindings (`omega-sculpture-dataviz.js` and the mount attributes) do not reach the scenes… | GAP_ANALYSIS.md section S |

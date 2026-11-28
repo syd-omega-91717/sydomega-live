@@ -39,6 +39,19 @@ class AgentArtAssets(unittest.TestCase):
         for name in self.art_map():
             self.assertIn(name, roster, "%s has a painting but no roster entry" % name)
 
+    def test_every_roster_agent_can_be_drawn(self):
+        # An agent with no painted file gets portrait(), which draws its GEAR. No gear = a blank portrait.
+        src = read("omega-agent-characters.js")
+        gear = set(re.findall(r"^    (\w+): function \(c\)", src, re.M))
+        roster = {a["name"] for a in json.loads(read("omega-agents.json"))["agents"]}
+        self.assertEqual(roster - gear, set(), "agents with no gear to draw: %s" % sorted(roster - gear))
+
+    def test_both_kinds_of_portrait_are_labelled(self):
+        # AI-generated images must never pass for hand or code work, and vice versa.
+        src = read("omega-agent-characters.js")
+        self.assertIn("'AI-painted concept'", src)
+        self.assertIn("'Drawn in code'", src)
+
     def test_banner_files_referenced_by_characters_page_exist(self):
         html = read("characters.html")
         refs = set(re.findall(r"/assets/agents/[a-z0-9-]+\.webp", html))

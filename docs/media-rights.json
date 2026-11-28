@@ -581,6 +581,78 @@
       "licence": "owner-generated",
       "evidence": "Conversation context and the Git commit history for this asset; retain this record with the source. Whether purely AI-authored artwork is protected by copyright varies by jurisdiction and is not asserted here; the owner's counsel should confirm before the seal is relied on as a registered mark.",
       "added": "2026-11-23"
+    },
+    {
+      "path": "assets/agents/sovereign-leo-640.webp",
+      "source": "AI-generated 16:9 concept art, subject: a hooded, faceless golden guardian inspired by the zodiac sign Leo and the Greek god Apollo. Made with the vidIQ image generator (model gpt_image_2_6) under the owner's vidIQ account, vidIQ job job_3b3a27d3-29f3-47af-a5f9-b088a5669b98, from a text prompt only: no reference image was supplied and the prompt named no existing character, brand or artist. The 2048x1152 JPEG original was resized locally to 640 px wide and saved as WebP (Pillow, quality 80); no other editing. vidIQ's terms and the model provider's terms were NOT reviewed by the agent that committed this file; the owner must read and confirm them.",
+      "creator": "vidIQ image generator, model gpt_image_2_6 (AI-generated), commissioned by the owner through Anthropic Claude (Claude Code); resized with Pillow.",
+      "licence": "owner-generated",
+      "evidence": "vidIQ job job_3b3a27d3-29f3-47af-a5f9-b088a5669b98 and the Git history of this file. The vidIQ terms page or receipt is not attached here and must be retained by the owner. Whether purely AI-generated imagery is protected by copyright varies by jurisdiction and is not asserted here. No check was made that the image does not resemble a third-party work; the owner's counsel should confirm before any commercial use.",
+      "added": "2026-11-28"
+    },
+    {
+      "path": "assets/agents/sovereign-leo-960.webp",
+      "source": "AI-generated 16:9 concept art, subject: a hooded, faceless golden guardian inspired by the zodiac sign Leo and the Greek god Apollo. Made with the vidIQ image generator (model gpt_image_2_6) under the owner's vidIQ account, vidIQ job job_3b3a27d3-29f3-47af-a5f9-b088a5669b98, from a text prompt only: no reference image was supplied and the prompt named no existing character, brand or artist. The 2048x1152 JPEG original was resized locally to 960 px wide and saved as WebP (Pillow, quality 80); no other editing. vidIQ's terms and the model provider's terms were NOT reviewed by the agent that committed this file; the owner must read and confirm them.",
+      "creator": "vidIQ image generator, model gpt_image_2_6 (AI-generated), commissioned by the owner through Anthropic Claude (Claude Code); resized with Pillow.",
+      "licence": "owner-generated",
+      "evidence": "vidIQ job job_3b3a27d3-29f3-47af-a5f9-b088a5669b98 and the Git history of this file. The vidIQ terms page or receipt is not attached here and must be retained by the owner. Whether purely AI-generated imagery is protected by copyright varies by jurisdiction and is not asserted here. No check was made that the image does not resemble a third-party work; the owner's counsel should confirm before any commercial use.",
+      "added": "2026-11-28"
+    },
+    {
+      "path": "assets/agents/oracle-scorpio-640.webp",
+      "source": "AI-generated 16:9 concept art, subject: a hooded, faceless cyan seer inspired by the zodiac sign Scorpio and the element water. Made with the vidIQ image generator (model gpt_image_2_6) under the owner's vidIQ account, vidIQ job job_802af6a7-5571-4c0b-920c-4ba12bde4121, from a text prompt only: no reference image was supplied and the prompt named no existing character, brand or artist. The 2048x1152 JPEG original was resized locally to 640 px wide and saved as WebP (Pillow, quality 80); no other editing. vidIQ's terms and the model provider's terms were NOT reviewed by the agent that committed this file; the owner must read and confirm them.",
+      "creator": "vidIQ image generator, model gpt_image_2_6 (AI-generated), commissioned by the owner through Anthropic Claude (Claude Code); resized with Pillow.",
+      "licence": "owner-generated",
+      "evidence": "vidIQ job job_802af6a7-5571-4c0b-920c-4ba12bde4121 and the Git history of this file. The vidIQ terms page or receipt is not attached here and must be retained by the owner. Whether purely AI-generated imagery is protected by copyright varies by jurisdiction and is not asserted here. No check was made that the image does not resemble a third-party work; the owner's counsel should confirm before any commercial use.",
+      "added": "2026-11-28"
+    },
+    {
+      "path": "assets/agents/oracle-scorpio-960.webp",
+      "source": "AI-generated 16:9 concept art, subject: a hooded, faceless cyan seer inspired by the zodiac sign Scorpio and the element water. Made with the vidIQ image generator (model gpt_image_2_6) under the owner's vidIQ account, vidIQ job job_802af6a7-5571-4c0b-920c-4ba12bde4121, from a text prompt only: no reference image was supplied and the prompt named no existing character, brand or artist. The 2048x1152 JPEG original was resized locally to 960 px wide and saved as WebP (Pillow, quality 80); no other editing. vidIQ's terms and the model provider's terms were NOT reviewed by the agent that committed this file; the owner must read and confirm them.",
+      "creator": "vidIQ image generator, model gpt_image_2_6 (AI-generated), commissioned by the owner through Anthropic Claude (Claude Code); resized with Pillow.",
+      "licence": "owner-generated",
+      "evidence": "vidIQ job job_802af6a7-5571-4c0b-920c-4ba12bde4121 and the Git history of this file. The vidIQ terms page or receipt is not attached here and must be retained by the owner. Whether purely AI-generated imagery is protected by copyright varies by jurisdiction and is not asserted here. No check was made that the image does not resemble a third-party work; the owner's counsel should confirm before any commercial use.",
+      "added": "2026-11-28"
+    },
+    {
+      "path": "assets/agents/sentinel-aries-640.webp",
+      "source": "AI-generated 16:9 concept art, subject: a hooded, faceless fire guardian inspired by the zodiac sign Aries and the Greek god Ares. Made with the vidIQ image generator (model gpt_image_2_6) under the owner's vidIQ account, vidIQ job job_a1d3a76d-0f82-4a27-8cdb-426a93dd3035, from a text prompt only: no reference image was supplied and the prompt named no existing character, brand or artist. The 2048x1152 JPEG original was resized locally to 640 px wide and saved as WebP (Pillow, quality 80); no other editing. vidIQ's terms and the model provider's terms were NOT reviewed by the agent that committed this file; the owner must read and confirm them.",
+      "creator": "vidIQ image generator, model gpt_image_2_6 (AI-generated), commissioned by the owner through Anthropic Claude (Claude Code); resized with Pillow.",
+      "licence": "owner-generated",
+      "evidence": "vidIQ job job_a1d3a76d-0f82-4a27-8cdb-426a93dd3035 and the Git history of this file. The vidIQ terms page or receipt is not attached here and must be retained by the owner. Whether purely AI-generated imagery is protected by copyright varies by jurisdiction and is not asserted here. No check was made that the image does not resemble a third-party work; the owner's counsel should confirm before any commercial use.",
+      "added": "2026-11-28"
+    },
+    {
+      "path": "assets/agents/sentinel-aries-960.webp",
+      "source": "AI-generated 16:9 concept art, subject: a hooded, faceless fire guardian inspired by the zodiac sign Aries and the Greek god Ares. Made with the vidIQ image generator (model gpt_image_2_6) under the owner's vidIQ account, vidIQ job job_a1d3a76d-0f82-4a27-8cdb-426a93dd3035, from a text prompt only: no reference image was supplied and the prompt named no existing character, brand or artist. The 2048x1152 JPEG original was resized locally to 960 px wide and saved as WebP (Pillow, quality 80); no other editing. vidIQ's terms and the model provider's terms were NOT reviewed by the agent that committed this file; the owner must read and confirm them.",
+      "creator": "vidIQ image generator, model gpt_image_2_6 (AI-generated), commissioned by the owner through Anthropic Claude (Claude Code); resized with Pillow.",
+      "licence": "owner-generated",
+      "evidence": "vidIQ job job_a1d3a76d-0f82-4a27-8cdb-426a93dd3035 and the Git history of this file. The vidIQ terms page or receipt is not attached here and must be retained by the owner. Whether purely AI-generated imagery is protected by copyright varies by jurisdiction and is not asserted here. No check was made that the image does not resemble a third-party work; the owner's counsel should confirm before any commercial use.",
+      "added": "2026-11-28"
+    },
+    {
+      "path": "assets/agents/ensemble-640.webp",
+      "source": "AI-generated 16:9 concept art, subject: a wide group of hooded, faceless zodiac-inspired guardians (the model drew 13 figures; 12 were asked for). Made with the vidIQ image generator (model gpt_image_2_6) under the owner's vidIQ account, vidIQ job job_180c73a3-8375-484a-81f2-6056c666841f, from a text prompt only: no reference image was supplied and the prompt named no existing character, brand or artist. The 2048x1152 JPEG original was resized locally to 640 px wide and saved as WebP (Pillow, quality 80); no other editing. vidIQ's terms and the model provider's terms were NOT reviewed by the agent that committed this file; the owner must read and confirm them.",
+      "creator": "vidIQ image generator, model gpt_image_2_6 (AI-generated), commissioned by the owner through Anthropic Claude (Claude Code); resized with Pillow.",
+      "licence": "owner-generated",
+      "evidence": "vidIQ job job_180c73a3-8375-484a-81f2-6056c666841f and the Git history of this file. The vidIQ terms page or receipt is not attached here and must be retained by the owner. Whether purely AI-generated imagery is protected by copyright varies by jurisdiction and is not asserted here. No check was made that the image does not resemble a third-party work; the owner's counsel should confirm before any commercial use.",
+      "added": "2026-11-28"
+    },
+    {
+      "path": "assets/agents/ensemble-960.webp",
+      "source": "AI-generated 16:9 concept art, subject: a wide group of hooded, faceless zodiac-inspired guardians (the model drew 13 figures; 12 were asked for). Made with the vidIQ image generator (model gpt_image_2_6) under the owner's vidIQ account, vidIQ job job_180c73a3-8375-484a-81f2-6056c666841f, from a text prompt only: no reference image was supplied and the prompt named no existing character, brand or artist. The 2048x1152 JPEG original was resized locally to 960 px wide and saved as WebP (Pillow, quality 80); no other editing. vidIQ's terms and the model provider's terms were NOT reviewed by the agent that committed this file; the owner must read and confirm them.",
+      "creator": "vidIQ image generator, model gpt_image_2_6 (AI-generated), commissioned by the owner through Anthropic Claude (Claude Code); resized with Pillow.",
+      "licence": "owner-generated",
+      "evidence": "vidIQ job job_180c73a3-8375-484a-81f2-6056c666841f and the Git history of this file. The vidIQ terms page or receipt is not attached here and must be retained by the owner. Whether purely AI-generated imagery is protected by copyright varies by jurisdiction and is not asserted here. No check was made that the image does not resemble a third-party work; the owner's counsel should confirm before any commercial use.",
+      "added": "2026-11-28"
+    },
+    {
+      "path": "assets/agents/ensemble-1280.webp",
+      "source": "AI-generated 16:9 concept art, subject: a wide group of hooded, faceless zodiac-inspired guardians (the model drew 13 figures; 12 were asked for). Made with the vidIQ image generator (model gpt_image_2_6) under the owner's vidIQ account, vidIQ job job_180c73a3-8375-484a-81f2-6056c666841f, from a text prompt only: no reference image was supplied and the prompt named no existing character, brand or artist. The 2048x1152 JPEG original was resized locally to 1280 px wide and saved as WebP (Pillow, quality 80); no other editing. vidIQ's terms and the model provider's terms were NOT reviewed by the agent that committed this file; the owner must read and confirm them.",
+      "creator": "vidIQ image generator, model gpt_image_2_6 (AI-generated), commissioned by the owner through Anthropic Claude (Claude Code); resized with Pillow.",
+      "licence": "owner-generated",
+      "evidence": "vidIQ job job_180c73a3-8375-484a-81f2-6056c666841f and the Git history of this file. The vidIQ terms page or receipt is not attached here and must be retained by the owner. Whether purely AI-generated imagery is protected by copyright varies by jurisdiction and is not asserted here. No check was made that the image does not resemble a third-party work; the owner's counsel should confirm before any commercial use.",
+      "added": "2026-11-28"
     }
   ]
 }

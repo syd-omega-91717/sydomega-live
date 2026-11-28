@@ -3294,6 +3294,12 @@ setTimeout(function(){
     var _occ=document.createElement('script');_occ.src='/omega-character-card.js';
     _occ.setAttribute('data-omega-character-card-js','1');_occ.defer=true;__omegaAppend(_occ);
   }
+  /* Agent characters: injected only where a mount exists. Guard attribute is this
+     module's own identity (CLAUDE.md 8.1 class 5b). */
+  if(document.querySelector('[data-omega-agent-character],[data-omega-agent-roster]') && !document.querySelector('script[data-omega-agent-characters-js]')){
+    var _oac=document.createElement('script');_oac.src='/omega-agent-characters.js';
+    _oac.setAttribute('data-omega-agent-characters-js','1');_oac.defer=true;__omegaAppend(_oac);
+  }
 
   /* Sculpture data binding — real-time member data synchronization for WebGL transforms */
   if(!document.querySelector('script[data-omega-sculpture-dataviz]')){

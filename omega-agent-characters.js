@@ -162,7 +162,8 @@
     fig.style.setProperty('--oac-accent', c.core);
     fig.setAttribute('data-oac-agent', agent.name);
     var holder = el('div', 'oac-art', null, fig);
-    holder.innerHTML = figure(agent, c, 'oac' + (++uid));
+    var id = 'oac' + Number(++uid);
+    holder.innerHTML = figure(agent, c, id);
     var cap = el('figcaption', null, null, fig);
     el('div', 'oac-name', agent.name, cap);
     el('div', 'oac-meta', [agent.sign, agent.element, agent.god].join(' · '), cap);

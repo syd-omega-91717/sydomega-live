@@ -19,7 +19,7 @@ effectively invisible unless invoked by exact name.
 | Skill | Discoverable | Support files | ~tokens | Named in | Last touched |
 |---|---|---|---|---|---|
 | `autonomous-coder` | yes | — | 1,737 | CLAUDE.md, README.md | 2026-08-11 |
-| `cinematic-media` | yes | — | 1,697 | CLAUDE.md, README.md | 2026-08-30 |
+| `cinematic-media` | yes | — | 1,697 | CLAUDE.md, README.md | 2026-11-28 |
 | `context-budget` | yes | — | 1,692 | CLAUDE.md, README.md | 2026-10-06 |
 | `deploy-gate` | yes | — | 1,672 | CLAUDE.md, README.md | 2026-08-30 |
 | `edge-functions` | yes | — | 1,246 | CLAUDE.md, README.md | 2026-10-25 |

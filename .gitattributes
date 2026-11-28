@@ -30,3 +30,16 @@ CLAUDE.md text eol=lf
 # approx_tokens(), which normalises before counting; this pin is hygiene on top.
 .claude/skills/**/*.md text eol=lf
 .claude/agents/*.md text eol=lf
+
+# Git LFS lane for large media: ONLY under assets/large/, ONLY these extensions. Forward-only: no existing file is converted
+# (that needs a history rewrite, which this repo forbids), and a README or .gitkeep in the directory stays plain text.
+# Listed last so these lines win over the broad `-diff -text` rules above. UNPROVEN until the self-test in
+# docs/plans/LARGE_MEDIA_LFS.md has passed on a Cloudflare Pages preview; scripts/lfs-pointer-guard.py fails the build if a
+# pointer would ship. Needs the git-lfs client to add or fetch these files.
+assets/large/**/*.mp4  filter=lfs diff=lfs merge=lfs -text
+assets/large/**/*.webm filter=lfs diff=lfs merge=lfs -text
+assets/large/**/*.mp3  filter=lfs diff=lfs merge=lfs -text
+assets/large/**/*.wav  filter=lfs diff=lfs merge=lfs -text
+assets/large/**/*.jpg  filter=lfs diff=lfs merge=lfs -text
+assets/large/**/*.png  filter=lfs diff=lfs merge=lfs -text
+assets/large/**/*.webp filter=lfs diff=lfs merge=lfs -text

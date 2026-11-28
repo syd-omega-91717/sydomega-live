@@ -14,6 +14,11 @@ project's own established convention (security/data-integrity first).
 ---
 
 ## S. Standing open items (moved out of `CLAUDE.md` §8.2, 2026-09-05)
+- **OPEN 2026-11-28 — a Git LFS lane exists for new large media, but LFS is unproven on Cloudflare Pages and nothing is in it yet.** Built: `.gitattributes` sends only `assets/large/**/*.{mp4,webm,mp3,wav,jpg,png,webp}` through LFS
+  (`git check-attr` shows existing videos and a README in that directory unaffected); `scripts/lfs-pointer-guard.py`, called from `scripts/vercel-build.sh` after the copy step, fails the production build if any file in `public/` is an LFS pointer;
+  `scripts/tests/test_lfs_pointer_guard.py` pins both and was mutation-checked. Verified in an isolated copy: clean build `VERCEL_BUILD=PASS` (1,261 files), planted pointer `VERCEL_BUILD=FAIL`, exit 1. **Not proven:** that Pages fetches LFS objects (Cloudflare's own docs
+  say nothing definitive; community reports are mixed) and that an LFS upload works from the agent sandbox (GitHub's LFS API answered HTTP 422 to an empty request and the storage host answered with its own 403; no object was uploaded). Existing binaries
+  (`SYDOMEGA91717_DEMOD-1-.mp4`, `assets/movies`, `assets/series`) are NOT migrated: that needs a history rewrite, forbidden by §8.2. CI checkouts do not set `lfs: true` yet. Next step and the self-test: `docs/plans/LARGE_MEDIA_LFS.md`.
 - **OPEN 2026-11-28 — six of the 12 agent portraits are AI-painted; the other six are drawn in code and are visibly lower fidelity; the concept video is not in the repo.**
   `characters.html` shows a portrait for every agent (`data-omega-agent-art="all"`), each labelled on the page. **AI-painted (6):** Sentinel, Sovereign, Oracle, Auditor, Proxy, Beacon, as WebP 640/960w under `assets/agents/` (made on vidIQ,
   model `gpt_image_2_6`, 7 images 84 credits; rights records in `docs/media-rights.json`, terms not reviewed). **Drawn in code (6):** Merchant, Scout, Warden, Analyst, Tutor, Historian, by `portrait()` in `omega-agent-characters.js`: SVG drawn live from the same gear,

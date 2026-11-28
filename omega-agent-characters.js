@@ -4,8 +4,8 @@
    Mount (injected by bg.js only where a mount exists):
      <div data-omega-agent-character="Sentinel"></div>   one character
      <div data-omega-agent-roster></div>                 all twelve, as links
-     <div data-omega-agent-art="all"></div>              painted portraits (only agents that have one;
-                                                         a name instead of "all" shows a single one)
+     <div data-omega-agent-art="all"></div>              a portrait for every agent: the AI-painted file where
+                                                         one exists, else drawn in code (a name shows one)
 
    What it is: pure presentation. Name, sign, element, god, role and link come
    from /omega-agents.json (the roster's single owner, CLAUDE.md 6); the element
@@ -144,6 +144,8 @@
       '.oac-paint{margin:0;display:flex;flex-direction:column;gap:8px;color:var(--ink,#e9e6dc)}' +
       '.oac-paint img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border:1px solid var(--line,rgba(201,168,76,.15));background:#000}' +
       '.oac-paintrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:0;padding:0;list-style:none}' +
+      '.oac-draw svg{display:block;width:100%;height:auto;aspect-ratio:16/9;border:1px solid var(--line,rgba(201,168,76,.15));background:#000}' +
+      '.oac-kind{font:10px var(--M,monospace);letter-spacing:.12em;color:var(--muted,#8a8676);text-transform:uppercase;opacity:.85;margin-top:2px}' +
       '.oac-role{font:var(--fs-2,14px) var(--R,sans-serif);color:var(--ink,#e9e6dc)}' +
       '.oac-roster{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:14px;margin:0;padding:0;list-style:none}' +
       '.oac-link{display:block;padding:14px 10px;border:1px solid var(--line,rgba(201,168,76,.15));background:rgba(10,10,15,.55);color:inherit;text-decoration:none;transition:border-color .2s,transform .2s}' +
@@ -180,9 +182,9 @@
     return fig;
   }
 
-  /* Painted concept portraits, shipped as WebP under /assets/agents/ (640w + 960w each).
-     Only agents with a file appear here; the other nine have no painting yet and are NOT
-     given one by guesswork -- they keep their SVG character above. tests/test_agent_art_assets_exist.py
+  /* AI-painted concept portraits, shipped as WebP under /assets/agents/ (640w + 960w each).
+     Only agents with a file are listed here. An agent WITHOUT one is not given a painting by guesswork:
+     it gets portrait() below, drawn in code and labelled as such. tests/test_agent_art_assets_exist.py
      fails if a name here points at a missing file. */
   var ART_DIR = '/assets/agents/';
   var ART = {
@@ -190,24 +192,87 @@
     Auditor: 'auditor-virgo', Proxy: 'proxy-libra', Beacon: 'beacon-sagittarius'
   };
 
+  /* ---- a 16:9 portrait drawn in code, for every agent without a painted file ----
+     Same gear as the character card, scaled up and lit: an element-coloured backdrop, a turning halo
+     with rays, a bloom on the face and gear, rim light on the hood, cloak folds, a ground glow and a
+     vignette. The sparks are decoration seeded from the agent's name (so the same agent always draws
+     the same), never data. No file, no network, nothing to license. */
+  function seeded(name) {
+    var h = 2166136261, i;
+    for (i = 0; i < name.length; i++) { h ^= name.charCodeAt(i); h = Math.imul(h, 16777619); }
+    return function () {
+      h = Math.imul(h ^ (h >>> 15), 2246822507); h = Math.imul(h ^ (h >>> 13), 3266489909); h ^= h >>> 16;
+      return (h >>> 0) / 4294967296;
+    };
+  }
+
+  function portrait(agent, c, id) {
+    var rnd = seeded(agent.name), i, a, rays = '', sparks = '';
+    var gear = (GEAR[agent.name] || function () { return ''; })(c);
+    for (i = 0; i < 28; i++) {
+      a = i * Math.PI * 2 / 28;
+      rays += 'M' + (320 + Math.cos(a) * 76).toFixed(1) + ' ' + (128 + Math.sin(a) * 76).toFixed(1) +
+        'L' + (320 + Math.cos(a) * 340).toFixed(1) + ' ' + (128 + Math.sin(a) * 340).toFixed(1);
+    }
+    for (i = 0; i < 46; i++) {
+      sparks += '<circle cx="' + (rnd() * 640).toFixed(1) + '" cy="' + (rnd() * 360).toFixed(1) + '" r="' +
+        (0.6 + rnd() * 1.8).toFixed(1) + '" fill="' + c.core + '" opacity="' + (0.15 + rnd() * 0.5).toFixed(2) + '"/>';
+    }
+    return '<svg xmlns="' + NS + '" viewBox="0 0 640 360" aria-hidden="true" focusable="false" class="oac-svg">' +
+      '<defs>' +
+      '<radialGradient id="' + id + 'bg" cx="50%" cy="42%" r="70%"><stop offset="0" stop-color="' + c.mid + '"/><stop offset="1" stop-color="' + c.bg + '"/></radialGradient>' +
+      '<linearGradient id="' + id + 'cl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + c.mid + '"/><stop offset="1" stop-color="' + c.outer + '"/></linearGradient>' +
+      '<radialGradient id="' + id + 'fc" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fff" stop-opacity=".7"/><stop offset=".4" stop-color="' + c.core + '"/><stop offset="1" stop-color="' + c.core + '" stop-opacity="0"/></radialGradient>' +
+      '<radialGradient id="' + id + 'gr" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="' + c.core + '" stop-opacity=".55"/><stop offset="1" stop-color="' + c.core + '" stop-opacity="0"/></radialGradient>' +
+      '<radialGradient id="' + id + 'vg" cx="50%" cy="46%" r="75%"><stop offset=".6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".55"/></radialGradient>' +
+      '<filter id="' + id + 'gl" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="2.6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>' +
+      '<filter id="' + id + 'bl" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="9"/></filter>' +
+      '</defs>' +
+      '<rect width="640" height="360" fill="url(#' + id + 'bg)"/>' +
+      sparks +
+      '<ellipse cx="320" cy="140" rx="230" ry="190" fill="url(#' + id + 'gr)"/>' +
+      '<g class="oac-halo"><circle cx="320" cy="128" r="150" fill="none" stroke="' + c.core + '" stroke-opacity=".5" stroke-width="1.4" stroke-dasharray="2 8"/>' +
+      '<circle cx="320" cy="128" r="120" fill="none" stroke="' + c.core + '" stroke-opacity=".28" stroke-width="1"/>' +
+      '<path d="' + rays + '" stroke="' + c.core + '" stroke-opacity=".09" stroke-width="1.2"/></g>' +
+      '<ellipse cx="320" cy="352" rx="270" ry="28" fill="url(#' + id + 'gr)"/>' +
+      '<g transform="translate(130 -62) scale(1.9)">' +
+      '<path d="M26 236C34 176 66 152 100 152s66 24 74 84z" fill="#05060a"/>' +
+      '<path d="M26 236C34 176 66 152 100 152s66 24 74 84z" fill="url(#' + id + 'cl)" fill-opacity=".5" stroke="' + c.core + '" stroke-opacity=".6" stroke-width="1.1"/>' +
+      '<path d="M100 152C96 190 90 215 84 236M100 152C104 190 110 215 116 236M70 160C66 190 60 214 54 236M130 160C134 190 140 214 146 236" fill="none" stroke="' + c.core + '" stroke-opacity=".22" stroke-width=".8"/>' +
+      '<path d="M100 60C76 60 66 90 74 118C82 138 118 138 126 118C134 90 124 60 100 60z" fill="' + c.outer + '" stroke="' + c.core + '" stroke-opacity=".6" stroke-width="1.1"/>' +
+      '<path d="M74 118C66 90 76 60 100 60" fill="none" stroke="' + c.core + '" stroke-opacity=".95" stroke-width="1.4" filter="url(#' + id + 'gl)"/>' +
+      '<ellipse cx="100" cy="100" rx="20" ry="25" fill="' + c.core + '" opacity=".6" filter="url(#' + id + 'bl)"/>' +
+      '<ellipse class="oac-face" cx="100" cy="100" rx="17" ry="21" fill="url(#' + id + 'fc)"/>' +
+      '<g style="color:' + c.core + '" filter="url(#' + id + 'gl)">' + gear + '</g>' +
+      '</g>' +
+      '<rect width="640" height="360" fill="url(#' + id + 'vg)"/>' +
+      '</svg>';
+  }
+
   function paint(agent) {
     var base = ART[agent.name];
-    if (!base) return null;
     var c = palette(agent.element);
     var fig = el('figure', 'oac-paint');
     fig.style.setProperty('--oac-accent', c.core);
     fig.setAttribute('data-oac-art', agent.name);
-    var img = el('img', null, null, fig);
-    img.src = ART_DIR + base + '-960.webp';
-    img.srcset = ART_DIR + base + '-640.webp 640w, ' + ART_DIR + base + '-960.webp 960w';
-    img.sizes = '(max-width:700px) 92vw, 480px';
-    img.width = 960; img.height = 540;
-    img.loading = 'lazy'; img.decoding = 'async';
-    img.alt = '';
+    if (base) {
+      var img = el('img', null, null, fig);
+      img.src = ART_DIR + base + '-960.webp';
+      img.srcset = ART_DIR + base + '-640.webp 640w, ' + ART_DIR + base + '-960.webp 960w';
+      img.sizes = '(max-width:700px) 92vw, 480px';
+      img.width = 960; img.height = 540;
+      img.loading = 'lazy'; img.decoding = 'async';
+      img.alt = '';
+    } else {
+      var holder = el('div', 'oac-draw', null, fig);
+      var id = 'oac' + Number(++uid);
+      holder.innerHTML = portrait(agent, c, id);
+    }
     var cap = el('figcaption', null, null, fig);
     el('div', 'oac-name', agent.name, cap);
     el('div', 'oac-meta', [agent.sign, agent.element, agent.god].join(' · '), cap);
     el('div', 'oac-role', agent.role, cap);
+    el('div', 'oac-kind', base ? 'AI-painted concept' : 'Drawn in code', cap);
     return fig;
   }
 
@@ -256,11 +321,11 @@
           }
         });
       });
-      /* data-omega-agent-art="all" lists every agent that has a painting; a name shows one. */
+      /* data-omega-agent-art="all" shows every agent (a painted file where one exists, else drawn in code); a name shows one. */
       Array.prototype.forEach.call(arts, function (m) {
         var want = m.getAttribute('data-omega-agent-art');
         m.setAttribute('data-oac-done', '1');
-        var list = agents.filter(function (x) { return ART[x.name] && (want === 'all' || x.name === want); });
+        var list = agents.filter(function (x) { return want === 'all' || x.name === want; });
         if (!list.length) { console.warn('[OmegaAgentCharacters] no painting for:', want); return; }
         var ul = el('ul', 'oac-paintrow', null, m);
         list.forEach(function (a) { el('li', null, null, ul).appendChild(paint(a)); });

@@ -13,6 +13,8 @@ supabase/
 # Required by scripts/vercel-build.sh; keep this build-time utility in the Vercel source upload.
 !scripts/portable-host-config.py
 !scripts/version-static-assets.py
+# Fails the build if a Git LFS pointer would ship (docs/plans/LARGE_MEDIA_LFS.md); the build fails closed without it.
+!scripts/lfs-pointer-guard.py
 *.sol
 *.sql
 

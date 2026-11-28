@@ -27,6 +27,7 @@ CONTRACT_SRC = os.path.join(ROOT, "scripts", "vercel_static_contract.py")
 BUILD_SRC = os.path.join(ROOT, "scripts", "vercel-build.sh")
 ENHANCER_SRC = os.path.join(ROOT, "scripts", "vercel-build-enhance.mjs")
 MANIFEST_SRC = os.path.join(ROOT, "scripts", "omega-release-manifest.mjs")
+LFS_GUARD_SRC = os.path.join(ROOT, "scripts", "lfs-pointer-guard.py")
 PORTABLE_SRC = os.path.join(ROOT, "scripts", "portable-host-config.py")
 VERSIONER_SRC = os.path.join(ROOT, "scripts", "version-static-assets.py")
 
@@ -70,6 +71,8 @@ class Fixture:
         shutil.copy(MANIFEST_SRC, os.path.join(self.dir, "scripts", "omega-release-manifest.mjs"))
         shutil.copy(PORTABLE_SRC, os.path.join(self.dir, "scripts", "portable-host-config.py"))
         shutil.copy(VERSIONER_SRC, os.path.join(self.dir, "scripts", "version-static-assets.py"))
+        # the build fails closed when the LFS pointer guard is missing, so the sandbox must carry it like the real script set
+        shutil.copy(LFS_GUARD_SRC, os.path.join(self.dir, "scripts", "lfs-pointer-guard.py"))
         self.write("index.html", "<!doctype html><html><head><title>t</title></head><body></body></html>")
         self.set_config(BASE_CONFIG)
 

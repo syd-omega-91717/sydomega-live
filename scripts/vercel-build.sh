@@ -54,6 +54,10 @@ find . -type f \
 
 [ -s public/index.html ] || { echo 'VERCEL_BUILD=FAIL missing public/index.html'; exit 1; }
 
+# Git LFS pointer guard (docs/plans/LARGE_MEDIA_LFS.md). The copy above is by extension, so a build host that cloned without
+# fetching LFS objects would copy a ~130-byte text pointer under the real media filename and still report success. Fail loudly.
+python3 scripts/lfs-pointer-guard.py public || { echo 'VERCEL_BUILD=FAIL Git LFS pointer files would be deployed'; exit 1; }
+
 # Enhance emitted HTML before resolving runtime config references. The enhancer
 # injects shared runtime scripts into pages; those scripts can introduce
 # /config/*.json dependencies. Resolving config references before this step

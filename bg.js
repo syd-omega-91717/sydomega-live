@@ -3296,7 +3296,7 @@ setTimeout(function(){
   }
   /* Agent characters: injected only where a mount exists. Guard attribute is this
      module's own identity (CLAUDE.md 8.1 class 5b). */
-  if(document.querySelector('[data-omega-agent-character],[data-omega-agent-roster]') && !document.querySelector('script[data-omega-agent-characters-js]')){
+  if(document.querySelector('[data-omega-agent-character],[data-omega-agent-roster],[data-omega-agent-art]') && !document.querySelector('script[data-omega-agent-characters-js]')){
     var _oac=document.createElement('script');_oac.src='/omega-agent-characters.js';
     _oac.setAttribute('data-omega-agent-characters-js','1');_oac.defer=true;__omegaAppend(_oac);
   }

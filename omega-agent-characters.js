@@ -4,6 +4,8 @@
    Mount (injected by bg.js only where a mount exists):
      <div data-omega-agent-character="Sentinel"></div>   one character
      <div data-omega-agent-roster></div>                 all twelve, as links
+     <div data-omega-agent-art="all"></div>              painted portraits (only agents that have one;
+                                                         a name instead of "all" shows a single one)
 
    What it is: pure presentation. Name, sign, element, god, role and link come
    from /omega-agents.json (the roster's single owner, CLAUDE.md 6); the element
@@ -49,6 +51,8 @@
   /* ---- gear: one function per agent, 200x240 box, returns SVG markup ----
      c = palette. Strokes use currentColor (the card's --oac-ink). */
   var K = 'fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"';
+  /* Same stroke with a faint wash of the element colour, so held objects read as solid. */
+  var KF = 'fill="currentColor" fill-opacity=".2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"';
   function glow(c) { return 'fill="' + c.core + '"'; }
 
   var GEAR = {
@@ -87,8 +91,8 @@
     },
     Oracle: function (c) { /* Scorpio: third eye, stinger, orb */
       return '<path ' + K + ' d="M88 78q12-12 24 0q-12 12-24 0z"/><circle cx="100" cy="78" r="3.4" ' + glow(c) + '/>' +
-        '<path ' + K + ' d="M160 232C176 212 170 188 154 184C162 176 160 168 150 166"/>' +
-        '<circle cx="50" cy="196" r="17" ' + K + '/><circle cx="50" cy="196" r="6" ' + glow(c) + ' opacity=".7"/>';
+        '<path ' + K + ' d="M160 226c16-4 22-22 14-38c-5-10-14-11-16-4"/><path ' + glow(c) + ' d="M158 184l-8-9l12-3z"/>' +
+        '<circle cx="52" cy="194" r="18" ' + KF + '/><circle cx="52" cy="194" r="7" ' + glow(c) + ' opacity=".75"/>';
     },
     Beacon: function (c) { /* Sagittarius: bow, arrow, flame */
       return '<path ' + K + ' d="M40 168C20 188 20 216 40 236M40 168L40 236M30 202h62"/><path ' + glow(c) + ' d="M92 202l-9-5v10z"/>' +
@@ -100,12 +104,14 @@
         '<path ' + K + ' d="M128 222v-16h12v-14h12v-14h12v44z"/>';
     },
     Tutor: function (c) { /* Aquarius: pouring vessel, waves */
-      return '<path ' + K + ' d="M138 160c0-8 22-8 22 0l6 28c0 14-34 14-34 0z"/>' +
-        '<path ' + K + ' d="M150 198c-4 8 4 14 0 22M40 214q10-8 20 0t20 0t20 0"/>';
+      return '<path ' + KF + ' d="M140 172h22l5 10c8 10 6 26-4 32h-24c-10-6-12-22-4-32z"/><path ' + K + ' d="M138 172h26M138 184c-8 0-10 12-2 14"/>' +
+        '<path ' + K + ' d="M132 190c-12 6-16 18-12 30M40 212q10-8 20 0t20 0t20 0"/>';
     },
     Historian: function (c) { /* Pisces: two fish, scroll */
-      return '<path ' + K + ' d="M62 174c16-12 34-4 40 8c-6 12-24 20-40 8z"/><path ' + K + ' d="M138 214c-16 12-34 4-40-8c6-12 24-20 40-8z"/>' +
-        '<rect x="132" y="168" width="34" height="46" rx="6" ' + K + '/><path ' + K + ' d="M140 182h18M140 194h18"/>';
+      return '<path ' + KF + ' d="M44 180c10-10 26-10 36 0c-10 10-26 10-36 0z"/><path ' + K + ' d="M80 180l12-9v18z"/>' +
+        '<path ' + KF + ' d="M80 208c-10-10-26-10-36 0c10 10 26 10 36 0z"/><path ' + K + ' d="M44 208l-12-9v18z"/>' +
+        '<circle cx="56" cy="180" r="2" ' + glow(c) + '/><circle cx="68" cy="208" r="2" ' + glow(c) + '/>' +
+        '<rect x="132" y="166" width="34" height="48" rx="6" ' + KF + '/><path ' + K + ' d="M140 182h18M140 194h18M140 204h10"/>';
     }
   };
 
@@ -134,7 +140,10 @@
       '.oac-fig{margin:0;display:flex;flex-direction:column;align-items:center;gap:8px;color:var(--ink,#e9e6dc);text-align:center}' +
       '.oac-svg{width:100%;max-width:var(--oac-size,200px);height:auto;display:block;overflow:visible}' +
       '.oac-name{font:600 var(--fs-3,16px) var(--D,serif);letter-spacing:.06em;color:var(--oac-accent,var(--gold,#C9A84C))}' +
-      '.oac-meta{font:11px var(--M,monospace);letter-spacing:.06em;color:var(--muted,#8a8676);text-transform:uppercase}' +
+      '.oac-meta{font:11px var(--M,monospace);letter-spacing:.06em;color:var(--muted,#8a8676);text-transform:uppercase;text-wrap:balance}' +
+      '.oac-paint{margin:0;display:flex;flex-direction:column;gap:8px;color:var(--ink,#e9e6dc)}' +
+      '.oac-paint img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border:1px solid var(--line,rgba(201,168,76,.15));background:#000}' +
+      '.oac-paintrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:0;padding:0;list-style:none}' +
       '.oac-role{font:var(--fs-2,14px) var(--R,sans-serif);color:var(--ink,#e9e6dc)}' +
       '.oac-roster{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:14px;margin:0;padding:0;list-style:none}' +
       '.oac-link{display:block;padding:14px 10px;border:1px solid var(--line,rgba(201,168,76,.15));background:rgba(10,10,15,.55);color:inherit;text-decoration:none;transition:border-color .2s,transform .2s}' +
@@ -171,6 +180,34 @@
     return fig;
   }
 
+  /* Painted concept portraits, shipped as WebP under /assets/agents/ (640w + 960w each).
+     Only agents with a file appear here; the other nine have no painting yet and are NOT
+     given one by guesswork -- they keep their SVG character above. tests/test_agent_art_assets_exist.py
+     fails if a name here points at a missing file. */
+  var ART_DIR = '/assets/agents/';
+  var ART = { Sovereign: 'sovereign-leo', Oracle: 'oracle-scorpio', Sentinel: 'sentinel-aries' };
+
+  function paint(agent) {
+    var base = ART[agent.name];
+    if (!base) return null;
+    var c = palette(agent.element);
+    var fig = el('figure', 'oac-paint');
+    fig.style.setProperty('--oac-accent', c.core);
+    fig.setAttribute('data-oac-art', agent.name);
+    var img = el('img', null, null, fig);
+    img.src = ART_DIR + base + '-960.webp';
+    img.srcset = ART_DIR + base + '-640.webp 640w, ' + ART_DIR + base + '-960.webp 960w';
+    img.sizes = '(max-width:700px) 92vw, 480px';
+    img.width = 960; img.height = 540;
+    img.loading = 'lazy'; img.decoding = 'async';
+    img.alt = '';
+    var cap = el('figcaption', null, null, fig);
+    el('div', 'oac-name', agent.name, cap);
+    el('div', 'oac-meta', [agent.sign, agent.element, agent.god].join(' · '), cap);
+    el('div', 'oac-role', agent.role, cap);
+    return fig;
+  }
+
   function load() {
     if (rosterPromise) return rosterPromise;
     rosterPromise = fetch(SRC, { credentials: 'same-origin' }).then(function (r) {
@@ -188,7 +225,8 @@
   function mount() {
     var singles = document.querySelectorAll('[data-omega-agent-character]:not([data-oac-done])');
     var rosters = document.querySelectorAll('[data-omega-agent-roster]:not([data-oac-done])');
-    if (!singles.length && !rosters.length) return;
+    var arts = document.querySelectorAll('[data-omega-agent-art]:not([data-oac-done])');
+    if (!singles.length && !rosters.length && !arts.length) return;
     css();
     load().then(function (agents) {
       Array.prototype.forEach.call(singles, function (m) {
@@ -215,13 +253,22 @@
           }
         });
       });
+      /* data-omega-agent-art="all" lists every agent that has a painting; a name shows one. */
+      Array.prototype.forEach.call(arts, function (m) {
+        var want = m.getAttribute('data-omega-agent-art');
+        m.setAttribute('data-oac-done', '1');
+        var list = agents.filter(function (x) { return ART[x.name] && (want === 'all' || x.name === want); });
+        if (!list.length) { console.warn('[OmegaAgentCharacters] no painting for:', want); return; }
+        var ul = el('ul', 'oac-paintrow', null, m);
+        list.forEach(function (a) { el('li', null, null, ul).appendChild(paint(a)); });
+      });
     }).catch(function (e) {
       rosterPromise = null;
       console.warn('[OmegaAgentCharacters] roster not loaded, nothing drawn:', e && e.message);
     });
   }
 
-  window.OmegaAgentCharacters = { mount: mount, names: Object.keys(GEAR) };
+  window.OmegaAgentCharacters = { mount: mount, names: Object.keys(GEAR), painted: Object.keys(ART) };
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount);
   else mount();

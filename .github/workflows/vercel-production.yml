@@ -116,6 +116,7 @@ jobs:
       - name: Build artifact
         env:
           OMEGA_ASSET_VERSION_ABSOLUTE: "1"
+          OMEGA_LFS_POINTERS_OK: "1"
         run: bash scripts/vercel-build.sh
       - name: Production surface contract
         run: python scripts/omega-production-surface-contract.py

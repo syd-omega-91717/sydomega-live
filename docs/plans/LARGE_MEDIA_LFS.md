@@ -1,61 +1,55 @@
-# Large media and Git LFS: what exists, what is proven, what is not
+# Large media and Git LFS
 
-**Status (2026-11-28): the lane and its safety rails are built. LFS itself is UNPROVEN on this platform.** Nothing is tracked
-in LFS yet, no existing file was converted, and the first real LFS file must pass the self-test below before anyone relies on it.
+**Status (2026-11-29): proven on a Cloudflare Pages preview.** Pages fetches Git LFS objects during its build and serves the real file. Nothing is tracked in
+LFS yet, and no existing file was converted.
 
-## What was built
+## What exists
 
 | piece | where | what it does |
 |---|---|---|
-| LFS lane | `.gitattributes` (last block) | Sends `assets/large/**/*.{mp4,webm,mp3,wav,jpg,png,webp}` through Git LFS. Nothing else. A README or `.gitkeep` in that directory stays plain text; `git check-attr filter -- <path>` shows it. |
-| Pointer guard | `scripts/lfs-pointer-guard.py`, called from `scripts/vercel-build.sh` right after the copy step | Fails the production build, loudly, if any file in `public/` is an LFS pointer (a ~130-byte text file). Without it a build host that did not fetch LFS objects would copy the pointer under the real filename, print `VERCEL_BUILD=PASS`, and serve a 200 whose body is text. |
-| Tests | `scripts/tests/test_lfs_pointer_guard.py` | A planted pointer fails, ordinary files pass, the build calls the guard after the copy and exits 1 on failure, and no LFS rule exists outside `assets/large/`. Mutation-checked: breaking the guard or removing the build call fails the tests. |
+| LFS lane | `.gitattributes` (last block) | Sends only `assets/large/**/*.{mp4,webm,mp3,wav,jpg,png,webp}` through Git LFS. A README or `.gitkeep` beside the media stays plain text (`git check-attr filter -- <path>`). |
+| Pointer guard | `scripts/lfs-pointer-guard.py`, run by `scripts/vercel-build.sh` after the copy step | Fails the build if any file in `public/` is an LFS pointer (a ~130-byte text file). The build copies media by extension, so without it a host that did not fetch LFS objects would copy the pointer under the real name, print `VERCEL_BUILD=PASS` and serve a 200 whose body is text. |
+| CI policy | `OMEGA_LFS_POINTERS_OK=1` in validation-only workflows; `lfs: true` in deploying ones | See below. Pinned by `scripts/tests/test_lfs_pointer_guard.py`. |
+| Image test | `scripts/tests/test_image_integrity.py` | Accepts a well-formed LFS pointer (its real bytes are checked wherever LFS is fetched); still rejects a malformed pointer, an oversized pointer-lookalike and any genuinely corrupt image. |
 
-Verified end to end on 2026-11-28 in an isolated copy of the repo: a clean `bash scripts/vercel-build.sh` printed
-`LFS POINTER GUARD: PASS` and `VERCEL_BUILD=PASS` (1,261 files in `public/`); with a planted pointer at
-`assets/large/selftest.mp4` the same build exited 1 with `VERCEL_BUILD=FAIL Git LFS pointer files would be deployed`.
+## The proof (2026-11-28)
 
-## What is proven and what is not
+A throwaway draft PR (#1627, closed unmerged) added a 117-byte `assets/large/lfs-selftest.json` tracked by LFS (oid `ada4712f01030efe049a8a74201ca4c1659c917265f7a93abe13474fc18e67be`).
+The Cloudflare Pages preview for that commit served the real file, read straight from the preview URL:
+`{"lfs_selftest":"REAL-FILE-REACHED-PAGES","if_you_read_a_git_lfs_pointer_instead":"Pages did not fetch LFS objects"}`.
+Had Pages not fetched the object, the body would have begun `version https://git-lfs.github.com/spec/v1` and the guard would have failed that build.
+On the same commits GitHub Actions, which checks out with `lfs: false`, failed the guard (and `test_image_integrity`) on the pointer: that is the gap the CI policy closes.
 
-- **Proven:** the guard and the build wiring (above). The lane is narrow (`git check-attr`). Cloudflare Pages caps a single asset at **25 MiB**
-  (Cloudflare's limits page), far above anything this repo serves.
-- **Reachable, not proven:** from the agent sandbox GitHub's LFS API answered (HTTP 422 to an empty batch request) and the LFS storage host
-  answered with its own XML 403 (an origin response, not a proxy refusal). No LFS object was uploaded, so a real push is untested.
-- **Not proven: that Cloudflare Pages fetches LFS objects during its clone.** Cloudflare's own documentation read for this change says nothing
-  definitive. Community reports are mixed (a 2021 thread reports a build failure; a later thread reports LFS files under the limit deploying
-  and larger ones being dropped; a 2023 third-party README says builds fail unless LFS fetching is turned off). Treat it as *likely works under
-  25 MiB, unverified*. Until the self-test passes, the guard is what stands between a pointer and production.
-- **Not done on purpose:** no existing binary was moved. `SYDOMEGA91717_DEMOD-1-.mp4`, `assets/movies/*.mp4` and `assets/series/*.mp4` stay plain git; moving them
-  needs a history rewrite, which `CLAUDE.md` §8.2 forbids. They keep bloating clones; that debt is unchanged.
-- **Not done:** CI checkouts do not set `lfs: true`. The guard will say so (loudly) the first time a build runs without LFS objects; add `with: lfs: true` to the
-  jobs that build the artifact then.
+**Not proven:** a production deploy of `main` (the test was a branch preview; build settings are normally shared, but production was not exercised); files near
+Cloudflare's 25 MiB per-asset limit (only 69, 196 and 117-byte files were tried); GitHub LFS bandwidth numbers under real use.
 
-## Adding a large file (after the self-test has passed)
+## CI policy: cheap CI, strict deploys
 
-1. Once per machine: `git lfs install` (install the git-lfs client first).
-2. Put the file under `assets/large/` with one of the tracked extensions. Others (for example `.mov`) are not tracked and the build does not copy them.
-3. `git add assets/large/<file>` then `git lfs ls-files` must list it. If it does not, it was added as plain git: stop.
-4. Reference it as `/assets/large/<file>`. Add its record to `docs/media-rights.json` (the rights gate reads git-tracked files).
-5. Open the PR as a draft and look at the preview: the URL must return the real bytes, not a pointer.
+Every checkout that fetches LFS counts against GitHub's LFS **bandwidth quota** (check the current free-tier figures before relying on it), so CI does not fetch it everywhere.
 
-## The self-test (do this before relying on LFS)
+- **Validation-only workflows** build the artifact and throw it away: `lighthouse-audit`, `omega-enterprise-gate`, `omega-release-readiness`, `repository-integrity`, and the Validate job in
+  `vercel-production`. They set `OMEGA_LFS_POINTERS_OK: "1"`: pointers become a loud `WARN` and the guard exits 0.
+- **Deploying workflows** build what they ship: `cloudflare-pages` (`wrangler pages deploy`) and `omega-static-failover` (GitHub Pages). They must not set the flag and they check out with `lfs: true`.
+- **Deploy builds** (Cloudflare Pages itself, Vercel) are strict: the guard **ignores** the flag when `CF_PAGES`, `CF_PAGES_BRANCH`, `VERCEL` or `VERCEL_ENV` is set, even if someone sets it by mistake.
+- A new workflow that runs the build fails `test_every_workflow_that_runs_the_build_is_classified` until it is added to one list on purpose.
+- When Vercel promotion resumes, check how its deploy job builds: if it builds in Actions without `lfs: true` it will fail the strict guard the first time an LFS file exists (loud, by design).
 
-Add one tiny file, such as a 1x1 PNG at `assets/large/lfs-selftest.png`, in a draft PR that is **not** meant to merge. Then:
+## Adding a large file
 
-- If Cloudflare Pages fetches LFS objects: the build passes and `<preview>/assets/large/lfs-selftest.png` returns bytes starting `89 50 4E 47`.
-- If it does not: the guard fails the build (`VERCEL_BUILD=FAIL Git LFS pointer files would be deployed`) and the PR check goes red. That is the guard working, not a regression.
-- If the git push itself fails at the LFS upload: nothing was published (git-lfs uploads objects before the push). Check the host is reachable from where you push.
+1. Once per machine: install the git-lfs client, then `git lfs install`.
+2. Put the file under `assets/large/` with a tracked extension (others, such as `.mov`, are neither tracked nor copied by the build).
+3. `git add assets/large/<file>` and check `git lfs ls-files` lists it. If it does not, it went in as plain git: stop.
+4. Add its record to `docs/media-rights.json` (the rights gate reads git-tracked files; run it after `git add`).
+5. Reference it as `/assets/large/<file>`. Keep it well under 25 MiB per file.
+6. Push. git-lfs uploads the object before git publishes the commit; if the upload fails, nothing is published.
+
+**Agent sessions:** the sandbox proxy blocks `lfs.github.com` by default, so the LFS upload fails at the verify call. The environment network policy needs that one host allowed (done for the owner's Default environment on 2026-11-28).
 
 ## Rollback
 
-Delete the LFS block from `.gitattributes`. Files already committed as LFS pointers stay as pointers in history; remove them with `git rm`. The guard may stay: with no LFS files it passes.
+Delete the LFS block from `.gitattributes`. Files already committed as pointers stay as pointers in history; remove them with `git rm`. The guard may stay: with no LFS files it passes.
 
-## Limits to know
+## History
 
-GitHub's LFS has storage and bandwidth quotas on the free tier; check the current figures before relying on it. Every clone and CI job that needs the media needs the git-lfs
-client and LFS fetching on. Cloudflare Pages: 25 MiB per asset and 20,000 files per deployment.
-
-## History of the decision
-
-`GAP_ANALYSIS.md` recorded `.mp4`/`.docx` as "no LFS. Asked and declined", with the cost that fixing existing files needs a history rewrite. That still holds for existing files. The owner asked on
-2026-11-28 for LFS to be built for new large media, which is what this adds: forward-only, in one directory.
+`GAP_ANALYSIS.md` once recorded `.mp4`/`.docx` as "no LFS. Asked and declined". That still holds for existing files (moving them needs a history rewrite, which `CLAUDE.md` §8.2 forbids). The owner asked on 2026-11-28 for LFS to be built for
+new large media; this is that, forward-only and confined to `assets/large/`.

@@ -9,6 +9,7 @@ pointed at them, and no gate noticed: audit.py checks that a file *exists*, not 
 No ffmpeg or PIL needed: a JPEG ends in FFD9 and a PNG ends in the IEND chunk, and the text-mode
 mangling breaks both. Checked over the whole working tree except generated/third-party folders.
 """
+import re
 import unittest
 from pathlib import Path
 
@@ -25,8 +26,31 @@ def images():
                 yield p
 
 
+LFS_PREFIX = b"version https://git-lfs.github.com/spec/v1"
+
+
+def lfs_pointer_problem(data):
+    """None if `data` is a well-formed Git LFS pointer (version, oid sha256, size: three lines), else why not."""
+    lines = data.decode("utf-8", "replace").replace("\r\n", "\n").rstrip("\n").split("\n")
+    if len(lines) != 3:
+        return "malformed LFS pointer: expected 3 lines, found %d" % len(lines)
+    if not re.fullmatch(r"oid sha256:[0-9a-f]{64}", lines[1]):
+        return "malformed LFS pointer: bad oid line"
+    if not re.fullmatch(r"size \d+", lines[2]):
+        return "malformed LFS pointer: bad size line"
+    return None
+
+
 def problem(path, data):
-    """Return why `data` is not a complete image of the type its name claims, else None."""
+    """Return why `data` is not a complete image of the type its name claims, else None.
+
+    A well-formed Git LFS pointer is accepted: on a checkout that did not fetch LFS objects (GitHub Actions does not, on purpose,
+    to save LFS bandwidth) an image under assets/large/ is a ~130-byte pointer, and its real bytes are checked wherever LFS is
+    fetched. scripts/lfs-pointer-guard.py is what stops a pointer reaching a deploy. A pointer-LOOKING file that is malformed, or
+    larger than a pointer can be, is still a problem.
+    """
+    if data.startswith(LFS_PREFIX) and len(data) <= 1024:
+        return lfs_pointer_problem(data)
     if path.suffix.lower() in (".jpg", ".jpeg"):
         if not data.startswith(b"\xff\xd8"):
             return "no JPEG start marker"
@@ -46,6 +70,21 @@ class ImageIntegrity(unittest.TestCase):
         self.assertGreater(len(found), 100, "scanner found almost no images - wrong root?")
         bad = [(str(p.relative_to(ROOT)), why) for p in found if (why := problem(p, p.read_bytes()))]
         self.assertEqual(bad, [], "corrupt images: %s" % bad[:5])
+
+    def test_a_well_formed_lfs_pointer_is_accepted_for_any_image_name(self):
+        pointer = LFS_PREFIX + b"\noid sha256:" + b"a" * 64 + b"\nsize 12345\n"
+        for name in ("x.png", "x.jpg", "x.jpeg"):
+            self.assertIsNone(problem(Path(name), pointer), name)
+        self.assertIsNone(problem(Path("x.png"), pointer.replace(b"\n", b"\r\n")))
+
+    def test_malformed_pointers_and_corrupt_images_are_still_problems(self):
+        base = LFS_PREFIX + b"\noid sha256:" + b"a" * 64 + b"\nsize 1\n"
+        self.assertIsNotNone(problem(Path("x.png"), LFS_PREFIX + b"\n"), "header alone")
+        self.assertIsNotNone(problem(Path("x.png"), base.replace(b"a" * 64, b"zz")), "bad oid")
+        self.assertIsNotNone(problem(Path("x.png"), base.replace(b"size 1", b"size one")), "bad size")
+        self.assertIsNotNone(problem(Path("x.png"), base + b"x" * 2000), "too large to be a pointer")
+        self.assertIsNotNone(problem(Path("x.png"), b"not a png at all"))
+        self.assertIsNotNone(problem(Path("x.jpg"), b"\xff\xd8truncated"))
 
     def test_the_check_can_actually_fail(self):
         """A '0 findings' result is only evidence if the check can see the known bug."""

@@ -71,7 +71,7 @@ class DashboardOpensOnToday(unittest.TestCase):
     def test_the_panels_start_in_the_same_state(self):
         self.assertIn('<div id="l-today" class="layer-panel active"', self.HTML)
         self.assertIn('<div id="l-genesis" class="layer-panel"', self.HTML)
-        self.assertIn('<div id="l-overview" class="layer-panel">', self.HTML)
+        self.assertIn('<div id="l-overview" class="layer-panel" role="tabpanel" aria-labelledby="tab-overview" tabindex="0">', self.HTML)
 
     def test_genesis_tab_has_an_accessible_tabpanel_relationship(self):
         self.assertIn('id="tab-genesis"', self.HTML)
@@ -79,6 +79,25 @@ class DashboardOpensOnToday(unittest.TestCase):
         self.assertIn('aria-labelledby="tab-genesis"', self.HTML)
         for key in ("ArrowLeft", "ArrowRight", "Home", "End"):
             self.assertIn(key, self.HTML)
+
+
+    def test_every_dashboard_tab_and_panel_has_a_complete_accessible_relationship(self):
+        tabs = re.findall(r'<button\\b[^>]*class="ltab[^"]*"[^>]*>', self.HTML)
+        panels = re.findall(r'<div\\b[^>]*id="l-[a-z]+"[^>]*role="tabpanel"[^>]*>', self.HTML)
+        self.assertEqual(len(tabs), 6)
+        self.assertEqual(len(panels), 6)
+        for tab in tabs:
+            tab_id = re.search(r'id="([^"]+)"', tab).group(1)
+            panel_id = re.search(r'aria-controls="([^"]+)"', tab)
+            self.assertIsNotNone(panel_id, tab)
+            self.assertIn('role="tab"', tab)
+            self.assertIn('aria-selected=', tab)
+            panel = re.search(r'<div\\b[^>]*id="' + re.escape(panel_id.group(1)) + r'"[^>]*>', self.HTML)
+            self.assertIsNotNone(panel, tab)
+            self.assertIn('role="tabpanel"', panel.group(0))
+            self.assertIn('aria-labelledby="' + tab_id + '"', panel.group(0))
+            self.assertIn('tabindex="0"', panel.group(0))
+        self.assertIn('aria-orientation="horizontal"', self.HTML)
 
     def test_setTab_maps_tabs_in_dom_order(self):
         order = re.findall(r'<button\b[^>]*class="ltab[^"]*"[^>]*data-tab-action="([a-z]+)"', self.HTML)

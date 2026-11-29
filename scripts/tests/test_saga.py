@@ -173,6 +173,21 @@ class UnreleasedDrafts(unittest.TestCase):
             self.assertNotIn("alt", s)
             self.assertIn("Merchant-specific artwork", s.get("art_note", ""))
 
+    def test_episode_three_meets_text_bar_without_faking_scout_art(self):
+        ep = next(e for e in self.drafts if e["n"] == 3)
+        self.assertEqual(ep["status"], "written")
+        self.assertGreaterEqual(len(ep["scenes"]), 6)
+        for s in ep["scenes"]:
+            count = len(s["narration"].split())
+            self.assertTrue(60 <= count <= 220, "%s narration is %d words" % (s["id"], count))
+        scout_scenes = [s for s in ep["scenes"] if s["id"] in ("two-voices", "sentence", "letter-to-you")]
+        self.assertEqual(len(scout_scenes), 3)
+        for s in scout_scenes:
+            self.assertEqual(s.get("art_status"), "UNAVAILABLE")
+            self.assertNotIn("art", s)
+            self.assertNotIn("alt", s)
+            self.assertIn("Scout-specific artwork", s.get("art_note", ""))
+
     def test_drafts_invent_no_canon_and_no_placeholders(self):
         # The Thirteenth is "whoever turns up" (the saga's own definition); a draft may not name or gender them.
         blob = json.dumps(self.drafts).lower()

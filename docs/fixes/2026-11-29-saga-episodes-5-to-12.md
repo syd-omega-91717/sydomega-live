@@ -100,3 +100,13 @@
 
 **Validation added.** `scripts/tests/test_saga.py` checks six scenes, the 60–220-word range, sequence, ninth-night arrival, the canon definition of the Thirteenth, the unresolved cause of the Hum and the unchanged single-episode release boundary.
 
+
+### Episode 10 text expansion — kept as an unreleased draft (2026-11-29)
+
+**Changed.** “The Missing Column” now has six scenes, each between 60 and 220 words. The Analyst's model is shown as internally accurate but bounded by what it was designed to record. The Thirteenth asks what happens to work and people omitted from the model; the Analyst adds a blank-headed field and accepts a person's account with source and verification status kept distinct. The original stinger is preserved exactly.
+
+**Canon and evidence integrity.** The draft does not turn a forecast into a person's intention, or testimony into independently verified fact. The new field remains deliberately unnamed; no identity is assigned to the Thirteenth. Analyst-specific and Thirteenth-specific portraits are unavailable, so every scene is explicitly marked UNAVAILABLE rather than substituting the ensemble image.
+
+**Release state.** Episode 10 remains status written under unreleased_episodes. It is not moved into episodes; the released count remains 1. The player and publication state are unchanged.
+
+**Validation added.** scripts/tests/test_saga.py checks six scenes, the 60–220-word range, scene order, the exact stinger, source/verification separation, unavailable artwork integrity and the unchanged single-episode release boundary.

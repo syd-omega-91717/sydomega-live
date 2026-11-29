@@ -23,3 +23,14 @@
 **Release state.** Episode 2 remains `status: written` under `unreleased_episodes`. It is not inserted into `episodes`, the released count remains 1, and the player continues to read released episodes only. No publication or release-state change was made.
 
 **Validation added.** `scripts/tests/test_saga.py` now checks the Episode 2 scene count and 60–220-word range, and verifies that unavailable Merchant art is represented as unavailable rather than a generic image. The full test suite and CI still need to run against this branch before merge.
+
+
+### Episode 3 text expansion — kept as an unreleased draft (2026-11-29)
+
+**Changed.** `Two Halves of a Sentence` now has six scenes, each between 60 and 220 words. The Beacon's exchange with the Scout, the Scout's unwelcome message to the eleven, and the final gate-opening beat have been expanded. A new sixth scene, `THE NAME ON THE ENVELOPE`, preserves the stinger's two-message mystery and the message addressed to the player without opening or delivering it.
+
+**Artwork integrity.** Scout-centred scenes are explicitly marked `UNAVAILABLE` for art until official Scout-specific artwork exists. The Beacon and Oracle scenes retain their existing guardian-specific art; the collective council scene retains the ensemble image because it depicts the group.
+
+**Release state.** Episode 3 remains `status: written` under `unreleased_episodes`. It is not moved into `episodes`; the released count remains 1. No player release or publication state is changed.
+
+**Validation added.** `scripts/tests/test_saga.py` now checks Episode 3's six-scene / 60–220-word standard and verifies that Scout-centred scenes do not substitute the ensemble portrait.

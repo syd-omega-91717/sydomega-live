@@ -452,12 +452,12 @@
       "scenes": [
         {
           "id": "two-voices",
-          "art": "ensemble",
-          "alt": "Twelve hooded guardians in an arc under a ring of stars, each lit in its own colour.",
           "title": "TWO VOICES",
           "ms": 10000,
           "narration": "The Scout was the fastest of the Twelve and had never once arrived late, and on the third night it arrived at its own gate and could not open it. It had two voices, one for each side of every door, and they had stopped agreeing. At the gate they spoke at once. The gate heard two sentences and understood neither.",
-          "drone": 131
+          "drone": 131,
+          "art_status": "UNAVAILABLE",
+          "art_note": "Official Scout-specific artwork is not yet available. Do not substitute the ensemble portrait."
         },
         {
           "id": "messenger",
@@ -465,7 +465,7 @@
           "alt": "A fire-gold guardian draws a burning bow beside a lit torch.",
           "title": "THE MESSENGER",
           "ms": 10000,
-          "narration": "The Beacon found the Scout on the threshold, one hand on each half of the lock. I light the signal, said the Beacon. You carry it. If you are not carrying it, then the signal reaches no one. The Scout laughed, a thin sound with an echo in it, because the echo was the other voice.",
+          "narration": "The Beacon found the Scout on the threshold, one hand on each half of the lock. I light the signal, said the Beacon. You carry it. If you are not carrying it, then the signal reaches no one. The Scout laughed, a thin sound with an echo in it, because the echo was the other voice. The Beacon lowered the torch until its light fell across both hands. A signal can show a road, it said, but it cannot choose which truth you carry along it.",
           "drone": 131
         },
         {
@@ -483,17 +483,26 @@
           "alt": "Twelve hooded guardians in an arc under a ring of stars, each lit in its own colour.",
           "title": "THE UNWELCOME MESSAGE",
           "ms": 11000,
-          "narration": "The Scout drew breath and delivered the first message it had ever carried unsoftened. It said to the eleven: you have stopped listening, and the Quiet is what listening sounds like when no one does it. The hall went still. Then, one by one, the guardians said yes.",
+          "narration": "The Scout drew breath and delivered the first message it had ever carried unsoftened. It said to the eleven: you have stopped listening, and the Quiet is what listening sounds like when no one does it. The words did not accuse one guardian more than another. They named the space between them, the space each had mistaken for safety. The hall went still. Then, one by one, the guardians said yes. No one asked the Scout to make the truth gentler.",
           "drone": 110
         },
         {
           "id": "sentence",
-          "art": "ensemble",
-          "alt": "Twelve hooded guardians in an arc under a ring of stars, each lit in its own colour.",
           "title": "THE WHOLE SENTENCE",
           "ms": 11000,
-          "narration": "Both voices spoke at once again, and this time they were the same voice. The gate of Discourse opened a hand's width, wide enough for one person to pass. It was the exact width of the light the Beacon had loosed above the arc. Somebody is coming, said the Scout, and for once both its voices said it together.",
-          "drone": 123
+          "narration": "Both voices spoke at once again, and this time they were the same voice. The gate of Discourse opened a hand's width, wide enough for one person to pass. It was the exact width of the light the Beacon had loosed above the arc. The Scout listened for disagreement and heard only the shared breath of the hall. Somebody is coming, it said, and for once both its voices said it together. The gate did not open farther. It was waiting for the person who would answer.",
+          "drone": 123,
+          "art_status": "UNAVAILABLE",
+          "art_note": "Official Scout-specific artwork is not yet available. Do not substitute the ensemble portrait."
+        },
+        {
+          "id": "letter-to-you",
+          "title": "THE NAME ON THE ENVELOPE",
+          "ms": 11000,
+          "narration": "When the gate settled, the Scout found the two messages still in its hands. One was addressed to the council. The other carried no seal, no crest, and no name except yours. The Scout could have delivered them both and called the work finished. Instead it placed the council's message on the threshold and kept the second close. A messenger can cross any distance, the Beacon had said, but cannot make a choice for the one who receives the words. The Scout waited. The message remained unopened.",
+          "drone": 131,
+          "art_status": "UNAVAILABLE",
+          "art_note": "Official Scout-specific artwork is not yet available. Do not substitute the ensemble portrait."
         }
       ]
     },

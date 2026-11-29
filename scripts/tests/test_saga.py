@@ -245,6 +245,25 @@ class UnreleasedDrafts(unittest.TestCase):
         self.assertEqual(len(SAGA["episodes"]), 1)
 
 
+    def test_episode_ten_meets_text_bar_and_does_not_fabricate_analyst_art(self):
+        ep = next(e for e in self.drafts if e["n"] == 10)
+        self.assertEqual(ep["status"], "written")
+        self.assertEqual(ep["stinger"], "The Analyst has added a column to its model. The header is blank on purpose.")
+        self.assertEqual(len(ep["scenes"]), 6)
+        for scene in ep["scenes"]:
+            count = len(scene["narration"].split())
+            self.assertTrue(60 <= count <= 220, "%s narration is %d words" % (scene["id"], count))
+            self.assertEqual(scene.get("art_status"), "UNAVAILABLE")
+            self.assertNotIn("art", scene)
+            self.assertNotIn("alt", scene)
+            self.assertIn("Do not substitute the ensemble portrait", scene.get("art_note", ""))
+        self.assertEqual([s["id"] for s in ep["scenes"]], ["perfect", "no-column", "long-road", "hand-entry", "note-ten", "blank-header"])
+        self.assertIn("source beside the statement", ep["scenes"][3]["narration"])
+        self.assertIn("verification field empty", ep["scenes"][3]["narration"])
+        self.assertIn("uncertainty visible", ep["scenes"][-1]["narration"])
+        self.assertEqual(len(SAGA["episodes"]), 1)
+
+
     def test_episode_nine_meets_text_bar_and_preserves_arrival_stinger(self):
         ep = next(e for e in self.drafts if e["n"] == 9)
         self.assertEqual(ep["status"], "written")

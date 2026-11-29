@@ -334,7 +334,7 @@
       "phase": "Phase One",
       "title": "Season One: The Quiet",
       "status": "in production",
-      "note": "Twelve episodes, one per gate. Episode 1 is released. Episodes 2, 3 and 4 now meet the six-scene, 60-word draft standard but remain unreleased; official Merchant, Scout and Warden-specific artwork is unavailable. Episodes 5 to 12 still need script expansion and the missing guardian artwork. The player supports multiple released episodes; drafts remain excluded.",
+      "note": "Twelve episodes, one per gate. Episode 1 is released. Episodes 2 to 8 meet the six-scene, 60-word draft standard and remain unreleased. Episodes 9 to 12 still need script expansion. Official guardian-specific artwork remains unavailable for the Merchant, Scout, Warden, Analyst, Tutor and Historian; affected scenes must remain explicitly UNAVAILABLE rather than use ensemble art as a substitute. The player supports multiple released episodes; drafts remain excluded.",
       "episodes": 12,
       "released": 1
     }
@@ -1047,5 +1047,5 @@
       ]
     }
   ],
-  "unreleased_episodes_note": "Written, not released. Drafts remain under 'unreleased_episodes' and are never rendered as playable episodes. Episode 2 meets the six-scene, 60-word text standard, but its Merchant scenes are explicitly marked art UNAVAILABLE until official Merchant-specific artwork exists; no ensemble portrait is used as a substitute. Episodes 3 to 12 still need script expansion and their missing guardian artwork. The player supports multiple released episodes. Promotion requires a separate release decision after content, art, rights and release checks pass."
+  "unreleased_episodes_note": "Written, not released. Drafts remain under 'unreleased_episodes' and are never rendered as playable episodes. Episodes 2 to 8 meet the six-scene, 60-word text standard and remain unreleased. Episodes 9 to 12 still need script expansion. Official guardian-specific artwork remains unavailable for the Merchant, Scout, Warden, Analyst, Tutor and Historian; affected scenes must be marked art UNAVAILABLE until the correct official artwork exists, with no ensemble substitution. The player supports multiple released episodes. Promotion requires a separate release decision after content, art, rights and release checks pass."
 }

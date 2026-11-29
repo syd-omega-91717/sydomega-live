@@ -34,6 +34,10 @@ Every checkout that fetches LFS counts against GitHub's LFS **bandwidth quota** 
 - A new workflow that runs the build fails `test_every_workflow_that_runs_the_build_is_classified` until it is added to one list on purpose.
 - When Vercel promotion resumes, check how its deploy job builds: if it builds in Actions without `lfs: true` it will fail the strict guard the first time an LFS file exists (loud, by design).
 
+## First real file
+
+`assets/large/agents/agents-showreel.mp4` (21 s, 1280x720, silent, 2,539,557 B, LFS oid `4c01abf0...`) was rendered with ffmpeg from seven images already in the repo and is shown on `characters.html` with `preload="none"`. Whether production serves it as a video (not a pointer) is only known after `main` deploys: check `/assets/large/agents/agents-showreel.mp4` returns `video/mp4` and about 2.5 MB.
+
 ## Adding a large file
 
 1. Once per machine: install the git-lfs client, then `git lfs install`.

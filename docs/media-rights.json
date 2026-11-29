@@ -701,6 +701,14 @@
       "licence": "owner-generated",
       "evidence": "vidIQ job job_0381b8f4-446c-4cb8-9fd1-f930397f42c2 and the Git history of this file. The vidIQ terms page or receipt is not attached here and must be retained by the owner. Whether purely AI-generated imagery is protected by copyright varies by jurisdiction and is not asserted here. No check was made that the image does not resemble a third-party work; the owner's counsel should confirm before any commercial use.",
       "added": "2026-11-28"
+    },
+    {
+      "path": "assets/large/agents/agents-showreel.mp4",
+      "source": "21-second, 1280x720, silent H.264 slideshow rendered locally with ffmpeg 6.1 (libx264, CRF 24) from seven images already in this repository: assets/agents/ensemble-1280.webp and the six -960.webp portraits (sovereign-leo, oracle-scorpio, sentinel-aries, auditor-virgo, proxy-libra, beacon-sagittarius). Each shot is 3 s with a slow zoom (zoompan) and 0.5 s fades. No new image, audio or third-party footage was added. The source images are AI-generated with the vidIQ image generator under the owner's vidIQ account (see their own records); vidIQ's terms and the model provider's terms were NOT reviewed by the agent that committed this file; the owner must read and confirm them. Stored in Git LFS (assets/large/).",
+      "creator": "Derived work: ffmpeg render by Claude Code from the owner-commissioned AI-generated images listed in source.",
+      "licence": "owner-generated",
+      "evidence": "The seven source records in this file, and the Git history of this file. The ffmpeg command is reproducible from the repository: same seven inputs, 3 s per shot, zoompan z=min(zoom+0.0012,1.12), crf 24. Copyright status of purely AI-generated imagery varies by jurisdiction and is not asserted; counsel should confirm before commercial use.",
+      "added": "2026-11-29"
     }
   ]
 }

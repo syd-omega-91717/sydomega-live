@@ -14,7 +14,7 @@ project's own established convention (security/data-integrity first).
 ---
 
 ## S. Standing open items (moved out of `CLAUDE.md` §8.2, 2026-09-05)
-- **OPEN 2026-11-29 — Git LFS works for new large media on a Cloudflare Pages preview; nothing is in it yet, and a production deploy of `main` was not exercised.** Proven 2026-11-28 by a closed throwaway PR (#1627): the Pages preview for a commit
+- **OPEN 2026-11-29 — Git LFS works for new large media on a Cloudflare Pages preview; its first real file (`assets/large/agents/agents-showreel.mp4`, 2.5 MB, shown on `characters.html`) is committed on a branch, and a production deploy of `main` with it was not yet exercised.** Proven 2026-11-28 by a closed throwaway PR (#1627): the Pages preview for a commit
   containing an LFS-tracked `assets/large/lfs-selftest.json` served the real file (marker text `REAL-FILE-REACHED-PAGES`), not a pointer; the LFS upload works from the agent sandbox once `lfs.github.com` is allowed. Built: the `.gitattributes` lane (only `assets/large/**/*.{mp4,webm,mp3,wav,jpg,png,webp}`),
   `scripts/lfs-pointer-guard.py` in `scripts/vercel-build.sh` (fails the build if a pointer would ship), and a CI policy of cheap CI, strict deploys: validation-only workflows set `OMEGA_LFS_POINTERS_OK=1` (loud WARN), deploying workflows (`cloudflare-pages`, `omega-static-failover`) check out with `lfs: true`,
   and deploy builds ignore the flag (`CF_PAGES`, `CF_PAGES_BRANCH`, `VERCEL`, `VERCEL_ENV`). `test_image_integrity` now accepts well-formed pointers. **Not proven:** a production deploy of `main`; files near the 25 MiB per-asset limit (only 69-196 byte files tried); GitHub LFS bandwidth under real use;

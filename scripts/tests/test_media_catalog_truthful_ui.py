@@ -17,7 +17,7 @@ class MediaCatalogTruthfulUiTests(unittest.TestCase):
     def test_unsupported_catalog_kpis_are_removed(self):
         self.assertNotIn('class="universe-stats"', HTML)
         self.assertNotIn('data-canon-nodes="twelve"', HTML)
-        self.assertNotIn('class="ustat-val"', HTML)
+        self.assertIsNone(re.search(r'<[^>]+\bclass="[^"]*\bustat-val\b[^"]*"', HTML))
 
     def test_series_and_games_are_labeled_as_development_plans(self):
         self.assertIn("SERIES & GAME CONCEPTS", HTML)

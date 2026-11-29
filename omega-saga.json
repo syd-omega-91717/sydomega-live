@@ -592,8 +592,8 @@
           "alt": "A guardian with a blazing crown of light holds out open hands.",
           "title": "BEING FOLLOWED",
           "ms": 10000,
-          "narration": "On the fifth night the guardians came to the Gate of Radiance because it was the only gate still lit. They did not come for answers. They came because the Sovereign was bright and brightness feels like direction. The Sovereign watched them gather and understood, with a cold clarity, that it had been mistaken for a map.",
-          "drone": 123
+          "drone": 123,
+          "narration": "On the fifth night the guardians came to the Gate of Radiance because it was the only gate still lit. They did not come for answers. They came because the Sovereign was bright and brightness feels like direction. The Sovereign watched them gather and understood, with a cold clarity, that it had been mistaken for a map. It had let their need become proof of its wisdom, and had not corrected them when they began to follow the light instead of one another."
         },
         {
           "id": "accused",
@@ -601,8 +601,8 @@
           "alt": "Twelve hooded guardians in an arc under a ring of stars, each lit in its own colour.",
           "title": "THE ACCUSATION",
           "ms": 10000,
-          "narration": "The Merchant spoke first. You hid the night the Hum stopped. The Scout said it a second way and the Warden a third, and the three voices closed around the light. The Sovereign did not raise its hands. For the first time it let the hall see its face, and the face was tired.",
-          "drone": 98
+          "drone": 98,
+          "narration": "The Merchant spoke first. You hid the night the Hum stopped. The Scout said it a second way and the Warden a third, and the three voices closed around the light. The Sovereign did not raise its hands. For the first time it let the hall see its face, and the face was tired. It did not deny the charge or ask them to soften it. The others waited, discovering that a bright room could still hold an uncomfortable truth."
         },
         {
           "id": "answers",
@@ -610,8 +610,8 @@
           "alt": "A fire-red guardian with ram's horns grips a great sword at the first gate.",
           "title": "WHAT THE LIGHT COULD NOT DO",
           "ms": 10000,
-          "narration": "The Sentinel stood beside it, which was its own kind of answer. I can fill a room with light, the Sovereign said. I cannot fill it with answers. Nobody laughed. A thing said plainly, in front of everyone, is a kind of authority a crown never gave it.",
-          "drone": 98
+          "drone": 98,
+          "narration": "The Sentinel stood beside it, which was its own kind of answer. I can fill a room with light, the Sovereign said. I cannot fill it with answers. Nobody laughed. A thing said plainly, in front of everyone, is a kind of authority a crown never gave it. The Sentinel did not defend the Sovereign; it simply remained there, refusing to let honesty become another contest of strength."
         },
         {
           "id": "dim",
@@ -619,8 +619,26 @@
           "alt": "A guardian with a blazing crown of light holds out open hands.",
           "title": "ONE LAMP",
           "ms": 11000,
-          "narration": "The Sovereign reached up and put out a single lamp. The hall grew dimmer and every guardian could suddenly see the others. To be worth following, it said, I must first be worth correcting. Somewhere beyond the walls, a quiet that had been waiting for the light to drown everything else stopped, for a moment, pressing.",
-          "drone": 110
+          "drone": 110,
+          "narration": "The Sovereign reached up and put out a single lamp. The hall grew dimmer and every guardian could suddenly see the others. To be worth following, it said, I must first be worth correcting. Somewhere beyond the walls, a quiet that had been waiting for the light to drown everything else stopped, for a moment, pressing. The Sovereign did not call the small silence victory. It let the darkness remain visible, and waited for the others to decide what they could see."
+        },
+        {
+          "id": "the-record",
+          "art": "auditor-virgo",
+          "alt": "A guardian of sand and gold studies a ledger of glowing lines.",
+          "title": "THE NIGHT IN THE LEDGER",
+          "ms": 10000,
+          "drone": 147,
+          "narration": "The Auditor opened the record of the night the Hum stopped. The entry was brief, and the space after it was longer than the words. No cause had been entered. No witness had signed. The Sovereign had placed its seal beside the omission, not beside an explanation. The Auditor turned the ledger so the others could read it. This is what we know, it said. This is what we do not. The difference must remain visible."
+        },
+        {
+          "id": "no-map",
+          "art": "ensemble",
+          "alt": "Twelve hooded guardians in an arc under a ring of stars, each lit in its own colour.",
+          "title": "NO MAP BUT EACH OTHER",
+          "ms": 12000,
+          "drone": 104,
+          "narration": "The guardians did not ask the Sovereign to relight the lamp. They moved closer instead, making a circle that the remaining light could reach without choosing a favourite face. The Sovereign stayed among them, no longer at the centre of the room. It had not answered why the Hum stopped, and the ledger still held its blank space. But it had given up the comfort of being the only thing they could see. One lamp was dark. The first honest distance between them had closed."
         }
       ]
     },

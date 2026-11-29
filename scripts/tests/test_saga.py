@@ -245,6 +245,20 @@ class UnreleasedDrafts(unittest.TestCase):
         self.assertEqual(len(SAGA["episodes"]), 1)
 
 
+    def test_episode_nine_meets_text_bar_and_preserves_arrival_stinger(self):
+        ep = next(e for e in self.drafts if e["n"] == 9)
+        self.assertEqual(ep["status"], "written")
+        self.assertEqual(ep["stinger"], "The Beacon's arrow has come down. It landed at the feet of someone who was looking.")
+        self.assertEqual(len(ep["scenes"]), 6)
+        for scene in ep["scenes"]:
+            count = len(scene["narration"].split())
+            self.assertTrue(60 <= count <= 220, "%s narration is %d words" % (scene["id"], count))
+        self.assertEqual([s["id"] for s in ep["scenes"]], ["arrival", "loud", "sentinel-opens", "threshold", "thirteenth", "hum"])
+        self.assertIn("ninth night", ep["scenes"][0]["narration"].lower())
+        self.assertIn("whoever turned up and did the work", ep["scenes"][4]["narration"])
+        self.assertIn("left the cause column blank", ep["scenes"][5]["narration"])
+        self.assertEqual(len(SAGA["episodes"]), 1)
+
     def test_episode_eight_meets_text_bar_and_preserves_plain_sentence_stinger(self):
         ep = next(e for e in self.drafts if e["n"] == 8)
         self.assertEqual(ep["status"], "written")

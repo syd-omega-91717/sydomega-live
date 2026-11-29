@@ -263,6 +263,25 @@ class BuildOutputTests(unittest.TestCase):
         self.assertTrue(os.path.isfile(os.path.join(self.fx.dir, "public", "config", "runtime.json")))
         self.assertFalse(os.path.exists(os.path.join(self.fx.dir, "public", "config", "internal-policy.json")))
 
+    def test_developer_and_operations_files_never_ship(self):
+        """The build copies by extension, so every .json reached production: /.mcp.json answered HTTP 200 on the live
+        site (an MCP endpoint URL), and package-lock.json, CI and alerting configs (one naming the owner's alert address)
+        went with it. None is fetched by a page. A real runtime file must still ship (2026-11-29)."""
+        self.fx.write("app.html", "<!doctype html><html><body></body></html>")
+        self.fx.write("omega-agents.json", '{"runtime":true}')
+        denied = [".mcp.json", ".pa11yci.json", "package-lock.json", "lighthouse-ci-config.json", "analytics-config.json",
+                  "deployment-config.json", "monitoring-config.json", "multi-region-config.json", "ml-advanced-config.json",
+                  "ml-segmentation-config.json", "autonomous-agents-config.json", "streaming-analytics-config.json"]
+        for name in denied:
+            self.fx.write(name, '{"dev":true}')
+        self.fx.write("nested/package-lock.json", '{"dev":true}')
+        code, out = self.fx.run_build()
+        self.assertEqual(code, 0, out)
+        pub = os.path.join(self.fx.dir, "public")
+        self.assertTrue(os.path.isfile(os.path.join(pub, "omega-agents.json")), "a runtime data file must still ship")
+        for name in denied + ["nested/package-lock.json"]:
+            self.assertFalse(os.path.exists(os.path.join(pub, name)), name + " must not be deployed")
+
     def test_contract_published_config_ships_with_what_it_references(self):
         """omega-release-readiness.yml asserts three config files in public/ that no
         page fetches; config/public-config.txt publishes them, and anything a

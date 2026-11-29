@@ -20,6 +20,9 @@ printf '%s\n' '─────────────────────�
 rm -rf public
 mkdir -p public
 
+# Developer and operations files are NOT web-deliverable even though they are .json: an MCP endpoint, a lockfile, CI and
+# alerting configs (one names the owner's alert address). No shipped page or module fetches them (checked 2026-11-29);
+# production was serving /.mcp.json with HTTP 200. Add a name here rather than letting the extension rule publish it.
 # Copy every web-deliverable asset recursively while excluding source-control,
 # dependency, test, build-output and server-only material. This is deliberately
 # extension-based so application pages under frontend/, web/, root/, etc. are
@@ -46,6 +49,10 @@ find . -type f \
   ! -path './vendor/*' \
   ! -path './i18n/*' \
   ! -name 'vercel.json' ! -name 'package.json' \
+  ! -name 'package-lock.json' ! -name '.mcp.json' ! -name '.pa11yci.json' \
+  ! -name 'lighthouse-ci-config.json' ! -name 'analytics-config.json' ! -name 'deployment-config.json' \
+  ! -name 'monitoring-config.json' ! -name 'multi-region-config.json' ! -name 'ml-advanced-config.json' \
+  ! -name 'ml-segmentation-config.json' ! -name 'autonomous-agents-config.json' ! -name 'streaming-analytics-config.json' \
   -print0 | while IFS= read -r -d '' file; do
     target="public/${file#./}"
     mkdir -p "$(dirname "$target")"

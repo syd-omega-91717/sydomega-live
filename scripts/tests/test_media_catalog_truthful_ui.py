@@ -1,5 +1,6 @@
 """Production-truth and interaction contracts for the Media page."""
 from pathlib import Path
+import re
 import unittest
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -22,9 +23,11 @@ class MediaCatalogTruthfulUiTests(unittest.TestCase):
         self.assertIn("GAME CONCEPTS — DEVELOPMENT PLAN", HTML)
 
     def test_media_tabs_are_semantic_and_keyboard_operable(self):
+        tab_buttons = re.findall(r'<button\\b[^>]*class="mtab-btn[^"]*"[^>]*role="tab"', HTML)
+        tab_panels = re.findall(r'<div\\b[^>]*class="mtab-panel[^"]*"[^>]*role="tabpanel"', HTML)
         self.assertIn('role="tablist"', HTML)
-        self.assertEqual(HTML.count('role="tab"'), 4)
-        self.assertEqual(HTML.count('role="tabpanel"'), 4)
+        self.assertEqual(len(tab_buttons), 4)
+        self.assertEqual(len(tab_panels), 4)
         self.assertIn("aria-selected=", HTML)
         self.assertIn("aria-controls=", HTML)
         self.assertIn("event.key==='ArrowRight'", HTML)
@@ -33,8 +36,10 @@ class MediaCatalogTruthfulUiTests(unittest.TestCase):
         self.assertIn("event.key==='End'", HTML)
 
     def test_catalog_filters_expose_and_update_pressed_state(self):
-        self.assertEqual(HTML.count('aria-pressed="true"'), 1)
-        self.assertEqual(HTML.count('aria-pressed="false"'), 8)
+        pressed_true = re.findall(r'<button\\b[^>]*aria-pressed="true"', HTML)
+        pressed_false = re.findall(r'<button\\b[^>]*aria-pressed="false"', HTML)
+        self.assertEqual(len(pressed_true), 1)
+        self.assertEqual(len(pressed_false), 8)
         self.assertIn("btn.setAttribute('aria-pressed','true')", HTML)
         self.assertIn("b.setAttribute('aria-pressed','false')", HTML)
 

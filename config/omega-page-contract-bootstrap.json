@@ -2,8 +2,8 @@
   "version": 1,
   "generated_by": "scripts/omega-page-contract-bootstrap.py",
   "authority": "evidence-only; does not populate config/omega-page-contracts.json",
-  "page_count": 239,
-  "open_task_count": 3231,
+  "page_count": 240,
+  "open_task_count": 3245,
   "pages": [
     {
       "page_id": "404",
@@ -17006,6 +17006,72 @@
         "PAGE::worlds::MISSING::TRACEABILITY",
         "PAGE::worlds::MISSING::TRUTH_STATES",
         "PAGE::worlds::MISSING::WORKSPACE"
+      ],
+      "truth_rule": "SOURCE_EVIDENCE_ONLY"
+    },
+    {
+      "page_id": "manga",
+      "path": "manga.html",
+      "contract_state": "BOOTSTRAP_OPEN",
+      "authoritative_contract_present": false,
+      "evidence": {
+        "title": "&#937; SYD OMEGA 91717 &mdash; The Twelve Gates, Manga",
+        "h1": [
+          "THE QUIET AT THE FIRST GATE"
+        ],
+        "scripts": [
+          "/bg.js"
+        ],
+        "supabase_tables": [],
+        "supabase_rpcs": [],
+        "capability_candidates": [],
+        "domain_candidates": [],
+        "interactive_counts": {
+          "buttons": 3,
+          "forms": 0,
+          "inputs": 0,
+          "links": 1
+        },
+        "media_counts": {
+          "images": 0,
+          "video": 0,
+          "audio": 0,
+          "iframes": 0
+        }
+      },
+      "candidate_capabilities": [],
+      "candidate_domains": [],
+      "missing_contract_fields": [
+        "accessibility",
+        "asset_requirements",
+        "authorization",
+        "data_sources",
+        "domain",
+        "events",
+        "failure_paths",
+        "primary_role",
+        "purpose",
+        "responsive",
+        "tasks",
+        "traceability",
+        "truth_states",
+        "workspace"
+      ],
+      "remediation_tasks": [
+        "PAGE::manga::MISSING::ACCESSIBILITY",
+        "PAGE::manga::MISSING::ASSET_REQUIREMENTS",
+        "PAGE::manga::MISSING::AUTHORIZATION",
+        "PAGE::manga::MISSING::DATA_SOURCES",
+        "PAGE::manga::MISSING::DOMAIN",
+        "PAGE::manga::MISSING::EVENTS",
+        "PAGE::manga::MISSING::FAILURE_PATHS",
+        "PAGE::manga::MISSING::PRIMARY_ROLE",
+        "PAGE::manga::MISSING::PURPOSE",
+        "PAGE::manga::MISSING::RESPONSIVE",
+        "PAGE::manga::MISSING::TASKS",
+        "PAGE::manga::MISSING::TRACEABILITY",
+        "PAGE::manga::MISSING::TRUTH_STATES",
+        "PAGE::manga::MISSING::WORKSPACE"
       ],
       "truth_rule": "SOURCE_EVIDENCE_ONLY"
     }

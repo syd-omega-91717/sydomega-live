@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- omega-morph:start --><style id="omega-vt">:where(html){background-color:#0A0A0F;color-scheme:dark}@view-transition{navigation:auto}::view-transition-group(omega-morph){animation-duration:.5s;animation-timing-function:cubic-bezier(.2,.8,.2,1)}::view-transition-old(omega-morph),::view-transition-new(omega-morph){height:100%;object-fit:contain}@media(prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}</style><script id="omega-vt-morph" src="/omega-morph.js"></script><!-- omega-morph:end -->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>&#937; SYD OMEGA 91717 &mdash; The Twelve Gates, Manga</title>
+<meta name="description" content="Ω Episode 1 of THE TWELVE GATES as a six-page manga, drawn in ink and halftone from the platform canon. Original fiction.">
+<script src="/bg.js" defer></script>
+<style>
+.mg{max-width:1100px;margin:auto;padding:clamp(24px,4vw,64px) max(clamp(16px,4vw,48px),62px) 96px;min-width:0}
+.mg *{box-sizing:border-box;min-width:0}
+.mg-k{font:12px "Courier Prime",monospace;letter-spacing:4px;color:var(--cyan,#00E5FF)}
+.mg-t{font:clamp(30px,6vw,70px) "Cinzel Decorative","Cinzel",serif;color:var(--gold,#C9A84C);margin:.12em 0;line-height:1.05;overflow-wrap:anywhere}
+.mg-f{font-size:12px;line-height:1.6;color:var(--muted,#9a9484);max-width:70ch}
+.mg-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:18px 0}
+.mg-btn{min-height:44px;padding:10px 16px;cursor:pointer;display:inline-flex;align-items:center}
+.mg-btn[disabled]{opacity:.45;cursor:default}
+.mg-page{background:#f4efe4;color:#111;border:3px solid #111;padding:10px;box-shadow:0 0 0 1px rgba(201,168,76,.4),0 18px 60px rgba(0,0,0,.6)}
+.mg-grid{display:grid;gap:8px;grid-template-columns:1.25fr 1fr;grid-template-areas:"wide wide" "close cap"}
+.mg-grid.rtl{direction:rtl;grid-template-columns:1fr 1.25fr}
+.mg-grid.rtl>*{direction:ltr}
+.mg-p{border:3px solid #111;background:#fff;position:relative;overflow:hidden}
+.mg-wide{grid-area:wide;aspect-ratio:2.4/1}
+.mg-close{grid-area:close;aspect-ratio:1/1.05}
+.mg-cap{grid-area:cap;padding:10px;display:flex;flex-direction:column;gap:8px;justify-content:center;background:#f4efe4}
+.mg-p svg{display:block;width:100%;height:100%}
+.mg-box{border:2px solid #111;background:#fff;padding:7px 9px;font:600 clamp(12px,1.5vw,14px)/1.45 "Rajdhani",sans-serif;color:#111}
+.mg-title{font:700 12px "Courier Prime",monospace;letter-spacing:3px;color:#111;background:#ffe9a8;border:2px solid #111;padding:4px 8px;align-self:flex-start}
+.mg-say{border:2px solid #111;background:#fff;border-radius:50%/60%;padding:14px 18px;font:italic 600 clamp(12px,1.6vw,15px)/1.35 "Rajdhani",sans-serif;color:#111;text-align:center}
+.mg-nav{display:flex;gap:10px;align-items:center;margin-top:14px}
+.mg-pg{font:12px "Courier Prime",monospace;letter-spacing:2px;color:var(--muted,#9a9484)}
+.mg-stinger{margin-top:28px;border-left:3px solid var(--gold,#C9A84C);padding-left:14px;color:var(--ink,#E8DCC2);line-height:1.7}
+@media(max-width:600px){.mg-grid,.mg-grid.rtl{grid-template-columns:1fr;grid-template-areas:"wide" "close" "cap";direction:ltr}.mg-wide{aspect-ratio:1.8/1}}
+@media(prefers-reduced-motion:no-preference){.mg-page{animation:mgIn .45s ease both}@keyframes mgIn{from{opacity:.0;transform:translateY(8px)}}}
+</style>
+</head>
+<body data-page="manga">
+<aside id="omega-side" data-page="manga" aria-label="Navigation"></aside>
+<main class="mg" id="app">
+<div class="mg-k">&#937; THE TWELVE GATES &middot; SEASON 1 &middot; EPISODE 1</div>
+<h1 class="mg-t">THE QUIET AT THE FIRST GATE</h1>
+<p class="mg-f">A six-page manga adaptation. Every panel is drawn live as vector ink and halftone from the platform canon, with no external images. Original fiction over <code>omega-canon.json</code>; element colours come from that file. Not a claim about astrology.</p>
+<div class="mg-bar">
+ <button class="btn mg-btn" id="mg-rtl" type="button" aria-pressed="false">READ RIGHT-TO-LEFT: OFF</button>
+ <a class="btn mg-btn" href="/saga.html" style="text-decoration:none">&larr; ANIMATED EPISODE</a>
+</div>
+<div id="mg-stage" data-no-clamp aria-live="polite"><p class="mg-f">Loading the pages.</p></div>
+<nav class="mg-nav" aria-label="Manga pages">
+ <button class="btn mg-btn" id="mg-prev" type="button">&larr; PREV</button>
+ <span class="mg-pg" id="mg-pg"></span>
+ <button class="btn mg-btn" id="mg-next" type="button">NEXT &rarr;</button>
+</nav>
+<div class="mg-stinger" id="mg-sting"></div>
+</main>
+<script src="/omega-manga.js" defer></script>
+
+</body>
+</html>

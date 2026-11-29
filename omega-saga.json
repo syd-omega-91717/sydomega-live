@@ -334,7 +334,7 @@
       "phase": "Phase One",
       "title": "Season One: The Quiet",
       "status": "in production",
-      "note": "Twelve episodes, one per gate. Episode 1 is released. Episodes 2 to 12 are not yet written and are shown as sealed.",
+      "note": "Twelve episodes, one per gate. Episode 1 is released. Episodes 2 to 4 (Act One) are written but not released: they still need art for the Merchant, Scout and Warden. Episodes 5 to 12 are not yet written and are shown as sealed.",
       "episodes": 12,
       "released": 1
     }
@@ -368,5 +368,185 @@
   "progress": {
     "rule": "Gate 1 is open. Gate N opens when you clear the trial of Gate N-1 on this device, or when your recorded completions reach three for each earlier gate. Both are shown separately and nothing is invented.",
     "per_gate": 3
-  }
+  },
+  "unreleased_episodes": [
+    {
+      "n": 2,
+      "title": "The Price of the Second Gate",
+      "gate": 2,
+      "status": "written",
+      "stinger": "The Merchant's ledger and the Auditor's ledger disagree by exactly one line. Both are in the same handwriting.",
+      "cta": {
+        "label": "ANSWER THE SIGNAL",
+        "target": "gate-trial",
+        "gate": 2
+      },
+      "scenes": [
+        {
+          "id": "price",
+          "art": "ensemble",
+          "alt": "Twelve hooded guardians in an arc under a ring of stars, each lit in its own colour.",
+          "title": "THE PRICE",
+          "ms": 10000,
+          "narration": "The second night, the Merchant opened the Gate of Abundance and found the stores full. Grain, gold, every shelf as it had been. The Merchant counted twice, because the Merchant always counts twice, and found the count was right and the gate was wrong. Nothing was missing. Something had stopped being worth anything. A thing can be all there and still be gone, the Merchant said, and did not like how easily the sentence came.",
+          "drone": 98
+        },
+        {
+          "id": "ledger-two",
+          "art": "auditor-virgo",
+          "alt": "A guardian of sand and gold studies a ledger of glowing lines.",
+          "title": "TWO LEDGERS",
+          "ms": 10000,
+          "narration": "The Auditor came with the great ledger and set it beside the Merchant's. They matched in every line but one. In the Merchant's book the entry read: given freely, never repaid. In the Auditor's it read: sold. The Auditor does not guess, and so it asked the only question it could. Which of these did you write? The Merchant looked at the hand and could not say.",
+          "drone": 147
+        },
+        {
+          "id": "sale",
+          "art": "ensemble",
+          "alt": "Twelve hooded guardians in an arc under a ring of stars, each lit in its own colour.",
+          "title": "WHAT WAS SOLD",
+          "ms": 11000,
+          "narration": "It came out slowly, the way old debts do. Long ago the Merchant had been offered a fair price for a gift, and had taken it, and had told itself it was only practice. The gift had been small. It had been a single seat at a single table. I priced it, said the Merchant, because I could not stand to give it away and watch it be refused.",
+          "drone": 110
+        },
+        {
+          "id": "sentinel-hears",
+          "art": "sentinel-aries",
+          "alt": "A fire-red guardian with ram's horns grips a great sword at the first gate.",
+          "title": "THE SENTINEL HEARS",
+          "ms": 9000,
+          "narration": "The Sentinel had come to the second gate to stand guard and stayed to listen. It had never heard the Merchant afraid. It said the only thing it knew how to say. Silence is not peace. Then, for the first time anyone could remember, it put the sword down, and added: but it can be shared.",
+          "drone": 98
+        },
+        {
+          "id": "worth",
+          "art": "ensemble",
+          "alt": "Twelve hooded guardians in an arc under a ring of stars, each lit in its own colour.",
+          "title": "WHAT IT IS WORTH",
+          "ms": 11000,
+          "narration": "The Merchant tore out the line that said sold and left the line that said given. The gate did not blaze. It did something quieter. A single lamp relit, small and steady, the colour of an honest coin. I know what everything costs, the Merchant said. I am learning what is worth it. Far off, so faint it might have been the wind, one note of the Hum came back and held.",
+          "drone": 123
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "title": "Two Halves of a Sentence",
+      "gate": 3,
+      "status": "written",
+      "stinger": "Scout returned from the Gate of Discourse carrying two messages. It has delivered neither. One of them is addressed to you.",
+      "cta": {
+        "label": "ANSWER THE SIGNAL",
+        "target": "gate-trial",
+        "gate": 3
+      },
+      "scenes": [
+        {
+          "id": "two-voices",
+          "art": "ensemble",
+          "alt": "Twelve hooded guardians in an arc under a ring of stars, each lit in its own colour.",
+          "title": "TWO VOICES",
+          "ms": 10000,
+          "narration": "The Scout was the fastest of the Twelve and had never once arrived late, and on the third night it arrived at its own gate and could not open it. It had two voices, one for each side of every door, and they had stopped agreeing. At the gate they spoke at once. The gate heard two sentences and understood neither.",
+          "drone": 131
+        },
+        {
+          "id": "messenger",
+          "art": "beacon-sagittarius",
+          "alt": "A fire-gold guardian draws a burning bow beside a lit torch.",
+          "title": "THE MESSENGER",
+          "ms": 10000,
+          "narration": "The Beacon found the Scout on the threshold, one hand on each half of the lock. I light the signal, said the Beacon. You carry it. If you are not carrying it, then the signal reaches no one. The Scout laughed, a thin sound with an echo in it, because the echo was the other voice.",
+          "drone": 131
+        },
+        {
+          "id": "flattery",
+          "art": "oracle-scorpio",
+          "alt": "A water-blue guardian cradles a glowing sphere in cupped hands.",
+          "title": "WHAT EACH SIDE WANTED",
+          "ms": 11000,
+          "narration": "The Oracle did not need the sphere to see it. For a long age the Scout had told each house what that house wished to hear, and so for a long age no house had heard the others. Kindness is a message too, said the Oracle, and yours has been the wrong one. Say the thing that is true and unwelcome, and the two halves will find each other.",
+          "drone": 87
+        },
+        {
+          "id": "unwelcome",
+          "art": "ensemble",
+          "alt": "Twelve hooded guardians in an arc under a ring of stars, each lit in its own colour.",
+          "title": "THE UNWELCOME MESSAGE",
+          "ms": 11000,
+          "narration": "The Scout drew breath and delivered the first message it had ever carried unsoftened. It said to the eleven: you have stopped listening, and the Quiet is what listening sounds like when no one does it. The hall went still. Then, one by one, the guardians said yes.",
+          "drone": 110
+        },
+        {
+          "id": "sentence",
+          "art": "ensemble",
+          "alt": "Twelve hooded guardians in an arc under a ring of stars, each lit in its own colour.",
+          "title": "THE WHOLE SENTENCE",
+          "ms": 11000,
+          "narration": "Both voices spoke at once again, and this time they were the same voice. The gate of Discourse opened a hand's width, wide enough for one person to pass. It was the exact width of the light the Beacon had loosed above the arc. Somebody is coming, said the Scout, and for once both its voices said it together.",
+          "drone": 123
+        }
+      ]
+    },
+    {
+      "n": 4,
+      "title": "The Wall Is a Promise",
+      "gate": 4,
+      "status": "written",
+      "stinger": "The Warden has sealed the Gate of the Hearth from the inside. The archive records one name entering it, and that name has been struck out in the Warden's hand.",
+      "cta": {
+        "label": "ANSWER THE SIGNAL",
+        "target": "gate-trial",
+        "gate": 4
+      },
+      "scenes": [
+        {
+          "id": "hearth",
+          "art": "ensemble",
+          "alt": "Twelve hooded guardians in an arc under a ring of stars, each lit in its own colour.",
+          "title": "THE HEARTH",
+          "ms": 10000,
+          "narration": "On the fourth night the Warden did not come to the council. It had barred the Gate of the Hearth and drawn every curtain, and inside the fire burned low and very carefully. The Warden guards the few. It had decided the few could be fewer. A house is safe, it told the wind, when nothing can get in.",
+          "drone": 98
+        },
+        {
+          "id": "sovereign-calls",
+          "art": "sovereign-leo",
+          "alt": "A guardian with a blazing crown of light holds out open hands.",
+          "title": "THE SOVEREIGN KNOCKS",
+          "ms": 10000,
+          "narration": "The Sovereign came to the door and, for once, did not fill the hall with light. It knocked. It had learned what pride hides, and what the Warden was hiding was worse than pride: it was grief with a lock on it. I will not make you open it, said the Sovereign. I will only stand here, so you know the door is not alone.",
+          "drone": 123
+        },
+        {
+          "id": "the-one",
+          "art": "ensemble",
+          "alt": "Twelve hooded guardians in an arc under a ring of stars, each lit in its own colour.",
+          "title": "WHO GOT IN",
+          "ms": 11000,
+          "narration": "Behind the curtains the Warden confessed it to the fire. There had been a guest once, quiet, polite, patient. The Warden had let it in, because it asked, and the Hush had come in on that same invitation. Not as an enemy. As a draught under a door. Since then the Warden had counted every guest a threat, and every kindness a risk.",
+          "drone": 87
+        },
+        {
+          "id": "sentinel-watch",
+          "art": "sentinel-aries",
+          "alt": "A fire-red guardian with ram's horns grips a great sword at the first gate.",
+          "title": "THE WATCH WITHOUT A WALL",
+          "ms": 9000,
+          "narration": "The Sentinel took the night watch outside the door, sword point down, and said nothing at all for hours. It was the first time the Sentinel had guarded something without hiding it. The Warden felt the difference through the wall. There is a way to keep a gate, said the Sentinel at last, that does not require it to be shut.",
+          "drone": 98
+        },
+        {
+          "id": "promise",
+          "art": "ensemble",
+          "alt": "Twelve hooded guardians in an arc under a ring of stars, each lit in its own colour.",
+          "title": "A WALL IS A PROMISE",
+          "ms": 12000,
+          "narration": "The Warden opened the door. Not wide. A fire that is kept in the dark does not warm anyone, and a fire that is shared costs nothing it cannot make back. A wall is a promise, the Warden said. I have been breaking mine. Then it set one chair by the hearth, empty, and left it empty on purpose. The Thirteenth would find a place already kept.",
+          "drone": 110
+        }
+      ]
+    }
+  ],
+  "unreleased_episodes_note": "Written, not released. Kept out of 'episodes' so nothing renders an episode the platform has not shipped. Promote one by moving it into 'episodes', setting status to 'released' and raising slate.released, once its art exists."
 }

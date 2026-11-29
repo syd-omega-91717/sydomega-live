@@ -78,3 +78,14 @@
 **Release state.** Episode 7 remains `status: written` under `unreleased_episodes`. It is not moved into `episodes`; the released count remains 1. The player and publication state are unchanged.
 
 **Validation added.** `scripts/tests/test_saga.py` checks six scenes, the 60–220-word range, scene order, consent language, the right to refuse, the delivered-message beat and the unchanged single-episode release boundary.
+
+
+### Episode 8 text expansion — kept as an unreleased draft (2026-11-29)
+
+**Changed.** `The Sphere Goes Dark` now has six scenes, each between 60 and 220 words. The Oracle's reliance on riddles is confronted directly; the sphere is allowed to go dark; a prediction is withdrawn rather than treated as certainty; and the Beacon keeps the signal steady without claiming it has been received. The final scene gives the Oracle a short, plain admission of uncertainty.
+
+**Canon and evidence integrity.** The existing stinger is preserved exactly. The draft does not identify the Thirteenth, promise an arrival before the ninth night, or turn the Oracle's testimony into proof. Oracle-specific and Beacon-specific art is retained; the ensemble image is used only for the collective scene.
+
+**Release state.** Episode 8 remains `status: written` under `unreleased_episodes`. It is not moved into `episodes`; the released count remains 1. The player and publication state are unchanged.
+
+**Validation added.** `scripts/tests/test_saga.py` checks the six-scene / 60–220-word standard, scene order, explicit uncertainty, the plain-sentence beat and the unchanged single-episode release boundary.

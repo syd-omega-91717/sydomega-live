@@ -127,7 +127,7 @@
 
 **Changed.** “The Name the Archive Is Missing” now has six scenes, each between 60 and 220 words. The Historian's archive is shown as complete within its original purpose but unable to contain a future entry; the Auditor records the limit as unknown; and the Thirteenth writes only the date and first line of an account that has not happened yet. The closing scene preserves the returned Hum, one stronger voice, the Hush's retreat rather than disappearance, and the open seat.
 
-**Canon and evidence integrity.** The original stinger is preserved exactly. The Thirteenth remains unnamed and ungendered. No cause for the Quiet is invented, and the new line is not treated as proof of destiny or identity. Historian-specific artwork is unavailable, so Historian-centred scenes are marked UNAVAILABLE without ensemble substitution. The final collective scene alone retains the ensemble image.
+**Canon and evidence integrity.** The original stinger is preserved exactly. The Thirteenth remains unnamed and ungendered. No cause for the Quiet is invented, and the new line is not treated as proof of destiny or identity. Historian-specific artwork is unavailable, so Historian-centred scenes are marked UNAVAILABLE without ensemble substitution. The Auditor's existing portrait is used for the ledger review, and the ensemble image is reserved for the two genuinely collective scenes.
 
 **Release state.** Episode 12 remains `status: written` under `unreleased_episodes`. It is not moved into `episodes`; the released count remains 1. The player and publication state are unchanged.
 

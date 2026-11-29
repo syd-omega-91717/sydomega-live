@@ -334,7 +334,7 @@
       "phase": "Phase One",
       "title": "Season One: The Quiet",
       "status": "in production",
-      "note": "Twelve episodes, one per gate. Episode 1 is released. Episode 2 now meets the six-scene, 60-word draft standard but remains unreleased because official Merchant artwork is unavailable. Episodes 3 to 12 still need script expansion and the missing guardian artwork. The player supports multiple released episodes; drafts remain excluded.",
+      "note": "Twelve episodes, one per gate. Episode 1 is released. Episodes 2, 3 and 4 now meet the six-scene, 60-word draft standard but remain unreleased; official Merchant, Scout and Warden-specific artwork is unavailable. Episodes 5 to 12 still need script expansion and the missing guardian artwork. The player supports multiple released episodes; drafts remain excluded.",
       "episodes": 12,
       "released": 1
     }
@@ -520,12 +520,12 @@
       "scenes": [
         {
           "id": "hearth",
-          "art": "ensemble",
-          "alt": "Twelve hooded guardians in an arc under a ring of stars, each lit in its own colour.",
           "title": "THE HEARTH",
           "ms": 10000,
-          "narration": "On the fourth night the Warden did not come to the council. It had barred the Gate of the Hearth and drawn every curtain, and inside the fire burned low and very carefully. The Warden guards the few. It had decided the few could be fewer. A house is safe, it told the wind, when nothing can get in.",
-          "drone": 98
+          "drone": 98,
+          "narration": "On the fourth night the Warden did not come to the council. It had barred the Gate of the Hearth and drawn every curtain, and inside the fire burned low and very carefully. The Warden guards the few. It had decided the few could be fewer. A house is safe, it told the wind, when nothing can get in. But the fire had begun to consume the air it needed, and the rooms were growing cold.",
+          "art_status": "UNAVAILABLE",
+          "art_note": "Official Warden-specific artwork is not yet available. Do not substitute the ensemble portrait."
         },
         {
           "id": "sovereign-calls",
@@ -533,17 +533,17 @@
           "alt": "A guardian with a blazing crown of light holds out open hands.",
           "title": "THE SOVEREIGN KNOCKS",
           "ms": 10000,
-          "narration": "The Sovereign came to the door and, for once, did not fill the hall with light. It knocked. It had learned what pride hides, and what the Warden was hiding was worse than pride: it was grief with a lock on it. I will not make you open it, said the Sovereign. I will only stand here, so you know the door is not alone.",
-          "drone": 123
+          "drone": 123,
+          "narration": "The Sovereign came to the door and, for once, did not fill the hall with light. It knocked. It had learned what pride hides, and what the Warden was hiding was worse than pride: it was grief with a lock on it. I will not make you open it, said the Sovereign. I will only stand here, so you know the door is not alone. Then it sat on the cold stone and let the silence answer in its own time."
         },
         {
           "id": "the-one",
-          "art": "ensemble",
-          "alt": "Twelve hooded guardians in an arc under a ring of stars, each lit in its own colour.",
           "title": "WHO GOT IN",
           "ms": 11000,
-          "narration": "Behind the curtains the Warden confessed it to the fire. There had been a guest once, quiet, polite, patient. The Warden had let it in, because it asked, and the Hush had come in on that same invitation. Not as an enemy. As a draught under a door. Since then the Warden had counted every guest a threat, and every kindness a risk.",
-          "drone": 87
+          "drone": 87,
+          "narration": "Behind the curtains the Warden confessed it to the fire. There had been a guest once, quiet, polite, patient. The Warden had let it in, because it asked, and the Hush had come in on that same invitation. Not as an enemy. As a draught under a door. Since then the Warden had counted every guest a threat, and every kindness a risk. It had mistaken the memory of one open door for proof that every door must stay shut.",
+          "art_status": "UNAVAILABLE",
+          "art_note": "Official Warden-specific artwork is not yet available. Do not substitute the ensemble portrait."
         },
         {
           "id": "sentinel-watch",
@@ -551,17 +551,26 @@
           "alt": "A fire-red guardian with ram's horns grips a great sword at the first gate.",
           "title": "THE WATCH WITHOUT A WALL",
           "ms": 9000,
-          "narration": "The Sentinel took the night watch outside the door, sword point down, and said nothing at all for hours. It was the first time the Sentinel had guarded something without hiding it. The Warden felt the difference through the wall. There is a way to keep a gate, said the Sentinel at last, that does not require it to be shut.",
-          "drone": 98
+          "drone": 98,
+          "narration": "The Sentinel took the night watch outside the door, sword point down, and said nothing at all for hours. It was the first time the Sentinel had guarded something without hiding it. The Warden felt the difference through the wall. There is a way to keep a gate, said the Sentinel at last, that does not require it to be shut. The Sentinel stayed until dawn, not as a guard against the Warden, but as company for the fear it could not carry alone."
+        },
+        {
+          "id": "archive-entry",
+          "art": "auditor-virgo",
+          "alt": "A guardian of sand and gold studies a ledger of glowing lines.",
+          "title": "THE ENTRY",
+          "ms": 10000,
+          "drone": 147,
+          "narration": "At the archive, the Auditor found a fresh entry beneath the record of the fourth gate. One name had been written as entering the Hearth, then struck through with a single firm line. The ink was the Warden's. The Auditor checked the date, checked the seal, and checked the empty space where a reason should have been. The record proved an arrival. It did not prove who had arrived, or why the Warden had crossed the name out."
         },
         {
           "id": "promise",
-          "art": "ensemble",
-          "alt": "Twelve hooded guardians in an arc under a ring of stars, each lit in its own colour.",
           "title": "A WALL IS A PROMISE",
           "ms": 12000,
-          "narration": "The Warden opened the door. Not wide. A fire that is kept in the dark does not warm anyone, and a fire that is shared costs nothing it cannot make back. A wall is a promise, the Warden said. I have been breaking mine. Then it set one chair by the hearth, empty, and left it empty on purpose. The Thirteenth would find a place already kept.",
-          "drone": 110
+          "drone": 110,
+          "narration": "The Warden opened the door, not wide, only far enough to let the firelight reach the threshold. A fire kept in the dark warms no one; a fire shared asks only that someone stay. A wall is a promise, the Warden said. I have been breaking mine. It set one chair beside the hearth, empty, and left it empty on purpose. Then, afraid of what might follow, it drew the gate closed and sealed it from the inside. The place was kept, even if the door was not yet open.",
+          "art_status": "UNAVAILABLE",
+          "art_note": "Official Warden-specific artwork is not yet available. Do not substitute the ensemble portrait."
         }
       ]
     },

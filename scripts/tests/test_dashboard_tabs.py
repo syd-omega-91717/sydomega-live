@@ -73,6 +73,11 @@ class DashboardOpensOnToday(unittest.TestCase):
         self.assertIn('<div id="l-genesis" class="layer-panel"', self.HTML)
         self.assertIn('<div id="l-overview" class="layer-panel" role="tabpanel" aria-labelledby="tab-overview" tabindex="0">', self.HTML)
 
+
+    def test_dashboard_ids_are_unique_after_workspace_tabs_are_mounted(self):
+        ids = re.findall(r'\\bid="([^"]+)"', self.HTML)
+        self.assertEqual(len(ids), len(set(ids)), "dashboard contains duplicate HTML ids")
+
     def test_genesis_tab_has_an_accessible_tabpanel_relationship(self):
         self.assertIn('id="tab-genesis"', self.HTML)
         self.assertIn('aria-controls="l-genesis"', self.HTML)

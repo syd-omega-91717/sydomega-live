@@ -287,7 +287,9 @@
       '@media(min-width:761px){#omega-mob{display:none}}',
       /* Top scan line */
       '#omega-top{position:fixed;top:0;left:0;right:0;height:2px;z-index:10000;pointer-events:none;background:linear-gradient(90deg,transparent,#C9A84C 30%,#00E5FF 70%,transparent);background-size:200% 100%;animation:top-sc 3.5s linear infinite}',
-      '.omega-workspace{display:flex;align-items:center;gap:6px;position:sticky;top:0;z-index:80;padding:8px 12px;margin:0 0 12px;background:rgba(5,5,12,.88);border-bottom:1px solid rgba(201,168,76,.12);backdrop-filter:blur(14px);overflow-x:auto;scrollbar-width:none}',
+      /* width:0 + min-width:100% keeps this scroll strip out of its parent's min-content width. Without it the nowrap links
+         (629-1216px) widened <main> past a 390px phone on 4 pages while body{overflow-x:hidden} hid the excess. */
+      '.omega-workspace{display:flex;align-items:center;gap:6px;position:sticky;top:0;z-index:80;width:0;min-width:100%;box-sizing:border-box;padding:8px 12px;margin:0 0 12px;background:rgba(5,5,12,.88);border-bottom:1px solid rgba(201,168,76,.12);backdrop-filter:blur(14px);overflow-x:auto;scrollbar-width:none}',
       '.omega-workspace::-webkit-scrollbar{display:none}',
       '.omega-workspace .ow-home{display:flex;align-items:center;gap:6px;flex:0 0 auto;font:600 var(--fs-1,12px)/1 "Courier Prime",monospace;letter-spacing:1.4px;color:#C9A84C;text-decoration:none;padding:7px 9px;border:1px solid rgba(201,168,76,.25);border-radius:6px}',
       '.omega-workspace .ow-sep{color:rgba(133,131,123,.5);flex:0 0 auto}',

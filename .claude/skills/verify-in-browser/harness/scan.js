@@ -6,6 +6,7 @@
      node scan.js errors      # uncaught throws, unhandled rejections, 404s
      node scan.js taps        # controls under the 24x24 CSS-px touch floor @375
      node scan.js overflow    # pages that scroll horizontally @375
+     node scan.js clipped     # pages whose <main> is wider than a 390px phone (overflow-x:hidden hides it from `overflow`)
      node scan.js dupids      # duplicate element ids in the LIVE dom
      node scan.js chrome      # fixed bottom-of-viewport widgets and collisions
      node scan.js handlers    # inline onclick= naming a function that does not exist
@@ -91,6 +92,26 @@ const MODES = {
       console.log(`pages scrolling horizontally at 375px: ${bad.length}/${rows.length}`);
       bad.sort((a, b) => b.result.over - a.result.over).slice(0, 25)
         .forEach(r => console.log(`  +${String(r.result.over).padStart(5)}px  ${r.file.padEnd(24)} ${r.result.who.join(' | ').slice(0, 90)}`));
+    }
+  },
+
+  /* The overflow mode above is BLIND to clipped content: body{overflow-x:hidden} (bg.js, most pages) keeps
+     documentElement.scrollWidth at the viewport width even when <main> is 1240px wide on a 390px phone, so it reads 0
+     while the member sees a cut-off page. Measure the content column itself. 4 pages were clipped this way (2026-11-29). */
+  clipped: {
+    mobile: true, width: 390, height: 844,
+    collect: page => page.evaluate(() => {
+      const vw = window.innerWidth, main = document.querySelector('main') || document.body;
+      const w = Math.round(main.getBoundingClientRect().width);
+      const rail = document.getElementById('omega-workspace');
+      return { w, over: w - vw, rail: rail ? Math.round(rail.scrollWidth) : 0 };
+    }),
+    report: rows => {
+      const bad = rows.filter(r => r.result && r.result.over > 2);
+      console.log(`pages whose <main> is wider than a 390px phone: ${bad.length}/${rows.length}`);
+      bad.sort((a, b) => b.result.over - a.result.over).slice(0, 25)
+        .forEach(r => console.log(`  ${String(r.result.w).padStart(5)}px  ${r.file.padEnd(24)} rail ${r.result.rail}px`));
+      if (bad.length) process.exitCode = 1;
     }
   },
 

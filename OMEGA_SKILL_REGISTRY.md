@@ -38,11 +38,11 @@ effectively invisible unless invoked by exact name.
 | `supabase` | yes | 3 | 3,207 | CLAUDE.md, README.md | 2026-08-30 |
 | `supabase-postgres-best-practices` | yes | 35 | 807 | CLAUDE.md, README.md | 2026-08-30 |
 | `supabase-server` | yes | — | 5,099 | CLAUDE.md, README.md | 2026-10-02 |
-| `verify-in-browser` | yes | 4 | 2,457 | CLAUDE.md, README.md | 2026-09-27 |
+| `verify-in-browser` | yes | 4 | 2,493 | CLAUDE.md, README.md | 2026-11-29 |
 | `visual-assets` | yes | — | 1,603 | CLAUDE.md, README.md | 2026-11-01 |
 | `web-trend-scout` | yes | — | 1,090 | CLAUDE.md, README.md | 2026-08-11 |
 
-**23 skills, ~39,245 tokens** if every SKILL.md were read in one
+**23 skills, ~39,281 tokens** if every SKILL.md were read in one
 session. They are loaded on demand, so that total is a ceiling, not a per-session cost.
 
 > **3 skill(s) named in no reference doc:** `omega-orchestrator`, `omega-production-verification`, `present-concept-build`. Reachable by description-matching, but a reader of `CLAUDE.md` or

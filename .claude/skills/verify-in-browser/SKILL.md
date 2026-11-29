@@ -61,6 +61,7 @@ in `newContext` exercises the `prefers-reduced-motion` path.
 node .claude/skills/verify-in-browser/harness/scan.js errors     # uncaught throws / rejections
 node .claude/skills/verify-in-browser/harness/scan.js taps       # controls under 24x24 px at 375
 node .claude/skills/verify-in-browser/harness/scan.js overflow   # pages scrolling horizontally
+node .claude/skills/verify-in-browser/harness/scan.js clipped    # <main> wider than a 390px phone (overflow-x:hidden hides it from `overflow`)
 node .claude/skills/verify-in-browser/harness/scan.js dupids     # duplicate ids in the live DOM
 node .claude/skills/verify-in-browser/harness/scan.js chrome     # fixed bottom widgets, clipped/covered
 node .claude/skills/verify-in-browser/harness/scan.js handlers   # inline onclick naming a missing fn

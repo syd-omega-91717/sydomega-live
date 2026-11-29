@@ -34,3 +34,14 @@
 **Release state.** Episode 3 remains `status: written` under `unreleased_episodes`. It is not moved into `episodes`; the released count remains 1. No player release or publication state is changed.
 
 **Validation added.** `scripts/tests/test_saga.py` now checks Episode 3's six-scene / 60–220-word standard and verifies that Scout-centred scenes do not substitute the ensemble portrait.
+
+
+### Episode 4 text expansion — kept as an unreleased draft (2026-11-29)
+
+**Changed.** `The Wall Is a Promise` now has six scenes, each between 60 and 220 words. The Warden's fear of the open door is developed without changing the canon of the Hush or naming the guest. A new archive scene records that one name entered the Hearth and was struck out in the Warden's hand. The final scene keeps the gate sealed from the inside, consistent with the episode's stinger.
+
+**Artwork integrity.** Warden-centred scenes are explicitly marked `UNAVAILABLE` until official Warden-specific artwork exists; no ensemble image is substituted. Existing Sovereign, Sentinel and Auditor artwork remains on scenes depicting those guardians.
+
+**Release state.** Episode 4 remains `status: written` under `unreleased_episodes`. It is not moved into `episodes`; the released count remains 1. The player and publication state are unchanged.
+
+**Validation added.** `scripts/tests/test_saga.py` checks Episode 4's six-scene / 60–220-word standard and verifies that Warden-centred scenes do not point to substitute artwork.

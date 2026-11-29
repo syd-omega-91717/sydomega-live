@@ -67,3 +67,14 @@
 **Release state.** Episode 6 remains `status: written` under `unreleased_episodes`. It is not moved into `episodes`; the released count remains 1. The player and publication state are unchanged.
 
 **Validation added.** `scripts/tests/test_saga.py` checks the six-scene / 60–220-word standard, scene order, the observed/reported/unknown distinction, the qualified signature and the unchanged single-episode release boundary.
+
+
+### Episode 7 text expansion — kept as an unreleased draft (2026-11-29)
+
+**Changed.** `Every Treaty Has a Loser` now has six scenes, each between 60 and 220 words. The Proxy's old settlement is examined as a signed agreement that did not establish consent; the Sentinel asks that the erased party be heard; and the Proxy writes an invitation that can be refused. A final scene makes the delivered message concrete without identifying its recipient.
+
+**Canon and evidence integrity.** The existing stinger is preserved exactly. The recipient remains unnamed and is not added to any roster or archive. The episode does not resolve who occupies the Thirteenth Seat or convert the delivered signal into proof of identity. Existing Proxy and Sentinel-specific artwork is retained for their scenes.
+
+**Release state.** Episode 7 remains `status: written` under `unreleased_episodes`. It is not moved into `episodes`; the released count remains 1. The player and publication state are unchanged.
+
+**Validation added.** `scripts/tests/test_saga.py` checks six scenes, the 60–220-word range, scene order, consent language, the right to refuse, the delivered-message beat and the unchanged single-episode release boundary.

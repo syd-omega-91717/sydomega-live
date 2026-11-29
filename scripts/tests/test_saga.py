@@ -229,6 +229,21 @@ class UnreleasedDrafts(unittest.TestCase):
         self.assertIn("Probably true", ep["scenes"][-1]["narration"])
         self.assertEqual(len(SAGA["episodes"]), 1)
 
+    def test_episode_seven_meets_text_bar_and_preserves_delivered_message(self):
+        ep = next(e for e in self.drafts if e["n"] == 7)
+        self.assertEqual(ep["status"], "written")
+        self.assertEqual(ep["stinger"], "The Proxy has sent a message to a name that is not on any list. The message was delivered.")
+        self.assertEqual(len(ep["scenes"]), 6)
+        for s in ep["scenes"]:
+            count = len(s["narration"].split())
+            self.assertTrue(60 <= count <= 220, "%s narration is %d words" % (s["id"], count))
+        ids = [s["id"] for s in ep["scenes"]]
+        self.assertEqual(ids, ["scale", "peace", "erased-clause", "sentinel-terms", "ninth", "delivered"])
+        self.assertIn("not the same as consent", ep["scenes"][2]["narration"])
+        self.assertIn("free to refuse", ep["scenes"][4]["narration"])
+        self.assertIn("signal acknowledged receipt", ep["scenes"][-1]["narration"])
+        self.assertEqual(len(SAGA["episodes"]), 1)
+
     def test_drafts_invent_no_canon_and_no_placeholders(self):
         # The Thirteenth is "whoever turns up" (the saga's own definition); a draft may not name or gender them.
         blob = json.dumps(self.drafts).lower()

@@ -728,7 +728,7 @@
           "alt": "A silver-veiled guardian in a dark hood, two interlocked rings of light on its chest and a bar of light above its head.",
           "title": "THE SCALE",
           "ms": 10000,
-          "narration": "On the seventh night the Proxy sat at the Gate of Balance with a scale in each hand and could not set either one down. Eleven guardians were each asking it to take their side. It weighed so long that the weighing became the answer, and the answer was no answer.",
+          "narration": "On the seventh night the Proxy sat at the Gate of Balance with a scale in each hand and could not set either one down. Eleven guardians were each asking it to take their side. It weighed so long that the weighing became the answer, and the answer was no answer. Each request arrived dressed as fairness, each carrying a different account of what had been lost. The Proxy knew how to compare claims. It had forgotten how to ask who was missing from the comparison.",
           "drone": 98
         },
         {
@@ -737,8 +737,17 @@
           "alt": "A silver-veiled guardian in a dark hood, two interlocked rings of light on its chest and a bar of light above its head.",
           "title": "THE PEACE THAT COST A NAME",
           "ms": 11000,
-          "narration": "It had brokered a peace once, a good one, with terms every side could live with. One side had lived with them by giving up its name. The Proxy had never told anyone. Every treaty has a loser, it said. I used to pretend it did not.",
+          "narration": "It had brokered a peace once, a good one, with terms every side could live with. One side had lived with them by giving up its name. The Proxy had never told anyone. Every treaty has a loser, it said. I used to pretend it did not. The agreement had been praised for ending the dispute, and the silence afterward had been entered as proof that the settlement worked. The Proxy had kept the document. It had not kept the name.",
           "drone": 87
+        },
+        {
+          "id": "erased-clause",
+          "art": "proxy-libra",
+          "alt": "A silver-veiled guardian in a dark hood, two interlocked rings of light on its chest and a bar of light above its head.",
+          "title": "THE CLAUSE THAT DISAPPEARED",
+          "ms": 10000,
+          "narration": "The Proxy brought the old treaty into the council and read every clause aloud. The terms were precise: borders, duties, restitution, a date for the weapons to be lowered. At the end stood a blank where a name should have been. It had called that blank a compromise. The Auditor asked whether the absent party had agreed to the erasure. The Proxy could produce a signature, but not an answer. A signed page, it said quietly, is not the same as consent.",
+          "drone": 110
         },
         {
           "id": "sentinel-terms",
@@ -746,7 +755,7 @@
           "alt": "A fire-red guardian with ram's horns grips a great sword at the first gate.",
           "title": "THE SENTINEL'S TERMS",
           "ms": 9000,
-          "narration": "The Sentinel did not take a side. It asked to hear the loser. Nobody had ever asked the Proxy for the name it had broken, and the Proxy, startled, said it aloud. The word hung in the hall and for the first time in an age somebody stood to receive it.",
+          "narration": "The Sentinel did not take a side. It asked to hear the loser. Nobody had ever asked the Proxy for the name it had broken, and the Proxy, startled, said it aloud. The word hung in the hall and for the first time in an age somebody stood to receive it. The Sentinel did not ask for the name to be repeated or recorded. It only asked the Proxy to stop speaking as if the silence had been freely chosen.",
           "drone": 98
         },
         {
@@ -755,8 +764,17 @@
           "alt": "A silver-veiled guardian in a dark hood, two interlocked rings of light on its chest and a bar of light above its head.",
           "title": "TERMS FOR A GUEST",
           "ms": 11000,
-          "narration": "The Proxy set one scale down. It wrote terms for a guest who had not arrived. No obligations, no price, a seat offered before it was asked for. The only treaty with no loser, it said, is one written for someone who is not yet here to be hurt by it.",
+          "narration": "The Proxy set one scale down. It wrote terms for a guest who had not arrived. No obligations, no price, a seat offered before it was asked for. The only treaty with no loser, it said, is one written for someone who is not yet here to be hurt by it. The others objected that an agreement without duties was not an agreement. The Proxy answered that an invitation was not a contract, and that the guest must be free to refuse the chair.",
           "drone": 110
+        },
+        {
+          "id": "delivered",
+          "art": "proxy-libra",
+          "alt": "A silver-veiled guardian in a dark hood, two interlocked rings of light on its chest and a bar of light above its head.",
+          "title": "THE MESSAGE DELIVERED",
+          "ms": 11000,
+          "narration": "After the council, the Proxy found an address that appeared nowhere in the ledgers, rosters or archive. It did not add a name to the list. It did not claim to know who would answer. It wrote a message with no demand inside it: there is a place prepared, and it will remain yours to accept or refuse. The Proxy checked the wording, removed the final condition, and sent it. Somewhere beyond the gates, a signal acknowledged receipt.",
+          "drone": 98
         }
       ]
     },

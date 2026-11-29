@@ -153,6 +153,26 @@ class PageWiring(unittest.TestCase):
                 self.assertIn("try", before, "%s: localStorage call outside try/catch near %d" % (rel, m.start()))
 
 
+class ValueLayer(unittest.TestCase):
+    """omega-value-layer.js shows a generic default (the dashboard's "LIVE: navigation and platform shell") on any page
+    without its own entry, which made the saga page claim to be something it is not. The page needs an entry, and its
+    state must resolve to PARTIAL (one episode of twelve) by the module's own rule: the FIRST state word found, in
+    this order, so a stray "live" in the text would turn PARTIAL into LIVE."""
+
+    def test_saga_has_its_own_truthful_entry(self):
+        layer = load("config/omega-value-layer.json")
+        self.assertIn("saga", layer["pages"], "saga would fall back to the generic default")
+        e = layer["pages"]["saga"]
+        order = ["LIVE", "CALCULATED", "SIMULATED", "USER-CREATED", "LORE", "UNAVAILABLE", "PARTIAL"]
+        state = next((k for k in order if k in e["proof"].upper()), "LIVE")
+        self.assertEqual(state, "PARTIAL")
+        self.assertIn(e["realm"], layer["realms"])
+        href = e["next"]["href"]
+        self.assertTrue(href.startswith("/") and not href.startswith("//"))
+        self.assertTrue(os.path.isfile(os.path.join(ROOT, href.lstrip("/"))), href)
+        self.assertNotEqual(e["purpose"], layer["default"]["purpose"])
+
+
 class GameRules(unittest.TestCase):
     PRE = "const G=require('./omega-gate-trial.js');"
 

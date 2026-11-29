@@ -334,7 +334,7 @@
       "phase": "Phase One",
       "title": "Season One: The Quiet",
       "status": "in production",
-      "note": "Twelve episodes, one per gate. Episode 1 is released. Episodes 2, 3 and 4 now meet the six-scene, 60-word draft standard but remain unreleased; official Merchant, Scout and Warden-specific artwork is unavailable. Episodes 5 to 12 still need script expansion and the missing guardian artwork. The player supports multiple released episodes; drafts remain excluded.",
+      "note": "Twelve episodes, one per gate. Episode 1 is released. Episodes 2 to 8 meet the six-scene, 60-word draft standard and remain unreleased. Episodes 9 to 12 still need script expansion. Official guardian-specific artwork remains unavailable for the Merchant, Scout, Warden, Analyst, Tutor and Historian; affected scenes must remain explicitly UNAVAILABLE rather than use ensemble art as a substitute. The player supports multiple released episodes; drafts remain excluded.",
       "episodes": 12,
       "released": 1
     }
@@ -796,7 +796,7 @@
           "alt": "A water-blue guardian cradles a glowing sphere in cupped hands.",
           "title": "UNBELIEVED",
           "ms": 10000,
-          "narration": "On the eighth night the Oracle looked into its sphere and found it empty. For an age it had seen the Quiet coming and had spoken only in riddles, so that it could never be wrong. It had never been believed, and it had never once been clear.",
+          "narration": "On the eighth night the Oracle looked into its sphere and found it empty. For an age it had seen the Quiet coming and had spoken only in riddles, shaping every warning so that no future could prove it wrong. The guardians had learned to hear the warning as a puzzle rather than a request for help. The Oracle had mistaken their confusion for disbelief, then used their disbelief as an excuse to remain obscure. Tonight it could no longer hide behind either mistake.",
           "drone": 87
         },
         {
@@ -805,17 +805,26 @@
           "alt": "Twelve hooded guardians in an arc under a ring of stars, each lit in its own colour.",
           "title": "THE SLEEPLESS GUARDIAN",
           "ms": 10000,
-          "narration": "I saw the thirteenth seat, it said. Then I saw it empty. Then I stopped sleeping. The Merchant went still. The Scout, for once, did not carry the message anywhere. Eleven guardians heard a thing said without a veil on it and understood how much of the Quiet they had been standing in the shadow of.",
+          "narration": "I saw the thirteenth seat, the Oracle said. Then I saw it empty. Then I stopped sleeping. The Merchant went still, and the Scout, for once, did not carry the message anywhere. No one asked the Oracle to turn the words into a symbol. Eleven guardians heard a thing said without a veil and understood that the Quiet had not only taken a sound. It had taught them to distrust the person who first tried to name what was happening.",
           "drone": 98
         },
         {
-          "id": "lost-needed",
+          "id": "sphere-dark",
           "art": "oracle-scorpio",
           "alt": "A water-blue guardian cradles a glowing sphere in cupped hands.",
-          "title": "LOST INTO NEEDED",
+          "title": "THE SPHERE GOES DARK",
           "ms": 11000,
-          "narration": "The Oracle set the sphere on the floor and let it go dark. What is lost can be turned into what is needed, it said, but only by someone willing to be wrong in front of the room. It was wrong, then, out loud, about the next night. It said: someone will come, and I cannot tell you who.",
+          "narration": "The Oracle lowered the sphere to the stone floor. Its blue light trembled once, then went out. The room waited for an image to appear in the darkness, but the Oracle offered none. A vision can show a possibility, it said; it cannot carry the choice for those who see it. The guardians had asked the sphere to decide what they should believe. The Oracle had allowed them to ask. Now it placed both hands beside the dark glass and accepted that it had helped make the silence.",
           "drone": 123
+        },
+        {
+          "id": "wrong",
+          "art": "oracle-scorpio",
+          "alt": "A water-blue guardian cradles a glowing sphere in cupped hands.",
+          "title": "WRONG IN THE OPEN",
+          "ms": 11000,
+          "narration": "What is lost can be turned into what is needed, the Oracle said, but only by someone willing to be wrong in front of the room. It had predicted that the next night would bring an answer. It withdrew that prediction before anyone could repeat it. Someone may come, it said. I cannot tell you who, and I cannot promise when. The Auditor recorded the statement as testimony, not proof. For once, the Oracle did not ask the ledger to make uncertainty look like certainty.",
+          "drone": 110
         },
         {
           "id": "eve",
@@ -823,8 +832,17 @@
           "alt": "A fire-gold guardian draws a burning bow beside a lit torch.",
           "title": "THE EVE",
           "ms": 10000,
-          "narration": "The Beacon climbed to the highest point of the Gate of Vision and lit the signal a second time. Not brighter, but steadier. The twelve guardians stood below it in the dark with nothing left to hide and nothing left to say, and they waited. It was the eighth night. The ninth would not be like the others.",
+          "narration": "The Beacon climbed to the highest point of the Gate of Vision and lit the signal a second time. Not brighter, but steadier. Below, the twelve guardians stood in the dark with nothing left to hide and no new answer to offer. The Beacon did not announce that anyone had heard. It held the flame against the wind and watched the horizon without naming what might appear there. It was the eighth night. The ninth would arrive whether they were ready or not.",
           "drone": 131
+        },
+        {
+          "id": "plain-sentence",
+          "art": "oracle-scorpio",
+          "alt": "A water-blue guardian cradles a glowing sphere in cupped hands.",
+          "title": "A PLAIN SENTENCE",
+          "ms": 10000,
+          "narration": "Before the council dispersed, the Oracle looked once more at the dark sphere. The guardians waited for a final image, a warning folded into a riddle, or a sentence that could be interpreted in several ways. The Oracle gave them none. It said, plainly, that it did not know who would come or what the ninth night would bring. The words were small enough to fit in the quiet. For the first time, the Oracle let an unanswered question remain unanswered.",
+          "drone": 98
         }
       ]
     },
@@ -1029,5 +1047,5 @@
       ]
     }
   ],
-  "unreleased_episodes_note": "Written, not released. Drafts remain under 'unreleased_episodes' and are never rendered as playable episodes. Episode 2 meets the six-scene, 60-word text standard, but its Merchant scenes are explicitly marked art UNAVAILABLE until official Merchant-specific artwork exists; no ensemble portrait is used as a substitute. Episodes 3 to 12 still need script expansion and their missing guardian artwork. The player supports multiple released episodes. Promotion requires a separate release decision after content, art, rights and release checks pass."
+  "unreleased_episodes_note": "Written, not released. Drafts remain under 'unreleased_episodes' and are never rendered as playable episodes. Episodes 2 to 8 meet the six-scene, 60-word text standard and remain unreleased. Episodes 9 to 12 still need script expansion. Official guardian-specific artwork remains unavailable for the Merchant, Scout, Warden, Analyst, Tutor and Historian; affected scenes must be marked art UNAVAILABLE until the correct official artwork exists, with no ensemble substitution. The player supports multiple released episodes. Promotion requires a separate release decision after content, art, rights and release checks pass."
 }

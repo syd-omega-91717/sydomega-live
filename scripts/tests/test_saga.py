@@ -244,6 +244,21 @@ class UnreleasedDrafts(unittest.TestCase):
         self.assertIn("signal acknowledged receipt", ep["scenes"][-1]["narration"])
         self.assertEqual(len(SAGA["episodes"]), 1)
 
+
+    def test_episode_eight_meets_text_bar_and_preserves_plain_sentence_stinger(self):
+        ep = next(e for e in self.drafts if e["n"] == 8)
+        self.assertEqual(ep["status"], "written")
+        self.assertEqual(ep["stinger"], "The Oracle has stopped speaking in riddles. The Oracle's first plain sentence is short.")
+        self.assertEqual(len(ep["scenes"]), 6)
+        for s in ep["scenes"]:
+            count = len(s["narration"].split())
+            self.assertTrue(60 <= count <= 220, "%s narration is %d words" % (s["id"], count))
+        ids = [s["id"] for s in ep["scenes"]]
+        self.assertEqual(ids, ["unbelieved", "sleepless", "sphere-dark", "wrong", "eve", "plain-sentence"])
+        self.assertIn("I cannot promise when", ep["scenes"][3]["narration"])
+        self.assertIn("did not know", ep["scenes"][-1]["narration"])
+        self.assertEqual(len(SAGA["episodes"]), 1)
+
     def test_drafts_invent_no_canon_and_no_placeholders(self):
         # The Thirteenth is "whoever turns up" (the saga's own definition); a draft may not name or gender them.
         blob = json.dumps(self.drafts).lower()

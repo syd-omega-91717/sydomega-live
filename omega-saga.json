@@ -928,39 +928,57 @@
       "scenes": [
         {
           "id": "perfect",
-          "art": "ensemble",
-          "alt": "Twelve hooded guardians in an arc under a ring of stars, each lit in its own colour.",
           "title": "THE PERFECT DATA",
           "ms": 10000,
-          "narration": "At the Gate of Sovereignty the Analyst had run the numbers a hundred thousand times and every projection had said the same thing: nothing. The data was perfect. It had no error and no warning. It had simply been silent, and the Analyst had trusted the silence over the person pounding on the door.",
-          "drone": 98
+          "drone": 98,
+          "narration": "At the Gate of Sovereignty the Analyst ran the numbers again. A hundred thousand projections returned the same result: nothing had changed. Every field was complete, every calculation reproducible, every warning below its threshold. Beyond the sealed window, someone struck the door and asked why their work had vanished from the record. The model registered no event. The Analyst had trusted that silence because the system could explain every number it contained. It had never asked what the system had been built not to contain.",
+          "art_status": "UNAVAILABLE",
+          "art_note": "Analyst-specific artwork and a verified individual portrait of the Thirteenth are unavailable. Do not substitute the ensemble portrait."
         },
         {
           "id": "no-column",
-          "art": "ensemble",
-          "alt": "Twelve hooded guardians in an arc under a ring of stars, each lit in its own colour.",
           "title": "WHAT THE MODEL LEFT OUT",
           "ms": 10000,
-          "narration": "The Thirteenth read the sheet and asked a single question. Where do you record what you stopped doing? The Analyst turned the question over. The data was perfect, it said. It simply had no column for what we lost. It was the shortest apology the Analyst had ever composed.",
-          "drone": 87
+          "drone": 87,
+          "narration": "The Thirteenth read the sheet from its first heading to its final total. Then came one question: where do you record what you stopped doing? The Analyst searched the columns. There were measures for output, delay, cost, risk and completion. There was no place for a task abandoned because the door had closed, or a person who had stopped asking to be counted. The data was accurate, the Analyst said. The Thirteenth answered that accuracy could describe the boundary of a model without making that boundary the edge of the world.",
+          "art_status": "UNAVAILABLE",
+          "art_note": "Analyst-specific artwork and a verified individual portrait of the Thirteenth are unavailable. Do not substitute the ensemble portrait."
         },
         {
           "id": "long-road",
-          "art": "ensemble",
-          "alt": "Twelve hooded guardians in an arc under a ring of stars, each lit in its own colour.",
           "title": "THE LONG ROAD",
           "ms": 11000,
-          "narration": "The Analyst wanted to build the long road, and a road needs a person at the end of it, not a figure. It added a column. The header was blank, because nothing that goes in it can be forecast. It would be filled in by hand, one entry per person, and read aloud.",
-          "drone": 123
+          "drone": 123,
+          "narration": "The Analyst wanted to build the long road, but every route it calculated ended at a forecast. A forecast could describe where a pattern might lead; it could not decide what a person was trying to become. The Analyst erased the destination marker and left the road visible. The Thirteenth asked whether the blank at its end was another failure. No, said the Analyst. It is a place where a person must be allowed to speak before the model claims to know. For the first time, the system displayed a limit as part of its result.",
+          "art_status": "UNAVAILABLE",
+          "art_note": "Analyst-specific artwork and a verified individual portrait of the Thirteenth are unavailable. Do not substitute the ensemble portrait."
+        },
+        {
+          "id": "hand-entry",
+          "title": "THE ENTRY BY HAND",
+          "ms": 11000,
+          "drone": 104,
+          "narration": "The Analyst opened a new field and did not give it a clever name. It asked the person at the door what should be recorded, then waited while the answer was considered. No score was assigned to the pause. No prediction was made from the words that followed. The entry was read back, corrected by the speaker, and marked as their account rather than an independently verified event. The Analyst added the source beside the statement and left the verification field empty. A model could make room for testimony without pretending testimony was proof.",
+          "art_status": "UNAVAILABLE",
+          "art_note": "Analyst-specific artwork and a verified individual portrait of the Thirteenth are unavailable. Do not substitute the ensemble portrait."
         },
         {
           "id": "note-ten",
-          "art": "ensemble",
-          "alt": "Twelve hooded guardians in an arc under a ring of stars, each lit in its own colour.",
           "title": "THE STRIKE",
           "ms": 11000,
-          "narration": "The Thirteenth struck the gate's missing note and the gate answered with a low, level, forgiving tone. The Analyst heard it and for the first time chose not to predict what came next. The note held. Ten gates were quiet, and two were still waiting, and the Hush could count too.",
-          "drone": 110
+          "drone": 110,
+          "narration": "The Thirteenth struck the gate's missing note. The answer came low and level, neither triumph nor alarm. The Analyst listened and resisted the urge to turn the sound into a forecast. Ten gates were quiet; two remained. The Hush had not disappeared, and the new column had not repaired everything the model had failed to see. But the record now showed where its knowledge ended, whose words had entered it, and what remained unverified. The note held long enough for the next question to be asked.",
+          "art_status": "UNAVAILABLE",
+          "art_note": "Analyst-specific artwork and a verified individual portrait of the Thirteenth are unavailable. Do not substitute the ensemble portrait."
+        },
+        {
+          "id": "blank-header",
+          "title": "A NAME THE MODEL CANNOT SUPPLY",
+          "ms": 10000,
+          "drone": 96,
+          "narration": "Before the council left, the Analyst returned to the new column. It had been tempting to call it loss, absence, or exception. Each label would have made the unknown look settled. The Analyst kept the header blank and wrote a rule beneath it: no entry without a source, no source without permission, no estimate presented as a person's account. The Thirteenth did not fill the space. It belonged to whoever would one day choose what to place there. The Analyst saved the model with its uncertainty visible, and did not call the work complete.",
+          "art_status": "UNAVAILABLE",
+          "art_note": "Analyst-specific artwork and a verified individual portrait of the Thirteenth are unavailable. Do not substitute the ensemble portrait."
         }
       ]
     },

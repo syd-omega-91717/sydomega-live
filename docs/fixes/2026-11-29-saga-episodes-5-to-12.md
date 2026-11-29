@@ -2,7 +2,7 @@
 
 **Why.** Season One was one episode of twelve. `omega-saga.json` named all twelve gates and three acts (Act 1 gates 1-4 "The Quiet", Act 2 gates 5-8 "The Count", Act 3 gates 9-12 "The Strike") and Episode 1's stinger promises "They will arrive on the ninth night", but nothing was written for gates 2 to 12, so the platform's saga, manga and games had no script to follow.
 
-**Fix.** `omega-saga.json` `unreleased_episodes` now holds episodes 2 to 12: 47 scenes, 2650 words of narration, one episode per gate, built only from each guardian's canon `want`, `wound`, `flaw` and `line` and from the saga's own definitions of the Hush and the Thirteenth ("whoever turns up and does the work"). Act 2 deepens the Sovereign, Auditor, Proxy and Oracle beats Episode 1 already touched. Episode 9 is the arrival, on the ninth night, as Episode 1 promises. Episode 12 leaves the archive's blank name unwritten: the Thirteenth writes the date and the first line of an account that has not happened yet, so the seat stays "yours" and nobody is named or gendered. The Proxy's four scenes use its real painted art (`proxy-libra`), viewed before writing its alt text. They sit under `unreleased_episodes`, not `episodes`, because `test_only_released_episodes_are_listed_as_episodes` pins that `episodes` holds exactly the released ones. `slate[0].note` and `unreleased_episodes_note` say what blocks release.
+**Initial draft.** `omega-saga.json` `unreleased_episodes` was first populated with episodes 2 to 12: 47 scenes and 2650 words of narration, one episode per gate, built only from each guardian's canon `want`, `wound`, `flaw` and `line` and from the saga's own definitions of the Hush and the Thirteenth ("whoever turns up and does the work"). The 47-scene and 2650-word figures describe that initial draft, not the expanded state. Act 2 deepens the Sovereign, Auditor, Proxy and Oracle beats Episode 1 already touched. Episode 9 is the arrival, on the ninth night, as Episode 1 promises. Episode 12 leaves the archive's blank name unwritten: the Thirteenth writes the date and the first line of an account that has not happened yet, so the seat stays "yours" and nobody is named or gendered. The Proxy's four scenes use its real painted art (`proxy-libra`), viewed before writing its alt text. They sit under `unreleased_episodes`, not `episodes`, because `test_only_released_episodes_are_listed_as_episodes` pins that `episodes` holds exactly the released ones. `slate[0].note` and `unreleased_episodes_note` say what blocks release.
 
 **Verified.** `python3 -m unittest scripts/tests/test_saga.py`: 33 tests OK, including the new `UnreleasedDrafts` class (all eleven gates once and in order; every scene's art file exists in the sizes `saga.html` loads and has a rights record in `docs/media-rights.json`; no placeholders; no invented gate-to-labor pairing; the ninth-night arrival; the slate still counts only released episodes).
 
@@ -100,3 +100,13 @@
 
 **Validation added.** `scripts/tests/test_saga.py` checks six scenes, the 60–220-word range, sequence, ninth-night arrival, the canon definition of the Thirteenth, the unresolved cause of the Hum and the unchanged single-episode release boundary.
 
+
+### Episode 10 text expansion — kept as an unreleased draft (2026-11-29)
+
+**Changed.** “The Missing Column” now has six scenes, each between 60 and 220 words. The Analyst's model is shown as internally accurate but bounded by what it was designed to record. The Thirteenth asks what happens to work and people omitted from the model; the Analyst adds a blank-headed field and accepts a person's account with source and verification status kept distinct. The original stinger is preserved exactly.
+
+**Canon and evidence integrity.** The draft does not turn a forecast into a person's intention, or testimony into independently verified fact. The new field remains deliberately unnamed; no identity is assigned to the Thirteenth. Analyst-specific and Thirteenth-specific portraits are unavailable, so every scene is explicitly marked UNAVAILABLE rather than substituting the ensemble image.
+
+**Release state.** Episode 10 remains status written under unreleased_episodes. It is not moved into episodes; the released count remains 1. The player and publication state are unchanged.
+
+**Validation added.** scripts/tests/test_saga.py checks six scenes, the 60–220-word range, scene order, the exact stinger, source/verification separation, unavailable artwork integrity and the unchanged single-episode release boundary.

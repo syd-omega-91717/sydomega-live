@@ -124,7 +124,7 @@ class EpisodeOne(unittest.TestCase):
 class UnreleasedDrafts(unittest.TestCase):
     """Episodes 2-12 are written but not released (they live under unreleased_episodes, not episodes). This pins what
     a DRAFT must already be, and states the gap to a release honestly: Episode 1's bar is 60+ words per scene and 6+
-    scenes, which these drafts do not yet meet, so promoting one means expanding it first."""
+    scenes, which the remaining unexpanded drafts (Episodes 11 and 12) do not yet meet."""
     drafts = SAGA["unreleased_episodes"]
 
     def test_drafts_cover_every_remaining_gate_once_in_order(self):
@@ -242,6 +242,25 @@ class UnreleasedDrafts(unittest.TestCase):
         self.assertIn("not the same as consent", ep["scenes"][2]["narration"])
         self.assertIn("free to refuse", ep["scenes"][4]["narration"])
         self.assertIn("signal acknowledged receipt", ep["scenes"][-1]["narration"])
+        self.assertEqual(len(SAGA["episodes"]), 1)
+
+
+    def test_episode_ten_meets_text_bar_and_does_not_fabricate_analyst_art(self):
+        ep = next(e for e in self.drafts if e["n"] == 10)
+        self.assertEqual(ep["status"], "written")
+        self.assertEqual(ep["stinger"], "The Analyst has added a column to its model. The header is blank on purpose.")
+        self.assertEqual(len(ep["scenes"]), 6)
+        for scene in ep["scenes"]:
+            count = len(scene["narration"].split())
+            self.assertTrue(60 <= count <= 220, "%s narration is %d words" % (scene["id"], count))
+            self.assertEqual(scene.get("art_status"), "UNAVAILABLE")
+            self.assertNotIn("art", scene)
+            self.assertNotIn("alt", scene)
+            self.assertIn("Do not substitute the ensemble portrait", scene.get("art_note", ""))
+        self.assertEqual([s["id"] for s in ep["scenes"]], ["perfect", "no-column", "long-road", "hand-entry", "note-ten", "blank-header"])
+        self.assertIn("source beside the statement", ep["scenes"][3]["narration"])
+        self.assertIn("verification field empty", ep["scenes"][3]["narration"])
+        self.assertIn("uncertainty visible", ep["scenes"][-1]["narration"])
         self.assertEqual(len(SAGA["episodes"]), 1)
 
 

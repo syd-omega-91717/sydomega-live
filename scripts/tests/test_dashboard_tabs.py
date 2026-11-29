@@ -82,8 +82,8 @@ class DashboardOpensOnToday(unittest.TestCase):
 
 
     def test_every_dashboard_tab_and_panel_has_a_complete_accessible_relationship(self):
-        tabs = re.findall(r'<button\\b[^>]*class="ltab[^"]*"[^>]*>', self.HTML)
-        panels = re.findall(r'<div\\b[^>]*id="l-[a-z]+"[^>]*role="tabpanel"[^>]*>', self.HTML)
+        tabs = re.findall(r'<button\b[^>]*class="ltab[^"]*"[^>]*>', self.HTML)
+        panels = re.findall(r'<div\b[^>]*id="l-[a-z]+"[^>]*role="tabpanel"[^>]*>', self.HTML)
         self.assertEqual(len(tabs), 6)
         self.assertEqual(len(panels), 6)
         for tab in tabs:
@@ -92,7 +92,7 @@ class DashboardOpensOnToday(unittest.TestCase):
             self.assertIsNotNone(panel_id, tab)
             self.assertIn('role="tab"', tab)
             self.assertIn('aria-selected=', tab)
-            panel = re.search(r'<div\\b[^>]*id="' + re.escape(panel_id.group(1)) + r'"[^>]*>', self.HTML)
+            panel = re.search(r'<div\b[^>]*id="' + re.escape(panel_id.group(1)) + r'"[^>]*>', self.HTML)
             self.assertIsNotNone(panel, tab)
             self.assertIn('role="tabpanel"', panel.group(0))
             self.assertIn('aria-labelledby="' + tab_id + '"', panel.group(0))

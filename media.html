@@ -272,7 +272,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:cen
   <section data-omega-media-core aria-label="Read and publish"></section>
 
   <!-- ===== TOP-LEVEL MEDIA HUB TABS (merged: Catalog / Universe / Saga Films) ===== -->
-  <div class="mtab-row" style="display:flex;gap:0;border-bottom:1px solid var(--border);margin:0 0 1.5rem;overflow-x:auto">
+  <div class="mtab-row" role="tablist" aria-label="Media collections" style="display:flex;gap:0;border-bottom:1px solid var(--border);margin:0 0 1.5rem;overflow-x:auto">
     <button type="button" class="mtab-btn active" id="media-tab-catalog" role="tab" aria-selected="true" aria-controls="mtab-catalog" tabindex="0" data-mtab="catalog" style="padding:.7rem 1.2rem;cursor:pointer;border-bottom:2px solid var(--gold);color:var(--gold);font-family:monospace;font-size:12px;letter-spacing:2px;white-space:nowrap;appearance:none;background:transparent;border-left:0;border-right:0;border-top:0">&#9670; CATALOG</button>
     <button type="button" class="mtab-btn" id="media-tab-universe" role="tab" aria-selected="false" aria-controls="mtab-universe" tabindex="-1" data-mtab="universe" style="padding:.7rem 1.2rem;cursor:pointer;border-bottom:2px solid transparent;color:var(--muted);font-family:monospace;font-size:12px;letter-spacing:2px;white-space:nowrap;appearance:none;background:transparent;border-left:0;border-right:0;border-top:0">&#9670; UNIVERSE</button>
     <button type="button" class="mtab-btn" id="media-tab-saga" role="tab" aria-selected="false" aria-controls="mtab-saga" tabindex="-1" data-mtab="saga" style="padding:.7rem 1.2rem;cursor:pointer;border-bottom:2px solid transparent;color:var(--muted);font-family:monospace;font-size:12px;letter-spacing:2px;white-space:nowrap;appearance:none;background:transparent;border-left:0;border-right:0;border-top:0">&#9670; SAGA FILMS</button>
@@ -634,7 +634,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:cen
     <div class="tab-nav">
       <div class="tab-btn active" data-tab="franchises">FRANCHISES</div>
       <div class="tab-btn" data-tab="series">SERIES CONCEPTS</div>
-      <div class="tab-btn" data-tab="games">12 GAMES</div>
+      <div class="tab-btn" data-tab="games">GAME CONCEPTS</div>
       <div class="tab-btn" data-tab="chronos">CHRONOS</div>
       <div class="tab-btn" data-tab="lebanon">LEBANON SAGA</div>
     </div>
@@ -642,7 +642,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:cen
     <div class="canon-tiers">
       <div class="canon-tier"><div class="ct-n">7</div><div class="ct-l">SOVEREIGN FRANCHISES</div><div class="ct-d">The distinct IP universes -- the sovereign brands of the saga.</div></div>
       <a class="canon-tier" href="movies.html"><div class="ct-n">9</div><div class="ct-l">SAGA FILMS</div><div class="ct-d">The Nine Chapters -- the narrative spine, 2026 to 2034.</div></a>
-      <div class="canon-tier"><div class="ct-n">144</div><div class="ct-l">SERIES + 144 GAMES</div><div class="ct-d">A planned story-development structure. These concepts are not completed or published releases.</div></div>
+      <div class="canon-tier"><div class="ct-n">PLANNED</div><div class="ct-l">SERIES & GAME CONCEPTS</div><div class="ct-d">A story-development target, not a count of completed, playable or published releases.</div></div>
     </div>
 
     <div class="tab-panel active" id="tab-franchises">
@@ -666,12 +666,12 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:cen
     </div>
 
     <div class="tab-panel" id="tab-series">
-      <div class="sechead" data-reveal="fade-up">144 SERIES -- 12 FILMS x 12 SERIES EACH</div>
+      <div class="sechead" data-reveal="fade-up">SERIES CONCEPTS — DEVELOPMENT PLAN</div>
       <div class="pad" data-reveal="fade-up"><div class="sg-grid" id="series-grid"></div></div>
     </div>
 
     <div class="tab-panel" id="tab-games">
-      <div class="sechead" data-reveal="fade-up">12 GAMES -- EACH WITH 12 SUB-GAMES = 144 TOTAL</div>
+      <div class="sechead" data-reveal="fade-up">GAME CONCEPTS — DEVELOPMENT PLAN</div>
       <div class="pad" data-reveal="fade-up"><div class="sg-grid" id="games-grid"></div></div>
     </div>
 

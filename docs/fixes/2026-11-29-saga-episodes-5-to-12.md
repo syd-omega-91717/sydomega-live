@@ -121,3 +121,14 @@
 **Release state.** Episode 11 remains `status: written` under `unreleased_episodes`. It is not moved into `episodes`; the released count remains 1. The player and publication state are unchanged.
 
 **Validation added.** `scripts/tests/test_saga.py` checks six scenes, the 60–220-word range, scene order, the exact stinger, the final “Why?” question, unavailable artwork integrity and the unchanged single-episode release boundary.
+
+
+### Episode 12 text expansion — kept as an unreleased draft (2026-11-29)
+
+**Changed.** “The Name the Archive Is Missing” now has six scenes, each between 60 and 220 words. The Historian's archive is shown as complete within its original purpose but unable to contain a future entry; the Auditor records the limit as unknown; and the Thirteenth writes only the date and first line of an account that has not happened yet. The closing scene preserves the returned Hum, one stronger voice, the Hush's retreat rather than disappearance, and the open seat.
+
+**Canon and evidence integrity.** The original stinger is preserved exactly. The Thirteenth remains unnamed and ungendered. No cause for the Quiet is invented, and the new line is not treated as proof of destiny or identity. Historian-specific artwork is unavailable, so Historian-centred scenes are marked UNAVAILABLE without ensemble substitution. The final collective scene alone retains the ensemble image.
+
+**Release state.** Episode 12 remains `status: written` under `unreleased_episodes`. It is not moved into `episodes`; the released count remains 1. The player and publication state are unchanged.
+
+**Validation added.** `scripts/tests/test_saga.py` checks six scenes, the 60–220-word range, exact stinger, scene order, unavailable Historian artwork, the unwritten name, future-tense entry, Hush continuity, and the unchanged single-episode release boundary.

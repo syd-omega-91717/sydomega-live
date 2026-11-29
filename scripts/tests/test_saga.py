@@ -172,6 +172,19 @@ class ValueLayer(unittest.TestCase):
         self.assertTrue(os.path.isfile(os.path.join(ROOT, href.lstrip("/"))), href)
         self.assertNotEqual(e["purpose"], layer["default"]["purpose"])
 
+    def test_manga_has_its_own_truthful_entry(self):
+        layer = load("config/omega-value-layer.json")
+        self.assertIn("manga", layer["pages"], "manga would fall back to the generic default")
+        e = layer["pages"]["manga"]
+        order = ["LIVE", "CALCULATED", "SIMULATED", "USER-CREATED", "LORE", "UNAVAILABLE", "PARTIAL"]
+        state = next((k for k in order if k in e["proof"].upper()), "LIVE")
+        self.assertEqual(state, "PARTIAL")
+        self.assertIn(e["realm"], layer["realms"])
+        href = e["next"]["href"]
+        self.assertTrue(href.startswith("/") and not href.startswith("//"))
+        self.assertTrue(os.path.isfile(os.path.join(ROOT, href.lstrip("/"))), href)
+        self.assertNotEqual(e["purpose"], layer["default"]["purpose"])
+
 
 class GameRules(unittest.TestCase):
     PRE = "const G=require('./omega-gate-trial.js');"

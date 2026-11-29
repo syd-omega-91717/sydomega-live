@@ -411,6 +411,18 @@
       },
       "time": "3–10 min",
       "commercial": "No purchase required. Your trial results are kept on this device."
+    },
+    "manga": {
+      "realm": "universe",
+      "purpose": "Read Episode 1 of THE TWELVE GATES as a six-page manga, drawn in the browser from the saga text and the platform canon.",
+      "value": "The same story as the animated episode, on the page, with a right-to-left reading mode.",
+      "proof": "PARTIAL — Episode 1 of 12 is adapted as six pages of simple vector art; later episodes are not drawn yet.",
+      "next": {
+        "label": "Watch the animated episode",
+        "href": "/saga.html"
+      },
+      "time": "2–5 min",
+      "commercial": "No purchase required. Nothing you do here is saved except your reading direction, on this device."
     }
   },
   "modules": [

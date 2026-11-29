@@ -28,11 +28,13 @@ Cloudflare's 25 MiB per-asset limit (only 69, 196 and 117-byte files were tried)
 Every checkout that fetches LFS counts against GitHub's LFS **bandwidth quota** (check the current free-tier figures before relying on it), so CI does not fetch it everywhere.
 
 - **Validation-only workflows** build the artifact and throw it away: `lighthouse-audit`, `omega-enterprise-gate`, `omega-release-readiness`, `repository-integrity`, and the Validate job in
-  `vercel-production`. They set `OMEGA_LFS_POINTERS_OK: "1"`: pointers become a loud `WARN` and the guard exits 0.
+  `vercel-production`, and its postponed-promotion live check (builds only to list HTML routes to compare with the live site). They set `OMEGA_LFS_POINTERS_OK: "1"`: pointers become a loud `WARN` and the guard exits 0.
+  The promotion job's real deploy steps stay strict (`test_in_vercel_production_the_flag_is_only_on_the_two_validation_steps`).
 - **Deploying workflows** build what they ship: `cloudflare-pages` (`wrangler pages deploy`) and `omega-static-failover` (GitHub Pages). They must not set the flag and they check out with `lfs: true`.
 - **Deploy builds** (Cloudflare Pages itself, Vercel) are strict: the guard **ignores** the flag when `CF_PAGES`, `CF_PAGES_BRANCH`, `VERCEL` or `VERCEL_ENV` is set, even if someone sets it by mistake.
 - A new workflow that runs the build fails `test_every_workflow_that_runs_the_build_is_classified` until it is added to one list on purpose.
 - When Vercel promotion resumes, check how its deploy job builds: if it builds in Actions without `lfs: true` it will fail the strict guard the first time an LFS file exists (loud, by design).
+  This is not hypothetical: the first LFS file (#1629) turned `Vercel Production` red on `main`, in the promotion job's live-check step (it runs the build without LFS, after confirming Cloudflare serves the commit). That step is now a validation-only use of the flag; any future step in that workflow that deploys the build must instead check out with `lfs: true`.
 
 ## First real file
 

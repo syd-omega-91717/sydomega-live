@@ -45,3 +45,14 @@
 **Release state.** Episode 4 remains `status: written` under `unreleased_episodes`. It is not moved into `episodes`; the released count remains 1. The player and publication state are unchanged.
 
 **Validation added.** `scripts/tests/test_saga.py` checks Episode 4's six-scene / 60–220-word standard and verifies that Warden-centred scenes do not point to substitute artwork.
+
+
+### Episode 5 text expansion — kept as an unreleased draft (2026-11-29)
+
+**Changed.** `Light Is Not an Answer` now has six scenes, each between 60 and 220 words. The Sovereign's concealment of the night the Hum stopped is confronted directly. The Auditor's ledger distinguishes recorded facts from the missing explanation; no cause for the Hum stopping is invented. The final group scene follows the Sovereign's act of extinguishing exactly one lamp.
+
+**Artwork integrity.** Existing Sovereign, Sentinel and Auditor-specific art is retained for those characters. Ensemble artwork is used only for group scenes.
+
+**Release state.** Episode 5 remains `status: written` under `unreleased_episodes`. It is not moved into `episodes`; the released count remains 1. No player or publication state is changed.
+
+**Validation added.** `scripts/tests/test_saga.py` checks Episode 5's six-scene / 60–220-word standard, the one-lamp stinger, and the ledger/closing-scene sequence.

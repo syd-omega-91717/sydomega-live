@@ -203,6 +203,18 @@ class UnreleasedDrafts(unittest.TestCase):
             self.assertNotIn("alt", s)
             self.assertIn("Warden-specific artwork", s.get("art_note", ""))
 
+    def test_episode_five_meets_text_bar_and_preserves_the_single_lamp_stinger(self):
+        ep = next(e for e in self.drafts if e["n"] == 5)
+        self.assertEqual(ep["status"], "written")
+        self.assertGreaterEqual(len(ep["scenes"]), 6)
+        for s in ep["scenes"]:
+            count = len(s["narration"].split())
+            self.assertTrue(60 <= count <= 220, "%s narration is %d words" % (s["id"], count))
+        self.assertIn("one lamp", ep["stinger"].lower())
+        self.assertEqual(ep["scenes"][-2]["id"], "the-record")
+        self.assertEqual(ep["scenes"][-1]["id"], "no-map")
+        self.assertIn("The difference must remain visible", ep["scenes"][-2]["narration"])
+
     def test_drafts_invent_no_canon_and_no_placeholders(self):
         # The Thirteenth is "whoever turns up" (the saga's own definition); a draft may not name or gender them.
         blob = json.dumps(self.drafts).lower()

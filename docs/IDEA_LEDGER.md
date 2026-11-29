@@ -6,14 +6,14 @@ source (`docs/idea-status.json` for a FEATURE_IDEAS entry, `ledger_status` +
 `evidence` on a blueprint point). `SHIPPED` means merged to `main`, not that
 production serves it.
 
-**537 ideas** — 999 blueprint 414, FEATURE_IDEAS.md 41, GAP_ANALYSIS.md S 63, IDEA_INTAKE.md 19.
+**538 ideas** — 999 blueprint 414, FEATURE_IDEAS.md 41, GAP_ANALYSIS.md S 64, IDEA_INTAKE.md 19.
 
 | status | count |
 |---|---|
 | NEEDS_DECISION | 16 |
 | PROPOSED | 18 |
 | PARTIAL | 57 |
-| OPEN_GAP | 36 |
+| OPEN_GAP | 37 |
 | DORMANT | 1 |
 | SHIPPED | 46 |
 | DECIDED | 42 |
@@ -133,7 +133,7 @@ works this list top-down: it builds one LOW-RISK `PROPOSED` item per run and re-
 | N788 | 999 blueprint [APPENDIX_NODE] | The 10-Step Foresight Engine | web-trend-scout + the weekly idea routine scan for ideas; nothing auto-releases |
 | I17 | IDEA_INTAKE.md | Let text areas grow with what the member writes (field-sizing: content) | opt-in shipped, not global. The global form in the original plan was built and measured on 2026-11-16 and rejected: across the 37 pages wit… |
 
-### OPEN_GAP (36)
+### OPEN_GAP (37)
 
 | id | source | idea | evidence |
 |---|---|---|---|
@@ -173,6 +173,7 @@ works this list top-down: it builds one LOW-RISK `PROPOSED` item per run and re-
 | G54 | GAP_ANALYSIS.md S | the knowledge base is empty. 11 approved sources, 0 chunks, 0 | GAP_ANALYSIS.md section S |
 | G55 | GAP_ANALYSIS.md S | `omega-graphify-integration.js`'s `notifications` fallback insert always | GAP_ANALYSIS.md section S |
 | G63 | GAP_ANALYSIS.md S | Exposure that code cannot close: a public repository, and a live database this session could not inspect. (1)… | GAP_ANALYSIS.md section S |
+| G64 | GAP_ANALYSIS.md S | THE TWELVE GATES is one episode and one game mode deep, and its progress lives on one device. `saga.html` shi… | GAP_ANALYSIS.md section S |
 
 ### DORMANT (1)
 

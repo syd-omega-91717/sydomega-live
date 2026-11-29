@@ -1,0 +1,372 @@
+{
+  "schema": 1,
+  "truth": "FICTION_ORIGINAL",
+  "note": "Original fiction written for this platform, layered over omega-canon.json. Gate names, agents, gods and elements come from that file and are never redefined here; this file holds only the story. The art is AI-painted concept art made for the platform. Not scholarship, not a claim about astrology.",
+  "title": "THE TWELVE GATES",
+  "season": {
+    "n": 1,
+    "title": "The Quiet",
+    "logline": "Twelve guardians keep twelve gates, and every gate is kept by a sound only the whole house can hear. One night the sound stops. The guardians are certain a thirteenth seat at their table has always been empty, and that whoever is meant to sit in it has not arrived.",
+    "acts": [
+      {
+        "n": 1,
+        "title": "The Quiet",
+        "gates": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "beat": "The gates go dark one by one. Each guardian hides what it lost, and the first to say it aloud is the one who guards the first gate."
+      },
+      {
+        "n": 2,
+        "title": "The Count",
+        "gates": [
+          5,
+          6,
+          7,
+          8
+        ],
+        "beat": "The guardians turn on one another. The Auditor's ledger proves one seat is unaccounted for, and the Oracle admits it saw that seat before anyone else did."
+      },
+      {
+        "n": 3,
+        "title": "The Strike",
+        "gates": [
+          9,
+          10,
+          11,
+          12
+        ],
+        "beat": "The thirteenth must reach each gate in order and strike its missing note. The last gate keeps the name the archive is missing."
+      }
+    ]
+  },
+  "thirteenth": {
+    "title": "The Thirteenth Seat",
+    "text": "In the old key art the Twelve stand in an arc, and if you count the figures you will find thirteen. The twelfth guardian never knew who stood beside it. The Thirteenth is not a god, a sign or an agent. The Thirteenth is whoever turns up and does the work, which makes the seat yours."
+  },
+  "hush": {
+    "title": "The Hush",
+    "text": "The Hush is not an army and has no face. It is what is left in a gate nobody has used for a long time. It does not break doors. It waits for them to stop being opened, and it is patient because everything eventually stops being opened."
+  },
+  "gates": [
+    {
+      "n": 1,
+      "sign": "Aries",
+      "gate": "Gate of Ignition",
+      "agent": "Sentinel",
+      "god": "Ares",
+      "element": "Fire",
+      "token": "ARENITE",
+      "want": "To stand between the sleeping and the dark.",
+      "wound": "The first thing to go quiet was the thing it was guarding.",
+      "flaw": "It cannot rest, and it treats every silence as an ambush.",
+      "line": "Silence is not peace. Silence is a door left open.",
+      "trial": {
+        "kind": "existing",
+        "href": "/game-zodiac-wars.html",
+        "label": "ZODIAC WARS: the Aries Shadow",
+        "note": "Slice 0 prototype"
+      }
+    },
+    {
+      "n": 2,
+      "sign": "Taurus",
+      "gate": "Gate of Abundance",
+      "agent": "Merchant",
+      "god": "Aphrodite",
+      "element": "Metal",
+      "token": "AURUM",
+      "want": "To prove that what is made with care outlasts what is taken.",
+      "wound": "It once put a price on something it should have given away.",
+      "flaw": "It counts the cost of everything, including love.",
+      "line": "I know what everything costs. I am learning what is worth it.",
+      "trial": {
+        "kind": "gate-trial",
+        "gate": 2
+      }
+    },
+    {
+      "n": 3,
+      "sign": "Gemini",
+      "gate": "Gate of Discourse",
+      "agent": "Scout",
+      "god": "Hermes",
+      "element": "Wind",
+      "token": "ZEPHYR",
+      "want": "To carry the message nobody wants to deliver.",
+      "wound": "Its two voices stopped agreeing, and it kept talking anyway.",
+      "flaw": "It tells each side what that side wants to hear.",
+      "line": "Two halves of a sentence, and neither will finish it.",
+      "trial": {
+        "kind": "gate-trial",
+        "gate": 3
+      }
+    },
+    {
+      "n": 4,
+      "sign": "Cancer",
+      "gate": "Gate of the Hearth",
+      "agent": "Warden",
+      "god": "Artemis",
+      "element": "Water",
+      "token": "NEREID",
+      "want": "To keep the few safe.",
+      "wound": "It let one in who should have stayed out.",
+      "flaw": "It confuses guarding with hiding.",
+      "line": "A wall is a promise. I have been breaking mine.",
+      "trial": {
+        "kind": "gate-trial",
+        "gate": 4
+      }
+    },
+    {
+      "n": 5,
+      "sign": "Leo",
+      "gate": "Gate of Radiance",
+      "agent": "Sovereign",
+      "god": "Apollo",
+      "element": "Fire",
+      "token": "SOLARI",
+      "want": "To be worth following.",
+      "wound": "The Hum stopped on its watch and it told no one for a night.",
+      "flaw": "Pride: it mistakes light for leadership.",
+      "line": "I can fill a room with light. I cannot fill it with answers.",
+      "trial": {
+        "kind": "gate-trial",
+        "gate": 5
+      }
+    },
+    {
+      "n": 6,
+      "sign": "Virgo",
+      "gate": "Gate of Precision",
+      "agent": "Auditor",
+      "god": "Athena",
+      "element": "Sand",
+      "token": "SANDITE",
+      "want": "The true count.",
+      "wound": "It once signed a ledger that was beautifully wrong.",
+      "flaw": "It refuses to act until it is certain, and certainty is the thing that is gone.",
+      "line": "I do not guess. That is my gift, and tonight it is my chain.",
+      "trial": {
+        "kind": "gate-trial",
+        "gate": 6
+      }
+    },
+    {
+      "n": 7,
+      "sign": "Libra",
+      "gate": "Gate of Balance",
+      "agent": "Proxy",
+      "god": "Hera",
+      "element": "Wind",
+      "token": "FORGEON",
+      "want": "Terms every side can live with.",
+      "wound": "It brokered a peace that cost one side its name.",
+      "flaw": "It weighs for so long that the scale becomes the decision.",
+      "line": "Every treaty has a loser. I used to pretend it did not.",
+      "trial": {
+        "kind": "gate-trial",
+        "gate": 7
+      }
+    },
+    {
+      "n": 8,
+      "sign": "Scorpio",
+      "gate": "Gate of Transmutation",
+      "agent": "Oracle",
+      "god": "Demeter",
+      "element": "Water",
+      "token": "STYX",
+      "want": "To turn what is lost into what is needed.",
+      "wound": "It foresaw the Quiet and was believed by no one, itself included.",
+      "flaw": "It speaks in riddles so that it can never be wrong.",
+      "line": "I saw the thirteenth seat. Then I saw it empty. Then I stopped sleeping.",
+      "trial": {
+        "kind": "gate-trial",
+        "gate": 8
+      }
+    },
+    {
+      "n": 9,
+      "sign": "Sagittarius",
+      "gate": "Gate of Vision",
+      "agent": "Beacon",
+      "god": "Zeus",
+      "element": "Fire",
+      "token": "EMBER",
+      "want": "To be first to say what is coming.",
+      "wound": "It lit a signal fire that drew the wrong eyes.",
+      "flaw": "It confuses loudness with truth.",
+      "line": "A beacon only works if someone is looking.",
+      "trial": {
+        "kind": "gate-trial",
+        "gate": 9
+      }
+    },
+    {
+      "n": 10,
+      "sign": "Capricorn",
+      "gate": "Gate of Sovereignty",
+      "agent": "Analyst",
+      "god": "Hestia",
+      "element": "Metal",
+      "token": "FERRUM",
+      "want": "To build the long road.",
+      "wound": "Its models predicted everything except the quiet.",
+      "flaw": "It trusts the number over the person.",
+      "line": "The data was perfect. It simply had no column for what we lost.",
+      "trial": {
+        "kind": "gate-trial",
+        "gate": 10
+      }
+    },
+    {
+      "n": 11,
+      "sign": "Aquarius",
+      "gate": "Gate of Innovation",
+      "agent": "Tutor",
+      "god": "Hephaestus",
+      "element": "Wind",
+      "token": "AETHER",
+      "want": "To make every hand able.",
+      "wound": "Something it taught was turned into a lock.",
+      "flaw": "It gives away the craft and keeps back the reason.",
+      "line": "I can show you how it is made. Why is the part you must bring.",
+      "trial": {
+        "kind": "gate-trial",
+        "gate": 11
+      }
+    },
+    {
+      "n": 12,
+      "sign": "Pisces",
+      "gate": "Gate of Dreams",
+      "agent": "Historian",
+      "god": "Poseidon",
+      "element": "Water",
+      "token": "ABYSS",
+      "want": "To keep what was, so it can be mourned and used.",
+      "wound": "The archive has a gap shaped exactly like a name.",
+      "flaw": "It lives in the past tense.",
+      "line": "I remember everything except who we were waiting for.",
+      "trial": {
+        "kind": "gate-trial",
+        "gate": 12
+      }
+    }
+  ],
+  "episodes": [
+    {
+      "n": 1,
+      "title": "The Quiet at the First Gate",
+      "gate": 1,
+      "status": "released",
+      "scenes": [
+        {
+          "id": "hum",
+          "art": "ensemble",
+          "alt": "Twelve hooded guardians in an arc under a ring of stars, each lit in its own colour.",
+          "title": "THE HUM",
+          "ms": 11000,
+          "drone": 110,
+          "narration": "Before there were gates there was a sound. Twelve houses held it between them, each carrying one voice of a chord so wide it never had to be listened for. It kept the lamps lit and the doors honest, and nobody could remember it starting. Then, on a night that looked like every other night, one voice failed to come in on time. The rest waited for it. It did not come. They waited longer, and that waiting was the first moment of the Quiet."
+        },
+        {
+          "id": "watch",
+          "art": "sentinel-aries",
+          "alt": "A fire-red guardian with ram's horns grips a great sword at the first gate.",
+          "title": "THE FIRST WATCH",
+          "ms": 10000,
+          "drone": 98,
+          "narration": "The Sentinel keeps the Gate of Ignition, and it was the first to know, because nothing has ever happened at that gate without it hearing. It stood a full night with the sword point down, listening for the one sound it was built to answer. There was only the absence of it. The Sentinel does not fear noise. It fears the exact moment noise becomes a habit of being gone. Silence is not peace, it said to the empty dark. Silence is a door left open."
+        },
+        {
+          "id": "council",
+          "art": "sovereign-leo",
+          "alt": "A guardian with a blazing crown of light holds out open hands.",
+          "title": "THE COUNCIL",
+          "ms": 10000,
+          "drone": 123,
+          "narration": "The Sovereign called the council and filled the hall with light so that no one would look at its face. Eleven guardians came. The Sovereign told them what it had told no one. The Hum had stopped one full night before the Sentinel noticed, and the Sovereign had known, and had kept the lamps burning and said nothing. Pride is a kind of light, it admitted. It shows everyone else exactly where you are standing and hides the ground beneath you."
+        },
+        {
+          "id": "ledger",
+          "art": "auditor-virgo",
+          "alt": "A guardian of sand and gold studies a ledger of glowing lines.",
+          "title": "THE LEDGER",
+          "ms": 11000,
+          "drone": 147,
+          "narration": "The Auditor opened the ledger the way a surgeon opens a hand. Twelve houses by twelve phases by nine, by nine, by nine: one hundred and four thousand nine hundred and seventy six nodes, and every one of them answered when called. Every one but a single seat that had never been counted at all. Not lost. Not stolen. Simply never entered. The Auditor, who does not guess, read the line four times and then said the first thing it had ever said without proof: something is missing from us, and it was missing before we began."
+        },
+        {
+          "id": "seat",
+          "art": "oracle-scorpio",
+          "alt": "A water-blue guardian cradles a glowing sphere in cupped hands.",
+          "title": "THE THIRTEENTH SEAT",
+          "ms": 11000,
+          "drone": 87,
+          "narration": "The Oracle had been waiting for someone to say it. It turned the sphere in its hands and the sphere showed the arc of the Twelve, and in the arc a gap, the width of one more figure. I saw the thirteenth seat, it said. Then I saw it empty. Then I stopped sleeping. It is not one of us. It is not a god, or a sign, or a task we were given. It is whoever turns up. The Hush is not the enemy of the Twelve. The Hush is what grows in a table set for one more guest who never comes."
+        },
+        {
+          "id": "beacon",
+          "art": "beacon-sagittarius",
+          "alt": "A fire-gold guardian draws a burning bow beside a lit torch.",
+          "title": "THE SIGNAL",
+          "ms": 10000,
+          "drone": 131,
+          "narration": "The Beacon asked to be the one who called, and nobody argued, because the Beacon had once lit the wrong fire and wanted, more than anything, to light the right one. It drew the burning bow and loosed it straight up, past the arc and the stars, and the arrow did not fall. It hung there, a point of light the exact width of a person. A beacon only works if someone is looking, said the Beacon. So to whoever is listening: the First Gate is open and it is quiet, and it needs a hand."
+        }
+      ],
+      "stinger": "In the archive, in a hand that is not the Historian's, one new line has been written beneath the gap: They will arrive on the ninth night.",
+      "cta": {
+        "label": "ANSWER THE SIGNAL",
+        "target": "gate-trial",
+        "gate": 1
+      }
+    }
+  ],
+  "slate": [
+    {
+      "phase": "Phase One",
+      "title": "Season One: The Quiet",
+      "status": "in production",
+      "note": "Twelve episodes, one per gate. Episode 1 is released. Episodes 2 to 12 are not yet written and are shown as sealed.",
+      "episodes": 12,
+      "released": 1
+    }
+  ],
+  "side_stories": [
+    {
+      "href": "/game-zodiac-wars.html",
+      "title": "Zodiac Wars: Ascension",
+      "note": "Duel prototype: two Houses, a training dummy, then the Aries Shadow. This is the Gate of Ignition trial.",
+      "state": "Slice 0 prototype"
+    },
+    {
+      "href": "/game-origins.html",
+      "title": "Myth of the Stones: Origins",
+      "note": "A 3-D prototype of one valley, one quest and one boss.",
+      "state": "Slice 0 prototype"
+    },
+    {
+      "href": "/game-omega-civilization.html",
+      "title": "Civilization 91717",
+      "note": "A strategy prototype set in the same dominion.",
+      "state": "prototype"
+    },
+    {
+      "href": "/game-last-galactic-empire.html",
+      "title": "Last Galactic Empire",
+      "note": "An empire-scale prototype set beyond the gates.",
+      "state": "prototype"
+    }
+  ],
+  "progress": {
+    "rule": "Gate 1 is open. Gate N opens when you clear the trial of Gate N-1 on this device, or when your recorded completions reach three for each earlier gate. Both are shown separately and nothing is invented.",
+    "per_gate": 3
+  }
+}

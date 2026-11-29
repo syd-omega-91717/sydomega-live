@@ -1,6 +1,6 @@
 {
   "counts": {
-    "hostable": 215,
+    "hostable": 216,
     "needs-fix": 0,
     "navigates-away": 10,
     "standalone-by-policy": 7,
@@ -1563,6 +1563,14 @@
       },
       "sha": "29eb3da8633f",
       "status": "hostable"
+    },
+    "saga": {
+      "status": "hostable",
+      "measured": {
+        "text": 4606,
+        "errors": 0
+      },
+      "sha": "79e6bf7e3ba2"
     },
     "sculpture": {
       "measured": {

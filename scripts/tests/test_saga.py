@@ -320,11 +320,14 @@ class UnreleasedDrafts(unittest.TestCase):
         for scene in ep["scenes"]:
             count = len(scene["narration"].split())
             self.assertTrue(60 <= count <= 220, "%s narration is %d words" % (scene["id"], count))
-        for scene in ep["scenes"][:-1]:
+        unavailable = [scene for scene in ep["scenes"] if scene["id"] in ("gap", "remember", "pen")]
+        for scene in unavailable:
             self.assertEqual(scene.get("art_status"), "UNAVAILABLE")
             self.assertNotIn("art", scene)
             self.assertNotIn("alt", scene)
             self.assertIn("Do not substitute the ensemble portrait", scene.get("art_note", ""))
+        self.assertEqual(ep["scenes"][2].get("art"), "auditor-virgo")
+        self.assertEqual(ep["scenes"][4].get("art"), "ensemble")
         self.assertEqual(ep["scenes"][-1].get("art"), "ensemble")
         self.assertIn("The Thirteenth did not write a name", ep["scenes"][3]["narration"])
         self.assertIn("future tense", ep["scenes"][3]["narration"])

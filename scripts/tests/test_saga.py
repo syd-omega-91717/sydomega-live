@@ -136,7 +136,7 @@ class UnreleasedDrafts(unittest.TestCase):
             self.assertEqual(e["cta"]["gate"], e["n"])
             self.assertGreaterEqual(len(e["stinger"].split()), 10, "episode %s stinger" % e["n"])
 
-    def test_draft_scenes_are_real_prose_with_art_that_exists(self):
+    def test_draft_scenes_are_real_prose_with_art_that_exists_or_is_explicitly_unavailable(self):
         rights = {r["path"] for r in load("docs/media-rights.json")["records"]}
         for e in self.drafts:
             self.assertGreaterEqual(len(e["scenes"]), 4, "episode %s" % e["n"])
@@ -145,13 +145,33 @@ class UnreleasedDrafts(unittest.TestCase):
             for s in e["scenes"]:
                 where = "episode %s %s" % (e["n"], s["id"])
                 self.assertGreaterEqual(len(s["narration"].split()), 40, where)
-                self.assertGreater(len(s["alt"].split()), 5, where + " needs real alt text")
                 self.assertGreaterEqual(s["ms"], 8000, where)
-                sizes = ("640", "960", "1280") if s["art"] == "ensemble" else ("640", "960")
-                for size in sizes:
-                    path = "assets/agents/%s-%s.webp" % (s["art"], size)
-                    self.assertTrue(os.path.isfile(os.path.join(ROOT, path)), where + " " + path)
-                    self.assertIn(path, rights, where + " " + path + " has no rights record")
+                if s.get("art_status") == "UNAVAILABLE":
+                    self.assertNotIn("art", s, where + " must not point at substitute artwork")
+                    self.assertNotIn("alt", s, where + " must not describe artwork that is not present")
+                    self.assertIn("Do not substitute the ensemble portrait", s.get("art_note", ""), where)
+                else:
+                    self.assertGreater(len(s["alt"].split()), 5, where + " needs real alt text")
+                    sizes = ("640", "960", "1280") if s["art"] == "ensemble" else ("640", "960")
+                    for size in sizes:
+                        path = "assets/agents/%s-%s.webp" % (s["art"], size)
+                        self.assertTrue(os.path.isfile(os.path.join(ROOT, path)), where + " " + path)
+                        self.assertIn(path, rights, where + " " + path + " has no rights record")
+
+    def test_episode_two_meets_the_text_bar_without_faking_merchant_art(self):
+        ep = next(e for e in self.drafts if e["n"] == 2)
+        self.assertEqual(ep["status"], "written")
+        self.assertGreaterEqual(len(ep["scenes"]), 6)
+        for s in ep["scenes"]:
+            count = len(s["narration"].split())
+            self.assertTrue(60 <= count <= 220, "%s narration is %d words" % (s["id"], count))
+        merchant_scenes = [s for s in ep["scenes"] if s["id"] in ("price", "sale", "worth")]
+        self.assertEqual(len(merchant_scenes), 3)
+        for s in merchant_scenes:
+            self.assertEqual(s.get("art_status"), "UNAVAILABLE")
+            self.assertNotIn("art", s)
+            self.assertNotIn("alt", s)
+            self.assertIn("Merchant-specific artwork", s.get("art_note", ""))
 
     def test_drafts_invent_no_canon_and_no_placeholders(self):
         # The Thirteenth is "whoever turns up" (the saga's own definition); a draft may not name or gender them.

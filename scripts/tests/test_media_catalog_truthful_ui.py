@@ -23,8 +23,8 @@ class MediaCatalogTruthfulUiTests(unittest.TestCase):
         self.assertIn("GAME CONCEPTS — DEVELOPMENT PLAN", HTML)
 
     def test_media_tabs_are_semantic_and_keyboard_operable(self):
-        tab_buttons = re.findall(r'<button\\b[^>]*class="mtab-btn[^"]*"[^>]*role="tab"', HTML)
-        tab_panels = re.findall(r'<div\\b[^>]*class="mtab-panel[^"]*"[^>]*role="tabpanel"', HTML)
+        tab_buttons = re.findall(r'<button[^>]*class="mtab-btn[^"]*"[^>]*role="tab"', HTML)
+        tab_panels = re.findall(r'<div[^>]*class="mtab-panel[^"]*"[^>]*role="tabpanel"', HTML)
         self.assertIn('role="tablist"', HTML)
         self.assertEqual(len(tab_buttons), 4)
         self.assertEqual(len(tab_panels), 4)
@@ -36,8 +36,8 @@ class MediaCatalogTruthfulUiTests(unittest.TestCase):
         self.assertIn("event.key==='End'", HTML)
 
     def test_catalog_filters_expose_and_update_pressed_state(self):
-        pressed_true = re.findall(r'<button\\b[^>]*aria-pressed="true"', HTML)
-        pressed_false = re.findall(r'<button\\b[^>]*aria-pressed="false"', HTML)
+        pressed_true = re.findall(r'<button[^>]*aria-pressed="true"', HTML)
+        pressed_false = re.findall(r'<button[^>]*aria-pressed="false"', HTML)
         self.assertEqual(len(pressed_true), 1)
         self.assertEqual(len(pressed_false), 8)
         self.assertIn("btn.setAttribute('aria-pressed','true')", HTML)

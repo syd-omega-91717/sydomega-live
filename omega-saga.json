@@ -864,7 +864,7 @@
           "alt": "A fire-gold guardian draws a burning bow beside a lit torch.",
           "title": "SOMEONE WAS LOOKING",
           "ms": 11000,
-          "narration": "On the ninth night a figure stood at the First Gate and it was not a god, a sign or a task. It was someone who had followed a point of light the exact width of a person. The Beacon had waited an age to be answered and was, for a moment, too loud with joy to speak.",
+          "narration": "On the ninth night a figure stood at the First Gate, and it was not a god, a sign or a task. It was someone who had followed a point of light the exact width of a person. The Beacon had waited an age to be answered and was, for a moment, too loud with joy to speak. The figure did not kneel or announce a title. It looked at the open ground, then at the signal above it, as if checking that the light had truly been meant for anyone who might see it.",
           "drone": 131
         },
         {
@@ -873,7 +873,7 @@
           "alt": "Twelve hooded guardians in an arc under a ring of stars, each lit in its own colour.",
           "title": "LOUDNESS IS NOT TRUTH",
           "ms": 10000,
-          "narration": "The Beacon wanted to announce them to every gate at once. It had always confused loudness with truth, and a signal fire had once drawn the wrong eyes. This time it lowered its voice. Welcome, it said quietly. The gate is open and it is quiet and it needs a hand.",
+          "narration": "The Beacon wanted to announce the arrival to every gate at once. It had always confused loudness with truth, and a signal fire had once drawn the wrong eyes. This time it lowered its voice. Welcome, it said quietly. The gate is open, and it is quiet, and it needs a hand. The others heard the difference. No trumpet declared the figure chosen, and no prophecy named the visitor. The Beacon let the welcome remain an offer rather than turning it into a claim about who had arrived.",
           "drone": 98
         },
         {
@@ -882,8 +882,17 @@
           "alt": "A fire-red guardian with ram's horns grips a great sword at the first gate.",
           "title": "THE GATE OPENS",
           "ms": 10000,
-          "narration": "The Sentinel took one step back from the gate it had guarded without rest, and the step was the largest thing it had ever done. Nothing had come through that door without a sword in its way. Now someone was coming through with nothing in their hands but their attention.",
+          "narration": "The Sentinel took one step back from the gate it had guarded without rest, and the step was the largest thing it had ever done. Nothing had come through that door without a sword in its way. Now someone was coming through with nothing in their hands but their attention. The Sentinel did not lower the blade at once. It looked at the figure, then at the empty threshold, and understood that opening a gate was not the same as knowing the one who crossed it. It moved aside and let the visitor decide whether to enter.",
           "drone": 98
+        },
+        {
+          "id": "threshold",
+          "art": "ensemble",
+          "alt": "Twelve hooded guardians in an arc under a ring of stars, each lit in its own colour.",
+          "title": "NO NAME REQUIRED",
+          "ms": 11000,
+          "narration": "The visitor crossed the threshold without giving a name. The Historian searched the old register and found no matching entry. The Auditor checked the record twice and wrote only what could be witnessed: a person had arrived, the gate had opened, and the person had crossed it. No title was assigned. No missing name was filled in. The guardians had spent so long imagining the Thirteenth as an answer that they nearly forgot the older truth: the place had been left open for whoever turned up and did the work.",
+          "drone": 110
         },
         {
           "id": "thirteenth",
@@ -891,8 +900,17 @@
           "alt": "Twelve hooded guardians in an arc under a ring of stars, each lit in its own colour.",
           "title": "THE THIRTEENTH",
           "ms": 12000,
-          "narration": "Behind the guardians, in the old key art, the arc of the Twelve had always held a gap. Someone walked into it and the arc closed. It was not a god. It was whoever turned up and did the work. The first note of the Hum, faint and flat, found its pitch again.",
+          "narration": "Behind the guardians, in the old key art, the arc of the Twelve had always held a gap. Someone walked into it and the arc closed. It was not a god. It was whoever turned up and did the work. The first note of the Hum, faint and flat, found its pitch again. No one said that the Quiet was over. No one declared the visitor its cause or cure. The gap was no longer empty, but the work ahead had not become smaller. The guardians stood together and listened for what the next note would require.",
           "drone": 110
+        },
+        {
+          "id": "hum",
+          "art": "beacon-sagittarius",
+          "alt": "A fire-gold guardian draws a burning bow beside a lit torch.",
+          "title": "THE FIRST NOTE",
+          "ms": 11000,
+          "narration": "The Hum did not return as a song. It was one note, thin enough to be mistaken for wind against the gate. The Beacon lowered the signal and listened. The visitor listened too, without claiming to understand it. Across the circle, the Auditor left the cause column blank; the Oracle did not turn the sound into a prediction; and the Sentinel kept its sword lowered but within reach. The ninth night had brought a person to the threshold. It had not delivered an explanation. For now, the note was enough to begin.",
+          "drone": 123
         }
       ]
     },

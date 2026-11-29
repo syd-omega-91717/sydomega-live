@@ -124,7 +124,7 @@ class EpisodeOne(unittest.TestCase):
 class UnreleasedDrafts(unittest.TestCase):
     """Episodes 2-12 are written but not released (they live under unreleased_episodes, not episodes). This pins what
     a DRAFT must already be, and states the gap to a release honestly: Episode 1's bar is 60+ words per scene and 6+
-    scenes, which these drafts do not yet meet, so promoting one means expanding it first."""
+    scenes, which the remaining unexpanded drafts (Episodes 11 and 12) do not yet meet."""
     drafts = SAGA["unreleased_episodes"]
 
     def test_drafts_cover_every_remaining_gate_once_in_order(self):

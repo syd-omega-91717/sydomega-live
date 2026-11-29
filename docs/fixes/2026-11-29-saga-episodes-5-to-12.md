@@ -56,3 +56,14 @@
 **Release state.** Episode 5 remains `status: written` under `unreleased_episodes`. It is not moved into `episodes`; the released count remains 1. No player or publication state is changed.
 
 **Validation added.** `scripts/tests/test_saga.py` checks Episode 5's six-scene / 60–220-word standard, the one-lamp stinger, and the ledger/closing-scene sequence.
+
+
+### Episode 6 text expansion — kept as an unreleased draft (2026-11-29)
+
+**Changed.** `The True Count` now has six scenes, each between 60 and 220 words. The Auditor's earlier beautifully wrong ledger becomes the central wound of the episode. The Proxy proposes acting with an explicit margin of uncertainty; the Oracle's memory is recorded as testimony rather than proof; and the Auditor separates observed, reported and unknown information before signing a qualified number.
+
+**Canon and evidence integrity.** The draft does not invent the cause of the missing seat, turn the Oracle's vision into a verified count, or supply a numeric answer. The existing stinger remains unchanged: the Auditor signs a number it cannot verify. Existing Auditor, Proxy and Oracle-specific artwork is retained; ensemble art is used only for the collective scene.
+
+**Release state.** Episode 6 remains `status: written` under `unreleased_episodes`. It is not moved into `episodes`; the released count remains 1. The player and publication state are unchanged.
+
+**Validation added.** `scripts/tests/test_saga.py` checks the six-scene / 60–220-word standard, scene order, the observed/reported/unknown distinction, the qualified signature and the unchanged single-episode release boundary.

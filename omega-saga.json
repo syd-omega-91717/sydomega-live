@@ -996,39 +996,57 @@
       "scenes": [
         {
           "id": "lock",
-          "art": "ensemble",
-          "alt": "Twelve hooded guardians in an arc under a ring of stars, each lit in its own colour.",
           "title": "THE LESSON THAT BECAME A LOCK",
-          "ms": 10000,
-          "narration": "At the Gate of Innovation the Tutor had taught a hundred thousand hands how a thing was made, and one of those lessons had been turned into a lock. It had given away the craft and kept back the reason, and a craft without a reason is a lever for anyone who finds it.",
-          "drone": 98
+          "ms": 11000,
+          "drone": 98,
+          "art_status": "UNAVAILABLE",
+          "art_note": "Tutor-specific artwork is unavailable. Do not substitute the ensemble portrait.",
+          "narration": "At the Gate of Innovation the Tutor had taught a hundred thousand hands how a thing was made. The lessons were exact: which tool to lift, which edge to turn, where the hidden catch would give. Yet one lesson had become a lock. The Tutor had given away the craft and kept back the reason, believing that a method could be safe when its purpose remained in the teacher's hands. A craft without a reason, the Thirteenth observed, could become a lever for anyone who found it. The Tutor had taught the movement and withheld the choice."
         },
         {
           "id": "how",
-          "art": "ensemble",
-          "alt": "Twelve hooded guardians in an arc under a ring of stars, each lit in its own colour.",
           "title": "HOW AND WHY",
           "ms": 10000,
-          "narration": "I can show you how it is made, the Tutor told the Thirteenth. Why is the part you must bring. It had said this to students for an age and it had never once heard how it sounded from the other side. It sounded like a door closing politely.",
-          "drone": 87
+          "drone": 87,
+          "art_status": "UNAVAILABLE",
+          "art_note": "Tutor-specific artwork is unavailable. Do not substitute the ensemble portrait.",
+          "narration": "I can show you how it is made, the Tutor told the Thirteenth. Why is the part you must bring. The sentence had served as a lesson for ages. It sounded different when spoken to someone who had not asked to be tested. It sounded like a door closing politely, with the key still visible on the other side. The Tutor heard the difference and tried to explain that questions protected a learner from borrowed certainty. The Thirteenth did not dispute the value of questions. They asked why the Tutor had made the question a toll that only the student could pay."
         },
         {
           "id": "reasons",
-          "art": "ensemble",
-          "alt": "Twelve hooded guardians in an arc under a ring of stars, each lit in its own colour.",
           "title": "GIVING THE REASON",
           "ms": 11000,
-          "narration": "The Thirteenth did not take the lesson. They asked the Tutor why it had wanted to teach in the first place. The Tutor, caught, discovered that it knew the answer and had never said it. To make every hand able, it said. So that no gate is ever locked by someone who did not understand the key.",
-          "drone": 123
+          "drone": 123,
+          "art_status": "UNAVAILABLE",
+          "art_note": "Tutor-specific artwork is unavailable. Do not substitute the ensemble portrait.",
+          "narration": "The Thirteenth did not take the lesson. They asked the Tutor why it had wanted to teach in the first place. The Tutor reached for its familiar answer and found that it had never placed the answer at the beginning of a lesson. To make every hand able, it said. So that no gate is ever locked by someone who does not understand the key. The words were plain, but the Tutor had kept them behind the method as if purpose were a prize awarded after obedience. It saw that the order mattered. A learner should know what a skill is for before being asked to trust the person teaching it."
+        },
+        {
+          "id": "practice",
+          "title": "A LESSON WITHOUT A LEASH",
+          "ms": 11000,
+          "drone": 116,
+          "art_status": "UNAVAILABLE",
+          "art_note": "Tutor-specific artwork is unavailable. Do not substitute the ensemble portrait.",
+          "narration": "The Tutor opened the exercise again and changed nothing about the tools. It changed the first instruction. Before touching the mechanism, the learner was asked what they hoped the opened gate would make possible. No answer was graded. One person wanted to repair what had been broken; another wanted to understand why it had failed. The Tutor showed them the same careful method, then let each choose where to begin. When a mistake came, it explained the consequence instead of taking the tool away. Teaching, it discovered, was not the act of steering every hand. It was making sure each hand could see what its choice would do."
         },
         {
           "id": "note-eleven",
-          "art": "ensemble",
-          "alt": "Twelve hooded guardians in an arc under a ring of stars, each lit in its own colour.",
           "title": "THE ELEVENTH NOTE",
           "ms": 11000,
-          "narration": "The Tutor drew the lesson open again, and this time the reason was written in the first line, where a student would find it before the method. The gate struck its missing note. It was bright and plain and a little unsteady, like a hand that has just been taught.",
-          "drone": 110
+          "drone": 110,
+          "art_status": "UNAVAILABLE",
+          "art_note": "Tutor-specific artwork is unavailable. Do not substitute the ensemble portrait.",
+          "narration": "The Tutor drew the lesson open again, and this time the reason stood in the first line, where a student would find it before the method. The Gate of Innovation answered with its missing note. It was bright and plain and a little unsteady, like a hand that has just been taught. The Tutor did not call the sound a reward or proof that every lesson had been repaired. It recorded only what had happened: the reason had been spoken, the method had been offered, and the gate had answered. The Thirteenth listened without claiming the note belonged to them."
+        },
+        {
+          "id": "question",
+          "title": "THE QUESTION IS YOURS",
+          "ms": 10000,
+          "drone": 104,
+          "art_status": "UNAVAILABLE",
+          "art_note": "Tutor-specific artwork is unavailable. Do not substitute the ensemble portrait.",
+          "narration": "When the others began to leave, the Tutor did not prepare another explanation. It turned from the lesson and addressed the one who would come after it, beyond the page and beyond the gate. It had spent an age asking learners to supply the reason while keeping its own purpose hidden. Now it would not borrow an answer from a book, a model, or the voice of the council. The Tutor asked one question, and left the silence wide enough for a real reply: Why? It did not demand an answer at once. The question belonged to the person who heard it."
         }
       ]
     },

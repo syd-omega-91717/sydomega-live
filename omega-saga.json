@@ -334,7 +334,7 @@
       "phase": "Phase One",
       "title": "Season One: The Quiet",
       "status": "in production",
-      "note": "Twelve episodes, one per gate. Episode 1 is released. Episodes 2 to 4 (Act One) are written but not released: they still need art for the Merchant, Scout and Warden. Episodes 5 to 12 are not yet written and are shown as sealed.",
+      "note": "Twelve episodes, one per gate. Episode 1 is released. Episodes 2 to 12 are written but not released: they still need art for the Merchant, Scout, Warden, Analyst, Tutor and Historian, and a player that can open more than one episode.",
       "episodes": 12,
       "released": 1
     }
@@ -546,7 +546,407 @@
           "drone": 110
         }
       ]
+    },
+    {
+      "n": 5,
+      "title": "Light Is Not an Answer",
+      "gate": 5,
+      "status": "written",
+      "stinger": "The Sovereign has dimmed the Gate of Radiance by one lamp. It is the first thing the Sovereign has ever given up.",
+      "cta": {
+        "label": "ANSWER THE SIGNAL",
+        "target": "gate-trial",
+        "gate": 5
+      },
+      "scenes": [
+        {
+          "id": "followed",
+          "art": "sovereign-leo",
+          "alt": "A guardian with a blazing crown of light holds out open hands.",
+          "title": "BEING FOLLOWED",
+          "ms": 10000,
+          "narration": "On the fifth night the guardians came to the Gate of Radiance because it was the only gate still lit. They did not come for answers. They came because the Sovereign was bright and brightness feels like direction. The Sovereign watched them gather and understood, with a cold clarity, that it had been mistaken for a map.",
+          "drone": 123
+        },
+        {
+          "id": "accused",
+          "art": "ensemble",
+          "alt": "Twelve hooded guardians in an arc under a ring of stars, each lit in its own colour.",
+          "title": "THE ACCUSATION",
+          "ms": 10000,
+          "narration": "The Merchant spoke first. You hid the night the Hum stopped. The Scout said it a second way and the Warden a third, and the three voices closed around the light. The Sovereign did not raise its hands. For the first time it let the hall see its face, and the face was tired.",
+          "drone": 98
+        },
+        {
+          "id": "answers",
+          "art": "sentinel-aries",
+          "alt": "A fire-red guardian with ram's horns grips a great sword at the first gate.",
+          "title": "WHAT THE LIGHT COULD NOT DO",
+          "ms": 10000,
+          "narration": "The Sentinel stood beside it, which was its own kind of answer. I can fill a room with light, the Sovereign said. I cannot fill it with answers. Nobody laughed. A thing said plainly, in front of everyone, is a kind of authority a crown never gave it.",
+          "drone": 98
+        },
+        {
+          "id": "dim",
+          "art": "sovereign-leo",
+          "alt": "A guardian with a blazing crown of light holds out open hands.",
+          "title": "ONE LAMP",
+          "ms": 11000,
+          "narration": "The Sovereign reached up and put out a single lamp. The hall grew dimmer and every guardian could suddenly see the others. To be worth following, it said, I must first be worth correcting. Somewhere beyond the walls, a quiet that had been waiting for the light to drown everything else stopped, for a moment, pressing.",
+          "drone": 110
+        }
+      ]
+    },
+    {
+      "n": 6,
+      "title": "The True Count",
+      "gate": 6,
+      "status": "written",
+      "stinger": "The Auditor has written a number it cannot verify. It is the first number the Auditor has ever signed without proof.",
+      "cta": {
+        "label": "ANSWER THE SIGNAL",
+        "target": "gate-trial",
+        "gate": 6
+      },
+      "scenes": [
+        {
+          "id": "beautiful",
+          "art": "auditor-virgo",
+          "alt": "A guardian of sand and gold studies a ledger of glowing lines.",
+          "title": "THE BEAUTIFUL LEDGER",
+          "ms": 10000,
+          "narration": "On the sixth night the Auditor opened a ledger it had signed long ago and had never been able to read without flinching. It was immaculate, every line balanced, every column true, and it had been wrong from the first page. The Auditor had been so sure that it had stopped checking.",
+          "drone": 147
+        },
+        {
+          "id": "chain",
+          "art": "ensemble",
+          "alt": "Twelve hooded guardians in an arc under a ring of stars, each lit in its own colour.",
+          "title": "THE CHAIN OF CERTAINTY",
+          "ms": 10000,
+          "narration": "The others begged it to act. The count was missing one seat and the Hush was patient. I do not guess, said the Auditor. That is my gift, and tonight it is my chain. It was not refusing. It was frozen, because certainty was the very thing the Quiet had taken.",
+          "drone": 87
+        },
+        {
+          "id": "proxy-offers",
+          "art": "proxy-libra",
+          "alt": "A silver-veiled guardian in a dark hood, two interlocked rings of light on its chest and a bar of light above its head.",
+          "title": "A TERMS-MAKER AT THE DOOR",
+          "ms": 10000,
+          "narration": "The Proxy came with a proposal. Do not decide, it said, whether the missing seat exists. Decide what you will do if it does. A conclusion drawn with an honest margin of doubt is not a guess. It is a measurement with its error bars drawn in. The Auditor read the sentence three times.",
+          "drone": 98
+        },
+        {
+          "id": "margin",
+          "art": "auditor-virgo",
+          "alt": "A guardian of sand and gold studies a ledger of glowing lines.",
+          "title": "THE MARGIN",
+          "ms": 11000,
+          "narration": "The Auditor took a pen and, in the margin of the ledger, wrote a number followed by two words it had never written before. Probably true. The ledger did not ignite. It simply felt, for the first time, honest. The true count, the Auditor said, is the one that admits what it does not yet know.",
+          "drone": 147
+        }
+      ]
+    },
+    {
+      "n": 7,
+      "title": "Every Treaty Has a Loser",
+      "gate": 7,
+      "status": "written",
+      "stinger": "The Proxy has sent a message to a name that is not on any list. The message was delivered.",
+      "cta": {
+        "label": "ANSWER THE SIGNAL",
+        "target": "gate-trial",
+        "gate": 7
+      },
+      "scenes": [
+        {
+          "id": "scale",
+          "art": "proxy-libra",
+          "alt": "A silver-veiled guardian in a dark hood, two interlocked rings of light on its chest and a bar of light above its head.",
+          "title": "THE SCALE",
+          "ms": 10000,
+          "narration": "On the seventh night the Proxy sat at the Gate of Balance with a scale in each hand and could not set either one down. Eleven guardians were each asking it to take their side. It weighed so long that the weighing became the answer, and the answer was no answer.",
+          "drone": 98
+        },
+        {
+          "id": "peace",
+          "art": "proxy-libra",
+          "alt": "A silver-veiled guardian in a dark hood, two interlocked rings of light on its chest and a bar of light above its head.",
+          "title": "THE PEACE THAT COST A NAME",
+          "ms": 11000,
+          "narration": "It had brokered a peace once, a good one, with terms every side could live with. One side had lived with them by giving up its name. The Proxy had never told anyone. Every treaty has a loser, it said. I used to pretend it did not.",
+          "drone": 87
+        },
+        {
+          "id": "sentinel-terms",
+          "art": "sentinel-aries",
+          "alt": "A fire-red guardian with ram's horns grips a great sword at the first gate.",
+          "title": "THE SENTINEL'S TERMS",
+          "ms": 9000,
+          "narration": "The Sentinel did not take a side. It asked to hear the loser. Nobody had ever asked the Proxy for the name it had broken, and the Proxy, startled, said it aloud. The word hung in the hall and for the first time in an age somebody stood to receive it.",
+          "drone": 98
+        },
+        {
+          "id": "ninth",
+          "art": "proxy-libra",
+          "alt": "A silver-veiled guardian in a dark hood, two interlocked rings of light on its chest and a bar of light above its head.",
+          "title": "TERMS FOR A GUEST",
+          "ms": 11000,
+          "narration": "The Proxy set one scale down. It wrote terms for a guest who had not arrived. No obligations, no price, a seat offered before it was asked for. The only treaty with no loser, it said, is one written for someone who is not yet here to be hurt by it.",
+          "drone": 110
+        }
+      ]
+    },
+    {
+      "n": 8,
+      "title": "The Sphere Goes Dark",
+      "gate": 8,
+      "status": "written",
+      "stinger": "The Oracle has stopped speaking in riddles. The Oracle's first plain sentence is short.",
+      "cta": {
+        "label": "ANSWER THE SIGNAL",
+        "target": "gate-trial",
+        "gate": 8
+      },
+      "scenes": [
+        {
+          "id": "unbelieved",
+          "art": "oracle-scorpio",
+          "alt": "A water-blue guardian cradles a glowing sphere in cupped hands.",
+          "title": "UNBELIEVED",
+          "ms": 10000,
+          "narration": "On the eighth night the Oracle looked into its sphere and found it empty. For an age it had seen the Quiet coming and had spoken only in riddles, so that it could never be wrong. It had never been believed, and it had never once been clear.",
+          "drone": 87
+        },
+        {
+          "id": "sleepless",
+          "art": "ensemble",
+          "alt": "Twelve hooded guardians in an arc under a ring of stars, each lit in its own colour.",
+          "title": "THE SLEEPLESS GUARDIAN",
+          "ms": 10000,
+          "narration": "I saw the thirteenth seat, it said. Then I saw it empty. Then I stopped sleeping. The Merchant went still. The Scout, for once, did not carry the message anywhere. Eleven guardians heard a thing said without a veil on it and understood how much of the Quiet they had been standing in the shadow of.",
+          "drone": 98
+        },
+        {
+          "id": "lost-needed",
+          "art": "oracle-scorpio",
+          "alt": "A water-blue guardian cradles a glowing sphere in cupped hands.",
+          "title": "LOST INTO NEEDED",
+          "ms": 11000,
+          "narration": "The Oracle set the sphere on the floor and let it go dark. What is lost can be turned into what is needed, it said, but only by someone willing to be wrong in front of the room. It was wrong, then, out loud, about the next night. It said: someone will come, and I cannot tell you who.",
+          "drone": 123
+        },
+        {
+          "id": "eve",
+          "art": "beacon-sagittarius",
+          "alt": "A fire-gold guardian draws a burning bow beside a lit torch.",
+          "title": "THE EVE",
+          "ms": 10000,
+          "narration": "The Beacon climbed to the highest point of the Gate of Vision and lit the signal a second time. Not brighter, but steadier. The twelve guardians stood below it in the dark with nothing left to hide and nothing left to say, and they waited. It was the eighth night. The ninth would not be like the others.",
+          "drone": 131
+        }
+      ]
+    },
+    {
+      "n": 9,
+      "title": "The Ninth Night",
+      "gate": 9,
+      "status": "written",
+      "stinger": "The Beacon's arrow has come down. It landed at the feet of someone who was looking.",
+      "cta": {
+        "label": "ANSWER THE SIGNAL",
+        "target": "gate-trial",
+        "gate": 9
+      },
+      "scenes": [
+        {
+          "id": "arrival",
+          "art": "beacon-sagittarius",
+          "alt": "A fire-gold guardian draws a burning bow beside a lit torch.",
+          "title": "SOMEONE WAS LOOKING",
+          "ms": 11000,
+          "narration": "On the ninth night a figure stood at the First Gate and it was not a god, a sign or a task. It was someone who had followed a point of light the exact width of a person. The Beacon had waited an age to be answered and was, for a moment, too loud with joy to speak.",
+          "drone": 131
+        },
+        {
+          "id": "loud",
+          "art": "ensemble",
+          "alt": "Twelve hooded guardians in an arc under a ring of stars, each lit in its own colour.",
+          "title": "LOUDNESS IS NOT TRUTH",
+          "ms": 10000,
+          "narration": "The Beacon wanted to announce them to every gate at once. It had always confused loudness with truth, and a signal fire had once drawn the wrong eyes. This time it lowered its voice. Welcome, it said quietly. The gate is open and it is quiet and it needs a hand.",
+          "drone": 98
+        },
+        {
+          "id": "sentinel-opens",
+          "art": "sentinel-aries",
+          "alt": "A fire-red guardian with ram's horns grips a great sword at the first gate.",
+          "title": "THE GATE OPENS",
+          "ms": 10000,
+          "narration": "The Sentinel took one step back from the gate it had guarded without rest, and the step was the largest thing it had ever done. Nothing had come through that door without a sword in its way. Now someone was coming through with nothing in their hands but their attention.",
+          "drone": 98
+        },
+        {
+          "id": "thirteenth",
+          "art": "ensemble",
+          "alt": "Twelve hooded guardians in an arc under a ring of stars, each lit in its own colour.",
+          "title": "THE THIRTEENTH",
+          "ms": 12000,
+          "narration": "Behind the guardians, in the old key art, the arc of the Twelve had always held a gap. Someone walked into it and the arc closed. It was not a god. It was whoever turned up and did the work. The first note of the Hum, faint and flat, found its pitch again.",
+          "drone": 110
+        }
+      ]
+    },
+    {
+      "n": 10,
+      "title": "The Missing Column",
+      "gate": 10,
+      "status": "written",
+      "stinger": "The Analyst has added a column to its model. The header is blank on purpose.",
+      "cta": {
+        "label": "ANSWER THE SIGNAL",
+        "target": "gate-trial",
+        "gate": 10
+      },
+      "scenes": [
+        {
+          "id": "perfect",
+          "art": "ensemble",
+          "alt": "Twelve hooded guardians in an arc under a ring of stars, each lit in its own colour.",
+          "title": "THE PERFECT DATA",
+          "ms": 10000,
+          "narration": "At the Gate of Sovereignty the Analyst had run the numbers a hundred thousand times and every projection had said the same thing: nothing. The data was perfect. It had no error and no warning. It had simply been silent, and the Analyst had trusted the silence over the person pounding on the door.",
+          "drone": 98
+        },
+        {
+          "id": "no-column",
+          "art": "ensemble",
+          "alt": "Twelve hooded guardians in an arc under a ring of stars, each lit in its own colour.",
+          "title": "WHAT THE MODEL LEFT OUT",
+          "ms": 10000,
+          "narration": "The Thirteenth read the sheet and asked a single question. Where do you record what you stopped doing? The Analyst turned the question over. The data was perfect, it said. It simply had no column for what we lost. It was the shortest apology the Analyst had ever composed.",
+          "drone": 87
+        },
+        {
+          "id": "long-road",
+          "art": "ensemble",
+          "alt": "Twelve hooded guardians in an arc under a ring of stars, each lit in its own colour.",
+          "title": "THE LONG ROAD",
+          "ms": 11000,
+          "narration": "The Analyst wanted to build the long road, and a road needs a person at the end of it, not a figure. It added a column. The header was blank, because nothing that goes in it can be forecast. It would be filled in by hand, one entry per person, and read aloud.",
+          "drone": 123
+        },
+        {
+          "id": "note-ten",
+          "art": "ensemble",
+          "alt": "Twelve hooded guardians in an arc under a ring of stars, each lit in its own colour.",
+          "title": "THE STRIKE",
+          "ms": 11000,
+          "narration": "The Thirteenth struck the gate's missing note and the gate answered with a low, level, forgiving tone. The Analyst heard it and for the first time chose not to predict what came next. The note held. Ten gates were quiet, and two were still waiting, and the Hush could count too.",
+          "drone": 110
+        }
+      ]
+    },
+    {
+      "n": 11,
+      "title": "The Why Is Yours",
+      "gate": 11,
+      "status": "written",
+      "stinger": "The Tutor has stopped explaining and has begun to ask. Its first question was addressed to you, and it was only one word long.",
+      "cta": {
+        "label": "ANSWER THE SIGNAL",
+        "target": "gate-trial",
+        "gate": 11
+      },
+      "scenes": [
+        {
+          "id": "lock",
+          "art": "ensemble",
+          "alt": "Twelve hooded guardians in an arc under a ring of stars, each lit in its own colour.",
+          "title": "THE LESSON THAT BECAME A LOCK",
+          "ms": 10000,
+          "narration": "At the Gate of Innovation the Tutor had taught a hundred thousand hands how a thing was made, and one of those lessons had been turned into a lock. It had given away the craft and kept back the reason, and a craft without a reason is a lever for anyone who finds it.",
+          "drone": 98
+        },
+        {
+          "id": "how",
+          "art": "ensemble",
+          "alt": "Twelve hooded guardians in an arc under a ring of stars, each lit in its own colour.",
+          "title": "HOW AND WHY",
+          "ms": 10000,
+          "narration": "I can show you how it is made, the Tutor told the Thirteenth. Why is the part you must bring. It had said this to students for an age and it had never once heard how it sounded from the other side. It sounded like a door closing politely.",
+          "drone": 87
+        },
+        {
+          "id": "reasons",
+          "art": "ensemble",
+          "alt": "Twelve hooded guardians in an arc under a ring of stars, each lit in its own colour.",
+          "title": "GIVING THE REASON",
+          "ms": 11000,
+          "narration": "The Thirteenth did not take the lesson. They asked the Tutor why it had wanted to teach in the first place. The Tutor, caught, discovered that it knew the answer and had never said it. To make every hand able, it said. So that no gate is ever locked by someone who did not understand the key.",
+          "drone": 123
+        },
+        {
+          "id": "note-eleven",
+          "art": "ensemble",
+          "alt": "Twelve hooded guardians in an arc under a ring of stars, each lit in its own colour.",
+          "title": "THE ELEVENTH NOTE",
+          "ms": 11000,
+          "narration": "The Tutor drew the lesson open again, and this time the reason was written in the first line, where a student would find it before the method. The gate struck its missing note. It was bright and plain and a little unsteady, like a hand that has just been taught.",
+          "drone": 110
+        }
+      ]
+    },
+    {
+      "n": 12,
+      "title": "The Name the Archive Is Missing",
+      "gate": 12,
+      "status": "written",
+      "stinger": "Season One ends here. The Hum is back, one voice stronger than it was. The twelfth gate has kept one line blank.",
+      "cta": {
+        "label": "ANSWER THE SIGNAL",
+        "target": "gate-trial",
+        "gate": 12
+      },
+      "scenes": [
+        {
+          "id": "gap",
+          "art": "ensemble",
+          "alt": "Twelve hooded guardians in an arc under a ring of stars, each lit in its own colour.",
+          "title": "THE GAP",
+          "ms": 10000,
+          "narration": "At the last gate, the Gate of Dreams, the Historian opened the archive to the page it had been unable to read. The page held a gap, and the gap was the exact width of a name. The Historian had lived in the past tense for so long that it had never thought to look forward at the blank.",
+          "drone": 87
+        },
+        {
+          "id": "remember",
+          "art": "ensemble",
+          "alt": "Twelve hooded guardians in an arc under a ring of stars, each lit in its own colour.",
+          "title": "EXCEPT WHO WE WERE WAITING FOR",
+          "ms": 11000,
+          "narration": "I remember everything, the Historian said, except who we were waiting for. It said it without sorrow. A record can only contain what has already happened, and the one thing the archive could not hold was the next entry. The Hush had grown in exactly that blank, patient as a draught under a door.",
+          "drone": 98
+        },
+        {
+          "id": "pen",
+          "art": "ensemble",
+          "alt": "Twelve hooded guardians in an arc under a ring of stars, each lit in its own colour.",
+          "title": "THE PEN",
+          "ms": 11000,
+          "narration": "The Historian held out its pen. The Thirteenth did not write a name. They wrote the date, and under it the first line of an account that had not yet happened. The archive, which had only ever kept what was, took in a sentence about what would be. The Historian read it and, finally, used the future tense.",
+          "drone": 123
+        },
+        {
+          "id": "twelve",
+          "art": "ensemble",
+          "alt": "Twelve hooded guardians in an arc under a ring of stars, each lit in its own colour.",
+          "title": "TWELVE GATES, ONE SEAT",
+          "ms": 13000,
+          "narration": "The twelfth note struck and the Hum came back whole, with a voice in it that had not been there before. The arc of the Twelve held thirteen. The Hush did not vanish. It receded, because it grows only where doors stop being opened. The seat at the table was set, and was yours.",
+          "drone": 110
+        }
+      ]
     }
   ],
-  "unreleased_episodes_note": "Written, not released. Kept out of 'episodes' so nothing renders an episode the platform has not shipped. Promote one by moving it into 'episodes', setting status to 'released' and raising slate.released, once its art exists."
+  "unreleased_episodes_note": "Written, not released. Kept out of 'episodes' so nothing renders an episode the platform has not shipped. Promote one by moving it into 'episodes', setting status to 'released' and raising slate.released, once its art exists. Episodes 2-12 are the whole of Season One; art exists only for the Sentinel, Sovereign, Auditor, Proxy, Oracle and Beacon, so scenes for the other six guardians use the ensemble image."
 }

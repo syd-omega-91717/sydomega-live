@@ -121,6 +121,53 @@ class EpisodeOne(unittest.TestCase):
         self.assertNotRegex(raw, "[\U0001F300-\U0001FAFF☀-➿]")
 
 
+class UnreleasedDrafts(unittest.TestCase):
+    """Episodes 2-12 are written but not released (they live under unreleased_episodes, not episodes). This pins what
+    a DRAFT must already be, and states the gap to a release honestly: Episode 1's bar is 60+ words per scene and 6+
+    scenes, which these drafts do not yet meet, so promoting one means expanding it first."""
+    drafts = SAGA["unreleased_episodes"]
+
+    def test_drafts_cover_every_remaining_gate_once_in_order(self):
+        self.assertEqual([e["n"] for e in self.drafts], list(range(2, 13)))
+        for e in self.drafts:
+            self.assertEqual(e["gate"], e["n"])
+            self.assertEqual(e["status"], "written")
+            self.assertEqual(e["cta"]["target"], "gate-trial")
+            self.assertEqual(e["cta"]["gate"], e["n"])
+            self.assertGreaterEqual(len(e["stinger"].split()), 10, "episode %s stinger" % e["n"])
+
+    def test_draft_scenes_are_real_prose_with_art_that_exists(self):
+        rights = {r["path"] for r in load("docs/media-rights.json")["records"]}
+        for e in self.drafts:
+            self.assertGreaterEqual(len(e["scenes"]), 4, "episode %s" % e["n"])
+            ids = [s["id"] for s in e["scenes"]]
+            self.assertEqual(len(ids), len(set(ids)), "episode %s repeats a scene id" % e["n"])
+            for s in e["scenes"]:
+                where = "episode %s %s" % (e["n"], s["id"])
+                self.assertGreaterEqual(len(s["narration"].split()), 40, where)
+                self.assertGreater(len(s["alt"].split()), 5, where + " needs real alt text")
+                self.assertGreaterEqual(s["ms"], 8000, where)
+                sizes = ("640", "960", "1280") if s["art"] == "ensemble" else ("640", "960")
+                for size in sizes:
+                    path = "assets/agents/%s-%s.webp" % (s["art"], size)
+                    self.assertTrue(os.path.isfile(os.path.join(ROOT, path)), where + " " + path)
+                    self.assertIn(path, rights, where + " " + path + " has no rights record")
+
+    def test_drafts_invent_no_canon_and_no_placeholders(self):
+        # The Thirteenth is "whoever turns up" (the saga's own definition); a draft may not name or gender them.
+        blob = json.dumps(self.drafts).lower()
+        self.assertNotRegex(blob, r"tbd|todo|lorem|placeholder")
+        self.assertNotIn("labor", blob, "no gate-to-labor pairing exists in canon; do not invent one")
+
+    def test_the_arrival_is_on_the_ninth_night_as_episode_one_promises(self):
+        self.assertIn("ninth night", SAGA["episodes"][0]["stinger"])
+        ep9 = next(e for e in self.drafts if e["n"] == 9)
+        self.assertIn("ninth night", ep9["title"].lower())
+
+    def test_the_slate_still_counts_only_released_episodes(self):
+        self.assertEqual(sum(s["released"] for s in SAGA["slate"]), len(SAGA["episodes"]))
+
+
 class PageWiring(unittest.TestCase):
     html = read("saga.html")
 

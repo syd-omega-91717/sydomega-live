@@ -124,7 +124,7 @@ class EpisodeOne(unittest.TestCase):
 class UnreleasedDrafts(unittest.TestCase):
     """Episodes 2-12 are written but not released (they live under unreleased_episodes, not episodes). This pins what
     a DRAFT must already be, and states the gap to a release honestly: Episode 1's bar is 60+ words per scene and 6+
-    scenes, which the remaining unexpanded drafts (Episodes 11 and 12) do not yet meet."""
+    scenes, which the remaining unexpanded draft (Episode 12) does not yet meet."""
     drafts = SAGA["unreleased_episodes"]
 
     def test_drafts_cover_every_remaining_gate_once_in_order(self):
@@ -290,6 +290,24 @@ class UnreleasedDrafts(unittest.TestCase):
         self.assertEqual(ids, ["unbelieved", "sleepless", "sphere-dark", "wrong", "eve", "plain-sentence"])
         self.assertIn("I cannot promise when", ep["scenes"][3]["narration"])
         self.assertIn("did not know", ep["scenes"][-1]["narration"])
+        self.assertEqual(len(SAGA["episodes"]), 1)
+
+
+    def test_episode_eleven_meets_text_bar_and_preserves_the_tutors_question(self):
+        ep = next(e for e in self.drafts if e["n"] == 11)
+        self.assertEqual(ep["status"], "written")
+        self.assertEqual(ep["stinger"], "The Tutor has stopped explaining and has begun to ask. Its first question was addressed to you, and it was only one word long.")
+        self.assertEqual(len(ep["scenes"]), 6)
+        self.assertEqual([s["id"] for s in ep["scenes"]], ["lock", "how", "reasons", "practice", "note-eleven", "question"])
+        for scene in ep["scenes"]:
+            count = len(scene["narration"].split())
+            self.assertTrue(60 <= count <= 220, "%s narration is %d words" % (scene["id"], count))
+            self.assertEqual(scene.get("art_status"), "UNAVAILABLE")
+            self.assertNotIn("art", scene)
+            self.assertNotIn("alt", scene)
+            self.assertIn("Do not substitute the ensemble portrait", scene.get("art_note", ""))
+        self.assertIn("Why?", ep["scenes"][-1]["narration"])
+        self.assertIn("the reason stood in the first line", ep["scenes"][4]["narration"])
         self.assertEqual(len(SAGA["episodes"]), 1)
 
     def test_drafts_invent_no_canon_and_no_placeholders(self):

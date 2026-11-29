@@ -261,7 +261,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:cen
 <div class="hero-band">
     <div class="hero-eyebrow">M6 // CINEMATIC UNIVERSE</div>
     <h1 class="hero-title">The Living Codex</h1>
-    <p class="hero-sub">12 franchise films, each spawning 12 series and 12 games -- 144 series, 144 sub-games, across 9 visual rendering dimensions. All content gated by matrix progression.</p>
+    <p class="hero-sub">A living catalog of SYD OMEGA story concepts and member media. Franchise entries below are development concepts, not released films or completed games. Published assets appear only when backed by persisted records and verified rights.</p>
   </div>
 
   <!-- REALM BACKDROP — tinted to this realm's own accent (nav.js SECTIONS "UNIVERSE") -->
@@ -273,41 +273,31 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:cen
 
   <!-- ===== TOP-LEVEL MEDIA HUB TABS (merged: Catalog / Universe / Saga Films) ===== -->
   <div class="mtab-row" style="display:flex;gap:0;border-bottom:1px solid var(--border);margin:0 0 1.5rem;overflow-x:auto">
-    <div class="mtab-btn active" data-mtab="catalog" style="padding:.7rem 1.2rem;cursor:pointer;border-bottom:2px solid var(--gold);color:var(--gold);font-family:monospace;font-size:12px;letter-spacing:2px;white-space:nowrap">&#9670; CATALOG</div>
-    <div class="mtab-btn" data-mtab="universe" style="padding:.7rem 1.2rem;cursor:pointer;border-bottom:2px solid transparent;color:var(--muted);font-family:monospace;font-size:12px;letter-spacing:2px;white-space:nowrap">&#9670; UNIVERSE</div>
-    <div class="mtab-btn" data-mtab="saga" style="padding:.7rem 1.2rem;cursor:pointer;border-bottom:2px solid transparent;color:var(--muted);font-family:monospace;font-size:12px;letter-spacing:2px;white-space:nowrap">&#9670; SAGA FILMS</div>
-    <div class="mtab-btn" data-mtab="science" style="padding:.7rem 1.2rem;cursor:pointer;border-bottom:2px solid transparent;color:var(--muted);font-family:monospace;font-size:12px;letter-spacing:2px;white-space:nowrap">&#9670; SCIENCE</div>
+    <button type="button" class="mtab-btn active" id="media-tab-catalog" role="tab" aria-selected="true" aria-controls="mtab-catalog" tabindex="0" data-mtab="catalog" style="padding:.7rem 1.2rem;cursor:pointer;border-bottom:2px solid var(--gold);color:var(--gold);font-family:monospace;font-size:12px;letter-spacing:2px;white-space:nowrap;appearance:none;background:transparent;border-left:0;border-right:0;border-top:0">&#9670; CATALOG</button>
+    <button type="button" class="mtab-btn" id="media-tab-universe" role="tab" aria-selected="false" aria-controls="mtab-universe" tabindex="-1" data-mtab="universe" style="padding:.7rem 1.2rem;cursor:pointer;border-bottom:2px solid transparent;color:var(--muted);font-family:monospace;font-size:12px;letter-spacing:2px;white-space:nowrap;appearance:none;background:transparent;border-left:0;border-right:0;border-top:0">&#9670; UNIVERSE</button>
+    <button type="button" class="mtab-btn" id="media-tab-saga" role="tab" aria-selected="false" aria-controls="mtab-saga" tabindex="-1" data-mtab="saga" style="padding:.7rem 1.2rem;cursor:pointer;border-bottom:2px solid transparent;color:var(--muted);font-family:monospace;font-size:12px;letter-spacing:2px;white-space:nowrap;appearance:none;background:transparent;border-left:0;border-right:0;border-top:0">&#9670; SAGA FILMS</button>
+    <button type="button" class="mtab-btn" id="media-tab-science" role="tab" aria-selected="false" aria-controls="mtab-science" tabindex="-1" data-mtab="science" style="padding:.7rem 1.2rem;cursor:pointer;border-bottom:2px solid transparent;color:var(--muted);font-family:monospace;font-size:12px;letter-spacing:2px;white-space:nowrap;appearance:none;background:transparent;border-left:0;border-right:0;border-top:0">&#9670; SCIENCE</button>
   </div>
 
-  <div class="mtab-panel active" id="mtab-catalog">
-      <!-- UNIVERSE STATS -->
-  <div class="universe-stats">
-    <div class="ustat"><div class="ustat-val">12</div><div class="ustat-label">Franchise Films</div></div>
-    <div class="ustat"><div class="ustat-val">144</div><div class="ustat-label">Total Series</div></div>
-    <div class="ustat"><div class="ustat-val">12</div><div class="ustat-label">Core Games</div></div>
-    <div class="ustat"><div class="ustat-val">144</div><div class="ustat-label">Sub-Games</div></div>
-    <div class="ustat"><div class="ustat-val">9D</div><div class="ustat-label">Render Passes</div></div>
-    <div class="ustat"><div class="ustat-val" data-canon-nodes="twelve">104,976</div><div class="ustat-label">Matrix Nodes</div></div>
-  </div>
-
-  <!-- FILTERS -->
+  <div class="mtab-panel active" id="mtab-catalog" role="tabpanel" aria-labelledby="media-tab-catalog" tabindex="0">
+      <!-- FILTERS -->
   <div class="filter-row">
-    <button class="filter-btn active" onclick="filterMedia('all',this)">All</button>
-    <button class="filter-btn" onclick="filterMedia('film',this)">Films</button>
-    <button class="filter-btn" onclick="filterMedia('series',this)">Series</button>
+    <button type="button" class="filter-btn active" aria-pressed="true" onclick="filterMedia('all',this)">All</button>
+    <button type="button" class="filter-btn" aria-pressed="false" onclick="filterMedia('film',this)">Films</button>
+    <button type="button" class="filter-btn" aria-pressed="false" onclick="filterMedia('series',this)">Series</button>
     <div class="filter-divider"></div>
-    <button class="filter-btn" onclick="filterMedia('fire',this)">Fire</button>
-    <button class="filter-btn" onclick="filterMedia('water',this)">Water</button>
-    <button class="filter-btn" onclick="filterMedia('sky',this)">Sky</button>
-    <button class="filter-btn" onclick="filterMedia('earth',this)">Earth</button>
-    <button class="filter-btn" onclick="filterMedia('wind',this)">Wind</button>
-    <button class="filter-btn" onclick="filterMedia('metal',this)">Metal</button>
+    <button type="button" class="filter-btn" aria-pressed="false" onclick="filterMedia('fire',this)">Fire</button>
+    <button type="button" class="filter-btn" aria-pressed="false" onclick="filterMedia('water',this)">Water</button>
+    <button type="button" class="filter-btn" aria-pressed="false" onclick="filterMedia('sky',this)">Sky</button>
+    <button type="button" class="filter-btn" aria-pressed="false" onclick="filterMedia('earth',this)">Earth</button>
+    <button type="button" class="filter-btn" aria-pressed="false" onclick="filterMedia('wind',this)">Wind</button>
+    <button type="button" class="filter-btn" aria-pressed="false" onclick="filterMedia('metal',this)">Metal</button>
   </div>
 
   <!-- FRANCHISE FILMS -->
   <div class="section-hd">
     <span class="section-title">Franchise Films</span>
-    <span class="section-count">12 FILMS // 12 SERIES EACH // 144 TOTAL</span>
+    <span class="section-count">12 FRANCHISE CONCEPTS // NOT RELEASED FILMS</span>
   </div>
 
   <div class="franchise-grid" id="media-grid">
@@ -323,7 +313,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:cen
         <div class="poster-phase">PHASE 1</div>
         <div class="poster-glyph">&#9651;</div>
         <div class="poster-bottom-bar">
-          <div style="font-family:monospace;font-size:var(--fs-1,12px);color:#C9A84C;letter-spacing:.1em">12 SERIES // 12 SUB-GAMES</div>
+          <div style="font-family:monospace;font-size:var(--fs-1,12px);color:#C9A84C;letter-spacing:.1em">SERIES / GAME CONCEPTS · PLANNED</div>
         </div>
       </div>
       <div class="card-meta">
@@ -346,7 +336,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:cen
         <div class="poster-phase">PHASE 1</div>
         <div class="poster-glyph">&#9670;</div>
         <div class="poster-bottom-bar">
-          <div style="font-family:monospace;font-size:var(--fs-1,12px);color:#00E5FF;letter-spacing:.1em">12 SERIES // 12 SUB-GAMES</div>
+          <div style="font-family:monospace;font-size:var(--fs-1,12px);color:#00E5FF;letter-spacing:.1em">SERIES / GAME CONCEPTS · PLANNED</div>
         </div>
       </div>
       <div class="card-meta">
@@ -369,7 +359,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:cen
         <div class="poster-phase">PHASE 2</div>
         <div class="poster-glyph">&#9651;</div>
         <div class="poster-bottom-bar">
-          <div style="font-family:monospace;font-size:var(--fs-1,12px);color:#3498DB;letter-spacing:.1em">12 SERIES // 12 SUB-GAMES</div>
+          <div style="font-family:monospace;font-size:var(--fs-1,12px);color:#3498DB;letter-spacing:.1em">SERIES / GAME CONCEPTS · PLANNED</div>
         </div>
       </div>
       <div class="card-meta">
@@ -392,7 +382,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:cen
         <div class="poster-phase">PHASE 2</div>
         <div class="poster-glyph">&#9674;</div>
         <div class="poster-bottom-bar">
-          <div style="font-family:monospace;font-size:var(--fs-1,12px);color:#A66BBE;letter-spacing:.1em">12 SERIES // 12 SUB-GAMES</div>
+          <div style="font-family:monospace;font-size:var(--fs-1,12px);color:#A66BBE;letter-spacing:.1em">SERIES / GAME CONCEPTS · PLANNED</div>
         </div>
       </div>
       <div class="card-meta">
@@ -415,7 +405,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:cen
         <div class="poster-phase">PHASE 2</div>
         <div class="poster-glyph">&#9632;</div>
         <div class="poster-bottom-bar">
-          <div style="font-family:monospace;font-size:var(--fs-1,12px);color:#27AE60;letter-spacing:.1em">12 SERIES // 12 SUB-GAMES</div>
+          <div style="font-family:monospace;font-size:var(--fs-1,12px);color:#27AE60;letter-spacing:.1em">SERIES / GAME CONCEPTS · PLANNED</div>
         </div>
       </div>
       <div class="card-meta">
@@ -438,7 +428,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:cen
         <div class="poster-phase">PHASE 3</div>
         <div class="poster-glyph">&#9636;</div>
         <div class="poster-bottom-bar">
-          <div style="font-family:monospace;font-size:var(--fs-1,12px);color:#BDC3C7;letter-spacing:.1em">12 SERIES // 12 SUB-GAMES</div>
+          <div style="font-family:monospace;font-size:var(--fs-1,12px);color:#BDC3C7;letter-spacing:.1em">SERIES / GAME CONCEPTS · PLANNED</div>
         </div>
       </div>
       <div class="card-meta">
@@ -461,7 +451,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:cen
         <div class="poster-phase">PHASE 3</div>
         <div class="poster-glyph">&#9711;</div>
         <div class="poster-bottom-bar">
-          <div style="font-family:monospace;font-size:var(--fs-1,12px);color:#D7594C;letter-spacing:.1em">12 SERIES // 12 SUB-GAMES</div>
+          <div style="font-family:monospace;font-size:var(--fs-1,12px);color:#D7594C;letter-spacing:.1em">SERIES / GAME CONCEPTS · PLANNED</div>
         </div>
       </div>
       <div class="card-meta">
@@ -484,7 +474,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:cen
         <div class="poster-phase">PHASE 3</div>
         <div class="poster-glyph">&#9650;</div>
         <div class="poster-bottom-bar">
-          <div style="font-family:monospace;font-size:var(--fs-1,12px);color:#3498DB;letter-spacing:.1em">12 SERIES // 12 SUB-GAMES</div>
+          <div style="font-family:monospace;font-size:var(--fs-1,12px);color:#3498DB;letter-spacing:.1em">SERIES / GAME CONCEPTS · PLANNED</div>
         </div>
       </div>
       <div class="card-meta">
@@ -507,7 +497,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:cen
         <div class="poster-phase">PHASE 3</div>
         <div class="poster-glyph">&#9633;</div>
         <div class="poster-bottom-bar">
-          <div style="font-family:monospace;font-size:var(--fs-1,12px);color:#00E5FF;letter-spacing:.1em">12 SERIES // 12 SUB-GAMES</div>
+          <div style="font-family:monospace;font-size:var(--fs-1,12px);color:#00E5FF;letter-spacing:.1em">SERIES / GAME CONCEPTS · PLANNED</div>
         </div>
       </div>
       <div class="card-meta">
@@ -530,7 +520,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:cen
         <div class="poster-phase">PHASE 4</div>
         <div class="poster-glyph">&#9824;</div>
         <div class="poster-bottom-bar">
-          <div style="font-family:monospace;font-size:var(--fs-1,12px);color:#A66BBE;letter-spacing:.1em">12 SERIES // 12 SUB-GAMES</div>
+          <div style="font-family:monospace;font-size:var(--fs-1,12px);color:#A66BBE;letter-spacing:.1em">SERIES / GAME CONCEPTS · PLANNED</div>
         </div>
       </div>
       <div class="card-meta">
@@ -553,7 +543,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:cen
         <div class="poster-phase">PHASE 4</div>
         <div class="poster-glyph">&#9670;</div>
         <div class="poster-bottom-bar">
-          <div style="font-family:monospace;font-size:var(--fs-1,12px);color:#C9A84C;letter-spacing:.1em">12 SERIES // 12 SUB-GAMES</div>
+          <div style="font-family:monospace;font-size:var(--fs-1,12px);color:#C9A84C;letter-spacing:.1em">SERIES / GAME CONCEPTS · PLANNED</div>
         </div>
       </div>
       <div class="card-meta">
@@ -576,7 +566,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:cen
         <div class="poster-phase">PHASE 4</div>
         <div class="poster-glyph">&#937;</div>
         <div class="poster-bottom-bar">
-          <div style="font-family:monospace;font-size:var(--fs-1,12px);color:#C9A84C;letter-spacing:.1em">12 SERIES // 12 SUB-GAMES</div>
+          <div style="font-family:monospace;font-size:var(--fs-1,12px);color:#C9A84C;letter-spacing:.1em">SERIES / GAME CONCEPTS · PLANNED</div>
         </div>
       </div>
       <div class="card-meta">
@@ -593,7 +583,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:cen
   <!-- GAMES GRID -->
   <div class="section-hd">
     <span class="section-title">Gaming Universe</span>
-    <span class="section-count">12 GAMES // 12 SUB-GAMES EACH // 144 TOTAL</span>
+    <span class="section-count">GAME CONCEPTS // PLANNED, NOT RELEASED</span>
   </div>
 
   <div class="game-grid">
@@ -614,7 +604,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:cen
   <!-- 9D RENDER PASSES -->
   <div class="render-section">
     <div class="section-hd" style="padding:0 0 1rem">
-      <span class="section-title">9D Visual Rendering Engine</span>
+      <span class="section-title">Visual Rendering Concepts</span>
       <span class="section-count">9 PASSES // SEQUENTIAL APPLICATION</span>
     </div>
     <div class="render-grid">
@@ -635,15 +625,15 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:cen
 
   </div>
 
-  <div class="mtab-panel" id="mtab-universe" style="display:none">
+  <div class="mtab-panel" id="mtab-universe" role="tabpanel" aria-labelledby="media-tab-universe" tabindex="0" hidden>
     
     <div class="topbar">
-      <div class="t" data-tier="media_early_access">CREATIVE UNIVERSE<small>7 FRANCHISES . 9 SAGA FILMS . 12 FILMS . 144 SERIES . 12 GAMES</small></div>
+      <div class="t" data-tier="media_early_access">CREATIVE UNIVERSE<small>FRANCHISE LORE · SERIES CONCEPTS · GAME CONCEPTS · STATUS DISCLOSED</small></div>
     </div>
 
     <div class="tab-nav">
       <div class="tab-btn active" data-tab="franchises">FRANCHISES</div>
-      <div class="tab-btn" data-tab="series">144 SERIES</div>
+      <div class="tab-btn" data-tab="series">SERIES CONCEPTS</div>
       <div class="tab-btn" data-tab="games">12 GAMES</div>
       <div class="tab-btn" data-tab="chronos">CHRONOS</div>
       <div class="tab-btn" data-tab="lebanon">LEBANON SAGA</div>
@@ -652,7 +642,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:cen
     <div class="canon-tiers">
       <div class="canon-tier"><div class="ct-n">7</div><div class="ct-l">SOVEREIGN FRANCHISES</div><div class="ct-d">The distinct IP universes -- the sovereign brands of the saga.</div></div>
       <a class="canon-tier" href="movies.html"><div class="ct-n">9</div><div class="ct-l">SAGA FILMS</div><div class="ct-d">The Nine Chapters -- the narrative spine, 2026 to 2034.</div></a>
-      <div class="canon-tier"><div class="ct-n">144</div><div class="ct-l">SERIES + 144 GAMES</div><div class="ct-d">12 films x 12 series; 12 games x 12 sub-games -- the content matrix.</div></div>
+      <div class="canon-tier"><div class="ct-n">144</div><div class="ct-l">SERIES + 144 GAMES</div><div class="ct-d">A planned story-development structure. These concepts are not completed or published releases.</div></div>
     </div>
 
     <div class="tab-panel active" id="tab-franchises">
@@ -697,10 +687,10 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:cen
   
   </div>
 
-  <div class="mtab-panel" id="mtab-saga" style="display:none">
+  <div class="mtab-panel" id="mtab-saga" role="tabpanel" aria-labelledby="media-tab-saga" tabindex="0" hidden>
     
     <div class="topbar">
-      <div class="t">CINEMATIC UNIVERSE <span data-canon="fiction"></span><small>&#937; SAGA &middot; 12 FILMS &middot; 12 SERIES &middot; 12 GAMES &middot; 2026 &rarr; 2037</small></div>
+      <div class="t">CINEMATIC UNIVERSE <span data-canon="fiction"></span><small>&#937; SAGA &middot; FILM · SERIES · GAME CONCEPTS · DEVELOPMENT STATUS SHOWN &middot; 2026 &rarr; 2037</small></div>
     </div>
 
     <!-- Creative + IP disclaimer. Required by the SYDCM franchise framework
@@ -761,7 +751,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:cen
 
   </div>
 
-  <div class="mtab-panel" id="mtab-science" style="display:none">
+  <div class="mtab-panel" id="mtab-science" role="tabpanel" aria-labelledby="media-tab-science" tabindex="0" hidden>
     <div style="padding:24px clamp(14px,3vw,36px)">
       <div class="sechead">&#9670; SYSTEM CONSTANTS &middot; THE AUTHORITY ENGINE</div>
       <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;margin-bottom:20px">
@@ -1128,22 +1118,38 @@ bootCinema();
 
 </script>
 <script>
-document.querySelectorAll('.mtab-btn').forEach(btn=>{
-  btn.addEventListener('click',()=>{
-    document.querySelectorAll('.mtab-btn').forEach(b=>{b.classList.remove('active');b.style.borderBottomColor='transparent';b.style.color='var(--muted)';});
-    document.querySelectorAll('.mtab-panel').forEach(p=>p.style.display='none');
-    btn.classList.add('active');btn.style.borderBottomColor='var(--gold)';btn.style.color='var(--gold)';
-    document.getElementById('mtab-'+btn.dataset.mtab).style.display='block';
-  });
-});
 (function(){
-  var wanted=sessionStorage.getItem('omega_mtab');
-  if(!wanted && location.hash){ wanted=location.hash.replace('#',''); }
-  if(wanted){
-    sessionStorage.removeItem('omega_mtab');
-    var btn=document.querySelector('.mtab-btn[data-mtab="'+wanted+'"]');
-    if(btn) btn.click();
+  var tabs=Array.prototype.slice.call(document.querySelectorAll('.mtab-btn[role="tab"]'));
+  function activate(btn){
+    if(!btn)return;
+    tabs.forEach(function(tab){
+      var selected=tab===btn;
+      tab.classList.toggle('active',selected);
+      tab.setAttribute('aria-selected',selected?'true':'false');
+      tab.tabIndex=selected?0:-1;
+      tab.style.borderBottomColor=selected?'var(--gold)':'transparent';
+      tab.style.color=selected?'var(--gold)':'var(--muted)';
+      var panel=document.getElementById(tab.getAttribute('aria-controls'));
+      if(panel){panel.hidden=!selected;panel.classList.toggle('active',selected);panel.style.display=selected?'block':'none';}
+    });
   }
+  tabs.forEach(function(btn,index){
+    btn.addEventListener('click',function(){activate(btn);});
+    btn.addEventListener('keydown',function(event){
+      var next=index;
+      if(event.key==='ArrowRight')next=(index+1)%tabs.length;
+      else if(event.key==='ArrowLeft')next=(index-1+tabs.length)%tabs.length;
+      else if(event.key==='Home')next=0;
+      else if(event.key==='End')next=tabs.length-1;
+      else return;
+      event.preventDefault();tabs[next].focus();activate(tabs[next]);
+    });
+  });
+  var wanted=sessionStorage.getItem('omega_mtab');
+  if(!wanted&&location.hash)wanted=location.hash.replace('#','');
+  var initial=tabs.find(function(tab){return tab.dataset.mtab===wanted;})||tabs.find(function(tab){return tab.getAttribute('aria-selected')==='true';})||tabs[0];
+  if(wanted)sessionStorage.removeItem('omega_mtab');
+  activate(initial);
 })();
 </script>
 
@@ -1157,8 +1163,9 @@ function draw(){ctx.clearRect(0,0,W,H);ctx.fillStyle='rgba(201,168,76,0.022)';fo
 })();
 
 function filterMedia(cat,btn){
-document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+document.querySelectorAll('.filter-btn').forEach(b=>{b.classList.remove('active');b.setAttribute('aria-pressed','false');});
 btn.classList.add('active');
+btn.setAttribute('aria-pressed','true');
 document.querySelectorAll('.franchise-card').forEach(card=>{
 const cats=(card.dataset.cat||'').split(' ');
 if(cat==='all'||cats.includes(cat)){card.style.display='';}else{card.style.display='none';}

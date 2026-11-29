@@ -218,17 +218,17 @@
     <div class="health-bar-wrap"><div class="health-bar-fill" id="omega-health-bar" style="width:100%;background:var(--line,rgba(201,168,76,.15))"></div></div>
 
     <!-- 6-TAB COMMAND WORKSPACE -->
-    <div class="layer-tabs" role="tablist" aria-label="Command workspaces">
+    <div class="layer-tabs" role="tablist" aria-label="Command workspaces" aria-orientation="horizontal">
       <button id="tab-today" class="ltab active" role="tab" aria-selected="true" aria-controls="l-today" data-tab-action="today" data-i18n="tab_today" tabindex="0">&#9670; TODAY</button>
       <button id="tab-genesis" class="ltab" role="tab" aria-selected="false" aria-controls="l-genesis" data-tab-action="genesis" tabindex="-1">Ω GENESIS</button>
-      <button class="ltab" role="tab" aria-selected="false" data-tab-action="overview" data-i18n="tab_overview" tabindex="-1">&#9650; OVERVIEW</button>
-      <button class="ltab" role="tab" aria-selected="false" data-tab-action="personal" data-i18n="tab_personal" tabindex="-1">&#9670; PERSONAL</button>
-      <button class="ltab" role="tab" aria-selected="false" data-tab-action="platform" data-i18n="tab_platform" tabindex="-1">&#9654; PLATFORM</button>
-      <button class="ltab" role="tab" aria-selected="false" data-tab-action="science" data-i18n="tab_science" tabindex="-1">&#8982; SCIENCE</button>
+      <button id="tab-overview" class="ltab" role="tab" aria-selected="false" aria-controls="l-overview" data-tab-action="overview" data-i18n="tab_overview" tabindex="-1">&#9650; OVERVIEW</button>
+      <button id="tab-personal" class="ltab" role="tab" aria-selected="false" aria-controls="l-personal" data-tab-action="personal" data-i18n="tab_personal" tabindex="-1">&#9670; PERSONAL</button>
+      <button id="tab-platform" class="ltab" role="tab" aria-selected="false" aria-controls="l-platform" data-tab-action="platform" data-i18n="tab_platform" tabindex="-1">&#9654; PLATFORM</button>
+      <button id="tab-science" class="ltab" role="tab" aria-selected="false" aria-controls="l-science" data-tab-action="science" data-i18n="tab_science" tabindex="-1">&#8982; SCIENCE</button>
     </div>
 
     <!-- LAYER: GENESIS / COMMAND -->
-    <div id="l-genesis" class="layer-panel" role="tabpanel" aria-labelledby="tab-genesis">
+    <div id="l-genesis" class="layer-panel" role="tabpanel" aria-labelledby="tab-genesis" tabindex="0">
       <div class="pad">
         <section class="ogc" data-omega-genesis-command aria-labelledby="ogc-title">
           <header class="ogc-hero">
@@ -255,7 +255,7 @@
     </div>
 
     <!-- LAYER: OVERVIEW -->
-    <div id="l-overview" class="layer-panel">
+    <div id="l-overview" class="layer-panel" role="tabpanel" aria-labelledby="tab-overview" tabindex="0">
       <div class="pad" data-reveal="fade-up">
         <!-- REALM BACKDROP — tinted to this realm's own accent (nav.js SECTIONS "COMMAND").
              Lives on OVERVIEW, not above the Daily Three: it is 220px of decoration. TODAY remains the default member loop; GENESIS is the command directory tab. -->
@@ -318,7 +318,7 @@
 
     <!-- LAYER: PERSONAL -->
     <!-- LAYER: TODAY (the former command.html: daily brief) -->
-    <div id="l-today" class="layer-panel active" role="tabpanel" aria-labelledby="tab-today">
+    <div id="l-today" class="layer-panel active" role="tabpanel" aria-labelledby="tab-today" tabindex="0">
       <div class="pad">
 <section class="oeh" data-omega-ecosystem-home aria-label="The Omega ecosystem">
   <aside class="oeh-col oeh-left">
@@ -522,7 +522,7 @@
       </div>
     </div>
 
-    <div id="l-personal" class="layer-panel">
+    <div id="l-personal" class="layer-panel" role="tabpanel" aria-labelledby="tab-personal" tabindex="0">
       <div class="pad">
         <div class="sechead"><span style="display:flex;align-items:center;gap:8px"><span style="font-size:var(--fs-4,20px)">☯</span><span data-i18n="personal_os">PERSONAL OS</span></span> &middot; <span data-i18n="sovereign_self_system">SOVEREIGN SELF-SYSTEM</span> &middot; <span data-i18n="live_from_device">LIVE FROM YOUR DEVICE</span> <span class="sechead-action" data-function-call="renderPersonalOS">&#8635; REFRESH</span></div>
         <!-- PERSONAL KPI ROW -->
@@ -586,7 +586,7 @@
     </div>
 
     <!-- LAYER: PLATFORM (platform index + intelligence + sovereign ops) -->
-    <div id="l-platform" class="layer-panel">
+    <div id="l-platform" class="layer-panel" role="tabpanel" aria-labelledby="tab-platform" tabindex="0">
       <div class="pad">
         <section class="ocw" data-omega-command-wall aria-label="Platform command wall">
           <h2 class="ocw-title">Command wall</h2>
@@ -672,7 +672,7 @@
     </div>
 
     <!-- LAYER: SCIENCE -->
-    <div id="l-science" class="layer-panel">
+    <div id="l-science" class="layer-panel" role="tabpanel" aria-labelledby="tab-science" tabindex="0">
       <div class="pad">
         <div class="sechead">THE THREE-AXIS OPERATING MODEL</div>
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin:0 0 20px">

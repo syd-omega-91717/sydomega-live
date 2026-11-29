@@ -399,6 +399,18 @@
       },
       "time": "3–10 min",
       "commercial": "Commercial state is shown only from authoritative configuration."
+    },
+    "saga": {
+      "realm": "universe",
+      "purpose": "Watch Episode 1 of an original saga over the platform canon, then play a timing trial for each gate.",
+      "value": "A story you can watch and a game you can play, built on the twelve guardians the platform already names.",
+      "proof": "PARTIAL — Episode 1 of 12 is released and the Gate 1 trial is playable; later gates are sealed.",
+      "next": {
+        "label": "Meet the characters",
+        "href": "/characters.html"
+      },
+      "time": "3–10 min",
+      "commercial": "No purchase required. Your trial results are kept on this device."
     }
   },
   "modules": [

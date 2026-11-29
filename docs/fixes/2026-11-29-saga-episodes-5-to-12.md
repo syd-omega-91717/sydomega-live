@@ -12,3 +12,14 @@
 - **Art.** Painted art exists for six of the twelve guardians; the Merchant, Scout, Warden, Analyst, Tutor and Historian scenes use the ensemble image, whose alt text describes all twelve, not the scene.
 - **Not reviewed by anyone but the author.** It is original fiction and the tone, pacing and the Episode 12 ending are a draft for the owner to accept or rewrite.
 - **Standing finding, nothing changed:** 44 of 47 files that carry the twelve-sign table keep a private copy instead of reading `OmegaCanon` (guarded by `canon-consistency.py`, which passes). Recorded in `GAP_ANALYSIS.md` §S.
+
+
+### Episode 2 text expansion — kept as an unreleased draft (2026-11-29)
+
+**Changed.** `The Price of the Second Gate` now has six scenes, each between 60 and 220 words. The Sentinel scene has been expanded; a new final scene, `THE SAME HAND`, deepens the ledger discrepancy without resolving the mystery. The original stinger and gate-two call to action remain intact.
+
+**Artwork integrity.** The three Merchant-centred scenes no longer point at the ensemble image. They carry an explicit `UNAVAILABLE` art state and a note forbidding ensemble substitution. Existing Auditor and Sentinel art remains attached only to scenes those guardians occupy. No artwork or rights clearance is claimed.
+
+**Release state.** Episode 2 remains `status: written` under `unreleased_episodes`. It is not inserted into `episodes`, the released count remains 1, and the player continues to read released episodes only. No publication or release-state change was made.
+
+**Validation added.** `scripts/tests/test_saga.py` now checks the Episode 2 scene count and 60–220-word range, and verifies that unavailable Merchant art is represented as unavailable rather than a generic image. The full test suite and CI still need to run against this branch before merge.

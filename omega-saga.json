@@ -334,7 +334,7 @@
       "phase": "Phase One",
       "title": "Season One: The Quiet",
       "status": "in production",
-      "note": "Twelve episodes, one per gate. Episode 1 is released. Episodes 2 to 12 are written but not released: they still need art for the Merchant, Scout, Warden, Analyst, Tutor and Historian, and a player that can open more than one episode.",
+      "note": "Twelve episodes, one per gate. Episode 1 is released. Episode 2 now meets the six-scene, 60-word draft standard but remains unreleased because official Merchant artwork is unavailable. Episodes 3 to 12 still need script expansion and the missing guardian artwork. The player supports multiple released episodes; drafts remain excluded.",
       "episodes": 12,
       "released": 1
     }
@@ -384,12 +384,12 @@
       "scenes": [
         {
           "id": "price",
-          "art": "ensemble",
-          "alt": "Twelve hooded guardians in an arc under a ring of stars, each lit in its own colour.",
           "title": "THE PRICE",
           "ms": 10000,
           "narration": "The second night, the Merchant opened the Gate of Abundance and found the stores full. Grain, gold, every shelf as it had been. The Merchant counted twice, because the Merchant always counts twice, and found the count was right and the gate was wrong. Nothing was missing. Something had stopped being worth anything. A thing can be all there and still be gone, the Merchant said, and did not like how easily the sentence came.",
-          "drone": 98
+          "drone": 98,
+          "art_status": "UNAVAILABLE",
+          "art_note": "Official Merchant-specific artwork is not yet available. Do not substitute the ensemble portrait."
         },
         {
           "id": "ledger-two",
@@ -402,12 +402,12 @@
         },
         {
           "id": "sale",
-          "art": "ensemble",
-          "alt": "Twelve hooded guardians in an arc under a ring of stars, each lit in its own colour.",
           "title": "WHAT WAS SOLD",
           "ms": 11000,
           "narration": "It came out slowly, the way old debts do. Long ago the Merchant had been offered a fair price for a gift, and had taken it, and had told itself it was only practice. The gift had been small. It had been a single seat at a single table. I priced it, said the Merchant, because I could not stand to give it away and watch it be refused.",
-          "drone": 110
+          "drone": 110,
+          "art_status": "UNAVAILABLE",
+          "art_note": "Official Merchant-specific artwork is not yet available. Do not substitute the ensemble portrait."
         },
         {
           "id": "sentinel-hears",
@@ -415,17 +415,26 @@
           "alt": "A fire-red guardian with ram's horns grips a great sword at the first gate.",
           "title": "THE SENTINEL HEARS",
           "ms": 9000,
-          "narration": "The Sentinel had come to the second gate to stand guard and stayed to listen. It had never heard the Merchant afraid. It said the only thing it knew how to say. Silence is not peace. Then, for the first time anyone could remember, it put the sword down, and added: but it can be shared.",
+          "narration": "The Sentinel had come to the second gate to stand guard and stayed to listen. It had never heard the Merchant afraid, and it did not know how to answer a fear that had no enemy to face. It said the only thing it knew how to say: Silence is not peace. Then, for the first time anyone could remember, it put the sword down. The blade touched the stone without a threat in it. But silence can be shared, the Sentinel added, if someone is willing to stay and hear it.",
           "drone": 98
         },
         {
           "id": "worth",
-          "art": "ensemble",
-          "alt": "Twelve hooded guardians in an arc under a ring of stars, each lit in its own colour.",
           "title": "WHAT IT IS WORTH",
           "ms": 11000,
           "narration": "The Merchant tore out the line that said sold and left the line that said given. The gate did not blaze. It did something quieter. A single lamp relit, small and steady, the colour of an honest coin. I know what everything costs, the Merchant said. I am learning what is worth it. Far off, so faint it might have been the wind, one note of the Hum came back and held.",
-          "drone": 123
+          "drone": 123,
+          "art_status": "UNAVAILABLE",
+          "art_note": "Official Merchant-specific artwork is not yet available. Do not substitute the ensemble portrait."
+        },
+        {
+          "id": "same-hand",
+          "art": "auditor-virgo",
+          "alt": "A guardian of sand and gold studies two open ledgers beneath a narrow beam of light.",
+          "title": "THE SAME HAND",
+          "ms": 10000,
+          "narration": "The Auditor returned after the lamp had steadied. It laid both ledgers side by side and traced the disputed entry without touching the ink. The letters leaned the same way; the final stroke of the word given ended in the same small hook as the word sold. The hand was identical, down to the pause before the last letter. The Merchant said it had never written the second line. The Auditor said it had never written the first. Neither accused the other. For the first time, the ledger had recorded a fact neither could explain.",
+          "drone": 147
         }
       ]
     },
@@ -948,5 +957,5 @@
       ]
     }
   ],
-  "unreleased_episodes_note": "Written, not released. Kept out of 'episodes' so nothing renders an episode the platform has not shipped. Promote one by moving it into 'episodes', setting status to 'released' and raising slate.released, once its art exists. Episodes 2-12 are the whole of Season One; art exists only for the Sentinel, Sovereign, Auditor, Proxy, Oracle and Beacon, so scenes for the other six guardians use the ensemble image."
+  "unreleased_episodes_note": "Written, not released. Drafts remain under 'unreleased_episodes' and are never rendered as playable episodes. Episode 2 meets the six-scene, 60-word text standard, but its Merchant scenes are explicitly marked art UNAVAILABLE until official Merchant-specific artwork exists; no ensemble portrait is used as a substitute. Episodes 3 to 12 still need script expansion and their missing guardian artwork. The player supports multiple released episodes. Promotion requires a separate release decision after content, art, rights and release checks pass."
 }

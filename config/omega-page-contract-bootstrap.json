@@ -2,8 +2,8 @@
   "version": 1,
   "generated_by": "scripts/omega-page-contract-bootstrap.py",
   "authority": "evidence-only; does not populate config/omega-page-contracts.json",
-  "page_count": 238,
-  "open_task_count": 3217,
+  "page_count": 239,
+  "open_task_count": 3231,
   "pages": [
     {
       "page_id": "404",
@@ -13669,6 +13669,76 @@
         "PAGE::rune::MISSING::TRACEABILITY",
         "PAGE::rune::MISSING::TRUTH_STATES",
         "PAGE::rune::MISSING::WORKSPACE"
+      ],
+      "truth_rule": "SOURCE_EVIDENCE_ONLY"
+    },
+    {
+      "page_id": "saga",
+      "path": "saga.html",
+      "contract_state": "BOOTSTRAP_OPEN",
+      "authoritative_contract_present": false,
+      "evidence": {
+        "title": "&#937; SYD OMEGA 91717 &mdash; The Twelve Gates",
+        "h1": [
+          "THE TWELVE GATES"
+        ],
+        "scripts": [
+          "/bg.js",
+          "/omega-cinematic-system.js",
+          "/omega-gate-trial.js",
+          "/omega-morph.js",
+          "/omega-saga.js"
+        ],
+        "supabase_tables": [],
+        "supabase_rpcs": [],
+        "capability_candidates": [],
+        "domain_candidates": [],
+        "interactive_counts": {
+          "buttons": 0,
+          "forms": 0,
+          "inputs": 0,
+          "links": 0
+        },
+        "media_counts": {
+          "images": 0,
+          "video": 0,
+          "audio": 0,
+          "iframes": 0
+        }
+      },
+      "candidate_capabilities": [],
+      "candidate_domains": [],
+      "missing_contract_fields": [
+        "accessibility",
+        "asset_requirements",
+        "authorization",
+        "data_sources",
+        "domain",
+        "events",
+        "failure_paths",
+        "primary_role",
+        "purpose",
+        "responsive",
+        "tasks",
+        "traceability",
+        "truth_states",
+        "workspace"
+      ],
+      "remediation_tasks": [
+        "PAGE::saga::MISSING::ACCESSIBILITY",
+        "PAGE::saga::MISSING::ASSET_REQUIREMENTS",
+        "PAGE::saga::MISSING::AUTHORIZATION",
+        "PAGE::saga::MISSING::DATA_SOURCES",
+        "PAGE::saga::MISSING::DOMAIN",
+        "PAGE::saga::MISSING::EVENTS",
+        "PAGE::saga::MISSING::FAILURE_PATHS",
+        "PAGE::saga::MISSING::PRIMARY_ROLE",
+        "PAGE::saga::MISSING::PURPOSE",
+        "PAGE::saga::MISSING::RESPONSIVE",
+        "PAGE::saga::MISSING::TASKS",
+        "PAGE::saga::MISSING::TRACEABILITY",
+        "PAGE::saga::MISSING::TRUTH_STATES",
+        "PAGE::saga::MISSING::WORKSPACE"
       ],
       "truth_rule": "SOURCE_EVIDENCE_ONLY"
     },

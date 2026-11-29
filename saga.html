@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- omega-morph:start --><style id="omega-vt">:where(html){background-color:#0A0A0F;color-scheme:dark}@view-transition{navigation:auto}::view-transition-group(omega-morph){animation-duration:.5s;animation-timing-function:cubic-bezier(.2,.8,.2,1)}::view-transition-old(omega-morph),::view-transition-new(omega-morph){height:100%;object-fit:contain}@media(prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}</style><script id="omega-vt-morph" src="/omega-morph.js"></script><!-- omega-morph:end -->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>&#937; SYD OMEGA 91717 &mdash; The Twelve Gates</title>
+<meta name="description" content="Ω Season One of THE TWELVE GATES: an original saga set over the platform canon, with an animated Episode 1, twelve gate guardians and a playable trial for each gate.">
+<script src="/bg.js" defer></script>
+<script src="/omega-cinematic-system.js" defer></script>
+<style>
+.sg-realm{--sg-gold:var(--gold,#C9A84C);--sg-cyan:var(--cyan,#00E5FF);--sg-ink:var(--ink,#E8DCC2);--sg-muted:var(--muted,#9a9484);min-height:100vh;max-width:1180px;margin:auto;padding:clamp(24px,4vw,64px) clamp(18px,4vw,48px) 96px;position:relative;min-width:0}
+.sg-realm *{box-sizing:border-box;min-width:0}
+.sg-kicker{font:12px "Courier Prime",monospace;letter-spacing:4px;color:var(--sg-cyan)}
+.sg-title{font:clamp(34px,7vw,84px) "Cinzel Decorative","Cinzel",serif;letter-spacing:.04em;margin:.12em 0;color:var(--sg-gold);line-height:1.05;overflow-wrap:anywhere}
+.sg-season{font:600 14px "Rajdhani",sans-serif;letter-spacing:.3em;color:var(--sg-ink)}
+.sg-logline{max-width:760px;color:var(--sg-muted);line-height:1.8;font-size:15px}
+.sg-hero{margin-bottom:28px}
+.sg-sec{margin-top:44px}
+.sg-h2{font:600 clamp(18px,3vw,26px) "Cinzel",serif;letter-spacing:.08em;color:var(--sg-gold);margin:0 0 6px}
+.sg-h3{font:600 14px "Rajdhani",sans-serif;letter-spacing:.24em;color:var(--sg-cyan);margin:0 0 6px}
+.sg-p{color:var(--sg-ink);line-height:1.75;font-size:15px;margin:0}
+.sg-fine{font-size:12px;line-height:1.6;color:var(--sg-muted);margin:6px 0 0}
+.sg-two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:18px;margin-top:18px}
+.sg-box{border:1px solid rgba(201,168,76,.18);background:rgba(10,10,15,.55);padding:18px;border-radius:12px}
+.sg-stage{margin-top:14px}
+.sg-frame{position:relative;aspect-ratio:16/9;overflow:hidden;border:1px solid rgba(201,168,76,.22);background:#000;border-radius:12px}
+.sg-layer{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .9s ease;transform-origin:60% 40%}
+.sg-layer.on{opacity:1}
+.sg-bar{position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(255,255,255,.08)}
+.sg-bar-fill{height:100%;background:var(--sg-gold);transform:scaleX(0);transform-origin:left}
+.sg-cap{padding:14px 2px 0}
+.sg-cap-title{font:600 13px "Courier Prime",monospace;letter-spacing:3px;color:var(--sg-cyan)}
+.sg-cap-text{margin:8px 0 0;color:var(--sg-ink);line-height:1.8;font-size:clamp(15px,2.2vw,17px);max-width:78ch}
+.sg-ctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
+.sg-btn{min-height:44px;padding:10px 16px;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;cursor:pointer}
+.sg-btn[disabled]{opacity:.45;cursor:default}
+.sg-dots{display:flex;gap:8px;margin-left:auto}
+.sg-dot{width:18px;height:18px;border-radius:50%;border:1px solid var(--sg-gold);background:transparent;padding:0;cursor:pointer}
+.sg-dot.on{background:var(--sg-gold)}
+.sg-live{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.sg-tail{margin-top:18px;padding:18px;border:1px solid rgba(0,229,255,.28);border-radius:12px;background:rgba(0,229,255,.04)}
+.sg-stinger-k{font:12px "Courier Prime",monospace;letter-spacing:4px;color:var(--sg-cyan)}
+.sg-stinger{font-style:italic;color:var(--sg-ink);line-height:1.8;margin:8px 0 14px}
+.sg-acts,.sg-gates,.sg-sidegrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),1fr));gap:14px;margin-top:16px}
+.sg-act,.sg-slate{border:1px solid rgba(201,168,76,.16);border-radius:10px;padding:14px;background:rgba(10,10,15,.5)}
+.sg-act-k,.sg-slate-k{font:12px "Courier Prime",monospace;letter-spacing:3px;color:var(--sg-cyan)}
+.sg-act-t,.sg-slate-t{font:600 17px "Cinzel",serif;color:var(--sg-gold);margin-top:4px}
+.sg-gate{--ec:#C9A84C;border:1px solid rgba(201,168,76,.18);border-top:3px solid var(--ec);border-radius:10px;padding:14px;background:rgba(10,10,15,.6)}
+.sg-gate[data-element=fire]{--ec:#ff6a3d}.sg-gate[data-element=water]{--ec:#3da5ff}.sg-gate[data-element=wind]{--ec:#9be7ff}.sg-gate[data-element=metal]{--ec:#e0c36a}.sg-gate[data-element=sand]{--ec:#d8b878}
+.sg-gate.sealed{opacity:.72;border-top-color:rgba(255,255,255,.15)}
+.sg-gate-head{display:flex;gap:10px;align-items:baseline}
+.sg-gate-n{font:600 28px "Cinzel",serif;color:var(--ec)}
+.sg-gate-name{font:600 15px "Rajdhani",sans-serif;letter-spacing:.14em;color:var(--sg-ink)}
+.sg-gate-who{font:11px "Courier Prime",monospace;letter-spacing:1.5px;color:var(--sg-muted);margin-top:6px}
+.sg-gate-line{font-style:italic;color:var(--sg-ink);line-height:1.6;margin:10px 0}
+.sg-gate-dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:4px 10px;font-size:13px}
+.sg-gate-dl dt{font:11px "Courier Prime",monospace;letter-spacing:2px;color:var(--ec)}.sg-gate-dl dd{margin:0;color:var(--sg-ink);line-height:1.5}
+.sg-gate-sealed{font:600 12px "Courier Prime",monospace;letter-spacing:4px;color:var(--sg-muted);margin:12px 0 0}
+.sg-gate-best{font:12px "Courier Prime",monospace;letter-spacing:2px;color:var(--sg-gold);margin:10px 0}
+.sg-gate-row{display:flex;flex-wrap:wrap;gap:8px}
+.sg-prog-line{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:6px 16px;margin-top:14px;padding:12px 14px;border:1px solid rgba(201,168,76,.16);border-radius:10px}
+.sg-prog-k{font:11px "Courier Prime",monospace;letter-spacing:2px;color:var(--sg-muted)}.sg-prog-v{font:600 18px "Cinzel",serif;color:var(--sg-gold)}
+.ogt-canvas{display:block;max-width:100%;border:1px solid rgba(201,168,76,.22);border-radius:12px;touch-action:none;background:#05050c}
+.ogt-canvas:focus-visible{outline:2px solid var(--sg-cyan);outline-offset:3px}
+.ogt-bar{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.ogt-btn{min-height:44px;padding:10px 16px}
+.ogt-live{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.sg-result{font:600 15px "Courier Prime",monospace;letter-spacing:2px;color:var(--sg-gold);margin:12px 0 4px}
+.sg-side{display:flex;flex-direction:column;gap:4px;border:1px solid rgba(201,168,76,.16);border-radius:10px;padding:14px;background:rgba(10,10,15,.5);text-decoration:none;color:inherit}
+.sg-side:hover,.sg-side:focus-visible{border-color:var(--sg-cyan)}
+.sg-side-t{font:600 16px "Cinzel",serif;color:var(--sg-gold)}.sg-side-s{font:11px "Courier Prime",monospace;letter-spacing:3px;color:var(--sg-cyan)}
+@media(prefers-reduced-motion:reduce){.sg-layer{transition:none}}
+</style>
+</head>
+<body>
+<aside id="omega-side" data-page="saga" aria-label="Navigation"></aside>
+<main class="sg-realm" data-no-clamp>
+<header class="sg-hero">
+<div class="sg-kicker">&#937; / MEDIA &middot; ORIGINAL SAGA</div>
+<h1 class="sg-title" id="saga-title">THE TWELVE GATES</h1>
+<div class="sg-season" id="saga-season">SEASON 1 &nbsp;THE QUIET</div>
+<p class="sg-logline" id="saga-logline">Twelve guardians keep twelve gates. One night the sound that holds them stops.</p>
+</header>
+<noscript><p class="sg-fine">This page needs JavaScript to play the episode and the trials.</p></noscript>
+
+<section class="sg-sec" aria-labelledby="ep1-h">
+<h2 class="sg-h2" id="ep1-h">EPISODE 1 &nbsp;THE QUIET AT THE FIRST GATE</h2>
+<p class="sg-fine">Six scenes, about three minutes. Sound and narration are off until you turn them on. Narration uses your browser&#39;s built-in voice.</p>
+<div id="saga-player" data-no-clamp><p class="sg-fine">Loading the episode.</p></div>
+</section>
+
+<section class="sg-sec" aria-label="The premise">
+<div class="sg-two"><div class="sg-box" id="saga-thirteenth" data-no-clamp></div><div class="sg-box" id="saga-hush" data-no-clamp></div></div>
+<div class="sg-acts" id="saga-acts"></div>
+</section>
+
+<section class="sg-sec" aria-labelledby="gates-h">
+<h2 class="sg-h2" id="gates-h">THE TWELVE GATES</h2>
+<div id="saga-progress"></div>
+<div class="sg-gates" id="saga-gates"></div>
+</section>
+
+<section class="sg-sec" id="saga-trial" aria-labelledby="trial-h">
+<h2 class="sg-h2" id="trial-h">THE STRIKE</h2>
+<div class="sg-kicker" id="saga-trial-title">GATE 1</div>
+<p class="sg-fine">A spark flies in toward the gate ring. Strike as it crosses: Space or Enter on a keyboard, a click, or a tap. Pause with P or Esc. Reach grade B to clear the gate. Assist widens the timing windows. Your best result is kept on this device only.</p>
+<div id="saga-trial-mount" style="margin-top:14px"></div>
+<div id="saga-trial-result"></div>
+</section>
+
+<section class="sg-sec" aria-labelledby="side-h">
+<h2 class="sg-h2" id="side-h">SIDE STORIES</h2>
+<p class="sg-fine">Prototype games already on the platform. Each is a work in progress, not a finished release.</p>
+<div class="sg-sidegrid" id="saga-side"></div>
+</section>
+
+<section class="sg-sec" aria-labelledby="slate-h">
+<h2 class="sg-h2" id="slate-h">THE SLATE</h2>
+<div class="sg-acts" id="saga-slate"></div>
+</section>
+
+<p class="sg-fine" style="margin-top:40px">Original fiction written for this platform over the canon in omega-canon.json. The art is AI-painted concept art, so figures may not match the descriptions exactly. Not scholarship, not a claim about astrology.</p>
+</main>
+<script src="/omega-gate-trial.js" defer></script>
+<script src="/omega-saga.js" defer></script>
+</body>
+</html>

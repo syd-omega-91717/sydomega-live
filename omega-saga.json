@@ -1085,9 +1085,9 @@
           "title": "WHAT THE ARCHIVE CANNOT KNOW",
           "ms": 11000,
           "drone": 110,
-          "art_status": "UNAVAILABLE",
-          "art_note": "Historian-specific artwork is unavailable. Do not substitute the ensemble portrait.",
-          "narration": "The Auditor checked the page and found no missing leaf, torn binding, or erased line. The archive was complete according to every rule it had been built to follow. The Historian accepted the finding, then asked a question no index could answer: how do you preserve a place for something that has not happened? The Auditor did not invent a number. It marked the matter unknown. For once, the Historian did not treat that word as an accusation. An honest archive could record its limits and still leave the page open."
+          "narration": "The Auditor checked the page and found no missing leaf, torn binding, or erased line. The archive was complete according to every rule it had been built to follow. The Historian accepted the finding, then asked a question no index could answer: how do you preserve a place for something that has not happened? The Auditor did not invent a number. It marked the matter unknown. For once, the Historian did not treat that word as an accusation. An honest archive could record its limits and still leave the page open.",
+          "art": "auditor-virgo",
+          "alt": "A guardian of sand and gold studies a ledger of glowing lines."
         },
         {
           "id": "pen",
@@ -1103,9 +1103,9 @@
           "title": "A PLACE LEFT OPEN",
           "ms": 12000,
           "drone": 116,
-          "art_status": "UNAVAILABLE",
-          "art_note": "Historian-specific artwork is unavailable. Do not substitute the ensemble portrait.",
-          "narration": "The other guardians gathered without asking the Historian to close the book. Each had carried a version of the same absence, and none could prove that the new line explained it. The Sentinel stood watch while the Merchant moved a chair nearer the table. The Tutor left the lesson open. The Analyst recorded what had been seen and what remained unknown. No one claimed the Thirteenth as a possession or an answer. The place was kept open by an ordinary act: the guardians agreed to return, listen, and continue the work together."
+          "narration": "The other guardians gathered without asking the Historian to close the book. Each had carried a version of the same absence, and none could prove that the new line explained it. The Sentinel stood watch while the Merchant moved a chair nearer the table. The Tutor left the lesson open. The Analyst recorded what had been seen and what remained unknown. No one claimed the Thirteenth as a possession or an answer. The place was kept open by an ordinary act: the guardians agreed to return, listen, and continue the work together.",
+          "art": "ensemble",
+          "alt": "The twelve guardians gather in an arc around the open archive and the thirteenth place at their table."
         },
         {
           "id": "twelve",

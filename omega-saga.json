@@ -660,7 +660,7 @@
           "alt": "A guardian of sand and gold studies a ledger of glowing lines.",
           "title": "THE BEAUTIFUL LEDGER",
           "ms": 10000,
-          "narration": "On the sixth night the Auditor opened a ledger it had signed long ago and had never been able to read without flinching. It was immaculate, every line balanced, every column true, and it had been wrong from the first page. The Auditor had been so sure that it had stopped checking.",
+          "narration": "On the sixth night the Auditor opened a ledger it had signed long ago and had never been able to read without flinching. It was immaculate, every line balanced, every column true, and it had been wrong from the first page. The Auditor had been so sure that it had stopped checking. Its signature sat beneath the final total like a locked door. It remembered the praise that followed, and how no one had asked to see the work behind the beautiful result.",
           "drone": 147
         },
         {
@@ -669,7 +669,7 @@
           "alt": "Twelve hooded guardians in an arc under a ring of stars, each lit in its own colour.",
           "title": "THE CHAIN OF CERTAINTY",
           "ms": 10000,
-          "narration": "The others begged it to act. The count was missing one seat and the Hush was patient. I do not guess, said the Auditor. That is my gift, and tonight it is my chain. It was not refusing. It was frozen, because certainty was the very thing the Quiet had taken.",
+          "narration": "The others begged it to act. The count was missing one seat and the Hush was patient. I do not guess, said the Auditor. That is my gift, and tonight it is my chain. It was not refusing. It was frozen, because certainty was the very thing the Quiet had taken. Around the table, each guardian offered a different memory, and each memory was sincere. None was a complete record. The Auditor could not make them agree by writing harder.",
           "drone": 87
         },
         {
@@ -678,8 +678,26 @@
           "alt": "A silver-veiled guardian in a dark hood, two interlocked rings of light on its chest and a bar of light above its head.",
           "title": "A TERMS-MAKER AT THE DOOR",
           "ms": 10000,
-          "narration": "The Proxy came with a proposal. Do not decide, it said, whether the missing seat exists. Decide what you will do if it does. A conclusion drawn with an honest margin of doubt is not a guess. It is a measurement with its error bars drawn in. The Auditor read the sentence three times.",
+          "narration": "The Proxy came with a proposal. Do not decide, it said, whether the missing seat exists. Decide what you will do if it does. A conclusion drawn with an honest margin of doubt is not a guess. It is a measurement with its error bars drawn in. The Auditor read the sentence three times. The Proxy asked for no promise that the number would be right, only that nobody would mistake an estimate for a fact or punish a witness for admitting uncertainty.",
           "drone": 98
+        },
+        {
+          "id": "oracle-memory",
+          "art": "oracle-scorpio",
+          "alt": "A water-blue guardian cradles a glowing sphere in cupped hands.",
+          "title": "THE MEMORY THAT WILL NOT COUNT",
+          "ms": 10000,
+          "narration": "The Oracle turned its sphere toward the ledger. It had seen the thirteenth seat, and it had seen that seat empty; neither vision supplied a name, a date, or a count that could be entered as evidence. I can tell you what I saw, the Oracle said. I cannot make the seeing into a witness who signs. The Auditor recorded the statement as a statement, not a measurement. For once, the distinction did not feel like an insult to either of them.",
+          "drone": 87
+        },
+        {
+          "id": "audit-protocol",
+          "art": "auditor-virgo",
+          "alt": "A guardian of sand and gold studies a ledger of glowing lines.",
+          "title": "WHAT CAN BE SIGNED",
+          "ms": 11000,
+          "narration": "The Auditor divided the page into three columns: observed, reported, and unknown. The others watched as memories moved into the second column, marks made by the instruments into the first, and the empty explanation stayed in the third. No column was allowed to borrow the authority of another. The ledger became less beautiful and more useful. The Auditor read every entry aloud, invited correction, and left the disputed line open. A record, it said, must show where its certainty ends.",
+          "drone": 147
         },
         {
           "id": "margin",
@@ -687,7 +705,7 @@
           "alt": "A guardian of sand and gold studies a ledger of glowing lines.",
           "title": "THE MARGIN",
           "ms": 11000,
-          "narration": "The Auditor took a pen and, in the margin of the ledger, wrote a number followed by two words it had never written before. Probably true. The ledger did not ignite. It simply felt, for the first time, honest. The true count, the Auditor said, is the one that admits what it does not yet know.",
+          "narration": "The Auditor took a pen and, in the margin of the ledger, wrote a number followed by two words it had never written before. Probably true. It did not erase the blank where proof should have been, and it did not pretend the number could explain the missing seat. The ledger did not ignite. It simply felt, for the first time, honest. The true count, the Auditor said, is the one that admits what it does not yet know. Then it signed beneath the uncertainty, not above it.",
           "drone": 147
         }
       ]

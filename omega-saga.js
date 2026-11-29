@@ -12,7 +12,7 @@
   var doc = document, ART = '/assets/agents/', KEY = 'omega_saga_v1';
   var SB_URL = 'https://ydqhzvvoyufiiqvzcjns.supabase.co', SB_KEY = 'sb_publishable_9KlhhnvRs4OKgw6nxXHmYw_GxszJ46q';
   var reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
-  var saga = null, real = { state: 'pending', count: 0 }, selectedGate = 1, trial = null;
+  var saga = null, real = { state: 'pending', count: 0 }, selectedGate = 1, trial = null, player = null, current = 0;
 
   function $(id) { return doc.getElementById(id); }
   function el(tag, cls, text) { var e = doc.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
@@ -86,7 +86,7 @@
     scenes.forEach(function (s, i) { var d = el('button', 'sg-dot'); d.type = 'button'; d.setAttribute('aria-label', 'Scene ' + (i + 1) + ': ' + s.title); d.addEventListener('click', function () { go(i, true); }); dots.appendChild(d); });
     var tail = el('div', 'sg-tail'); tail.hidden = true;
     host.appendChild(stage); host.appendChild(ctl); host.appendChild(live); host.appendChild(tail);
-    stage.tabIndex = 0; stage.setAttribute('aria-label', 'Episode 1 player. Left and right arrows change scene, space plays or pauses.');
+    stage.tabIndex = 0; stage.setAttribute('aria-label', 'Episode ' + ep.n + ' player. Left and right arrows change scene, space plays or pauses.');
     stage.addEventListener('keydown', function (e) {
       if (e.key === 'ArrowRight') { e.preventDefault(); go(idx + 1, true); } else if (e.key === 'ArrowLeft') { e.preventDefault(); go(idx - 1, true); }
       else if (e.key === ' ') { e.preventDefault(); toggle(); }
@@ -146,14 +146,15 @@
       tail.appendChild(el('div', 'sg-stinger-k', 'AFTER THE CREDITS'));
       tail.appendChild(el('p', 'sg-stinger', ep.stinger));
       var cta = el('button', 'btn btn-fill sg-btn', ep.cta.label); cta.type = 'button';
-      cta.addEventListener('click', function () { var t = $('saga-trial'); if (t) { t.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }); var c = t.querySelector('canvas'); if (c) c.focus({ preventScroll: true }); } });
+      cta.addEventListener('click', function () { if (ep.n > 1 && ep.cta && ep.cta.gate && gateOpen(ep.cta.gate)) { selectGate(ep.cta.gate, true); return; } var t = $('saga-trial'); if (t) { t.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }); var c = t.querySelector('canvas'); if (c) c.focus({ preventScroll: true }); } });
       tail.appendChild(cta);
       live.textContent = 'Episode ended. ' + ep.stinger;
       renderGates();
     }
     go(0, false);
-    doc.addEventListener('visibilitychange', function () { if (doc.hidden && playing) toggle(); });
-    return { stop: function () { playing = false; clearTimeout(timer); stopSpeech(); droneTo(0, false); } };
+    function onHide() { if (doc.hidden && playing) toggle(); }
+    doc.addEventListener('visibilitychange', onHide);
+    return { stop: function () { playing = false; clearTimeout(timer); stopSpeech(); droneTo(0, false); doc.removeEventListener('visibilitychange', onHide); if (anim) { try { anim.cancel(); } catch (e) { /* ignore */ } } } };
   }
 
   /* ---- gates, trial, side stories, slate */
@@ -235,11 +236,43 @@
     var st = $('saga-season'); if (st) st.textContent = 'SEASON ' + saga.season.n + '  ' + saga.season.title.toUpperCase();
   }
 
+  /* ---- which episode is on screen. Only saga.episodes (the RELEASED ones) is ever read here; drafts are kept
+     under a different key of the same file and nothing on this page may touch them (scripts/tests/test_saga.py pins that). */
+  var NUM = ['zero', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Eleven', 'Twelve'];
+  function runSeconds(ep) { var t = 0; ep.scenes.forEach(function (s) { t += Math.max(s.ms, words(s.narration) * 290); }); return t / 1000; }
+  function episodeMeta(ep) {
+    var n = ep.scenes.length, m = Math.max(1, Math.round(runSeconds(ep) / 60));
+    return (NUM[n] || String(n)) + ' scene' + (n === 1 ? '' : 's') + ', about ' + (NUM[m] ? NUM[m].toLowerCase() : String(m)) + ' minute' + (m === 1 ? '' : 's') +
+      '. Sound and narration are off until you turn them on. Narration uses your browser\'s built-in voice.';
+  }
+  function showEpisode(i) {
+    var ep = saga.episodes[i], host = $('saga-player'); if (!ep || !host) return;
+    if (player) player.stop();
+    current = i;
+    var h = $('ep1-h'); if (h) h.textContent = 'EPISODE ' + ep.n + ' \u00a0' + ep.title.toUpperCase();
+    var m = $('saga-ep-meta'); if (m) m.textContent = episodeMeta(ep);
+    player = buildPlayer(host, ep);
+    var pk = $('saga-episodes');
+    if (pk) Array.prototype.forEach.call(pk.querySelectorAll('button'), function (b, k) { b.setAttribute('aria-pressed', String(k === i)); b.classList.toggle('btn-fill', k === i); });
+  }
+  function renderEpisodePicker() {
+    var host = $('saga-player'); if (!host || !host.parentNode) return;
+    var old = $('saga-episodes'); if (old) old.parentNode.removeChild(old);
+    if (saga.episodes.length < 2) return;                 /* one released episode: the page is exactly what it was */
+    var pk = el('div', 'sg-ctl'); pk.id = 'saga-episodes'; pk.setAttribute('role', 'group'); pk.setAttribute('aria-label', 'Choose an episode');
+    saga.episodes.forEach(function (ep, k) {
+      var b = el('button', 'btn sg-btn', 'EPISODE ' + ep.n); b.type = 'button'; b.title = ep.title;
+      b.addEventListener('click', function () { if (k !== current) showEpisode(k); });
+      pk.appendChild(b);
+    });
+    host.parentNode.insertBefore(pk, host);
+  }
+
   function fail(msg) { var h = $('saga-player'); if (h) { clear(h); h.appendChild(el('p', 'sg-fine', msg)); } }
 
   function init() {
     fetch('/omega-saga.json').then(function (r) { if (!r.ok) throw new Error('http ' + r.status); return r.json(); }).then(function (d) {
-      saga = d; renderStatic(); buildPlayer($('saga-player'), saga.episodes[0]); renderGates();
+      saga = d; renderStatic(); renderEpisodePicker(); showEpisode(0); renderGates();
       var open = 1; for (var g = 1; g <= 12; g++) if (gateOpen(g)) open = g;
       selectGate(open, false);
       loadReal().then(function (r) { real = r; renderGates(); });

@@ -176,6 +176,20 @@ class PageWiring(unittest.TestCase):
         self.assertIn('data-page="saga"', self.html)
         self.assertLess(self.html.index("/omega-gate-trial.js"), self.html.index("/omega-saga.js"))
 
+    def test_the_page_never_reads_unreleased_episodes(self):
+        # Drafts live under unreleased_episodes. The player and the picker may only ever read `episodes`, so an
+        # unfinished episode cannot become playable (or listed) by accident.
+        for rel in ("omega-saga.js", "saga.html"):
+            self.assertNotIn("unreleased_episodes", read(rel), rel)
+        js = read("omega-saga.js")
+        self.assertIn("saga.episodes[i]", js)
+        self.assertIn("saga.episodes.length < 2", js, "the picker must stay hidden while one episode is released")
+
+    def test_the_player_is_labelled_by_its_own_episode_and_tears_down(self):
+        js = read("omega-saga.js")
+        self.assertNotIn("'Episode 1 player", js, "the label must come from the episode, not be hard-coded")
+        self.assertIn("removeEventListener('visibilitychange', onHide)", js, "a rebuilt player must not leak listeners")
+
     def test_page_opts_out_of_paragraph_folding(self):
         # omega-readmore.js folds long paragraphs; narration and instructions must stay whole.
         self.assertIn("data-no-clamp", self.html)

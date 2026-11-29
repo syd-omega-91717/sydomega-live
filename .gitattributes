@@ -43,5 +43,3 @@ assets/large/**/*.wav  filter=lfs diff=lfs merge=lfs -text
 assets/large/**/*.jpg  filter=lfs diff=lfs merge=lfs -text
 assets/large/**/*.png  filter=lfs diff=lfs merge=lfs -text
 assets/large/**/*.webp filter=lfs diff=lfs merge=lfs -text
-
-assets/large/**/*.json filter=lfs diff=lfs merge=lfs -text

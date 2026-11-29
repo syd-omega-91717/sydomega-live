@@ -75,7 +75,7 @@ class DashboardOpensOnToday(unittest.TestCase):
 
 
     def test_dashboard_ids_are_unique_after_workspace_tabs_are_mounted(self):
-        ids = re.findall(r'\\bid="([^"]+)"', self.HTML)
+        ids = re.findall(r'id="([^"]+)"', self.HTML)
         self.assertEqual(len(ids), len(set(ids)), "dashboard contains duplicate HTML ids")
 
     def test_genesis_tab_has_an_accessible_tabpanel_relationship(self):

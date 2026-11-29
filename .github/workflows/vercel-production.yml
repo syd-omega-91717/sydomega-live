@@ -221,6 +221,9 @@ jobs:
         if: env.VERCEL_PROMOTION_POSTPONED == 'true' && (github.event_name == 'push' || inputs.deploy == true)
         env:
           OMEGA_PRODUCTION_BASE_URL: https://sydomega.com
+          # Not a deploy: the local build below only lists the built HTML routes to check against the live site, and its
+          # output is thrown away. It does not fetch LFS (cheap CI), so tolerate pointers here. Cloudflare's own build is strict.
+          OMEGA_LFS_POINTERS_OK: "1"
         shell: bash
         run: |
           set -euo pipefail

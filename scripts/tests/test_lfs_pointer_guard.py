@@ -6,6 +6,7 @@ the guard's behaviour (a planted pointer fails, ordinary files pass), where the 
 nothing but assets/large/ media through LFS (so no existing file changes and a README beside the media stays plain text).
 """
 import os
+import re
 import subprocess
 import sys
 import tempfile
@@ -159,13 +160,17 @@ class WorkflowPolicy(unittest.TestCase):
             self.assertRegex(text, r"actions/checkout@[0-9a-f]{40}[^\n]*\n\s+with:\n\s+lfs: true",
                              name + " deploys what it builds, so its checkout must fetch LFS objects")
 
-    def test_in_vercel_production_the_flag_is_only_on_the_validation_build_step(self):
+    def test_in_vercel_production_the_flag_is_only_on_the_two_validation_steps(self):
+        # Two steps build and throw the output away: the Validate job's "Build artifact", and the postponed-promotion live
+        # check (it builds only to list HTML routes to compare with the live site). Every step that DEPLOYS must stay strict.
         text = read(".github/workflows/vercel-production.yml")
-        start = text.index("- name: Build artifact")
-        end = text.index("- name:", start + 10)
-        step = text[start:end]
-        self.assertIn("OMEGA_LFS_POINTERS_OK", step)
-        self.assertEqual(text.count("OMEGA_LFS_POINTERS_OK"), 1, "the promotion/deploy job must stay strict")
+        steps = re.split(r"\n      - name: ", text)[1:]
+        have = {s.split("\n", 1)[0].strip() for s in steps if "OMEGA_LFS_POINTERS_OK" in s}
+        self.assertEqual(have, {"Build artifact", "Live site serves this commit and every built route (Cloudflare Pages)"})
+        for s in steps:
+            title = s.split("\n", 1)[0]
+            if re.search(r"deploy|immutable|promot", title, re.I):
+                self.assertNotIn("OMEGA_LFS_POINTERS_OK", s, "a deploy step must stay strict: " + title)
 
 
 class Wiring(unittest.TestCase):

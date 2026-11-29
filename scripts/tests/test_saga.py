@@ -215,6 +215,20 @@ class UnreleasedDrafts(unittest.TestCase):
         self.assertEqual(ep["scenes"][-1]["id"], "no-map")
         self.assertIn("The difference must remain visible", ep["scenes"][-2]["narration"])
 
+    def test_episode_six_meets_text_bar_and_preserves_uncertainty(self):
+        ep = next(e for e in self.drafts if e["n"] == 6)
+        self.assertEqual(ep["status"], "written")
+        self.assertEqual(ep["stinger"], "The Auditor has written a number it cannot verify. It is the first number the Auditor has ever signed without proof.")
+        self.assertEqual(len(ep["scenes"]), 6)
+        for s in ep["scenes"]:
+            count = len(s["narration"].split())
+            self.assertTrue(60 <= count <= 220, "%s narration is %d words" % (s["id"], count))
+        ids = [s["id"] for s in ep["scenes"]]
+        self.assertEqual(ids, ["beautiful", "chain", "proxy-offers", "oracle-memory", "audit-protocol", "margin"])
+        self.assertIn("observed, reported, and unknown", ep["scenes"][4]["narration"])
+        self.assertIn("Probably true", ep["scenes"][-1]["narration"])
+        self.assertEqual(len(SAGA["episodes"]), 1)
+
     def test_drafts_invent_no_canon_and_no_placeholders(self):
         # The Thirteenth is "whoever turns up" (the saga's own definition); a draft may not name or gender them.
         blob = json.dumps(self.drafts).lower()

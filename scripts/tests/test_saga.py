@@ -310,6 +310,27 @@ class UnreleasedDrafts(unittest.TestCase):
         self.assertIn("the reason stood in the first line", ep["scenes"][4]["narration"])
         self.assertEqual(len(SAGA["episodes"]), 1)
 
+
+    def test_episode_twelve_meets_text_bar_and_preserves_the_open_name_ending(self):
+        ep = next(e for e in self.drafts if e["n"] == 12)
+        self.assertEqual(ep["status"], "written")
+        self.assertEqual(ep["title"], "The Name the Archive Is Missing")
+        self.assertEqual(ep["stinger"], "Season One ends here. The Hum is back, one voice stronger than it was. The twelfth gate has kept one line blank.")
+        self.assertEqual([s["id"] for s in ep["scenes"]], ["gap", "remember", "margin", "pen", "listening", "twelve"])
+        for scene in ep["scenes"]:
+            count = len(scene["narration"].split())
+            self.assertTrue(60 <= count <= 220, "%s narration is %d words" % (scene["id"], count))
+        for scene in ep["scenes"][:-1]:
+            self.assertEqual(scene.get("art_status"), "UNAVAILABLE")
+            self.assertNotIn("art", scene)
+            self.assertNotIn("alt", scene)
+            self.assertIn("Do not substitute the ensemble portrait", scene.get("art_note", ""))
+        self.assertEqual(ep["scenes"][-1].get("art"), "ensemble")
+        self.assertIn("The Thirteenth did not write a name", ep["scenes"][3]["narration"])
+        self.assertIn("future tense", ep["scenes"][3]["narration"])
+        self.assertIn("Hush did not vanish", ep["scenes"][-1]["narration"])
+        self.assertEqual(len(SAGA["episodes"]), 1)
+
     def test_drafts_invent_no_canon_and_no_placeholders(self):
         # The Thirteenth is "whoever turns up" (the saga's own definition); a draft may not name or gender them.
         blob = json.dumps(self.drafts).lower()

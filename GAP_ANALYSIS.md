@@ -1283,6 +1283,8 @@ open, recorded in `FIXES_LOG.md`:
   page. Self-activation with no caller is the norm. Which are genuinely
   page-specific is a real audit.
 
+- **OPEN 2026-11-29 — Exposure that code cannot close: a public repository, and a live database this session could not inspect.** (1) The repository is public, so every tracked file and the whole git history is readable. The owner's personal address (and a second one) is named in 38 tracked files (26 SQL, 7 Markdown, 2 JSON, plus `.ts`, `.py`, `.js`, `.mailmap`) and in commit author metadata. The two shipped configs that carried it to the live site (`deployment-config.json`, `analytics-config.json`) stopped shipping (`docs/fixes/2026-11-29-deployed-dev-files-and-secret-audit.md`); removing an address from HEAD does not remove it from history. (2) This session's Supabase connector listed only `nvgedlxlkdzvcelimbvq`, which §8.2 forbids touching, so live RLS, grants and advisors were NOT checked on 2026-11-29; `supabase/live-grants.json` and `live-schema.json` are dated snapshots, not a live read. (3) `CLAUDE.md` §1 says two accounts hold `is_owner`, but migration `20260928200648_omega_single_sovereign_owner_20260928.sql` demotes the second; which is true live is unverified. No secret-shaped string (Stripe, Anthropic, AWS, private key, `sb_secret_`, any JWT) exists in tracked non-vendor files; the scanner was positive-controlled against a planted file.
+
 **Why these live here now.** `CLAUDE.md` is loaded into every session and is capped at
 16,000 tokens by `scripts/context-budget.py` (blocking in CI). §8.2 reached that cap: two
 consecutive sessions could only add a standing fact by compressing older bullets, and the

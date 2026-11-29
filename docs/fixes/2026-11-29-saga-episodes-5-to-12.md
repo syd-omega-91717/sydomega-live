@@ -110,3 +110,14 @@
 **Release state.** Episode 10 remains status written under unreleased_episodes. It is not moved into episodes; the released count remains 1. The player and publication state are unchanged.
 
 **Validation added.** scripts/tests/test_saga.py checks six scenes, the 60–220-word range, scene order, the exact stinger, source/verification separation, unavailable artwork integrity and the unchanged single-episode release boundary.
+
+
+### Episode 11 text expansion — kept as an unreleased draft (2026-11-29)
+
+**Changed.** “The Why Is Yours” now has six scenes, each between 60 and 220 words. The Tutor's lesson is reframed around purpose before method; a new practice scene shows learners making informed choices without being steered; and the final scene asks the viewer the one-word question promised by the stinger.
+
+**Canon and evidence integrity.** The original stinger is preserved exactly. The Gate of Innovation's missing note is recorded as an observed response, not proof that the Hush has ended. The Thirteenth remains unnamed and ungendered. Tutor-specific artwork is unavailable, so all Tutor-centred scenes explicitly carry `UNAVAILABLE` art status and do not substitute the ensemble portrait.
+
+**Release state.** Episode 11 remains `status: written` under `unreleased_episodes`. It is not moved into `episodes`; the released count remains 1. The player and publication state are unchanged.
+
+**Validation added.** `scripts/tests/test_saga.py` checks six scenes, the 60–220-word range, scene order, the exact stinger, the final “Why?” question, unavailable artwork integrity and the unchanged single-episode release boundary.

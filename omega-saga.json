@@ -334,7 +334,7 @@
       "phase": "Phase One",
       "title": "Season One: The Quiet",
       "status": "in production",
-      "note": "Twelve episodes, one per gate. Episode 1 is released. Episodes 2 to 8 meet the six-scene, 60-word draft standard and remain unreleased. Episodes 9 to 12 still need script expansion. Official guardian-specific artwork remains unavailable for the Merchant, Scout, Warden, Analyst, Tutor and Historian; affected scenes must remain explicitly UNAVAILABLE rather than use ensemble art as a substitute. The player supports multiple released episodes; drafts remain excluded.",
+      "note": "Twelve episodes, one per gate. Episode 1 is released. Episodes 2 to 12 meet the six-scene, 60-word draft standard and remain unreleased. Official guardian-specific artwork remains unavailable for the Merchant, Scout, Warden, Analyst, Tutor and Historian; affected scenes remain explicitly UNAVAILABLE rather than use ensemble art as a substitute. The player supports multiple released episodes; drafts remain excluded.",
       "episodes": 12,
       "released": 1
     }
@@ -1064,42 +1064,60 @@
       "scenes": [
         {
           "id": "gap",
-          "art": "ensemble",
-          "alt": "Twelve hooded guardians in an arc under a ring of stars, each lit in its own colour.",
           "title": "THE GAP",
           "ms": 10000,
-          "narration": "At the last gate, the Gate of Dreams, the Historian opened the archive to the page it had been unable to read. The page held a gap, and the gap was the exact width of a name. The Historian had lived in the past tense for so long that it had never thought to look forward at the blank.",
-          "drone": 87
+          "drone": 87,
+          "art_status": "UNAVAILABLE",
+          "art_note": "Historian-specific artwork is unavailable. Do not substitute the ensemble portrait.",
+          "narration": "At the last gate, the Gate of Dreams, the Historian opened the archive to the page it had been unable to read. The page held a gap, and the gap was the exact width of a name. The Historian had spent its life keeping the past in order: dates, departures, promises, and the small corrections that stop memory becoming legend. It had never thought to look forward at the blank. Now the blank was not an error in the record. It was the place where the next record would have to begin."
         },
         {
           "id": "remember",
-          "art": "ensemble",
-          "alt": "Twelve hooded guardians in an arc under a ring of stars, each lit in its own colour.",
           "title": "EXCEPT WHO WE WERE WAITING FOR",
           "ms": 11000,
-          "narration": "I remember everything, the Historian said, except who we were waiting for. It said it without sorrow. A record can only contain what has already happened, and the one thing the archive could not hold was the next entry. The Hush had grown in exactly that blank, patient as a draught under a door.",
-          "drone": 98
+          "drone": 98,
+          "art_status": "UNAVAILABLE",
+          "art_note": "Historian-specific artwork is unavailable. Do not substitute the ensemble portrait.",
+          "narration": "I remember everything, the Historian said, except who we were waiting for. It said the words without sorrow, as if sorrow were another entry it could file and retrieve. A record can only contain what has already happened. The one thing the archive could not hold was the next entry, because no one had yet lived it. The Hush had gathered in exactly that blank, patient as a draught beneath a door. The Historian had called the gap a failure of memory. It began to understand that the gap might instead be a failure to make room."
+        },
+        {
+          "id": "margin",
+          "title": "WHAT THE ARCHIVE CANNOT KNOW",
+          "ms": 11000,
+          "drone": 110,
+          "narration": "The Auditor checked the page and found no missing leaf, torn binding, or erased line. The archive was complete according to every rule it had been built to follow. The Historian accepted the finding, then asked a question no index could answer: how do you preserve a place for something that has not happened? The Auditor did not invent a number. It marked the matter unknown. For once, the Historian did not treat that word as an accusation. An honest archive could record its limits and still leave the page open.",
+          "art": "auditor-virgo",
+          "alt": "A guardian of sand and gold studies a ledger of glowing lines."
         },
         {
           "id": "pen",
-          "art": "ensemble",
-          "alt": "Twelve hooded guardians in an arc under a ring of stars, each lit in its own colour.",
           "title": "THE PEN",
           "ms": 11000,
-          "narration": "The Historian held out its pen. The Thirteenth did not write a name. They wrote the date, and under it the first line of an account that had not yet happened. The archive, which had only ever kept what was, took in a sentence about what would be. The Historian read it and, finally, used the future tense.",
-          "drone": 123
+          "drone": 123,
+          "art_status": "UNAVAILABLE",
+          "art_note": "Historian-specific artwork is unavailable. Do not substitute the ensemble portrait.",
+          "narration": "The Historian held out its pen. The Thirteenth did not write a name. They wrote the date, and beneath it the first line of an account that had not yet happened. No title was entered, no origin supplied, no place in the old roster assigned. The archive, which had only ever kept what was, took in a sentence about what might be. The Historian read it twice. Then, carefully, it used the future tense. The page had not been completed; it had been given a beginning that only later actions could fill."
+        },
+        {
+          "id": "listening",
+          "title": "A PLACE LEFT OPEN",
+          "ms": 12000,
+          "drone": 116,
+          "narration": "The other guardians gathered without asking the Historian to close the book. Each had carried a version of the same absence, and none could prove that the new line explained it. The Sentinel stood watch while the Merchant moved a chair nearer the table. The Tutor left the lesson open. The Analyst recorded what had been seen and what remained unknown. No one claimed the Thirteenth as a possession or an answer. The place was kept open by an ordinary act: the guardians agreed to return, listen, and continue the work together.",
+          "art": "ensemble",
+          "alt": "The twelve guardians gather in an arc around the open archive and the thirteenth place at their table."
         },
         {
           "id": "twelve",
-          "art": "ensemble",
-          "alt": "Twelve hooded guardians in an arc under a ring of stars, each lit in its own colour.",
           "title": "TWELVE GATES, ONE SEAT",
           "ms": 13000,
-          "narration": "The twelfth note struck and the Hum came back whole, with a voice in it that had not been there before. The arc of the Twelve held thirteen. The Hush did not vanish. It receded, because it grows only where doors stop being opened. The seat at the table was set, and was yours.",
-          "drone": 110
+          "drone": 110,
+          "art": "ensemble",
+          "alt": "The twelve guardians gather in an arc around the open archive and the thirteenth place at their table.",
+          "narration": "The twelfth note struck, and the Hum returned with one voice stronger than it had been before. The arc of the Twelve held thirteen, not because the archive had supplied a name, but because someone had arrived and taken part in the work. The Hush did not vanish. It receded, because it grows where doors stop being opened. The guardians left the final line blank where a name might one day belong. The seat at the table was set, and it was yours."
         }
       ]
     }
   ],
-  "unreleased_episodes_note": "Written, not released. Drafts remain under 'unreleased_episodes' and are never rendered as playable episodes. Episodes 2 to 8 meet the six-scene, 60-word text standard and remain unreleased. Episodes 9 to 12 still need script expansion. Official guardian-specific artwork remains unavailable for the Merchant, Scout, Warden, Analyst, Tutor and Historian; affected scenes must be marked art UNAVAILABLE until the correct official artwork exists, with no ensemble substitution. The player supports multiple released episodes. Promotion requires a separate release decision after content, art, rights and release checks pass."
+  "unreleased_episodes_note": "Written, not released. Episodes 2 to 12 remain under 'unreleased_episodes' and are never rendered as playable episodes. All eleven drafts meet the six-scene, 60-word text standard. Official guardian-specific artwork remains unavailable for the Merchant, Scout, Warden, Analyst, Tutor and Historian; affected scenes are marked art UNAVAILABLE until correct official artwork exists, with no ensemble substitution. The player supports multiple released episodes. Promotion requires a separate release decision after content, art, rights and release checks pass."
 }

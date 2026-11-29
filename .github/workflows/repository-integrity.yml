@@ -34,6 +34,8 @@ jobs:
       - name: Edge Function census
         run: python scripts/edge-function-census.py --json
       - name: Build production artifact
+        env:
+          OMEGA_LFS_POINTERS_OK: "1"
         run: bash scripts/vercel-build.sh
       - name: Validate emitted artifact
         run: python scripts/repository_integrity_audit.py

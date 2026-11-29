@@ -16,8 +16,18 @@ GUARD = os.path.join(ROOT, "scripts", "lfs-pointer-guard.py")
 POINTER = "version https://git-lfs.github.com/spec/v1\noid sha256:" + "a" * 64 + "\nsize 1234567\n"
 
 
-def run_guard(*args):
-    return subprocess.run([sys.executable, GUARD, *args], capture_output=True, text=True, cwd=ROOT)
+SCRUB = ("CF_PAGES", "CF_PAGES_BRANCH", "VERCEL", "VERCEL_ENV", "OMEGA_LFS_POINTERS_OK")
+
+
+def clean_env(**extra):
+    """The environment with every deploy marker and the tolerance flag removed, then `extra` added: tests must not depend on the host's."""
+    env = {k: v for k, v in os.environ.items() if k not in SCRUB}
+    env.update(extra)
+    return env
+
+
+def run_guard(*args, **env):
+    return subprocess.run([sys.executable, GUARD, *args], capture_output=True, text=True, cwd=ROOT, env=clean_env(**env))
 
 
 def read(rel):
@@ -68,6 +78,94 @@ class GuardBehaviour(unittest.TestCase):
         r = run_guard("--help")
         self.assertEqual(r.returncode, 0)
         self.assertIn("LFS", r.stdout)
+
+
+def planted(d):
+    with open(os.path.join(d, "clip.mp4"), "w") as fh:
+        fh.write(POINTER)
+
+
+class Tolerance(unittest.TestCase):
+    """Validation-only CI may tolerate pointers (it does not fetch LFS, to save bandwidth); a deploy build never may."""
+
+    def test_flag_on_a_validation_job_warns_loudly_and_passes(self):
+        with tempfile.TemporaryDirectory() as d:
+            planted(d)
+            r = run_guard(d, OMEGA_LFS_POINTERS_OK="1")
+            self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+            self.assertIn("WARN", r.stdout)
+            self.assertIn("clip.mp4", r.stdout, "the tolerated file must still be named")
+
+    def test_without_the_flag_the_same_pointer_fails(self):
+        with tempfile.TemporaryDirectory() as d:
+            planted(d)
+            self.assertEqual(run_guard(d).returncode, 1)
+
+    def test_the_flag_is_ignored_on_every_deploy_marker(self):
+        for marker in ("CF_PAGES", "CF_PAGES_BRANCH", "VERCEL", "VERCEL_ENV"):
+            with tempfile.TemporaryDirectory() as d:
+                planted(d)
+                r = run_guard(d, OMEGA_LFS_POINTERS_OK="1", **{marker: "1"})
+                self.assertEqual(r.returncode, 1, "%s must make the flag inert: %s" % (marker, r.stdout))
+                self.assertIn("ignored on a deploy build", r.stdout)
+
+    def test_only_the_exact_value_one_enables_it(self):
+        for value in ("0", "true", "yes", ""):
+            with tempfile.TemporaryDirectory() as d:
+                planted(d)
+                self.assertEqual(run_guard(d, OMEGA_LFS_POINTERS_OK=value).returncode, 1, repr(value))
+
+    def test_flag_with_no_pointers_is_a_plain_pass(self):
+        with tempfile.TemporaryDirectory() as d:
+            with open(os.path.join(d, "page.html"), "w") as fh:
+                fh.write("<!doctype html><title>x</title>")
+            r = run_guard(d, OMEGA_LFS_POINTERS_OK="1")
+            self.assertEqual(r.returncode, 0)
+            self.assertIn("PASS", r.stdout)
+
+
+WORKFLOWS = os.path.join(ROOT, ".github", "workflows")
+# Build the artifact and THROW IT AWAY: may tolerate pointers (they do not fetch LFS, to save bandwidth).
+VALIDATION_ONLY = {"lighthouse-audit.yml", "omega-enterprise-gate.yml", "omega-release-readiness.yml",
+                   "repository-integrity.yml", "vercel-production.yml"}
+# Build the artifact and DEPLOY IT: must stay strict and fetch the real files.
+DEPLOYING = {"cloudflare-pages.yml", "omega-static-failover.yml"}
+
+
+def workflow_texts():
+    for name in sorted(os.listdir(WORKFLOWS)):
+        if name.endswith((".yml", ".yaml")):
+            yield name, read(".github/workflows/" + name)
+
+
+class WorkflowPolicy(unittest.TestCase):
+    def test_every_workflow_that_runs_the_build_is_classified(self):
+        # A new workflow that builds must be put in one list on purpose; the default is not "tolerate".
+        for name, text in workflow_texts():
+            if "scripts/vercel-build.sh" in text and name not in VALIDATION_ONLY | DEPLOYING:
+                self.fail("%s runs the build but is not classified validation-only or deploying in this test" % name)
+
+    def test_the_flag_appears_in_the_validation_only_workflows_and_nowhere_else(self):
+        for name, text in workflow_texts():
+            has = "OMEGA_LFS_POINTERS_OK" in text
+            if name in VALIDATION_ONLY:
+                self.assertTrue(has, name + " only validates its build and must set the tolerance flag")
+            else:
+                self.assertFalse(has, name + " must not set OMEGA_LFS_POINTERS_OK")
+
+    def test_deploying_workflows_fetch_the_real_files(self):
+        for name in DEPLOYING:
+            text = read(".github/workflows/" + name)
+            self.assertRegex(text, r"actions/checkout@[0-9a-f]{40}[^\n]*\n\s+with:\n\s+lfs: true",
+                             name + " deploys what it builds, so its checkout must fetch LFS objects")
+
+    def test_in_vercel_production_the_flag_is_only_on_the_validation_build_step(self):
+        text = read(".github/workflows/vercel-production.yml")
+        start = text.index("- name: Build artifact")
+        end = text.index("- name:", start + 10)
+        step = text[start:end]
+        self.assertIn("OMEGA_LFS_POINTERS_OK", step)
+        self.assertEqual(text.count("OMEGA_LFS_POINTERS_OK"), 1, "the promotion/deploy job must stay strict")
 
 
 class Wiring(unittest.TestCase):

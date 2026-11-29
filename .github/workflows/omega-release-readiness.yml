@@ -46,6 +46,8 @@ jobs:
         run: node --check omega-data-runtime.js
 
       - name: Artifact build
+        env:
+          OMEGA_LFS_POINTERS_OK: "1"
         run: bash scripts/vercel-build.sh
 
       # Assert only what the build actually guarantees. omega-visual-engine.js

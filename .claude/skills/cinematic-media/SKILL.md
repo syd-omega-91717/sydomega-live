@@ -63,10 +63,9 @@ doesn't block clicks in tests.
 
 This is an **out-of-repo production task** plus an in-repo wiring task:
 
-1. Produce/edit the clip with whatever external tool. Keep it small. A forward-only Git LFS lane exists under `assets/large/`
-   (`docs/plans/LARGE_MEDIA_LFS.md`), but it is **unproven on Cloudflare Pages** until that document's self-test has passed, and the build
-   fails loudly if an LFS pointer would ship (`scripts/lfs-pointer-guard.py`). Until the self-test passes, a large binary still goes straight into
-   git history forever (`REPOSITORY_AUDIT.md` §4 tracks this as debt) — ask first.
+1. Produce/edit the clip with whatever external tool. Keep it small. Large media goes in the Git LFS lane under `assets/large/` (`docs/plans/LARGE_MEDIA_LFS.md`):
+   proven on a Cloudflare Pages preview 2026-11-28, forward-only, with `scripts/lfs-pointer-guard.py` failing any build that would ship a pointer. Follow that doc's steps, add a
+   rights record, and keep files well under 25 MiB. A large binary anywhere else still goes straight into git history forever (`REPOSITORY_AUDIT.md` §4 tracks this as debt) — ask first.
 2. `ffmpeg -i in.mp4 -c copy -movflags +faststart out.mp4` and verify the
    `moov` atom is first.
 3. Commit the file. Confirm it is reachable at its `/`-path and that
@@ -114,7 +113,7 @@ This is an **out-of-repo production task** plus an in-repo wiring task:
 - No build step, no encode step in the repo. Video production happens
   elsewhere; the repo only stores and wires the result.
 - Faststart remux is mandatory for any `.mp4` that ships.
-- Don't add a large binary to plain git history without asking; use the `assets/large/` LFS lane only after its self-test has passed.
+- Don't add a large binary to plain git history without asking; large media goes under `assets/large/` through LFS.
 - Reduced-motion is a hard requirement, not a nice-to-have.
 - Cinematic polish never blocks or hides content, and never ships a
   monetizable surface that isn't flag-gated (CLAUDE.md §9).

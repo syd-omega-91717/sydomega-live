@@ -16,6 +16,12 @@ THE RULE. Any file under the given directories that is at most 1024 bytes and be
 Exit 0 = none. Exit 1 = at least one pointer (each is printed with its oid and size). Exit 2 = a directory is missing, which
 means the guard ran before the build produced it.
 
+VALIDATION-ONLY CI. GitHub Actions checks out without LFS objects on purpose (every LFS download counts against the GitHub LFS
+bandwidth quota), so a CI job that only VALIDATES a build would always see pointers. Such a job may set OMEGA_LFS_POINTERS_OK=1:
+pointers are then reported as a loud WARN and the guard exits 0. The flag is for jobs whose output is thrown away. It is IGNORED
+(the guard still fails) when any deploy marker is in the environment: CF_PAGES, CF_PAGES_BRANCH, VERCEL or VERCEL_ENV. A workflow
+that deploys what it builds must not set it and must check out with `lfs: true`; scripts/tests/test_lfs_pointer_guard.py pins that.
+
 Usage:
   python3 scripts/lfs-pointer-guard.py            # scan public/ (what scripts/vercel-build.sh runs after the copy step)
   python3 scripts/lfs-pointer-guard.py DIR [DIR]  # scan other directories
@@ -26,6 +32,8 @@ import sys
 
 PREFIX = b'version https://git-lfs.github.com/spec/v1'
 MAX_POINTER_BYTES = 1024
+TOLERATE_ENV = 'OMEGA_LFS_POINTERS_OK'
+DEPLOY_ENV = ('CF_PAGES', 'CF_PAGES_BRANCH', 'VERCEL', 'VERCEL_ENV')
 
 
 def read_pointer(path):
@@ -54,6 +62,16 @@ def scan(directory):
     return sorted(found)
 
 
+def tolerance(env):
+    """(tolerate, ignored_reason). Tolerance needs the explicit flag AND no deploy marker; a flag on a deploy build is ignored."""
+    if env.get(TOLERATE_ENV) != '1':
+        return False, ''
+    deploy = [k for k in DEPLOY_ENV if env.get(k)]
+    if deploy:
+        return False, '%s=1 is ignored on a deploy build (%s is set)' % (TOLERATE_ENV, ', '.join(deploy))
+    return True, ''
+
+
 def main(argv):
     if '-h' in argv or '--help' in argv:
         print(__doc__)
@@ -66,6 +84,13 @@ def main(argv):
     findings = []
     for d in dirs:
         findings.extend(scan(d))
+    tolerate, ignored = tolerance(os.environ)
+    if findings and tolerate:
+        print('LFS POINTER GUARD: WARN (%d pointer file(s) tolerated because %s=1 on a validation-only build)' % (len(findings), TOLERATE_ENV))
+        for path, detail in findings:
+            print('  %s  [%s]' % (path, detail))
+        print('A deploy build (Cloudflare Pages, Vercel, or a workflow that deploys its output) would FAIL on these.')
+        return 0
     if findings:
         print('LFS POINTER GUARD: FAIL (%d pointer file(s) would be deployed as if they were the real media)' % len(findings))
         for path, detail in findings:
@@ -74,6 +99,8 @@ def main(argv):
         print('The build host cloned this repository without fetching the Git LFS objects, so these files are text pointers.')
         print('Fix the build host to fetch LFS (see docs/plans/LARGE_MEDIA_LFS.md), or take the files out of the deploy.')
         print('Do not ignore this: production would serve a 200 response whose body is a pointer, not the media.')
+        if ignored:
+            print(ignored)
         return 1
     print('LFS POINTER GUARD: PASS (no LFS pointer files under %s)' % ', '.join(dirs))
     return 0

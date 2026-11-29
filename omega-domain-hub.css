@@ -2,6 +2,9 @@
    One persistent domain page with embedded legacy module views.
    The original routes remain valid for bookmarks, permissions and integrations.
 */
+/* The page's own <main> shrink-wraps in a flex body; with long module labels its min-content exceeded a phone (govern 1240px,
+   order 702px) and body{overflow-x:hidden} clipped the rest. Narrow viewports only: desktop geometry is unchanged. */
+@media(max-width:900px){.omega-domain-hub-root{width:100%;min-width:0;box-sizing:border-box}}
 .omega-domain-hub-console{
   position:relative;z-index:2;margin:0 0 24px;padding:clamp(16px,2.4vw,28px);
   border:1px solid rgba(201,168,76,.28);border-radius:16px;

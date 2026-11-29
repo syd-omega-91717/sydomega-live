@@ -89,3 +89,14 @@
 **Release state.** Episode 8 remains `status: written` under `unreleased_episodes`. It is not moved into `episodes`; the released count remains 1. The player and publication state are unchanged.
 
 **Validation added.** `scripts/tests/test_saga.py` checks the six-scene / 60–220-word standard, scene order, explicit uncertainty, the plain-sentence beat and the unchanged single-episode release boundary.
+
+### Episode 9 text expansion — kept as an unreleased draft (2026-11-29)
+
+**Changed.** `The Ninth Night` now has six scenes, each between 60 and 220 words. The arrival is shown through observable actions: a person follows the signal, the Beacon offers a quiet welcome, and the Sentinel steps aside. The register records only what witnesses can support. The Thirteenth is defined by participation and work, not by an invented identity.
+
+**Canon and evidence integrity.** The original stinger is preserved exactly. The ninth-night arrival and the first faint note of the Hum remain intact. The return of one note is not treated as proof that the Quiet has ended or that the visitor caused it. No name, title, origin or destiny is assigned to the visitor.
+
+**Release state.** Episode 9 remains `status: written` under `unreleased_episodes`. It is not moved into `episodes`; the released count remains 1. The player and publication state are unchanged.
+
+**Validation added.** `scripts/tests/test_saga.py` checks six scenes, the 60–220-word range, sequence, ninth-night arrival, the canon definition of the Thirteenth, the unresolved cause of the Hum and the unchanged single-episode release boundary.
+

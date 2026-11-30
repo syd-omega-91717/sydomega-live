@@ -251,9 +251,6 @@ class CopyRatchet(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
 
 
-if __name__ == "__main__":
-    unittest.main()
-
 @unittest.skipUnless(NODE, "node not installed")
 class MediaNativeDelegation(unittest.TestCase):
     def test_media_module_looks_up_shared_escaper_at_call_time(self):
@@ -323,3 +320,6 @@ if (output.includes(hostile) || output.includes('onerror=alert(1)') || output.in
         )
         self.assertEqual(result.returncode, 0, result.stderr or result.stdout)
 
+
+if __name__ == "__main__":
+    unittest.main()

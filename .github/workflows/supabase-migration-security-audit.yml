@@ -1,18 +1,13 @@
 name: Supabase Migration Security Audit
 
+# Always run this read-only, secret-free audit so ordinary product changes do not
+# leave the Supabase security signal absent. Production writes remain separate,
+# manually dispatched, and protected by explicit environment approval.
 on:
   push:
     branches: [main]
-    paths:
-      - 'supabase/migrations/**'
-      - 'scripts/supabase-migration-security-audit.py'
-      - '.github/workflows/supabase-migration-security-audit.yml'
   pull_request:
     branches: [main]
-    paths:
-      - 'supabase/migrations/**'
-      - 'scripts/supabase-migration-security-audit.py'
-      - '.github/workflows/supabase-migration-security-audit.yml'
   workflow_dispatch:
 
 # Supersede in-flight runs for the same ref. Without this every push

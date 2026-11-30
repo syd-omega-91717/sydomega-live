@@ -168,6 +168,20 @@ The engineering system therefore treats evidence as a first-class artifact acros
 
 ---
 
+## ◈ Backend & Supabase Assurance
+
+Backend changes are validated through independent layers of evidence:
+
+- Database migrations are reviewed for unsafe privilege, authentication, and row-level security patterns.
+- The complete migration history is replayed against a clean, isolated database to detect ordering, dependency, and schema-creation failures.
+- Edge Function source and runtime declarations are reconciled so an implemented function is not mistaken for a deployed or verified one.
+- Production database changes and provider configuration remain separate from ordinary code validation and require explicit authorization.
+- A skipped, unavailable, or unverified production operation is never reported as a successful production check.
+
+This separation keeps routine engineering feedback fast while preserving a fail-closed boundary around live data and production configuration.
+
+---
+
 ## ⚙️ Current Technology Model
 
 The current production architecture is intentionally lightweight and framework-free rather than a framework-heavy monorepo rewrite.

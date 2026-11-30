@@ -35,6 +35,13 @@ def sample(observed, run_id, failed=None, route_latencies=True):
             "header_x_content_type_options": True,
             "header_x_frame_options": True,
             "header_referrer_policy": True,
+            "manifest_http": True,
+            "manifest_redirect_stays_https": True,
+            "manifest_redirect_host_allowed": True,
+            "manifest_json": True,
+            "manifest_not_cached": True,
+            "manifest_schema": True,
+            "expected_release_sha": True,
         }
         route_times = {}
         for route in AGG.CRITICAL_ROUTES:
@@ -155,6 +162,16 @@ class ProductionSliAggregationTests(unittest.TestCase):
     def test_invalid_manifest_does_not_discard_http_evidence(self):
         report = sample(NOW - timedelta(hours=1), "1")
         report["results"][0]["manifest"] = {"commit_sha": "invalid"}
+        for item in report["results"]:
+            checks = {check["name"]: check["passed"] for check in item["checks"]}
+            checks.pop("cross_origin_release_parity", None)
+            item["checks"] = [{"name": name, "passed": value} for name, value in checks.items()]
+        report["results"][0]["checks"] = [
+            {"name": check["name"], "passed": False if check["name"] in {"manifest_schema", "expected_release_sha"} else check["passed"]}
+            for check in report["results"][0]["checks"]
+        ]
+        report["results"][0]["passed"] = False
+        report["passed"] = False
         result = self.aggregate_one(report)
         self.assertEqual(result["unique_sample_count"], 1)
         public = next(x for x in result["slis"] if x["id"] == "public_origin_availability")

@@ -155,6 +155,24 @@ class SecretCoverageAuditTests(unittest.TestCase):
             "supabase/functions/_shared/omega-model-router.ts",
         )
 
+    def test_model_router_reader_stays_unresolved_without_expected_key_branch(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            self.make_repo(root)
+            router = root / "supabase/functions/_shared/omega-model-router.ts"
+            router.write_text(
+                "readEnv: EnvReader = (name) => Deno.env.get(name);\\n"
+                'const keyName = provider === "custom" ? "CUSTOM_PROVIDER_SECRET" : "OTHER_SECRET";\\n'
+                "const apiKey = readEnv(keyName);\\n",
+                encoding="utf-8",
+            )
+            result = MODULE.audit(root)
+        self.assertEqual(result["resolved_dynamic_reads"], [])
+        self.assertEqual(
+            result["unresolved_dynamic_reads"],
+            ["supabase/functions/_shared/omega-model-router.ts: Deno.env.get(name)"],
+        )
+
     def test_unrecognized_dynamic_reader_remains_unresolved(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)

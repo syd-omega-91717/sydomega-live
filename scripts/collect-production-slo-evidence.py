@@ -179,8 +179,10 @@ def collect(
     min_coverage: float = EVALUATOR.DEFAULT_MIN_COVERAGE,
     runner: Callable[..., Any] = subprocess.run,
 ) -> dict[str, Any]:
-    if window_hours <= 0:
-        raise ValueError("window hours must be positive")
+    if window_hours <= 0 or sample_interval_hours <= 0 or max_age_hours <= 0:
+        raise ValueError("window, sample interval, and maximum age must be positive")
+    if not 0 < min_coverage <= 1:
+        raise ValueError("minimum coverage must be greater than 0 and at most 1")
     end = as_of or datetime.now(timezone.utc)
     if end.tzinfo is None or end.utcoffset() is None:
         raise ValueError("evaluation time must include a timezone")

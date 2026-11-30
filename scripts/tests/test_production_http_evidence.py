@@ -72,7 +72,7 @@ class ProductionHttpEvidenceTests(unittest.TestCase):
             fetch_calls.append(kwargs)
             return self.opener_for()(url)
 
-        with patch.object(probe.sys, "argv", ["production-http-evidence.py", "--base-url", "https://example.test", "--json"]):
+        with patch.object(probe.sys, "argv", ["production-http-evidence.py", "--base-url", "https://example.test", "--json", "--skip-public-edge-feed"]):
             with patch.object(probe, "fetch", side_effect=fake_fetch):
                 with patch("builtins.print") as output:
                     self.assertEqual(probe.main(), 0)
@@ -83,6 +83,95 @@ class ProductionHttpEvidenceTests(unittest.TestCase):
         self.assertEqual(parsed.tzinfo, datetime.timezone.utc)
         self.assertTrue(fetch_calls)
         self.assertTrue(all(call["timeout"] == 8.0 for call in fetch_calls))
+
+    def feed_opener(self, payload, *, status=200, content_type="application/json", final_url=None):
+        body = json.dumps(payload).encode("utf-8")
+        headers = {"content-type": content_type, "cache-control": "public, max-age=300"}
+        def opener(url):
+            return response(final_url or url, status=status, headers=headers, body=body)
+        return opener
+
+    def valid_feed_payload(self, fetched_at="2026-11-30T11:55:00Z"):
+        return {
+            "fetched_at": fetched_at,
+            "items": [{
+                "title": "OpenAI releases a new research system",
+                "url": "https://news.ycombinator.com/item?id=123",
+                "points": 100,
+                "comments": 25,
+                "source": "Hacker News",
+                "age_h": 2,
+            }],
+        }
+
+    def test_live_public_edge_feed_requires_fresh_valid_hn_items(self):
+        result = probe.audit_public_edge_feed(
+            opener=self.feed_opener(self.valid_feed_payload()),
+            now=datetime(2026, 11, 30, 12, 0, tzinfo=timezone.utc),
+        )
+        self.assertTrue(result["passed"], result["failures"])
+        self.assertEqual(result["truth_state"], "LIVE")
+        self.assertEqual(result["item_count"], 1)
+        self.assertEqual(result["age_seconds"], 300.0)
+
+    def test_empty_but_healthy_public_feed_is_not_mislabeled_live(self):
+        result = probe.audit_public_edge_feed(
+            opener=self.feed_opener({"fetched_at": "2026-11-30T11:55:00Z", "items": []}),
+            now=datetime(2026, 11, 30, 12, 0, tzinfo=timezone.utc),
+        )
+        self.assertTrue(result["passed"], result["failures"])
+        self.assertEqual(result["truth_state"], "UNAVAILABLE")
+        self.assertEqual(result["item_count"], 0)
+
+    def test_stale_public_edge_feed_fails_freshness(self):
+        result = probe.audit_public_edge_feed(
+            opener=self.feed_opener(self.valid_feed_payload("2026-11-30T11:40:00Z")),
+            now=datetime(2026, 11, 30, 12, 0, tzinfo=timezone.utc),
+        )
+        self.assertFalse(result["passed"])
+        self.assertEqual(result["truth_state"], "UNAVAILABLE")
+        self.assertIn("feed_freshness", {item["name"] for item in result["failures"]})
+
+    def test_invalid_item_url_and_source_fail_closed(self):
+        payload = self.valid_feed_payload()
+        payload["items"][0]["url"] = "javascript:alert(1)"
+        payload["items"][0]["source"] = "Unknown"
+        result = probe.audit_public_edge_feed(
+            opener=self.feed_opener(payload),
+            now=datetime(2026, 11, 30, 12, 0, tzinfo=timezone.utc),
+        )
+        self.assertFalse(result["passed"])
+        self.assertIn("feed_item_schema", {item["name"] for item in result["failures"]})
+
+    def test_public_feed_rejects_non_json_and_non_200_responses(self):
+        now = datetime(2026, 11, 30, 12, 0, tzinfo=timezone.utc)
+        non_json = probe.audit_public_edge_feed(
+            opener=self.feed_opener(self.valid_feed_payload(), content_type="text/html"),
+            now=now,
+        )
+        self.assertFalse(non_json["passed"])
+        self.assertIn("feed_json", {item["name"] for item in non_json["failures"]})
+        unavailable = probe.audit_public_edge_feed(
+            opener=self.feed_opener({}, status=502),
+            now=now,
+        )
+        self.assertFalse(unavailable["passed"])
+        self.assertIn("feed_http", {item["name"] for item in unavailable["failures"]})
+
+    def test_public_feed_rejects_naive_timestamp_and_untrusted_redirect(self):
+        now = datetime(2026, 11, 30, 12, 0, tzinfo=timezone.utc)
+        naive = probe.audit_public_edge_feed(
+            opener=self.feed_opener(self.valid_feed_payload("2026-11-30T11:55:00")),
+            now=now,
+        )
+        self.assertFalse(naive["passed"])
+        self.assertIn("feed_freshness", {item["name"] for item in naive["failures"]})
+        redirected = probe.audit_public_edge_feed(
+            opener=self.feed_opener(self.valid_feed_payload(), final_url="https://untrusted.example/feed"),
+            now=now,
+        )
+        self.assertFalse(redirected["passed"])
+        self.assertIn("feed_redirect_host", {item["name"] for item in redirected["failures"]})
 
     def test_evidence_metadata_has_source_environment_correlation_and_expiry(self):
         observed = datetime(2026, 11, 30, 21, 0, 0, tzinfo=timezone.utc)

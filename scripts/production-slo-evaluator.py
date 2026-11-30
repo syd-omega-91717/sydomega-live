@@ -106,7 +106,10 @@ def evaluate(
         raise ValueError("window, sample interval, and maximum age must be positive")
     if not 0 < min_coverage <= 1:
         raise ValueError("minimum coverage must be greater than 0 and at most 1")
-    end = (as_of or datetime.now(timezone.utc)).astimezone(timezone.utc)
+    selected_as_of = as_of or datetime.now(timezone.utc)
+    if selected_as_of.tzinfo is None or selected_as_of.utcoffset() is None:
+        raise ValueError("evaluation time must include a timezone")
+    end = selected_as_of.astimezone(timezone.utc)
     start = end - timedelta(hours=window_hours)
     expected_samples = math.ceil(window_hours / sample_interval_hours)
     required_samples = math.ceil(expected_samples * min_coverage)
@@ -156,11 +159,23 @@ def evaluate(
             for item in records
             if item["root_latency_ms"] is not None
         ]
-        route_names = sorted({
+        route_names = {
             route for item in records for route in item["route_latency_ms"]
-        })
+        }
+        # Include failed requests even when no latency could be measured.
+        for item in records:
+            for check_name in item["checks"]:
+                if not check_name.startswith("critical_route_"):
+                    continue
+                suffix = next((
+                    value for value in ("_request", "_http", "_https", "_host", "_html", "_identity")
+                    if check_name.endswith(value)
+                ), None)
+                if suffix:
+                    route_id = check_name[len("critical_route_"):-len(suffix)]
+                    route_names.add("/" + route_id.replace("_", "-") + ".html")
         routes: dict[str, Any] = {}
-        for route in route_names:
+        for route in sorted(route_names):
             route_id = route.strip("/").removesuffix(".html").replace("-", "_")
             required_checks = (
                 f"critical_route_{route_id}_http",
@@ -169,13 +184,16 @@ def evaluate(
                 f"critical_route_{route_id}_html",
                 f"critical_route_{route_id}_identity",
             )
+            request_check = f"critical_route_{route_id}_request"
             observed = [
                 item for item in records
-                if any(name in item["checks"] for name in required_checks)
+                if request_check in item["checks"]
+                or any(name in item["checks"] for name in required_checks)
             ]
             complete = [
                 item for item in observed
-                if all(item["checks"].get(name) is True for name in required_checks)
+                if request_check not in item["checks"]
+                and all(item["checks"].get(name) is True for name in required_checks)
             ]
             latencies = [
                 float(item["route_latency_ms"][route])

@@ -46,6 +46,7 @@ NON_SECRET_ENV_NAMES = {
     "SUPABASE_URL",
     "SUPABASE_ANON_KEY",
     "SUPABASE_PUBLISHABLE_KEYS",
+    "SUPABASE_SECRET_KEY",  # secrets-health probe label, not an environment variable
     "SB_EXECUTION_ID",
 }
 

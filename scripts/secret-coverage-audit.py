@@ -126,6 +126,9 @@ def audit(root: Path) -> dict[str, object]:
                     and 'readEnv: EnvReader = (name) => Deno.env.get(name)' in source
                     and 'const keyName = provider === "anthropic" ? "ANTHROPIC_API_KEY" : "OPENAI_API_KEY";' in source
                 ):
+                    resolved_dynamic_reads[relative].add(
+                        "Deno.env.get(name) bounded to ANTHROPIC_API_KEY or OPENAI_API_KEY"
+                    )
                     continue
                 unresolved_dynamic_reads.append(f"{relative}: Deno.env.get({argument[:48]})")
 

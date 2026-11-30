@@ -112,6 +112,37 @@ class AssetProvenanceAuditTests(unittest.TestCase):
             for name in ("mark.svg", "clip.mp4", "clip.webm", "scene.gltf", "mesh.obj"):
                 with self.subTest(asset=name):
                     self.assertEqual(rows[name]["signature_state"], "MATCH")
+    def test_live_repository_asset_signature_inventory_is_complete(self):
+        with tempfile.TemporaryDirectory() as temp:
+            output = Path(temp) / "asset-inventory.json"
+            result = subprocess.run(
+                [
+                    sys.executable, str(SCRIPT),
+                    "--root", str(ROOT),
+                    "--output", str(output),
+                ],
+                check=True, capture_output=True, text=True,
+            )
+            self.assertEqual(result.returncode, 0)
+            report = json.loads(output.read_text(encoding="utf-8"))
+        summary = report["summary"]
+        total = summary["local_asset_count"]
+        classified = (
+            summary["signature_match_count"]
+            + summary["signature_mismatch_count"]
+            + summary["signature_undetermined_count"]
+        )
+        self.assertGreater(total, 0)
+        self.assertEqual(classified, total)
+        print(
+            "ASSET_SIGNATURE_INVENTORY "
+            f"local_assets={total} "
+            f"match={summary['signature_match_count']} "
+            f"mismatch={summary['signature_mismatch_count']} "
+            f"undetermined={summary['signature_undetermined_count']} "
+            f"rights_unverified={summary['rights_unverified_count']}"
+        )
+
     def test_output_file_is_valid_json(self):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)

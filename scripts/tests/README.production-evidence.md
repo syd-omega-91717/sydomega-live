@@ -12,3 +12,7 @@ The read-only GitHub Actions artifact collector is implemented in
 `scripts/collect-production-slo-evidence.py` and covered by
 `test_collect_production_slo_evidence.py`. It verifies run ID, workflow path,
 and commit SHA provenance before passing downloaded artifacts to the evaluator.
+The production HTTP probe also checks the public Hacker News `intel-feed`
+Edge Function response for HTTPS/host integrity, JSON shape, freshness, and
+item schema. Empty responses remain `UNAVAILABLE`; the probe does not
+automatically promote the `omega_data_sources` truth state.

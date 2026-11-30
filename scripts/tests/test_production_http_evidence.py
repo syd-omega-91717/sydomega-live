@@ -143,6 +143,21 @@ class ProductionHttpEvidenceTests(unittest.TestCase):
         self.assertFalse(result["passed"])
         self.assertIn("feed_item_schema", {item["name"] for item in result["failures"]})
 
+    def test_public_feed_rejects_boolean_fractional_and_nonfinite_metrics(self):
+        payload = self.valid_feed_payload()
+        payload["items"][0]["points"] = True
+        payload["items"][0]["comments"] = 1.5
+        payload["items"][0]["age_h"] = float("nan")
+        result = probe.audit_public_edge_feed(
+            opener=self.feed_opener(payload),
+            now=datetime(2026, 11, 30, 12, 0, tzinfo=timezone.utc),
+        )
+        self.assertFalse(result["passed"])
+        failures = {item["detail"] for item in result["failures"]}
+        self.assertTrue(any("item_0_points" in detail for detail in failures))
+        self.assertTrue(any("item_0_comments" in detail for detail in failures))
+        self.assertTrue(any("item_0_age_h" in detail for detail in failures))
+
     def test_public_feed_rejects_non_json_and_non_200_responses(self):
         now = datetime(2026, 11, 30, 12, 0, tzinfo=timezone.utc)
         non_json = probe.audit_public_edge_feed(

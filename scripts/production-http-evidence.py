@@ -391,6 +391,8 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--base-url", action="append", dest="origins", help="HTTPS origin to probe; repeat for cross-host parity")
     parser.add_argument("--expected-sha", help="expected 40-character release commit SHA")
     parser.add_argument("--timeout", type=float, default=8.0, help="per-request timeout in seconds (default: 8)")
+    parser.add_argument("--public-edge-feed-url", default=DEFAULT_PUBLIC_EDGE_FEED_URL, help="public Edge Function feed URL to probe")
+    parser.add_argument("--skip-public-edge-feed", action="store_true", help="skip the public feed probe (tests/custom audits only)")
     parser.add_argument("--json", action="store_true", help="emit machine-readable JSON")
     args = parser.parse_args(argv)
 
@@ -404,6 +406,14 @@ def main(argv: list[str] | None = None) -> int:
         def timed_fetch(url: str, timeout: float = args.timeout):
             return fetch(url, timeout=timeout, allowed_hosts=allowed_hosts)
         results.append(audit_origin(origin, expected, timed_fetch, allowed_hosts=allowed_hosts))
+
+    feed_results = []
+    if not args.skip_public_edge_feed:
+        feed_host = urlparse(args.public_edge_feed_url).hostname
+        feed_allowed_hosts = {feed_host.lower()} if feed_host else set()
+        def feed_fetch(url: str, timeout: float = args.timeout):
+            return fetch(url, timeout=timeout, allowed_hosts=feed_allowed_hosts)
+        feed_results.append(audit_public_edge_feed(args.public_edge_feed_url, feed_fetch))
 
     manifests = [item["manifest"] for item in results if item.get("manifest")]
     if len(results) > 1 and len(manifests) == len(results):
@@ -423,8 +433,10 @@ def main(argv: list[str] | None = None) -> int:
         "probe": "SYD OMEGA 91717 independent production evidence",
         "read_only": True,
         "origins_checked": len(results),
-        "passed": all(item["passed"] for item in results),
+        "public_edge_feeds_checked": len(feed_results),
+        "passed": all(item["passed"] for item in results) and all(item["passed"] for item in feed_results),
         "results": results,
+        "public_edge_feeds": feed_results,
     }
     if args.json:
         print(json.dumps(report, indent=2, sort_keys=True))
@@ -433,7 +445,11 @@ def main(argv: list[str] | None = None) -> int:
             print(f"ORIGIN {'PASS' if item['passed'] else 'FAIL'} {item['origin']}")
             for check_item in item["checks"]:
                 print(f"  {'PASS' if check_item['passed'] else 'FAIL'} {check_item['name']}: {check_item['detail']}")
-        print(f"PRODUCTION_EVIDENCE={'PASS' if report['passed'] else 'FAIL'} origins={len(results)}")
+        for item in feed_results:
+            print(f"PUBLIC_EDGE_FEED {'PASS' if item['passed'] else 'FAIL'} {item['endpoint']} truth_state={item['truth_state']} items={item['item_count']}")
+            for check_item in item["checks"]:
+                print(f"  {'PASS' if check_item['passed'] else 'FAIL'} {check_item['name']}: {check_item['detail']}")
+        print(f"PRODUCTION_EVIDENCE={'PASS' if report['passed'] else 'FAIL'} origins={len(results)} feeds={len(feed_results)}")
     return 0 if report["passed"] else 1
 
 

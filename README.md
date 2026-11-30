@@ -436,6 +436,12 @@ Current package metadata targets:
 
 Use the repository's documentation and scripts for project-specific development and verification. Do not assume a conventional React/Vite/Next.js workflow.
 
+### Browser regression verification
+
+Visual and interaction regressions are also checked in a real Chromium browser, not only through static inspection. The browser suite exercises responsive layouts, canvas rendering at different display densities, navigation and emblem presentation, and selected high-risk page interactions.
+
+These checks run against a local test harness and do not modify production data. The dedicated suite is fail-closed: if its browser environment is unavailable, it reports a failure rather than treating a skipped browser check as a pass. Browser test results provide engineering evidence; they do not, by themselves, prove that external providers or production services are operational.
+
 ### Never commit
 
 - API keys

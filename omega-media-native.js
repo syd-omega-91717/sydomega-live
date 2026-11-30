@@ -1,7 +1,7 @@
 /* Ω MEDIA NATIVE — truthful, member-scoped projection over persisted media records. */
 (function(root){
 'use strict';
-function esc(value){return root.OmegaEsc&&typeof root.OmegaEsc.esc==='function'?root.OmegaEsc.esc(value):'';}
+function esc(value){return window.OmegaEsc&&typeof window.OmegaEsc.esc==='function'?window.OmegaEsc.esc(value):'';}
 async function load(){
  if(!root.OmegaContentFabric)throw new Error('CONTENT_FABRIC_UNAVAILABLE');
  var result=await root.OmegaContentFabric.list({sources:['media_items']});

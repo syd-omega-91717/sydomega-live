@@ -43,7 +43,7 @@ SHA_RE = re.compile(r"^[0-9a-f]{40}$")
 
 def fetch(
     url: str,
-    timeout: float = 12.0,
+    timeout: float = 8.0,
     allowed_hosts: set[str] | None = None,
 ) -> tuple[int, dict[str, str], bytes, str]:
     """Fetch an HTTPS URL with bounded, host-allowlisted redirects.

@@ -265,7 +265,16 @@ def audit_public_edge_feed(url: str = DEFAULT_PUBLIC_EDGE_FEED_URL, opener=fetch
             item_errors.append(f"item_{index}_source")
         for field in ("points", "comments", "age_h"):
             value = item.get(field)
-            if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value) or value < 0:
+            if field in {"points", "comments"}:
+                valid_number = isinstance(value, int) and not isinstance(value, bool) and value >= 0
+            else:
+                valid_number = (
+                    isinstance(value, (int, float))
+                    and not isinstance(value, bool)
+                    and value >= 0
+                    and (not isinstance(value, float) or math.isfinite(value))
+                )
+            if not valid_number:
                 item_errors.append(f"item_{index}_{field}")
     check(
         "feed_item_schema",

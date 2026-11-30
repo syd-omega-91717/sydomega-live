@@ -265,7 +265,7 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--base-url", action="append", dest="origins", help="HTTPS origin to probe; repeat for cross-host parity")
     parser.add_argument("--expected-sha", help="expected 40-character release commit SHA")
-    parser.add_argument("--timeout", type=float, default=12.0, help="per-request timeout in seconds (default: 12)")
+    parser.add_argument("--timeout", type=float, default=8.0, help="per-request timeout in seconds (default: 8)")
     parser.add_argument("--json", action="store_true", help="emit machine-readable JSON")
     args = parser.parse_args(argv)
 

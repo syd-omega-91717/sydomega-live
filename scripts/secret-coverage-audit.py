@@ -84,6 +84,7 @@ def audit(root: Path) -> dict[str, object]:
     source_locations: dict[str, set[str]] = defaultdict(set)
     dynamic_patterns: dict[str, set[str]] = defaultdict(set)
     unresolved_dynamic_reads: list[str] = []
+    resolved_dynamic_reads: dict[str, set[str]] = defaultdict(set)
 
     for path in files:
         relative = path.relative_to(root).as_posix()
@@ -171,6 +172,10 @@ def audit(root: Path) -> dict[str, object]:
         "checker_secret_names": sorted(checker_names),
         "uncovered_secret_names": uncovered,
         "dynamic_secret_patterns": dynamic_report,
+        "resolved_dynamic_reads": [
+            {"file": path, "review": sorted(reviews)}
+            for path, reviews in sorted(resolved_dynamic_reads.items())
+        ],
         "unresolved_dynamic_reads": sorted(set(unresolved_dynamic_reads)),
         "issues": checker_issues,
     }

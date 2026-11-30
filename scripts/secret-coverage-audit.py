@@ -116,6 +116,17 @@ def audit(root: Path) -> dict[str, object]:
                     continue
                 if path.name == "index.ts" and path.parent.name == "secrets-health" and "PROBES" in source:
                     continue
+                # omega-model-router injects Deno.env.get(name) as a reader,
+                # but its provider selector is statically bounded to the two
+                # literal names collected above. Do not report this known,
+                # source-resolved indirection as an unknown dynamic read.
+                if (
+                    path.name == "omega-model-router.ts"
+                    and path.parent.name == "_shared"
+                    and 'readEnv: EnvReader = (name) => Deno.env.get(name)' in source
+                    and 'const keyName = provider === "anthropic" ? "ANTHROPIC_API_KEY" : "OPENAI_API_KEY";' in source
+                ):
+                    continue
                 unresolved_dynamic_reads.append(f"{relative}: Deno.env.get({argument[:48]})")
 
     checker_entries, checker_issues = _read_checker(root)

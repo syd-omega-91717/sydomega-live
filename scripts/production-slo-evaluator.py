@@ -15,6 +15,7 @@ from collections import defaultdict
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
+from urllib.parse import urlsplit
 
 PROBE_NAME = "SYD OMEGA 91717 independent production evidence"
 DEFAULT_WINDOW_HOURS = 720
@@ -66,12 +67,28 @@ def load_artifact(path: Path) -> tuple[datetime, list[dict[str, Any]]]:
         if not isinstance(result, dict):
             raise ValueError(f"{label} must be an object")
         origin = result.get("origin")
-        if not isinstance(origin, str) or not origin.startswith("https://"):
+        if not isinstance(origin, str):
+            raise ValueError(f"{label} has an invalid HTTPS origin")
+        try:
+            parsed_origin = urlsplit(origin)
+            valid_origin = (
+                parsed_origin.scheme == "https"
+                and bool(parsed_origin.hostname)
+                and parsed_origin.username is None
+                and parsed_origin.password is None
+                and parsed_origin.path in ("", "/")
+                and not parsed_origin.query
+                and not parsed_origin.fragment
+                and parsed_origin.port in (None, 443)
+            )
+        except ValueError:
+            valid_origin = False
+        if not valid_origin:
             raise ValueError(f"{label} has an invalid HTTPS origin")
         if not isinstance(result.get("passed"), bool):
             raise ValueError(f"{label} passed must be boolean")
         checks = result.get("checks")
-        if not isinstance(checks, list) or any(
+        if not isinstance(checks, list) or not checks or any(
             not isinstance(item, dict)
             or not isinstance(item.get("name"), str)
             or not item.get("name").strip()

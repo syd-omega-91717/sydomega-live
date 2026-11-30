@@ -96,6 +96,25 @@ class SecretCoverageAuditTests(unittest.TestCase):
         self.assertFalse(payload["provider_calls_made"])
         self.assertIn("uncovered_secret_names", payload)
 
+    def test_live_repository_inventory_runs_and_reports_names_only(self):
+        result = MODULE.audit(ROOT)
+        self.assertGreater(result["function_source_files_scanned"], 0)
+        self.assertIn(result["status"], {"PASS", "PARTIAL", "FAIL"})
+        self.assertFalse(result["secret_values_read"])
+        self.assertFalse(result["provider_calls_made"])
+        self.assertIsInstance(result["source_secret_names"], list)
+        self.assertIsInstance(result["uncovered_secret_names"], list)
+        print(
+            "Live secret-name coverage inventory (no values): "
+            f"status={result['status']} "
+            f"source_files={result['function_source_files_scanned']} "
+            f"source_names={len(result['source_secret_names'])} "
+            f"checker_names={len(result['checker_secret_names'])} "
+            f"uncovered_names={len(result['uncovered_secret_names'])} "
+            f"dynamic_families={len(result['dynamic_secret_patterns'])} "
+            f"unresolved_reads={len(result['unresolved_dynamic_reads'])}"
+        )
+
     def test_help_is_available(self):
         with patch("sys.argv", ["secret-coverage-audit.py", "--help"]):
             with self.assertRaises(SystemExit) as raised:

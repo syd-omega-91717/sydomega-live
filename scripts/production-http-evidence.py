@@ -160,7 +160,10 @@ def audit_public_edge_feed(url: str = DEFAULT_PUBLIC_EDGE_FEED_URL, opener=fetch
     if observed.tzinfo is None or observed.utcoffset() is None:
         raise ValueError("public feed probe time must be timezone-aware")
     observed = observed.astimezone(timezone.utc)
-    parsed = urlparse(url)
+    try:
+        parsed = urlparse(url)
+    except ValueError:
+        parsed = urlparse("")
     result = {
         "endpoint": url,
         "checks": [],
@@ -243,7 +246,10 @@ def audit_public_edge_feed(url: str = DEFAULT_PUBLIC_EDGE_FEED_URL, opener=fetch
             continue
         title = item.get("title")
         raw_url = item.get("url")
-        parsed_item = urlparse(raw_url) if isinstance(raw_url, str) else None
+        try:
+            parsed_item = urlparse(raw_url) if isinstance(raw_url, str) else None
+        except ValueError:
+            parsed_item = None
         valid_url = bool(
             parsed_item
             and parsed_item.scheme in {"http", "https"}

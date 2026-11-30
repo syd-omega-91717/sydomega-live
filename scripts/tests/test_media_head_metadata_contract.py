@@ -9,8 +9,8 @@ HEAD = HTML.split("</head>", 1)[0]
 
 class MediaHeadMetadataContract(unittest.TestCase):
     def test_description_is_a_real_metadata_element_after_the_title(self):
-        self.assertIn('</title>\\n<meta name="description"', HEAD)
-        self.assertNotIn(r'\\n<meta name="description"', HEAD)
+        self.assertIn("</title>\n<meta name=\"description\"", HEAD)
+        self.assertNotIn(r"\n<meta name=\"description\"", HEAD)
 
     def test_description_remains_inside_the_document_head(self):
         self.assertIn('<meta name="description" content="Ω SYD OMEGA 91717 media realm', HEAD)

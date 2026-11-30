@@ -55,6 +55,7 @@ class SecretCoverageAuditTests(unittest.TestCase):
             "SUPABASE_SERVICE_ROLE_KEY",
             result["uncovered_secret_names"],
         )
+        self.assertNotIn("SUPABASE_SECRET_KEY", result["source_secret_names"])
 
     def test_checker_coverage_is_read_from_declarations(self):
         with tempfile.TemporaryDirectory() as tmp:

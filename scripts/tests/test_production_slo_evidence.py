@@ -156,6 +156,36 @@ class ProductionSloEvidenceTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "must include a timezone"):
                 EVALUATOR.evaluate([path], as_of=AS_OF)
 
+    def test_failed_route_request_is_counted_without_latency(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            payload = artifact("2026-11-30T06:00:00Z", passed=False)
+            result = payload["results"][0]
+            result["checks"] = [
+                item for item in result["checks"]
+                if not item["name"].startswith("critical_route_account_")
+            ]
+            result["checks"].append({
+                "name": "critical_route_account_request",
+                "passed": False,
+            })
+            result["route_latency_ms"] = {}
+            path = self.write_artifact(tmp, "request-failure.json", payload)
+            report = EVALUATOR.evaluate(
+                [path], as_of=AS_OF, window_hours=24,
+                sample_interval_hours=6, max_age_hours=24, min_coverage=0.1,
+            )
+        route = report["origins"][ORIGIN]["routes"][ROUTE]
+        self.assertEqual(route["samples"], 1)
+        self.assertEqual(route["successful_samples"], 0)
+        self.assertIsNone(route["latency_ms"]["p95"])
+
+    def test_naive_evaluation_time_is_rejected(self):
+        with self.assertRaisesRegex(ValueError, "evaluation time must include a timezone"):
+            EVALUATOR.evaluate(
+                [pathlib.Path("unused.json")],
+                as_of=datetime(2026, 11, 30, 12, 0),
+            )
+
     def test_invalid_probe_contract_is_rejected(self):
         with tempfile.TemporaryDirectory() as tmp:
             payload = artifact("2026-11-30T06:00:00Z")

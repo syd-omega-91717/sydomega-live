@@ -107,6 +107,7 @@ export async function readBoundedText(response, maxBytes) {
   }
   const declaredLength = response.headers.get("content-length");
   if (declaredLength && /^\d+$/.test(declaredLength) && Number(declaredLength) > maxBytes) {
+    await response.body?.cancel();
     throw new RangeError("provider_response_too_large");
   }
   const reader = response.body?.getReader();

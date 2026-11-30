@@ -66,7 +66,7 @@ def detect_signature(path: Path) -> str | None:
         return "audio/wav"
     if header.startswith(b"BM"):
         return "image/bmp"
-    if header.startswith((b"II*\\x00", b"MM\\x00*")):
+    if header.startswith((b"II*\x00", b"MM\x00*")):
         return "image/tiff"
     if header.startswith(b"OggS"):
         return "audio/ogg"
@@ -92,6 +92,17 @@ def detect_signature(path: Path) -> str | None:
     text = header.decode("utf-8", errors="ignore").lstrip("\ufeff\r\n\t ")
     if re.search(r"<svg(?:\s|>)", text, re.I):
         return "image/svg+xml"
+    if path.suffix.lower() == ".gltf":
+        try:
+            document = json.loads(text)
+            if isinstance(document, dict) and isinstance(document.get("asset"), dict) and document["asset"].get("version"):
+                return "model/gltf+json"
+        except json.JSONDecodeError:
+            pass
+    if path.suffix.lower() == ".obj":
+        lines = text.splitlines()
+        if any(line.startswith("v ") for line in lines) and any(line.startswith("f ") for line in lines):
+            return "model/obj"
     if re.search(r"^\s*;\s*FBX", text, re.I) or header.startswith(b"Kaydara FBX Binary"):
         return "application/vnd.autodesk.fbx"
     if header.startswith(b"BLENDER"):

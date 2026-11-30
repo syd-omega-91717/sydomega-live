@@ -81,6 +81,12 @@ def call_sites():
     return out
 
 
+def input_tag(page: str, input_id: str) -> str:
+    pattern = r"""<input[^>]*id=["']""" + re.escape(input_id) + r"""["'][^>]*>"""
+    match = re.search(pattern, page, re.IGNORECASE)
+    return match.group(0) if match else ""
+
+
 class UploadCallContract(unittest.TestCase):
     def test_every_upload_page_loads_the_shared_storage_helper(self):
         for name in sorted(os.listdir(ROOT)):
@@ -97,6 +103,63 @@ class UploadCallContract(unittest.TestCase):
                     source,
                     f"{name} calls OmegaStorage.upload but does not load /upload.js",
                 )
+
+    def test_governed_attachment_inputs_hint_only_server_detectable_mime_types(self):
+        supported = {
+            "application/pdf",
+            "image/png",
+            "image/jpeg",
+            "image/gif",
+            "image/webp",
+            "audio/wav",
+            "application/ogg",
+            "video/webm",
+            "video/mp4",
+            "audio/mpeg",
+            "text/plain",
+        }
+        validation_path = os.path.join(
+            ROOT, "supabase", "functions", "_shared", "content-validation.mjs"
+        )
+        with open(validation_path, encoding="utf-8") as fh:
+            validation = fh.read()
+
+        for page_name, input_id in (
+            ("marketing.html", "m-file"),
+            ("publishing.html", "p-file"),
+            ("marketplace.html", "f-file"),
+        ):
+            with self.subTest(page=page_name):
+                with open(os.path.join(ROOT, page_name), encoding="utf-8") as fh:
+                    page = fh.read()
+                tag = input_tag(page, input_id)
+                self.assertTrue(tag, f"{page_name} file input not found")
+                match = re.search(r'accept="([^"]+)"', tag)
+                self.assertIsNotNone(match, f"{page_name} file input lacks an accept hint")
+                accepted = set(match.group(1).split(","))
+                self.assertTrue(accepted)
+                self.assertNotIn("*", match.group(1), "wildcard MIME hints are too broad")
+                self.assertTrue(
+                    accepted.issubset(supported),
+                    f"{page_name} advertises unsupported MIME types: {sorted(accepted - supported)}",
+                )
+                for mime in accepted:
+                    self.assertIn(f'"{mime}"', validation)
+
+    def test_kyc_file_input_is_narrow_and_remains_on_its_dedicated_retention_path(self):
+        with open(os.path.join(ROOT, "profile.html"), encoding="utf-8") as fh:
+            page = fh.read()
+        tag = input_tag(page, "kyc-file")
+        self.assertTrue(tag, "KYC file input not found")
+        match = re.search(r'accept="([^"]+)"', tag)
+        self.assertIsNotNone(match)
+        self.assertEqual(
+            set(match.group(1).split(",")),
+            {"image/jpeg", "image/png", "application/pdf"},
+        )
+        self.assertIn("OmegaStorage.upload('uploads',fileEl.files[0])", page)
+        self.assertIn("ppSb.rpc('submit_kyc'", page)
+        self.assertNotIn("OmegaContentTasks.upload(fileEl.files[0]", page)
 
     def test_there_are_call_sites_to_check(self):
         """Exactly one direct Storage upload remains: the deliberately gated KYC flow. New direct upload paths must use governed content registration."""

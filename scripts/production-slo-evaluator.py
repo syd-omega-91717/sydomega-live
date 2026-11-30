@@ -16,6 +16,7 @@ from collections import defaultdict
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
+from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_CATALOG = ROOT / "config" / "monitoring-sli-slo.json"
@@ -23,7 +24,8 @@ PROBE_NAME = "SYD OMEGA 91717 independent production evidence"
 SOURCE_WORKFLOW = ".github/workflows/production-http-evidence.yml"
 DEFAULT_WINDOW_HOURS = 720
 DEFAULT_SAMPLE_INTERVAL_HOURS = 6
-DEFAULT_MAX_AGE_HOURS = 24
+DEFAULT_MAX_AGE_HOURS = 12
+DEFAULT_MIN_PERCENTILE_SAMPLES = 20
 DEFAULT_MIN_COVERAGE = 0.8
 FRESHNESS_TTL_SECONDS = 43_200
 EXPECTED_ORIGINS = (
@@ -95,6 +97,12 @@ def canonical_origin(value: Any, source: str) -> str:
 
 def percentile(values: list[float], quantile: float, *, min_samples: int = 1) -> float | None:
     if len(values) < min_samples:
+def percentile(
+    values: list[float],
+    quantile: float,
+    minimum_samples: int = DEFAULT_MIN_PERCENTILE_SAMPLES,
+) -> float | None:
+    if len(values) < minimum_samples:
         return None
     ordered = sorted(values)
     index = max(0, math.ceil(quantile * len(ordered)) - 1)
@@ -111,6 +119,11 @@ def numeric(value: Any) -> bool:
 
 
 def load_artifact(path: Path) -> tuple[datetime, list[dict[str, Any]], dict[str, Any]]:
+def load_artifact(
+    path: Path,
+    *,
+    legacy_max_age_hours: float = DEFAULT_MAX_AGE_HOURS,
+) -> tuple[datetime, list[dict[str, Any]], dict[str, Any]]:
     try:
         payload = json.loads(path.read_text(encoding="utf-8"))
     except (OSError, UnicodeDecodeError, json.JSONDecodeError) as exc:
@@ -159,6 +172,68 @@ def load_artifact(path: Path) -> tuple[datetime, list[dict[str, Any]], dict[str,
         raise ValueError(f"{path}: evidence correlation ID is invalid")
     if not evidence.get("workflow_run_id") or not evidence.get("workflow_run_attempt"):
         raise ValueError(f"{path}: workflow run ID and attempt are required")
+    observed_at = parse_timestamp(payload.get("observed_at"), str(path))
+    evidence = payload.get("evidence")
+    if evidence is None:
+        # Older retained artifacts predate the provenance envelope. Keep them
+        # usable, but apply the explicit legacy age fallback and label them.
+        evidence_metadata = {
+            "fresh_until": observed_at + timedelta(hours=legacy_max_age_hours),
+            "source": "legacy-artifact",
+            "environment": "legacy-unknown",
+            "correlation_id": None,
+            "commit_sha": None,
+            "freshness_ttl_seconds": int(legacy_max_age_hours * 3600),
+            "metadata_status": "LEGACY_FALLBACK",
+        }
+    else:
+        if not isinstance(evidence, dict) or evidence.get("schema_version") != 1:
+            raise ValueError(f"{path}: evidence provenance envelope is invalid")
+        evidence_observed = parse_timestamp(evidence.get("observed_at_utc"), f"{path}: evidence.observed_at_utc")
+        fresh_until = parse_timestamp(evidence.get("fresh_until_utc"), f"{path}: evidence.fresh_until_utc")
+        ttl = evidence.get("freshness_ttl_seconds")
+        if not isinstance(ttl, int) or isinstance(ttl, bool) or ttl <= 0:
+            raise ValueError(f"{path}: evidence freshness_ttl_seconds must be a positive integer")
+        if abs((evidence_observed - observed_at).total_seconds()) > 1.5:
+            raise ValueError(f"{path}: evidence timestamp does not match the probe timestamp")
+        if abs((fresh_until - evidence_observed).total_seconds() - ttl) > 1.5:
+            raise ValueError(f"{path}: evidence freshness expiry does not match its TTL")
+        if fresh_until <= evidence_observed or evidence.get("freshness_state_at_creation") != "FRESH":
+            raise ValueError(f"{path}: evidence freshness state is invalid")
+        source = evidence.get("source")
+        environment = evidence.get("environment")
+        correlation_id = evidence.get("correlation_id")
+        if source not in {"github-actions", "local-cli"}:
+            raise ValueError(f"{path}: evidence source is unsupported")
+        if environment != "production":
+            raise ValueError(f"{path}: custom-environment evidence cannot enter production SLO evaluation")
+        if not isinstance(correlation_id, str) or not correlation_id.strip():
+            raise ValueError(f"{path}: evidence correlation_id is required")
+        run_id = evidence.get("workflow_run_id")
+        attempt = evidence.get("workflow_run_attempt")
+        if source == "github-actions":
+            if evidence.get("source_workflow") != ".github/workflows/production-http-evidence.yml":
+                raise ValueError(f"{path}: evidence source workflow is invalid")
+            if not isinstance(run_id, str) or not run_id or not isinstance(attempt, str) or not attempt:
+                raise ValueError(f"{path}: GitHub Actions evidence requires run ID and attempt")
+            if correlation_id != f"github-actions:{run_id}:{attempt}":
+                raise ValueError(f"{path}: evidence correlation_id does not match the workflow run")
+        elif not correlation_id.startswith("local-cli:") or run_id is not None or attempt is not None:
+            raise ValueError(f"{path}: local evidence correlation metadata is invalid")
+        commit_sha = evidence.get("commit_sha")
+        if commit_sha is not None and (
+            not isinstance(commit_sha, str) or not re.fullmatch(r"[a-fA-F0-9]{40}", commit_sha)
+        ):
+            raise ValueError(f"{path}: evidence commit_sha must be a 40-character SHA")
+        evidence_metadata = {
+            "fresh_until": fresh_until,
+            "source": source,
+            "environment": environment,
+            "correlation_id": correlation_id,
+            "commit_sha": commit_sha,
+            "freshness_ttl_seconds": ttl,
+            "metadata_status": "VALIDATED",
+        }
 
     results = payload.get("results")
     if not isinstance(results, list) or not results:
@@ -197,6 +272,41 @@ def load_artifact(path: Path) -> tuple[datetime, list[dict[str, Any]], dict[str,
         if result["passed"] != all(check_map.values()):
             raise ValueError(f"{label} passed state disagrees with its checks")
 
+        origin = result.get("origin")
+        if not isinstance(origin, str):
+            raise ValueError(f"{label} has an invalid HTTPS origin")
+        try:
+            parsed_origin = urlsplit(origin)
+            valid_origin = (
+                parsed_origin.scheme == "https"
+                and bool(parsed_origin.hostname)
+                and parsed_origin.username is None
+                and parsed_origin.password is None
+                and parsed_origin.path in ("", "/")
+                and not parsed_origin.query
+                and not parsed_origin.fragment
+                and parsed_origin.port in (None, 443)
+            )
+        except ValueError:
+            valid_origin = False
+        if not valid_origin:
+            raise ValueError(f"{label} has an invalid HTTPS origin")
+        if not isinstance(result.get("passed"), bool):
+            raise ValueError(f"{label} passed must be boolean")
+        checks = result.get("checks")
+        if not isinstance(checks, list) or not checks or any(
+            not isinstance(item, dict)
+            or not isinstance(item.get("name"), str)
+            or not item.get("name").strip()
+            or not isinstance(item.get("passed"), bool)
+            for item in checks
+        ):
+            raise ValueError(f"{label} checks do not match the evidence contract")
+        check_names = [item["name"] for item in checks]
+        if len(check_names) != len(set(check_names)):
+            raise ValueError(f"{label} contains duplicate check names")
+        if result["passed"] != all(item["passed"] for item in checks):
+            raise ValueError(f"{label} passed flag conflicts with individual checks")
         root_latency = result.get("root_latency_ms")
         if root_latency is not None and not numeric(root_latency):
             raise ValueError(f"{label} root_latency_ms must be a non-negative number")
@@ -281,6 +391,19 @@ def _availability_attempt(checks: dict[str, bool]) -> tuple[bool, bool]:
         else:
             return False, False
     return True, bool(checks["root_http"] and all(route_results))
+        validated.append(result)
+    return observed_at, validated, evidence_metadata
+
+
+def latency_summary(values: list[float], minimum_samples: int) -> dict[str, Any]:
+    return {
+        "status": "OBSERVED" if len(values) >= minimum_samples else "INSUFFICIENT_DATA",
+        "samples": len(values),
+        "minimum_samples": minimum_samples,
+        "p50": percentile(values, 0.50, minimum_samples),
+        "p95": percentile(values, 0.95, minimum_samples),
+        "max": round(max(values), 1) if values else None,
+    }
 
 
 def evaluate(
@@ -292,6 +415,7 @@ def evaluate(
     max_age_hours: float = DEFAULT_MAX_AGE_HOURS,
     min_coverage: float = DEFAULT_MIN_COVERAGE,
     catalog_path: Path = DEFAULT_CATALOG,
+    min_percentile_samples: int = DEFAULT_MIN_PERCENTILE_SAMPLES,
 ) -> dict[str, Any]:
     if not paths:
         raise ValueError("at least one production probe artifact is required")
@@ -299,6 +423,8 @@ def evaluate(
         raise ValueError("window, sample interval, and maximum age must be positive")
     if not 0 < min_coverage <= 1:
         raise ValueError("minimum coverage must be greater than 0 and at most 1")
+    if not isinstance(min_percentile_samples, int) or isinstance(min_percentile_samples, bool) or min_percentile_samples < 20:
+        raise ValueError("minimum percentile sample count must be an integer of at least 20")
     selected_as_of = as_of or datetime.now(timezone.utc)
     if selected_as_of.tzinfo is None or selected_as_of.utcoffset() is None:
         raise ValueError("evaluation time must include a timezone")
@@ -352,6 +478,25 @@ def evaluate(
                 continue
             record = {
                 "observed_at": run["observed_at"],
+        observed_at, results, evidence = load_artifact(
+            path, legacy_max_age_hours=max_age_hours
+        )
+        if observed_at > end or observed_at < start:
+            ignored_outside_window += len(results)
+            continue
+        timestamp_key = observed_at.isoformat()
+        for result in results:
+            origin = result["origin"]
+            candidate = {
+                "observed_at": observed_at,
+                "fresh_until": evidence["fresh_until"],
+                "evidence": {
+                    "source": evidence["source"],
+                    "environment": evidence["environment"],
+                    "correlation_id": evidence["correlation_id"],
+                    "commit_sha": evidence["commit_sha"],
+                    "metadata_status": evidence["metadata_status"],
+                },
                 "passed": result["passed"],
                 "checks": result["checks"],
                 "root_latency_ms": result["root_latency_ms"],
@@ -370,6 +515,18 @@ def evaluate(
                 samples[origin].pop(timestamp_key, None)
                 conflicted_slots.add(slot)
                 duplicate_origin_conflicts.append(f"{origin}@{timestamp_key}")
+            existing = samples[origin].get(timestamp_key)
+            if existing is not None:
+                if any(
+                    existing[key] != candidate[key]
+                    for key in ("passed", "checks", "root_latency_ms", "route_latency_ms", "failure_names")
+                ):
+                    raise ValueError(
+                        f"{path}: conflicting duplicate sample for {origin} at {timestamp_key}"
+                    )
+                duplicate_samples += 1
+                continue
+            samples[origin][timestamp_key] = candidate
 
     origins: dict[str, Any] = {}
     all_root_and_route_latencies: list[float] = []
@@ -378,15 +535,21 @@ def evaluate(
         records = sorted(indexed.values(), key=lambda item: item["observed_at"])
         count = len(records)
         coverage = min(count / expected_samples, 1.0)
-        newest = records[-1]["observed_at"] if records else None
+        newest_record = records[-1] if records else None
+        newest = newest_record["observed_at"] if newest_record else None
+        fresh_until = newest_record["fresh_until"] if newest_record else None
         if not records:
             status = "NO_DATA"
-        elif newest < end - timedelta(hours=max_age_hours):
+            freshness_state = "UNAVAILABLE"
+        elif fresh_until < end:
             status = "STALE"
+            freshness_state = "STALE"
         elif count < required_samples:
             status = "INSUFFICIENT_DATA"
+            freshness_state = "FRESH"
         else:
             status = "OBSERVED"
+            freshness_state = "FRESH"
 
         root_latencies = [
             float(item["root_latency_ms"])
@@ -445,15 +608,38 @@ def evaluate(
                     "p95": percentile(latencies, 0.95, min_samples=20),
                     "max": round(max(latencies), 1) if latencies else None,
                 },
+                "latency_ms": latency_summary(latencies, min_percentile_samples),
             }
+
+        header_names = sorted({
+            name for item in records for name in item["checks"]
+            if name.startswith("header_")
+        })
+        header_observations = [
+            item for item in records
+            if header_names and all(name in item["checks"] for name in header_names)
+        ]
+        header_successes = [
+            item for item in header_observations
+            if all(item["checks"].get(name) is True for name in header_names)
+        ]
+        release_observations = [
+            item for item in records if "expected_release_sha" in item["checks"]
+        ]
+        release_successes = [
+            item for item in release_observations
+            if item["checks"]["expected_release_sha"] is True
+        ]
 
         failure_counts: dict[str, int] = defaultdict(int)
         for record in records:
             for name in record["failure_names"]:
                 failure_counts[name] += 1
         passed_count = sum(1 for item in records if item["passed"])
+        newest_evidence = newest_record["evidence"] if newest_record else {}
         origins[origin] = {
             "status": status,
+            "freshness_state": freshness_state,
             "samples": count,
             "expected_samples": expected_samples,
             "required_samples_for_observation": required_samples,
@@ -466,8 +652,23 @@ def evaluate(
                 "p50": percentile(root_latencies, 0.50),
                 "p95": percentile(root_latencies, 0.95, min_samples=20),
                 "max": round(max(root_latencies), 1) if root_latencies else None,
+            "newest_fresh_until": fresh_until.isoformat().replace("+00:00", "Z") if fresh_until else None,
+            "newest_evidence": newest_evidence,
+            "root_latency_ms": latency_summary(root_latencies, min_percentile_samples),
+            "critical_routes": routes,
+            "security_headers": {
+                "status": "OBSERVED" if header_observations else "NOT_COLLECTED",
+                "header_names": header_names,
+                "samples": len(header_observations),
+                "successful_samples": len(header_successes),
+                "sample_success_rate": round(len(header_successes) / len(header_observations), 4) if header_observations else None,
             },
-            "routes": routes,
+            "release_freshness": {
+                "status": "OBSERVED" if release_observations else "NOT_COLLECTED",
+                "samples": len(release_observations),
+                "successful_samples": len(release_successes),
+                "sample_success_rate": round(len(release_successes) / len(release_observations), 4) if release_observations else None,
+            },
             "failure_check_counts": dict(sorted(failure_counts.items())),
         }
 
@@ -621,6 +822,12 @@ def evaluate(
             "sample_interval_hours": sample_interval_hours,
             "max_age_hours": max_age_hours,
             "minimum_coverage_ratio": min_coverage,
+            "minimum_percentile_samples": min_percentile_samples,
+        },
+        "freshness_policy": {
+            "artifact_metadata_expiry_is_authoritative": True,
+            "legacy_artifact_fallback_max_age_hours": max_age_hours,
+            "unknown_is_healthy": False,
         },
         "expected_samples_per_origin": expected_samples,
         "ignored_outside_window_origin_samples": ignored_outside_window,

@@ -43,6 +43,90 @@ def sha256_file(path: Path) -> str:
     return digest.hexdigest()
 
 
+def detect_signature(path: Path) -> str | None:
+    """Return a conservative detected MIME type from file bytes, never from extension."""
+    try:
+        with path.open("rb") as stream:
+            header = stream.read(1024)
+    except OSError:
+        return None
+    if header.startswith(b"\x89PNG\r\n\x1a\n"):
+        return "image/png"
+    if header.startswith(b"\xff\xd8\xff"):
+        return "image/jpeg"
+    if header.startswith((b"GIF87a", b"GIF89a")):
+        return "image/gif"
+    if header.startswith(b"RIFF") and header[8:12] == b"WEBP":
+        return "image/webp"
+    if header.startswith(b"\x1a\x45\xdf\xa3"):
+        return "video/webm"
+    if header.startswith(b"ID3") or (len(header) > 1 and header[0] == 0xFF and header[1] & 0xE0 == 0xE0):
+        return "audio/mpeg"
+    if header.startswith(b"RIFF") and header[8:12] == b"WAVE":
+        return "audio/wav"
+    if header.startswith(b"BM"):
+        return "image/bmp"
+    if header.startswith((b"II*\x00", b"MM\x00*")):
+        return "image/tiff"
+    if header.startswith(b"OggS"):
+        return "audio/ogg"
+    if header.startswith(b"fLaC"):
+        return "audio/flac"
+    if header.startswith(b"glTF"):
+        return "model/gltf-binary"
+    if header.startswith(b"\x76\x2f\x31\x01"):
+        return "image/x-exr"
+    if header.startswith((b"#?RADIANCE", b"#?RGBE")):
+        return "image/vnd.radiance"
+    if header.startswith(b"\xabKTX 20\xbb\r\n\x1a\n"):
+        return "image/ktx2"
+    if len(header) >= 12 and header[4:8] == b"ftyp":
+        brand = header[8:12].lower()
+        if brand in {b"avif", b"avis"}:
+            return "image/avif"
+        if brand in {b"m4a ", b"m4b ", b"m4p "}:
+            return "audio/mp4"
+        if brand == b"qt  ":
+            return "video/quicktime"
+        return "video/mp4"
+    text = header.decode("utf-8", errors="ignore").lstrip("\ufeff\r\n\t ")
+    if re.search(r"<svg(?:\s|>)", text, re.I):
+        return "image/svg+xml"
+    if path.suffix.lower() == ".gltf" and re.search(
+        r'"asset"\s*:\s*\{[^}]*"version"\s*:\s*"[^"]+"', text
+    ):
+        return "model/gltf+json"
+    if path.suffix.lower() == ".obj":
+        lines = text.splitlines()
+        if any(line.startswith("v ") for line in lines) and any(line.startswith("f ") for line in lines):
+            return "model/obj"
+    if re.search(r"^\s*;\s*FBX", text, re.I) or header.startswith(b"Kaydara FBX Binary"):
+        return "application/vnd.autodesk.fbx"
+    if header.startswith(b"BLENDER"):
+        return "application/x-blender"
+    if re.search(r"<COLLADA(?:\s|>)", text, re.I):
+        return "model/vnd.collada+xml"
+    if re.search(r"^\s*solid\b", text, re.I) and re.search(r"\bfacet\b", text, re.I):
+        return "model/stl"
+    return None
+
+
+def signature_state(path: Path) -> tuple[str, str | None]:
+    expected = mimetypes.guess_type(path.name)[0]
+    detected = detect_signature(path)
+    if detected is None or expected is None:
+        return "UNDETERMINED", detected
+    aliases = {
+        "image/x-exr": {"image/x-exr", "image/exr", "image/aces"},
+        "image/vnd.radiance": {"image/vnd.radiance", "image/hdr"},
+        "audio/wav": {"audio/wav", "audio/x-wav"},
+        "video/mp4": {"video/mp4", "video/x-m4v"},
+        "model/stl": {"model/stl", "application/sla", "application/vnd.ms-pki.stl"},
+    }
+    allowed = aliases.get(detected, {detected})
+    return ("MATCH" if expected in allowed else "MISMATCH"), detected
+
+
 def repository_files(root: Path):
     for path in root.rglob("*"):
         if not path.is_file():
@@ -81,12 +165,15 @@ def inventory(root: Path) -> dict:
             print(f"warning: cannot inspect {rel}: {error}", file=sys.stderr)
             continue
         refs = [source for source, text in source_text if rel in text or path.name in text]
+        detected_state, detected_mime = signature_state(path)
         assets.append({
             "asset_id": "omega-asset-" + digest[:16],
             "path": rel,
             "asset_type": ASSET_TYPES[suffix],
             "extension": suffix,
             "mime_type": mimetypes.guess_type(path.name)[0] or "application/octet-stream",
+            "signature_state": detected_state,
+            "signature_detected_mime": detected_mime,
             "size_bytes": size,
             "sha256": digest,
             "reference_count": len(refs),
@@ -130,6 +217,9 @@ def inventory(root: Path) -> dict:
             "unreferenced_asset_count": sum(a["reference_count"] == 0 for a in assets),
             "remote_url_reference_count": len(remote),
             "rights_unverified_count": sum(a["rights_state"] == "UNVERIFIED" for a in assets),
+            "signature_match_count": sum(a["signature_state"] == "MATCH" for a in assets),
+            "signature_mismatch_count": sum(a["signature_state"] == "MISMATCH" for a in assets),
+            "signature_undetermined_count": sum(a["signature_state"] == "UNDETERMINED" for a in assets),
         },
         "assets": assets,
         "remote_references": remote,

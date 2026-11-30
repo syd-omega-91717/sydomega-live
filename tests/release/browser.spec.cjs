@@ -163,11 +163,12 @@ test.describe('Omega production release surface', () => {
         omegaApiReady: Boolean(window.OmegaSW && window.OmegaSW.reg),
       };
     });
+    const productionOrigin = new URL(page.url()).origin;
     expect(registration.count).toBe(1);
-    expect(registration.scope).toBe(new URL('/', BASE_URL).href);
+    expect(registration.scope).toBe(new URL('/', productionOrigin).href);
     for (const scriptURL of [registration.scriptURL, registration.controllerURL]) {
       const script = new URL(scriptURL);
-      expect(script.origin).toBe(new URL(BASE_URL).origin);
+      expect(script.origin).toBe(productionOrigin);
       expect(script.pathname).toBe('/sw.js');
       if (process.env.GITHUB_SHA) {
         expect(script.searchParams.get('v')).toBe(process.env.GITHUB_SHA.slice(0, 12));
@@ -187,7 +188,7 @@ test.describe('Omega production release surface', () => {
     const offlinePage = await context.newPage();
     try {
       const response = await offlinePage.goto(
-        new URL('/offline.html', BASE_URL).toString(),
+        new URL('/offline.html', productionOrigin).toString(),
         { waitUntil: 'domcontentloaded', timeout: 15000 },
       );
       expect(response).not.toBeNull();

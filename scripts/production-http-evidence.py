@@ -415,7 +415,10 @@ def main(argv: list[str] | None = None) -> int:
 
     feed_results = []
     if not args.skip_public_edge_feed:
-        feed_host = urlparse(args.public_edge_feed_url).hostname
+        try:
+            feed_host = urlparse(args.public_edge_feed_url).hostname
+        except ValueError:
+            feed_host = None
         feed_allowed_hosts = {feed_host.lower()} if feed_host else set()
         def feed_fetch(url: str, timeout: float = args.timeout):
             return fetch(url, timeout=timeout, allowed_hosts=feed_allowed_hosts)

@@ -1,10 +1,8 @@
 """Contracts for the fail-closed opt-in browser regression runner."""
 
 import importlib.util
-import os
 import subprocess
 import sys
-import tempfile
 import unittest
 from pathlib import Path
 from unittest.mock import patch

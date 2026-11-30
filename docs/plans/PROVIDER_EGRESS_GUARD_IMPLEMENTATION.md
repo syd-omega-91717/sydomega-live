@@ -32,6 +32,8 @@ No allowlist values were added to the repository or Supabase environment.
 
 ## Important residual risk
 
+Provider-returned `source_uri` remains untrusted metadata. This worker does not fetch it; any downstream consumer that later dereferences it must apply an independent egress policy rather than trusting the provider response.
+
 Exact hostname allowlisting, HTTPS validation, and redirect rejection reduce the configurable-destination SSRF surface, but they do **not** pin DNS resolution to the validated address. DNS rebinding or a compromised allowlisted provider domain is not fully prevented by this helper.
 
 Before any provider is moved to READY, the platform still needs an owner-approved controlled egress/DNS policy that prevents private, loopback, link-local, multicast, reserved, and cloud-metadata destinations at connection time. The source-level allowlist must not be represented as a complete DNS-rebinding defense.

@@ -12,6 +12,7 @@ from datetime import datetime, timedelta, timezone
 import http.client
 import html
 import json
+import math
 import os
 import re
 import ssl
@@ -22,6 +23,8 @@ from urllib.parse import urljoin, urlparse
 
 DEFAULT_ORIGINS = ("https://sydomega.com", "https://www.sydomega.com", "https://sydomega.pages.dev")
 RELEASE_PATH = "/.well-known/omega-release.json"
+DEFAULT_PUBLIC_EDGE_FEED_URL = "https://ydqhzvvoyufiiqvzcjns.supabase.co/functions/v1/intel-feed"
+PUBLIC_EDGE_FEED_MAX_AGE_SECONDS = 900
 BRAND_MARKER = b"SYD OMEGA 91717"
 CRITICAL_ROUTES = (
     "/account.html",
@@ -151,6 +154,161 @@ def has_platform_title(body: bytes) -> bool:
     return BRAND_MARKER.decode("ascii") in title.upper()
 
 
+def audit_public_edge_feed(url: str = DEFAULT_PUBLIC_EDGE_FEED_URL, opener=fetch, now: datetime | None = None) -> dict:
+    """Probe the public Hacker News Edge Function without credentials or data writes."""
+    observed = now or datetime.now(timezone.utc)
+    if observed.tzinfo is None or observed.utcoffset() is None:
+        raise ValueError("public feed probe time must be timezone-aware")
+    observed = observed.astimezone(timezone.utc)
+    try:
+        parsed = urlparse(url)
+    except ValueError:
+        parsed = urlparse("")
+    result = {
+        "endpoint": url,
+        "checks": [],
+        "failures": [],
+        "item_count": None,
+        "fresh_items_count": 0,
+        "newest_item_age_h": None,
+        "oldest_item_age_h": None,
+        "truth_state": "UNAVAILABLE",
+        "fetched_at": None,
+        "age_seconds": None,
+    }
+
+    def check(name: str, passed: bool, detail: str) -> None:
+        result["checks"].append({"name": name, "passed": bool(passed), "detail": detail})
+        if not passed:
+            result["failures"].append({"name": name, "detail": detail})
+
+    if parsed.scheme != "https" or not parsed.hostname or parsed.username or parsed.password:
+        check("feed_url", False, "feed URL must be credential-free HTTPS")
+        result["passed"] = False
+        result["truth_state"] = "BLOCKED"
+        return result
+    check("feed_url", True, "credential-free HTTPS endpoint")
+    try:
+        status, headers, body, final_url = opener(url)
+    except (http.client.HTTPException, HTTPError, URLError, TimeoutError, OSError, ValueError) as exc:
+        check("feed_request", False, f"{type(exc).__name__}: {exc}")
+        result["passed"] = False
+        return result
+
+    final = urlparse(final_url)
+    check("feed_http", status == 200, f"status={status}")
+    check("feed_redirect_https", final.scheme == "https", f"scheme={final.scheme or 'missing'}")
+    check(
+        "feed_redirect_host",
+        bool(final.hostname and final.hostname.lower() == parsed.hostname.lower()),
+        f"host={final.hostname or 'missing'}",
+    )
+    check(
+        "feed_json",
+        "application/json" in headers.get("content-type", "").lower(),
+        f"content_type={headers.get('content-type', 'missing')}",
+    )
+    allow_origin = headers.get("access-control-allow-origin", "").strip()
+    check(
+        "feed_cors",
+        allow_origin in {"*", "https://sydomega.com", "https://www.sydomega.com"},
+        f"allow_origin={allow_origin or 'missing'}",
+    )
+    try:
+        payload = json.loads(body.decode("utf-8"))
+    except (UnicodeDecodeError, json.JSONDecodeError):
+        payload = None
+    shape_ok = isinstance(payload, dict) and isinstance(payload.get("items"), list)
+    check("feed_payload_schema", shape_ok, "JSON object with items array" if shape_ok else "invalid JSON or items array missing")
+    if not shape_ok:
+        result["passed"] = False
+        result["truth_state"] = "BLOCKED"
+        return result
+
+    items = payload["items"]
+    result["item_count"] = len(items)
+    check("feed_item_limit", len(items) <= 15, f"items={len(items)} max=15")
+    fetched_raw = payload.get("fetched_at")
+    try:
+        fetched_at = datetime.fromisoformat(str(fetched_raw).replace("Z", "+00:00"))
+        if fetched_at.tzinfo is None or fetched_at.utcoffset() is None:
+            raise ValueError("timezone missing")
+        fetched_at = fetched_at.astimezone(timezone.utc)
+        age_seconds = (observed - fetched_at).total_seconds()
+        result["fetched_at"] = fetched_at.isoformat().replace("+00:00", "Z")
+        result["age_seconds"] = round(age_seconds, 1)
+        fresh = -300 <= age_seconds <= PUBLIC_EDGE_FEED_MAX_AGE_SECONDS
+    except (TypeError, ValueError):
+        fetched_at = None
+        age_seconds = None
+        fresh = False
+    check(
+        "feed_freshness",
+        fresh,
+        f"age_seconds={round(age_seconds, 1) if age_seconds is not None else 'invalid'} max_age={PUBLIC_EDGE_FEED_MAX_AGE_SECONDS}",
+    )
+
+    item_errors = []
+    item_ages = []
+    for index, item in enumerate(items):
+        if not isinstance(item, dict):
+            item_errors.append(f"item_{index}_not_object")
+            continue
+        title = item.get("title")
+        raw_url = item.get("url")
+        try:
+            parsed_item = urlparse(raw_url) if isinstance(raw_url, str) else None
+        except ValueError:
+            parsed_item = None
+        valid_url = bool(
+            parsed_item
+            and parsed_item.scheme in {"http", "https"}
+            and parsed_item.hostname
+            and not parsed_item.username
+            and not parsed_item.password
+        )
+        if not isinstance(title, str) or not title.strip():
+            item_errors.append(f"item_{index}_title")
+        if not valid_url:
+            item_errors.append(f"item_{index}_url")
+        if item.get("source") != "Hacker News":
+            item_errors.append(f"item_{index}_source")
+        for field in ("points", "comments", "age_h"):
+            value = item.get(field)
+            if field in {"points", "comments"}:
+                valid_number = isinstance(value, int) and not isinstance(value, bool) and value >= 0
+            else:
+                valid_number = (
+                    isinstance(value, (int, float))
+                    and not isinstance(value, bool)
+                    and value >= 0
+                    and (not isinstance(value, float) or math.isfinite(value))
+                )
+                if valid_number:
+                    item_ages.append(float(value))
+            if not valid_number:
+                item_errors.append(f"item_{index}_{field}")
+    check(
+        "feed_item_schema",
+        not item_errors,
+        f"valid_items={len(items)}" if not item_errors else ",".join(item_errors[:10]),
+    )
+    if item_ages:
+        result["fresh_items_count"] = sum(1 for age in item_ages if age <= 23)
+        result["newest_item_age_h"] = round(min(item_ages), 1)
+        result["oldest_item_age_h"] = round(max(item_ages), 1)
+    result["passed"] = not result["failures"]
+    if not result["passed"]:
+        result["truth_state"] = "UNAVAILABLE" if not fresh else "BLOCKED"
+    elif not items:
+        result["truth_state"] = "UNAVAILABLE"
+    elif result["fresh_items_count"] > 0:
+        result["truth_state"] = "LIVE"
+    else:
+        result["truth_state"] = "PARTIAL"
+    return result
+
+
 def audit_origin(base_url: str, expected_sha: str | None = None, opener=fetch, allowed_hosts: set[str] | None = None) -> dict:
     base = base_url.rstrip("/")
     parsed = urlparse(base)
@@ -266,6 +424,8 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--base-url", action="append", dest="origins", help="HTTPS origin to probe; repeat for cross-host parity")
     parser.add_argument("--expected-sha", help="expected 40-character release commit SHA")
     parser.add_argument("--timeout", type=float, default=8.0, help="per-request timeout in seconds (default: 8)")
+    parser.add_argument("--public-edge-feed-url", default=DEFAULT_PUBLIC_EDGE_FEED_URL, help="public Edge Function feed URL to probe")
+    parser.add_argument("--skip-public-edge-feed", action="store_true", help="skip the public feed probe (tests/custom audits only)")
     parser.add_argument("--json", action="store_true", help="emit machine-readable JSON")
     args = parser.parse_args(argv)
 
@@ -279,6 +439,17 @@ def main(argv: list[str] | None = None) -> int:
         def timed_fetch(url: str, timeout: float = args.timeout):
             return fetch(url, timeout=timeout, allowed_hosts=allowed_hosts)
         results.append(audit_origin(origin, expected, timed_fetch, allowed_hosts=allowed_hosts))
+
+    feed_results = []
+    if not args.skip_public_edge_feed:
+        try:
+            feed_host = urlparse(args.public_edge_feed_url).hostname
+        except ValueError:
+            feed_host = None
+        feed_allowed_hosts = {feed_host.lower()} if feed_host else set()
+        def feed_fetch(url: str, timeout: float = args.timeout):
+            return fetch(url, timeout=timeout, allowed_hosts=feed_allowed_hosts)
+        feed_results.append(audit_public_edge_feed(args.public_edge_feed_url, feed_fetch))
 
     manifests = [item["manifest"] for item in results if item.get("manifest")]
     if len(results) > 1 and len(manifests) == len(results):
@@ -298,8 +469,10 @@ def main(argv: list[str] | None = None) -> int:
         "probe": "SYD OMEGA 91717 independent production evidence",
         "read_only": True,
         "origins_checked": len(results),
-        "passed": all(item["passed"] for item in results),
+        "public_edge_feeds_checked": len(feed_results),
+        "passed": all(item["passed"] for item in results) and all(item["passed"] for item in feed_results),
         "results": results,
+        "public_edge_feeds": feed_results,
     }
     if args.json:
         print(json.dumps(report, indent=2, sort_keys=True))
@@ -308,7 +481,11 @@ def main(argv: list[str] | None = None) -> int:
             print(f"ORIGIN {'PASS' if item['passed'] else 'FAIL'} {item['origin']}")
             for check_item in item["checks"]:
                 print(f"  {'PASS' if check_item['passed'] else 'FAIL'} {check_item['name']}: {check_item['detail']}")
-        print(f"PRODUCTION_EVIDENCE={'PASS' if report['passed'] else 'FAIL'} origins={len(results)}")
+        for item in feed_results:
+            print(f"PUBLIC_EDGE_FEED {'PASS' if item['passed'] else 'FAIL'} {item['endpoint']} truth_state={item['truth_state']} items={item['item_count']}")
+            for check_item in item["checks"]:
+                print(f"  {'PASS' if check_item['passed'] else 'FAIL'} {check_item['name']}: {check_item['detail']}")
+        print(f"PRODUCTION_EVIDENCE={'PASS' if report['passed'] else 'FAIL'} origins={len(results)} feeds={len(feed_results)}")
     return 0 if report["passed"] else 1
 
 

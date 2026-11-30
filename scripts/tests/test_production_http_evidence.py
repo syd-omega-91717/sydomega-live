@@ -2,6 +2,7 @@ import importlib.util
 import json
 import pathlib
 import unittest
+from unittest.mock import patch
 from urllib.error import URLError
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
@@ -65,8 +66,8 @@ class ProductionHttpEvidenceTests(unittest.TestCase):
     def test_report_contains_utc_observation_timestamp(self):
         import datetime
 
-        with patch.object(sys, "argv", ["production-http-evidence.py", "--base-url", "https://example.test", "--json"]):
-            with patch.object(probe, "fetch", side_effect=self.opener_for()):
+        with patch.object(probe.sys, "argv", ["production-http-evidence.py", "--base-url", "https://example.test", "--json"]):
+            with patch.object(probe, "fetch", side_effect=lambda url, **kwargs: self.opener_for()(url)):
                 with patch("builtins.print") as output:
                     self.assertEqual(probe.main(), 0)
         report = json.loads(output.call_args.args[0])

@@ -56,6 +56,14 @@ const base = process.argv[1];
     assert.equal(registration.controller, new URL('/sw.js', base).href);
     assert.equal(registration.apiReady, true, 'canonical module must expose the registration API');
 
+    await page.waitForFunction(async () => {
+      const names = await caches.keys();
+      const current = names.find(name => name.indexOf('omega-91717-') === 0);
+      if (!current) return false;
+      const cache = await caches.open(current);
+      return !!(await cache.match(location.href));
+    }, null, { timeout: 15000 });
+
     const cacheState = await page.evaluate(async () => {
       const names = await caches.keys();
       const current = names.find(name => name.indexOf('omega-91717-') === 0);

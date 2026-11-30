@@ -140,7 +140,7 @@ class ProductionHttpEvidenceTests(unittest.TestCase):
 
     def test_old_but_valid_feed_is_partial_not_live(self):
         payload = self.valid_feed_payload()
-        payload["items"][0]["age_h"] = 72
+        payload["items"][0]["age_h"] = 24
         result = probe.audit_public_edge_feed(
             opener=self.feed_opener(payload),
             now=datetime(2026, 11, 30, 12, 0, tzinfo=timezone.utc),
@@ -148,7 +148,7 @@ class ProductionHttpEvidenceTests(unittest.TestCase):
         self.assertTrue(result["passed"], result["failures"])
         self.assertEqual(result["truth_state"], "PARTIAL")
         self.assertEqual(result["fresh_items_count"], 0)
-        self.assertEqual(result["newest_item_age_h"], 72.0)
+        self.assertEqual(result["newest_item_age_h"], 24.0)
 
     def test_stale_public_edge_feed_fails_freshness(self):
         result = probe.audit_public_edge_feed(

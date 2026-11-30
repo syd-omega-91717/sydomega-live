@@ -112,6 +112,8 @@ class ProductionHttpEvidenceTests(unittest.TestCase):
         self.assertTrue(result["passed"], result["failures"])
         self.assertEqual(result["truth_state"], "LIVE")
         self.assertEqual(result["item_count"], 1)
+        self.assertEqual(result["fresh_items_count"], 1)
+        self.assertEqual(result["newest_item_age_h"], 2.0)
         self.assertEqual(result["age_seconds"], 300.0)
 
     def test_empty_but_healthy_public_feed_is_not_mislabeled_live(self):
@@ -135,6 +137,18 @@ class ProductionHttpEvidenceTests(unittest.TestCase):
         )
         self.assertFalse(result["passed"])
         self.assertIn("feed_cors", {item["name"] for item in result["failures"]})
+
+    def test_old_but_valid_feed_is_partial_not_live(self):
+        payload = self.valid_feed_payload()
+        payload["items"][0]["age_h"] = 72
+        result = probe.audit_public_edge_feed(
+            opener=self.feed_opener(payload),
+            now=datetime(2026, 11, 30, 12, 0, tzinfo=timezone.utc),
+        )
+        self.assertTrue(result["passed"], result["failures"])
+        self.assertEqual(result["truth_state"], "PARTIAL")
+        self.assertEqual(result["fresh_items_count"], 0)
+        self.assertEqual(result["newest_item_age_h"], 72.0)
 
     def test_stale_public_edge_feed_fails_freshness(self):
         result = probe.audit_public_edge_feed(

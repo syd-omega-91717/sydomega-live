@@ -57,3 +57,10 @@ The `--as-of` option makes historical evaluations reproducible. It must include 
 ## Next integration gate
 
 The remaining #1048 work is operational: automatically collect and retain probe artifacts for the full rolling window, run this evaluator on a schedule, define approved SLO targets and alert thresholds, persist only evidence-backed health/incident state, and prove alert delivery and recovery. Do not create green records when samples are missing or stale.
+
+
+## Evidence integrity protections
+
+The evaluator rejects a report when the origin-level `passed` flag disagrees with its individual checks, or when a report repeats a check name. For the same origin and observation timestamp, byte-level file identity is not required, but the normalized measurement must agree: pass state, check results, root latency, route latencies, and failure names. Identical repeated samples are counted once; conflicting duplicates are rejected rather than silently selecting whichever file happens to be processed first.
+
+These checks protect the aggregation from inconsistent or conflicting downloaded artifacts. They do not cryptographically authenticate the artifact producer. Preserve the original workflow artifact and its GitHub run/attempt metadata as provenance evidence.

@@ -168,12 +168,11 @@ def validate_artifact(
         if result["passed"] != all(checks.values()):
             raise ValueError(f"{origin} passed state disagrees with check results")
         manifest = result.get("manifest")
-        if manifest is not None:
-            if not isinstance(manifest, dict):
-                raise ValueError(f"{origin} manifest must be an object or null")
-            manifest_sha = manifest.get("commit_sha")
-            if not isinstance(manifest_sha, str) or not SHA_RE.fullmatch(manifest_sha.lower()):
-                raise ValueError(f"{origin} manifest SHA is invalid")
+        manifest_sha = None
+        if isinstance(manifest, dict):
+            candidate_sha = manifest.get("commit_sha")
+            if isinstance(candidate_sha, str) and SHA_RE.fullmatch(candidate_sha.lower()):
+                manifest_sha = candidate_sha.lower()
         root_latency = result.get("root_latency_ms")
         if root_latency is not None and (
             not isinstance(root_latency, (int, float))

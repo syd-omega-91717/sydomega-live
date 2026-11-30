@@ -143,8 +143,12 @@ test.describe('Omega production release surface', () => {
       return registrations.length === 1 && !!registrations[0].active;
     }, null, { timeout: 25000 });
     await page.waitForFunction(
-      () => !!navigator.serviceWorker.controller &&
-        navigator.serviceWorker.controller.scriptURL === new URL('/sw.js', location.origin).href,
+      () => {
+        const controller = navigator.serviceWorker.controller;
+        if (!controller) return false;
+        const script = new URL(controller.scriptURL);
+        return script.origin === location.origin && script.pathname === '/sw.js';
+      },
       null,
       { timeout: 25000 },
     );
@@ -159,10 +163,17 @@ test.describe('Omega production release surface', () => {
         omegaApiReady: Boolean(window.OmegaSW && window.OmegaSW.reg),
       };
     });
+    const productionOrigin = new URL(page.url()).origin;
     expect(registration.count).toBe(1);
-    expect(registration.scope).toBe(new URL('/', BASE_URL).href);
-    expect(registration.scriptURL).toBe(new URL('/sw.js', BASE_URL).href);
-    expect(registration.controllerURL).toBe(new URL('/sw.js', BASE_URL).href);
+    expect(registration.scope).toBe(new URL('/', productionOrigin).href);
+    for (const scriptURL of [registration.scriptURL, registration.controllerURL]) {
+      const script = new URL(scriptURL);
+      expect(script.origin).toBe(productionOrigin);
+      expect(script.pathname).toBe('/sw.js');
+      if (process.env.GITHUB_SHA) {
+        expect(script.searchParams.get('v')).toBe(process.env.GITHUB_SHA.slice(0, 12));
+      }
+    }
     expect(registration.omegaApiReady).toBe(true);
 
     await page.waitForFunction(async () => {
@@ -177,7 +188,7 @@ test.describe('Omega production release surface', () => {
     const offlinePage = await context.newPage();
     try {
       const response = await offlinePage.goto(
-        new URL('/offline.html', BASE_URL).toString(),
+        new URL('/offline.html', productionOrigin).toString(),
         { waitUntil: 'domcontentloaded', timeout: 15000 },
       );
       expect(response).not.toBeNull();
@@ -195,6 +206,66 @@ test.describe('Omega production release surface', () => {
       const names = await caches.keys();
       return registrations.length === 0 && names.length === 0;
     }, null, { timeout: 15000 });
+  });
+
+  test('production CSP runtime observations are captured on critical routes', async ({ browser }) => {
+    test.setTimeout(90000);
+    const context = await browser.newContext();
+    const routes = ['/', '/dashboard.html', '/news.html', '/media.html', '/marketplace.html'];
+    const summaries = [];
+    try {
+      for (const route of routes) {
+        const page = await context.newPage();
+        await page.addInitScript(() => {
+          window.__omegaCspViolations = [];
+          document.addEventListener('securitypolicyviolation', (event) => {
+            let blockedOrigin = 'inline-or-opaque';
+            try {
+              const blocked = new URL(event.blockedURI);
+              blockedOrigin = blocked.origin;
+            } catch {
+              if (event.blockedURI === 'eval') blockedOrigin = 'eval';
+            }
+            window.__omegaCspViolations.push({
+              directive: event.effectiveDirective || event.violatedDirective || 'unknown',
+              disposition: event.disposition || 'unknown',
+              blockedOrigin,
+            });
+          });
+        });
+
+        try {
+          const response = await page.goto(
+            new URL(route, BASE_URL).toString(),
+            { waitUntil: 'domcontentloaded', timeout: 20000 },
+          );
+          expect(response).not.toBeNull();
+          expect(response.status()).toBeLessThan(400);
+          expect(response.headers()['content-security-policy']).toBeTruthy();
+          await page.waitForTimeout(750);
+          const summary = await page.evaluate(() => {
+            const entries = window.__omegaCspViolations || [];
+            const counts = {};
+            for (const entry of entries) {
+              const key = [entry.directive, entry.disposition, entry.blockedOrigin].join('|');
+              counts[key] = (counts[key] || 0) + 1;
+            }
+            return {
+              finalPath: location.pathname,
+              violationCount: entries.length,
+              violations: counts,
+            };
+          });
+          summaries.push({ requestedRoute: route, ...summary });
+          console.log('CSP_RUNTIME_OBSERVATION ' + JSON.stringify(summaries[summaries.length - 1]));
+        } finally {
+          await page.close();
+        }
+      }
+    } finally {
+      await context.close();
+    }
+    expect(summaries).toHaveLength(routes.length);
   });
 
   test('homepage performance stays within release thresholds', async ({ page }) => {

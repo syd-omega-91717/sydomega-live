@@ -16,6 +16,7 @@ from collections import defaultdict
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
+from urllib.parse import urlsplit
 
 PROBE_NAME = "SYD OMEGA 91717 independent production evidence"
 DEFAULT_WINDOW_HOURS = 720
@@ -138,18 +139,40 @@ def load_artifact(
         if not isinstance(result, dict):
             raise ValueError(f"{label} must be an object")
         origin = result.get("origin")
-        if not isinstance(origin, str) or not origin.startswith("https://"):
+        if not isinstance(origin, str):
+            raise ValueError(f"{label} has an invalid HTTPS origin")
+        try:
+            parsed_origin = urlsplit(origin)
+            valid_origin = (
+                parsed_origin.scheme == "https"
+                and bool(parsed_origin.hostname)
+                and parsed_origin.username is None
+                and parsed_origin.password is None
+                and parsed_origin.path in ("", "/")
+                and not parsed_origin.query
+                and not parsed_origin.fragment
+                and parsed_origin.port in (None, 443)
+            )
+        except ValueError:
+            valid_origin = False
+        if not valid_origin:
             raise ValueError(f"{label} has an invalid HTTPS origin")
         if not isinstance(result.get("passed"), bool):
             raise ValueError(f"{label} passed must be boolean")
         checks = result.get("checks")
-        if not isinstance(checks, list) or any(
+        if not isinstance(checks, list) or not checks or any(
             not isinstance(item, dict)
             or not isinstance(item.get("name"), str)
+            or not item.get("name").strip()
             or not isinstance(item.get("passed"), bool)
             for item in checks
         ):
             raise ValueError(f"{label} checks do not match the evidence contract")
+        check_names = [item["name"] for item in checks]
+        if len(check_names) != len(set(check_names)):
+            raise ValueError(f"{label} contains duplicate check names")
+        if result["passed"] != all(item["passed"] for item in checks):
+            raise ValueError(f"{label} passed flag conflicts with individual checks")
         root_latency = result.get("root_latency_ms")
         if root_latency is not None and not numeric(root_latency):
             raise ValueError(f"{label} root_latency_ms must be a non-negative number")
@@ -213,10 +236,7 @@ def evaluate(
         timestamp_key = observed_at.isoformat()
         for result in results:
             origin = result["origin"]
-            if timestamp_key in samples[origin]:
-                duplicate_samples += 1
-                continue
-            samples[origin][timestamp_key] = {
+            candidate = {
                 "observed_at": observed_at,
                 "fresh_until": evidence["fresh_until"],
                 "evidence": {
@@ -234,6 +254,18 @@ def evaluate(
                     item["name"] for item in result["checks"] if not item["passed"]
                 }),
             }
+            existing = samples[origin].get(timestamp_key)
+            if existing is not None:
+                if any(
+                    existing[key] != candidate[key]
+                    for key in ("passed", "checks", "root_latency_ms", "route_latency_ms", "failure_names")
+                ):
+                    raise ValueError(
+                        f"{path}: conflicting duplicate sample for {origin} at {timestamp_key}"
+                    )
+                duplicate_samples += 1
+                continue
+            samples[origin][timestamp_key] = candidate
 
     origins: dict[str, Any] = {}
     for origin, indexed in sorted(samples.items()):

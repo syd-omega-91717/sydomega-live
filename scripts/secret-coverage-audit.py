@@ -17,7 +17,7 @@ from pathlib import Path
 from typing import Iterable
 
 SECRET_NAME_RE = re.compile(
-    r"(?:API_KEY|_SECRET(?:_KEY|S)?|_TOKEN|_PASSWORD|_PRIVATE_KEY|"
+    r"(?:API_KEY|_SECRET(?:_KEYS?|S)?|_TOKEN|_PASSWORD|_PRIVATE_KEY|"
     r"_SERVICE_ROLE_KEY|_CREDENTIALS?)$",
     re.IGNORECASE,
 )
@@ -84,6 +84,7 @@ def audit(root: Path) -> dict[str, object]:
     source_locations: dict[str, set[str]] = defaultdict(set)
     dynamic_patterns: dict[str, set[str]] = defaultdict(set)
     unresolved_dynamic_reads: list[str] = []
+    resolved_dynamic_reads: dict[str, set[str]] = defaultdict(set)
 
     for path in files:
         relative = path.relative_to(root).as_posix()
@@ -115,6 +116,23 @@ def audit(root: Path) -> dict[str, object]:
                 if path.name == "keys.ts" and "fromJson(" in source:
                     continue
                 if path.name == "index.ts" and path.parent.name == "secrets-health" and "PROBES" in source:
+                    continue
+                # omega-model-router injects Deno.env.get(name) as a reader,
+                # but its provider selector is statically bounded to the two
+                # literal names collected above. Do not report this known,
+                # source-resolved indirection as an unknown dynamic read.
+                if (
+                    relative == "supabase/functions/_shared/omega-model-router.ts"
+                    and argument == "name"
+                    and "Deno.env.get(name)" in source
+                    and "readEnv(keyName)" in source
+                    and 'keyName = provider === "anthropic"' in source
+                    and "ANTHROPIC_API_KEY" in source
+                    and "OPENAI_API_KEY" in source
+                ):
+                    resolved_dynamic_reads[relative].add(
+                        "Deno.env.get(name) bounded to ANTHROPIC_API_KEY or OPENAI_API_KEY"
+                    )
                     continue
                 unresolved_dynamic_reads.append(f"{relative}: Deno.env.get({argument[:48]})")
 
@@ -160,6 +178,10 @@ def audit(root: Path) -> dict[str, object]:
         "checker_secret_names": sorted(checker_names),
         "uncovered_secret_names": uncovered,
         "dynamic_secret_patterns": dynamic_report,
+        "resolved_dynamic_reads": [
+            {"file": path, "review": sorted(reviews)}
+            for path, reviews in sorted(resolved_dynamic_reads.items())
+        ],
         "unresolved_dynamic_reads": sorted(set(unresolved_dynamic_reads)),
         "issues": checker_issues,
     }

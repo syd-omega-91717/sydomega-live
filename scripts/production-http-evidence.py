@@ -8,16 +8,31 @@ signed-in flows work. Run with --expected-sha to verify a specific release.
 from __future__ import annotations
 
 import argparse
+from datetime import datetime, timedelta, timezone
 import http.client
+import html
 import json
+import os
 import re
 import ssl
 import sys
+import time
 from urllib.error import HTTPError, URLError
 from urllib.parse import urljoin, urlparse
 
 DEFAULT_ORIGINS = ("https://sydomega.com", "https://www.sydomega.com", "https://sydomega.pages.dev")
 RELEASE_PATH = "/.well-known/omega-release.json"
+BRAND_MARKER = b"SYD OMEGA 91717"
+CRITICAL_ROUTES = (
+    "/account.html",
+    "/profile.html",
+    "/world.html",
+    "/news.html",
+    "/media.html",
+    "/privacy.html",
+    "/terms.html",
+    "/vault.html",
+)
 REQUIRED_HEADERS = {
     "content-security-policy": "CSP",
     "strict-transport-security": "HSTS",
@@ -30,7 +45,7 @@ SHA_RE = re.compile(r"^[0-9a-f]{40}$")
 
 def fetch(
     url: str,
-    timeout: float = 12.0,
+    timeout: float = 8.0,
     allowed_hosts: set[str] | None = None,
 ) -> tuple[int, dict[str, str], bytes, str]:
     """Fetch an HTTPS URL with bounded, host-allowlisted redirects.
@@ -84,6 +99,58 @@ def fetch(
     raise ValueError("too many HTTPS redirects")
 
 
+def build_evidence_metadata(
+    origins: list[str],
+    expected_sha: str | None,
+    environ: dict[str, str] | None = None,
+    now: datetime | None = None,
+) -> dict:
+    """Build a non-secret, freshness-bounded provenance envelope for this probe."""
+    environment = os.environ if environ is None else environ
+    observed = now or datetime.now(timezone.utc)
+    if observed.tzinfo is None:
+        raise ValueError("evidence timestamp must be timezone-aware")
+    observed = observed.astimezone(timezone.utc)
+    production_hosts = {"sydomega.com", "www.sydomega.com", "sydomega.pages.dev"}
+    hosts = {
+        parsed.hostname.lower()
+        for origin in origins
+        if (parsed := urlparse(origin.rstrip("/"))).hostname
+    }
+    run_id = environment.get("GITHUB_RUN_ID", "")
+    attempt = environment.get("GITHUB_RUN_ATTEMPT", "")
+    correlation_id = (
+        f"github-actions:{run_id}:{attempt}"
+        if run_id and attempt
+        else f"local-cli:{observed.strftime('%Y%m%dT%H%M%S.%fZ')}"
+    )
+    fresh_until = observed + timedelta(seconds=43_200)
+    return {
+        "schema_version": 1,
+        "source": "github-actions" if run_id else "local-cli",
+        "source_workflow": ".github/workflows/production-http-evidence.yml" if run_id else None,
+        "environment": "production" if hosts and hosts.issubset(production_hosts) else "custom",
+        "observed_at_utc": observed.isoformat(timespec="seconds").replace("+00:00", "Z"),
+        "fresh_until_utc": fresh_until.isoformat(timespec="seconds").replace("+00:00", "Z"),
+        "freshness_ttl_seconds": 43_200,
+        "freshness_state_at_creation": "FRESH",
+        "commit_sha": environment.get("GITHUB_SHA") or expected_sha,
+        "correlation_id": correlation_id,
+        "workflow_run_id": run_id or None,
+        "workflow_run_attempt": attempt or None,
+    }
+
+
+def has_platform_title(body: bytes) -> bool:
+    """Return true only when the HTML title itself identifies this platform."""
+    document = body.decode("utf-8", errors="replace")
+    match = re.search(r"<title\b[^>]*>(.*?)</title\s*>", document, re.IGNORECASE | re.DOTALL)
+    if not match:
+        return False
+    title = html.unescape(re.sub(r"<[^>]+>", "", match.group(1)))
+    return BRAND_MARKER.decode("ascii") in title.upper()
+
+
 def audit_origin(base_url: str, expected_sha: str | None = None, opener=fetch, allowed_hosts: set[str] | None = None) -> dict:
     base = base_url.rstrip("/")
     parsed = urlparse(base)
@@ -101,7 +168,10 @@ def audit_origin(base_url: str, expected_sha: str | None = None, opener=fetch, a
     check("origin_url", True, "HTTPS origin syntax is valid")
 
     try:
+        started = time.perf_counter()
         status, headers, body, final_url = opener(base + "/")
+        root_latency_ms = round((time.perf_counter() - started) * 1000, 1)
+        result["root_latency_ms"] = root_latency_ms
         final = urlparse(final_url)
         check("root_http", 200 <= status < 300, f"status={status}")
         check("redirect_stays_https", final.scheme == "https", f"final_url={final_url}")
@@ -110,9 +180,42 @@ def audit_origin(base_url: str, expected_sha: str | None = None, opener=fetch, a
         check("root_html", "text/html" in headers.get("content-type", "").lower(), f"content_type={headers.get('content-type', 'missing')}")
         html_marker = b"<!doctype html" in body.lower() or b"<html" in body.lower()
         check("root_html_marker", html_marker, "HTML document marker present" if html_marker else "HTML document marker missing")
+        brand_identity = has_platform_title(body)
+        check("root_omega_identity", brand_identity, "SYD OMEGA title marker present" if brand_identity else "SYD OMEGA title marker missing")
         for header, label in REQUIRED_HEADERS.items():
             value = headers.get(header, "")
             check("header_" + header.replace("-", "_"), bool(value), f"{label}={'present' if value else 'missing'}")
+
+        # HTTP 200 alone is not proof of the correct application. Probe a small,
+        # stable set of public critical routes and verify each HTML title carries
+        # the platform identity marker. This catches provider error pages and
+        # wrong-site fallbacks that otherwise appear healthy at the transport layer.
+        for route in CRITICAL_ROUTES:
+            route_id = route.strip("/").removesuffix(".html").replace("-", "_")
+            route_url = urljoin(base + "/", route.lstrip("/"))
+            try:
+                route_started = time.perf_counter()
+                route_status, route_headers, route_body, route_final_url = opener(route_url)
+                route_latency_ms = round((time.perf_counter() - route_started) * 1000, 1)
+                result.setdefault("route_latency_ms", {})[route] = route_latency_ms
+                route_final = urlparse(route_final_url)
+                check(f"critical_route_{route_id}_http", route_status == 200, f"status={route_status}")
+                check(f"critical_route_{route_id}_https", route_final.scheme == "https", f"final_scheme={route_final.scheme or 'missing'}")
+                check(
+                    f"critical_route_{route_id}_host",
+                    bool(route_final.hostname and route_final.hostname.lower() in permitted_hosts),
+                    f"final_host={route_final.hostname or 'missing'}",
+                )
+                route_html = "text/html" in route_headers.get("content-type", "").lower()
+                check(f"critical_route_{route_id}_html", route_html, f"content_type={route_headers.get('content-type', 'missing')}")
+                route_identity = has_platform_title(route_body)
+                check(
+                    f"critical_route_{route_id}_identity",
+                    route_identity,
+                    "SYD OMEGA title marker present" if route_identity else "SYD OMEGA title marker missing",
+                )
+            except (http.client.HTTPException, HTTPError, URLError, TimeoutError, OSError, ValueError) as exc:
+                check(f"critical_route_{route_id}_request", False, f"{type(exc).__name__}: {exc}")
     except (http.client.HTTPException, TimeoutError, OSError, ValueError) as exc:
         check("root_request", False, f"{type(exc).__name__}: {exc}")
         result["passed"] = False
@@ -162,7 +265,7 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--base-url", action="append", dest="origins", help="HTTPS origin to probe; repeat for cross-host parity")
     parser.add_argument("--expected-sha", help="expected 40-character release commit SHA")
-    parser.add_argument("--timeout", type=float, default=12.0, help="per-request timeout in seconds (default: 12)")
+    parser.add_argument("--timeout", type=float, default=8.0, help="per-request timeout in seconds (default: 8)")
     parser.add_argument("--json", action="store_true", help="emit machine-readable JSON")
     args = parser.parse_args(argv)
 
@@ -187,8 +290,11 @@ def main(argv: list[str] | None = None) -> int:
                 item["failures"].append({"name": "cross_origin_release_parity", "detail": "origins serve different commit SHAs"})
                 item["passed"] = False
 
+    observed_at = datetime.now(timezone.utc)
     report = {
         "schema_version": 1,
+        "observed_at": observed_at.isoformat().replace("+00:00", "Z"),
+        "evidence": build_evidence_metadata(origins, expected, os.environ, observed_at),
         "probe": "SYD OMEGA 91717 independent production evidence",
         "read_only": True,
         "origins_checked": len(results),

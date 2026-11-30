@@ -12,7 +12,6 @@ import argparse
 import json
 import math
 import re
-import sys
 from collections import defaultdict
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -70,8 +69,13 @@ def canonical_origin(value: Any) -> str:
     if not isinstance(value, str):
         raise ValueError("origin must be a string")
     parsed = urlparse(value)
+    try:
+        port = parsed.port
+    except ValueError as exc:
+        raise ValueError("origin port is invalid") from exc
     if (
         parsed.scheme != "https"
+        or port not in (None, 443)
         or not parsed.hostname
         or parsed.username
         or parsed.password
@@ -86,8 +90,8 @@ def canonical_origin(value: Any) -> str:
 
 def _check_map(result: dict[str, Any]) -> dict[str, bool]:
     checks = result.get("checks")
-    if not isinstance(checks, list):
-        raise ValueError("origin checks must be an array")
+    if not isinstance(checks, list) or not checks:
+        raise ValueError("origin checks must be a non-empty array")
     mapped: dict[str, bool] = {}
     for item in checks:
         if not isinstance(item, dict):
@@ -191,6 +195,11 @@ def validate_artifact(
             "root_latency_ms": root_latency,
             "route_latency_ms": route_latencies,
         }
+
+    if report.get("origins_checked") != len(normalized_results):
+        raise ValueError("origins_checked does not match result count")
+    if report["passed"] != all(item["passed"] for item in normalized_results.values()):
+        raise ValueError("report passed state disagrees with origin results")
 
     return {
         "filename": Path(filename).name,

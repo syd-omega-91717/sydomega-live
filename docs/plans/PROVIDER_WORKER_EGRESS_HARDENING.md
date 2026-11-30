@@ -6,17 +6,18 @@
 
 ## Finding
 
-The current `supabase/functions/omega-provider-worker/index.ts` builds environment-variable names from `provider_key`, reads a provider URL and secret, then sends a request directly to the configured URL.
+Both `supabase/functions/omega-provider-worker/index.ts` and `supabase/functions/omega-knowledge-embedding-worker/index.ts` send authenticated requests to configured provider URLs.
 
 The reviewed source currently has these behaviors:
 
-- It checks `p.status === 'READY'` and that URL/secret values exist.
-- It uses a 30-second abort timeout and an idempotency key.
-- It calls `fetch(url, ...)` without first validating the URL's scheme, host, address class, or embedded credentials.
-- It does not set `redirect: 'error'`, so the default fetch redirect behavior can forward a request to a redirect target.
-- It reads the full response using `await r.text()` without a response-byte ceiling before JSON parsing.
+- The provider worker derives a provider-specific URL/secret name from `provider_key`; the embedding worker reads `OMEGA_EMBEDDING_GATEWAY_URL` and `OMEGA_EMBEDDING_GATEWAY_SECRET`.
+- Both require a READY provider row and present server-side credentials; both use a 30-second abort timeout and an idempotency key.
+- Neither validates the URL's scheme, host, address class, or embedded credentials before dispatch.
+- Neither sets `redirect: 'error'`, so default fetch redirect behavior can forward a request to a redirect target.
+- Both read the full response using `await response.text()` / `await r.text()` without a response-byte ceiling before JSON parsing.
+- The embedding worker also handles source text and provider response vectors; the unbounded response is particularly relevant because the vector is persisted through the completion RPC.
 
-The 2026-11-20 runtime parity snapshot records `omega-provider-worker` as ACTIVE and verifies its deployed entrypoint matched repository source at that capture time. That snapshot is historical evidence, not a fresh live check for 2026-11-30.
+The 2026-11-20 runtime parity snapshot records both `omega-provider-worker` and `omega-knowledge-embedding-worker` as ACTIVE and verifies their deployed entrypoints matched repository source at that capture time. That snapshot is historical evidence, not a fresh live check for 2026-11-30.
 
 ## Why this blocks provider activation
 
@@ -35,13 +36,13 @@ This is not evidence that an SSRF request has occurred. It is a source-level egr
    - Do not permit redirects, or revalidate every redirect destination before forwarding credentials.
 
 2. **Request boundary**
-   - Set `redirect: 'error'` unless a separately reviewed redirect policy is implemented.
+   - Set `redirect: 'error'` in both workers unless a separately reviewed redirect policy is implemented.
    - Keep a bounded timeout and cancellation cleanup.
    - Preserve the idempotency key and use a fixed, documented request method/content type.
    - Avoid forwarding caller-controlled headers or credentials.
 
 3. **Response boundary**
-   - Stream the response with a strict maximum byte count before decoding.
+   - Stream both workers' responses with strict maximum byte counts before decoding; the embedding vector response needs a size bound derived from the approved maximum dimensions.
    - Require an expected content type or explicitly document allowed provider response types.
    - Parse bounded JSON; do not store unbounded raw response bodies.
    - Sanitize provider error details before persisting them or returning them to callers.
@@ -69,7 +70,7 @@ This is not evidence that an SSRF request has occurred. It is a source-level egr
 ## Release gates
 
 - Implement and test in the Edge Function owner lane.
-- Run the focused worker contract tests and full CI.
+- Run focused provider-worker and embedding-worker contract tests and full CI.
 - Reconcile deployed source and runtime configuration after approval.
 - Verify unauthorized worker requests fail closed.
 - Verify a configured test provider against a controlled endpoint and inspect the resulting evidence.

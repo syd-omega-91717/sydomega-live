@@ -121,6 +121,9 @@ class SecretCoverageAuditTests(unittest.TestCase):
         self.assertFalse(result["provider_calls_made"])
         self.assertIsInstance(result["source_secret_names"], list)
         self.assertIsInstance(result["uncovered_secret_names"], list)
+        resolved_files = {item["file"] for item in result["resolved_dynamic_reads"]}
+        self.assertIn("supabase/functions/_shared/omega-model-router.ts", resolved_files)
+        self.assertFalse(any("omega-model-router.ts" in item for item in result["unresolved_dynamic_reads"]))
         print(
             "Live secret-name coverage inventory (no values): "
             f"status={result['status']} "
@@ -130,6 +133,7 @@ class SecretCoverageAuditTests(unittest.TestCase):
             f"uncovered_names={len(result['uncovered_secret_names'])} "
             f"uncovered_name_list={','.join(result['uncovered_secret_names']) or 'none'} "
             f"dynamic_families={','.join(item['pattern'] for item in result['dynamic_secret_patterns']) or 'none'} "
+            f"resolved_reads={len(result['resolved_dynamic_reads'])} "
             f"unresolved_reads={','.join(result['unresolved_dynamic_reads']) or 'none'}"
         )
 

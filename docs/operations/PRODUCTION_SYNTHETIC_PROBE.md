@@ -21,7 +21,7 @@ A generic provider error page or unrelated HTML page returning HTTP 200 is not a
 
 ## Evidence and retention
 
-The scheduled workflow writes machine-readable JSON, uploads it as a 30-day artifact even when the probe fails, and fails the workflow if any origin or required check fails. The artifact records a UTC observation timestamp, per-origin checks, failures, manifest identity, and observed HTTP latency. It does not contain user data or credentials.
+The scheduled workflow writes machine-readable JSON, uploads it as a 30-day artifact even when the probe fails, and fails the workflow if any origin or required check fails. The report includes a provenance envelope with source workflow, production/custom environment, checked commit SHA, UTC observation time, correlation ID, workflow run ID/attempt, and a 12-hour freshness expiry. It also records per-origin checks, failures, manifest identity, and observed HTTP latency. It does not contain user data or credentials.
 
 ## SLI/SLO interpretation
 

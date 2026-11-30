@@ -64,6 +64,10 @@ def detect_signature(path: Path) -> str | None:
         return "audio/mpeg"
     if header.startswith(b"RIFF") and header[8:12] == b"WAVE":
         return "audio/wav"
+    if header.startswith(b"BM"):
+        return "image/bmp"
+    if header.startswith((b"II*\\x00", b"MM\\x00*")):
+        return "image/tiff"
     if header.startswith(b"OggS"):
         return "audio/ogg"
     if header.startswith(b"fLaC"):
@@ -80,6 +84,10 @@ def detect_signature(path: Path) -> str | None:
         brand = header[8:12].lower()
         if brand in {b"avif", b"avis"}:
             return "image/avif"
+        if brand in {b"M4A ", b"M4B ", b"M4P "}:
+            return "audio/mp4"
+        if brand == b"qt  ":
+            return "video/quicktime"
         return "video/mp4"
     text = header.decode("utf-8", errors="ignore").lstrip("\ufeff\r\n\t ")
     if re.search(r"<svg(?:\s|>)", text, re.I):
@@ -101,9 +109,10 @@ def signature_state(path: Path) -> tuple[str, str | None]:
     if detected is None or expected is None:
         return "UNDETERMINED", detected
     aliases = {
-        "image/x-exr": {"image/x-exr", "image/exr"},
+        "image/x-exr": {"image/x-exr", "image/exr", "image/aces"},
         "image/vnd.radiance": {"image/vnd.radiance", "image/hdr"},
-        "application/x-blender": {"application/x-blender", "application/octet-stream"},
+        "audio/wav": {"audio/wav", "audio/x-wav"},
+        "video/mp4": {"video/mp4", "video/x-m4v"},
         "model/stl": {"model/stl", "application/sla", "application/vnd.ms-pki.stl"},
     }
     allowed = aliases.get(detected, {detected})

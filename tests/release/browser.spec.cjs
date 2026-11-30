@@ -208,6 +208,66 @@ test.describe('Omega production release surface', () => {
     }, null, { timeout: 15000 });
   });
 
+  test('production CSP runtime observations are captured on critical routes', async ({ browser }) => {
+    test.setTimeout(90000);
+    const context = await browser.newContext();
+    const routes = ['/', '/dashboard.html', '/news.html', '/media.html', '/marketplace.html'];
+    const summaries = [];
+    try {
+      for (const route of routes) {
+        const page = await context.newPage();
+        await page.addInitScript(() => {
+          window.__omegaCspViolations = [];
+          document.addEventListener('securitypolicyviolation', (event) => {
+            let blockedOrigin = 'inline-or-opaque';
+            try {
+              const blocked = new URL(event.blockedURI);
+              blockedOrigin = blocked.origin;
+            } catch {
+              if (event.blockedURI === 'eval') blockedOrigin = 'eval';
+            }
+            window.__omegaCspViolations.push({
+              directive: event.effectiveDirective || event.violatedDirective || 'unknown',
+              disposition: event.disposition || 'unknown',
+              blockedOrigin,
+            });
+          });
+        });
+
+        try {
+          const response = await page.goto(
+            new URL(route, BASE_URL).toString(),
+            { waitUntil: 'domcontentloaded', timeout: 20000 },
+          );
+          expect(response).not.toBeNull();
+          expect(response.status()).toBeLessThan(400);
+          expect(response.headers()['content-security-policy']).toBeTruthy();
+          await page.waitForTimeout(750);
+          const summary = await page.evaluate(() => {
+            const entries = window.__omegaCspViolations || [];
+            const counts = {};
+            for (const entry of entries) {
+              const key = [entry.directive, entry.disposition, entry.blockedOrigin].join('|');
+              counts[key] = (counts[key] || 0) + 1;
+            }
+            return {
+              finalPath: location.pathname,
+              violationCount: entries.length,
+              violations: counts,
+            };
+          });
+          summaries.push({ requestedRoute: route, ...summary });
+          console.log('CSP_RUNTIME_OBSERVATION ' + JSON.stringify(summaries[summaries.length - 1]));
+        } finally {
+          await page.close();
+        }
+      }
+    } finally {
+      await context.close();
+    }
+    expect(summaries).toHaveLength(routes.length);
+  });
+
   test('homepage performance stays within release thresholds', async ({ page }) => {
     await visit(page, BASE_URL, 'load');
     const metrics = await onSettled(page, () => page.evaluate(() => {

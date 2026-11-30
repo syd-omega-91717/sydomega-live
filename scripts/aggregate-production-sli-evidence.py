@@ -308,15 +308,31 @@ def aggregate(
                 incomplete += 1
                 continue
             checks = result["checks"]
-            required = ["root_http"] + [
-                "critical_route_" + route.strip("/").removesuffix(".html").replace("-", "_") + "_http"
-                for route in CRITICAL_ROUTES
-            ]
-            if not all(name in checks for name in required):
+            # A root request exception ends the origin probe early, but it is
+            # still an observed failed attempt and must remain in the denominator.
+            if "root_request" in checks:
+                completed += 1
+                continue
+            if "root_http" not in checks:
+                incomplete += 1
+                continue
+            route_results = []
+            missing_route_attempt = False
+            for route in CRITICAL_ROUTES:
+                route_id = route.strip("/").removesuffix(".html").replace("-", "_")
+                http_name = f"critical_route_{route_id}_http"
+                request_name = f"critical_route_{route_id}_request"
+                if http_name in checks:
+                    route_results.append(checks[http_name])
+                elif request_name in checks:
+                    route_results.append(False)
+                else:
+                    missing_route_attempt = True
+            if missing_route_attempt:
                 incomplete += 1
                 continue
             completed += 1
-            if all(checks[name] for name in required):
+            if checks["root_http"] and all(route_results):
                 succeeded += 1
         origin_availability[origin] = {
             "completed_runs": completed,

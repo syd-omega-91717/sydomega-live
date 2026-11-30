@@ -78,7 +78,8 @@ class SecretCoverageAuditTests(unittest.TestCase):
             (root / "supabase/functions/_shared/omega-model-router.ts").write_text(
                 "type EnvReader = (name: string) => string | undefined;\n"
                 "readEnv: EnvReader = (name) => Deno.env.get(name);\n"
-                'const keyName = provider === "anthropic" ? "ANTHROPIC_API_KEY" : "OPENAI_API_KEY";\n',
+                'const keyName = provider === "anthropic" ? "ANTHROPIC_API_KEY" : "OPENAI_API_KEY";\n'
+                "const apiKey = readEnv(keyName);\n",
                 encoding="utf-8",
             )
             result = MODULE.audit(root)

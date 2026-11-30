@@ -62,6 +62,19 @@ class ProductionHttpEvidenceTests(unittest.TestCase):
             return response(url, status=manifest_status, headers=manifest_headers, body=manifest_body)
         return opener
 
+    def test_report_contains_utc_observation_timestamp(self):
+        import datetime
+
+        with patch.object(sys, "argv", ["production-http-evidence.py", "--base-url", "https://example.test", "--json"]):
+            with patch.object(probe, "fetch", side_effect=self.opener_for()):
+                with patch("builtins.print") as output:
+                    self.assertEqual(probe.main(), 0)
+        report = json.loads(output.call_args.args[0])
+        observed_at = report["observed_at"]
+        self.assertTrue(observed_at.endswith("Z"))
+        parsed = datetime.datetime.fromisoformat(observed_at.replace("Z", "+00:00"))
+        self.assertEqual(parsed.tzinfo, datetime.timezone.utc)
+
     def test_valid_origin_and_expected_release_pass(self):
         result = probe.audit_origin(
             "https://example.test", expected_sha=SHA_A, opener=self.opener_for()

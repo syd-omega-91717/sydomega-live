@@ -86,7 +86,7 @@ class ProductionHttpEvidenceTests(unittest.TestCase):
 
     def feed_opener(self, payload, *, status=200, content_type="application/json", final_url=None):
         body = json.dumps(payload).encode("utf-8")
-        headers = {"content-type": content_type, "cache-control": "public, max-age=300"}
+        headers = {"content-type": content_type, "cache-control": "public, max-age=300", "access-control-allow-origin": "*"}
         def opener(url):
             return response(final_url or url, status=status, headers=headers, body=body)
         return opener
@@ -122,6 +122,19 @@ class ProductionHttpEvidenceTests(unittest.TestCase):
         self.assertTrue(result["passed"], result["failures"])
         self.assertEqual(result["truth_state"], "UNAVAILABLE")
         self.assertEqual(result["item_count"], 0)
+
+    def test_public_edge_feed_requires_browser_cors(self):
+        opener = self.feed_opener(self.valid_feed_payload())
+        def without_cors(url):
+            status, headers, body, final_url = opener(url)
+            headers.pop("access-control-allow-origin", None)
+            return status, headers, body, final_url
+        result = probe.audit_public_edge_feed(
+            opener=without_cors,
+            now=datetime(2026, 11, 30, 12, 0, tzinfo=timezone.utc),
+        )
+        self.assertFalse(result["passed"])
+        self.assertIn("feed_cors", {item["name"] for item in result["failures"]})
 
     def test_stale_public_edge_feed_fails_freshness(self):
         result = probe.audit_public_edge_feed(
@@ -198,7 +211,7 @@ class ProductionHttpEvidenceTests(unittest.TestCase):
             if url.endswith("/functions/v1/intel-feed"):
                 return response(
                     url,
-                    headers={"content-type": "application/json"},
+                    headers={"content-type": "application/json", "access-control-allow-origin": "*"},
                     body=json.dumps(feed_payload).encode("utf-8"),
                 )
             return self.opener_for()(url)

@@ -26,21 +26,25 @@ class BrowserRegressionRunnerTests(unittest.TestCase):
             self.assertEqual(env[flag], "1")
         self.assertEqual(env["KEEP_ME"], "yes")
 
-    def test_selected_modules_have_matching_opt_in_flags(self):
+    def test_runner_uses_full_scripts_tests_discovery(self):
+        command = MODULE.unittest_command()
         self.assertEqual(
-            set(MODULE.BROWSER_MODULES),
+            command,
+            [sys.executable, "-m", "unittest", "discover", "-s", "scripts/tests", "-v"],
+        )
+        self.assertEqual(
+            set(MODULE.BROWSER_FLAGS),
             {
-                "scripts.tests.test_certificate_console",
-                "scripts.tests.test_elements_canvas_aspect",
-                "scripts.tests.test_hidpi_charts",
-                "scripts.tests.test_ladder_merge",
-                "scripts.tests.test_nav_brand_emblem",
-                "scripts.tests.test_series_emblems",
-                "scripts.tests.test_sigma_canvases",
-                "scripts.tests.test_watch_extras",
+                "OMEGA_CERT_BROWSER",
+                "OMEGA_ELEMENTS_BROWSER",
+                "OMEGA_HIDPI_BROWSER",
+                "OMEGA_LADDER_BROWSER",
+                "OMEGA_NAVBRAND_BROWSER",
+                "OMEGA_SERIES_BROWSER",
+                "OMEGA_SIGMA_BROWSER",
+                "OMEGA_WATCH_BROWSER",
             },
         )
-        self.assertEqual(len(MODULE.BROWSER_FLAGS), 8)
 
     def test_preflight_fails_when_node_is_missing(self):
         with patch.object(MODULE.shutil, "which", return_value=None):

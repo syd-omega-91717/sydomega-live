@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Download authentic production probe artifacts with gh and evaluate sampled evidence.
+"""Download GitHub Actions probe artifacts with gh and evaluate sampled evidence.
 
 Read-only: uses GitHub CLI to list completed main-branch workflow runs and download
 their named artifacts into a temporary directory. It never probes production,
@@ -220,6 +220,7 @@ def collect(
             "artifacts_missing": len(missing_artifacts),
             "missing_run_ids": missing_artifacts,
             "source": "authenticated GitHub CLI; read-only artifact download",
+            "artifact_provenance": "run ID, workflow path, and commit SHA matched; no cryptographic artifact signature is asserted",
             "production_services_touched": False,
             "telemetry_written": False,
         }

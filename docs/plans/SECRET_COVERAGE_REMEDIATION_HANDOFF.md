@@ -13,13 +13,14 @@
 | Names in `scripts/check-secrets.sh` | 5 |
 | Names without checker coverage | 4 |
 | Dynamic provider secret families | 1 |
-| Unresolved dynamic environment reads | 1 |
+| Resolved dynamic environment reads | 1 |
+| Unresolved dynamic environment reads | 0 |
 
 The four uncovered source names are:
 
 - `OPENAI_API_KEY` — optional conversational AI provider credential selected by profile; do not make globally mandatory while Anthropic remains the configured default.
 - `OMEGA_EMBEDDING_GATEWAY_SECRET` — embedding gateway credential read by `omega-knowledge-embedding-worker`.
-- `OMEGA_MEDIA_PROVIDER_SECRET` — media provider credential read by the active `omega-media-worker`.
+- `OMEGA_MEDIA_PROVIDER_SECRET` — media provider credential read by `omega-media-worker`.
 - `OMEGA_PROVIDER_WORKER_SECRET` — shared worker authentication secret read by `omega-provider-worker` and `omega-knowledge-embedding-worker`.
 
 The dynamic family is `OMEGA_PROVIDER_*_SECRET`, constructed from `provider_key` by `omega-provider-worker`. Concrete provider names must be reconciled against the provider registry. Do not require all 12 creative adapters to have credentials while their registry state is `UNCONFIGURED`; a provider-specific secret becomes a requirement only when the provider is intentionally moved to `READY`.

@@ -134,6 +134,69 @@ test.describe('Omega production release surface', () => {
     });
   }
 
+  test('canonical service worker registers once and serves the offline shell', async ({ page, context }) => {
+    test.setTimeout(60000);
+    await visit(page, BASE_URL);
+
+    await page.waitForFunction(async () => {
+      const registrations = await navigator.serviceWorker.getRegistrations();
+      return registrations.length === 1 && !!registrations[0].active;
+    }, null, { timeout: 25000 });
+    await page.waitForFunction(
+      () => !!navigator.serviceWorker.controller &&
+        navigator.serviceWorker.controller.scriptURL === new URL('/sw.js', location.origin).href,
+      null,
+      { timeout: 25000 },
+    );
+
+    const registration = await page.evaluate(async () => {
+      const registrations = await navigator.serviceWorker.getRegistrations();
+      return {
+        count: registrations.length,
+        scope: registrations[0]?.scope || null,
+        scriptURL: registrations[0]?.active?.scriptURL || null,
+        controllerURL: navigator.serviceWorker.controller?.scriptURL || null,
+        omegaApiReady: Boolean(window.OmegaSW && window.OmegaSW.reg),
+      };
+    });
+    expect(registration.count).toBe(1);
+    expect(registration.scope).toBe(new URL('/', BASE_URL).href);
+    expect(registration.scriptURL).toBe(new URL('/sw.js', BASE_URL).href);
+    expect(registration.controllerURL).toBe(new URL('/sw.js', BASE_URL).href);
+    expect(registration.omegaApiReady).toBe(true);
+
+    await page.waitForFunction(async () => {
+      const names = await caches.keys();
+      const current = names.find((name) => name.startsWith('omega-91717-'));
+      if (!current) return false;
+      const cache = await caches.open(current);
+      return Boolean(await cache.match(new URL('/offline.html', location.origin).href));
+    }, null, { timeout: 15000 });
+
+    await context.setOffline(true);
+    const offlinePage = await context.newPage();
+    try {
+      const response = await offlinePage.goto(
+        new URL('/offline.html', BASE_URL).toString(),
+        { waitUntil: 'domcontentloaded', timeout: 15000 },
+      );
+      expect(response).not.toBeNull();
+      expect(response.status()).toBe(200);
+      await expect(offlinePage.locator('body')).toContainText('OFFLINE');
+    } finally {
+      await context.setOffline(false);
+      await offlinePage.close();
+    }
+
+    // nuke() affects only this disposable Playwright browser context.
+    await page.evaluate(async () => window.OmegaSW.nuke());
+    await page.waitForFunction(async () => {
+      const registrations = await navigator.serviceWorker.getRegistrations();
+      const names = await caches.keys();
+      return registrations.length === 0 && names.length === 0;
+    }, null, { timeout: 15000 });
+  });
+
   test('homepage performance stays within release thresholds', async ({ page }) => {
     await visit(page, BASE_URL, 'load');
     const metrics = await onSettled(page, () => page.evaluate(() => {

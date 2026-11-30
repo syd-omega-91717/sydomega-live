@@ -100,7 +100,7 @@ def fetch(
 def has_platform_title(body: bytes) -> bool:
     """Return true only when the HTML title itself identifies this platform."""
     document = body.decode("utf-8", errors="replace")
-    match = re.search(r"<title\\b[^>]*>(.*?)</title\\s*>", document, re.IGNORECASE | re.DOTALL)
+    match = re.search(r"<title\b[^>]*>(.*?)</title\s*>", document, re.IGNORECASE | re.DOTALL)
     if not match:
         return False
     title = html.unescape(re.sub(r"<[^>]+>", "", match.group(1)))

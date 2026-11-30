@@ -48,7 +48,17 @@ class ProductionHttpEvidenceTests(unittest.TestCase):
 
         def opener(url):
             if url.endswith("/"):
-                return response(url, headers=root_headers, body=b"<!doctype html><html></html>")
+                return response(
+                    url,
+                    headers=root_headers,
+                    body=b"<!doctype html><html><head><title>SYD OMEGA 91717</title></head></html>",
+                )
+            if any(url.endswith(route) for route in probe.CRITICAL_ROUTES):
+                return response(
+                    url,
+                    headers={"content-type": "text/html; charset=utf-8"},
+                    body=b"<!doctype html><html><head><title>SYD OMEGA 91717</title></head></html>",
+                )
             return response(url, status=manifest_status, headers=manifest_headers, body=manifest_body)
         return opener
 
@@ -58,6 +68,68 @@ class ProductionHttpEvidenceTests(unittest.TestCase):
         )
         self.assertTrue(result["passed"], result["failures"])
         self.assertEqual(result["manifest"]["commit_sha"], SHA_A)
+
+    def test_wrong_html_page_with_http_200_fails_root_identity(self):
+        base = self.opener_for()
+
+        def opener(url):
+            if url.endswith("/"):
+                return response(
+                    url,
+                    headers=self.root_headers,
+                    body=b"<!doctype html><html><head><title>Provider Error</title></head></html>",
+                )
+            return base(url)
+
+        result = probe.audit_origin("https://example.test", opener=opener)
+        self.assertFalse(result["passed"])
+        self.assertIn("root_omega_identity", {item["name"] for item in result["failures"]})
+
+    def test_wrong_html_page_with_http_200_fails_critical_route_identity(self):
+        base = self.opener_for()
+
+        def opener(url):
+            if url.endswith("/account.html"):
+                return response(
+                    url,
+                    headers={"content-type": "text/html"},
+                    body=b"<!doctype html><html><head><title>Wrong Site</title></head></html>",
+                )
+            return base(url)
+
+        result = probe.audit_origin("https://example.test", opener=opener)
+        self.assertFalse(result["passed"])
+        self.assertIn(
+            "critical_route_account_identity",
+            {item["name"] for item in result["failures"]},
+        )
+
+    def test_missing_critical_route_fails_even_when_root_is_healthy(self):
+        base = self.opener_for()
+
+        def opener(url):
+            if url.endswith("/vault.html"):
+                return response(
+                    url,
+                    status=404,
+                    headers={"content-type": "text/html"},
+                    body=b"<!doctype html><html><head><title>SYD OMEGA 91717</title></head></html>",
+                )
+            return base(url)
+
+        result = probe.audit_origin("https://example.test", opener=opener)
+        self.assertFalse(result["passed"])
+        self.assertIn(
+            "critical_route_vault_http",
+            {item["name"] for item in result["failures"]},
+        )
+
+    def test_root_and_route_latency_are_recorded_as_observations(self):
+        result = probe.audit_origin(
+            "https://example.test", opener=self.opener_for()
+        )
+        self.assertIsInstance(result["root_latency_ms"], float)
+        self.assertEqual(set(result["route_latency_ms"]), set(probe.CRITICAL_ROUTES))
 
     def test_expected_commit_mismatch_fails(self):
         result = probe.audit_origin(

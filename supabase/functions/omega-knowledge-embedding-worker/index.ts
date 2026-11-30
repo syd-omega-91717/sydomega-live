@@ -1,4 +1,5 @@
 import { withSupabase } from 'npm:@supabase/server@1'
+import { isJsonContentType, parseExactHostAllowlist, parseJsonObject, readBoundedText, validateHttpsProviderUrl } from '../_shared/provider-egress.mjs'
 
 const WORKER_PREFIX = 'omega-knowledge-embedding-worker'
 const TIMEOUT_MS = 30000
@@ -13,29 +14,38 @@ async function sha256Hex(value:string) {
 }
 
 async function dispatch(provider:Provider,job:Job,content:string):Promise<Result> {
-  const url=Deno.env.get('OMEGA_EMBEDDING_GATEWAY_URL')
+  const rawUrl=Deno.env.get('OMEGA_EMBEDDING_GATEWAY_URL')
   const secret=Deno.env.get('OMEGA_EMBEDDING_GATEWAY_SECRET')
-  if(provider.status!=='READY'||!url||!secret||!job.model||!job.dimensions)
+  if(provider.status!=='READY'||!rawUrl||!secret||!job.model||!Number.isInteger(job.dimensions)||!job.dimensions||job.dimensions>8192)
     return {status:'BLOCKED_PROVIDER',errorCode:'provider_not_configured',errorDetail:'Embedding provider is not READY or server-side credentials/model/dimensions are not configured.'}
+  const allowedHosts=parseExactHostAllowlist(Deno.env.get('OMEGA_EMBEDDING_GATEWAY_ALLOWED_HOSTS'))
+  let endpoint:URL
+  try{endpoint=validateHttpsProviderUrl(rawUrl,allowedHosts)}
+  catch{return {status:'BLOCKED_PROVIDER',errorCode:'provider_destination_not_allowed',errorDetail:'Embedding gateway endpoint is not covered by the exact HTTPS host allowlist.'}}
   const controller=new AbortController(); const timeout=setTimeout(()=>controller.abort(),TIMEOUT_MS)
   try {
-    const response=await fetch(url,{method:'POST',
+    const response=await fetch(endpoint,{method:'POST',
       headers:{'content-type':'application/json',authorization:`Bearer ${secret}`,'idempotency-key':job.id},
       body:JSON.stringify({job_id:job.id,provider:provider.provider_key,model:job.model,dimensions:job.dimensions,input_sha256:job.input_sha256,content,request:job.provider_request??{}}),
-      signal:controller.signal})
-    const raw=await response.text(); let body:Record<string,unknown>={}
-    try { body=raw?JSON.parse(raw):{} } catch { body={raw} }
-    if(!response.ok) return {status:'FAILED',errorCode:`provider_http_${response.status}`,errorDetail:typeof body.error==='string'?body.error:'Embedding provider rejected the request.',result:body}
+      signal:controller.signal,redirect:'error'})
+    if(!isJsonContentType(response.headers.get('content-type')||'')){
+      await response.body?.cancel()
+      return {status:'FAILED',errorCode:'provider_unexpected_content_type',errorDetail:'Embedding provider response was not JSON.'}
+    }
+    const raw=await readBoundedText(response,1024*1024)
+    const body=parseJsonObject(raw)
+    if(!response.ok)return {status:'FAILED',errorCode:`provider_http_${response.status}`,errorDetail:'Embedding provider rejected the request.'}
     const embedding=Array.isArray(body.embedding)?body.embedding:null
     const model=typeof body.model==='string'?body.model:null
     const dimensions=Number.isInteger(body.dimensions)?Number(body.dimensions):null
     const embeddingSha256=typeof body.embedding_sha256==='string'?body.embedding_sha256.toLowerCase():null
     const validVector=embedding!==null&&embedding.length===job.dimensions&&embedding.every(v=>typeof v==='number'&&Number.isFinite(v))
     if(!validVector||model!==job.model||dimensions!==job.dimensions||!embeddingSha256||!/^[a-f0-9]{64}$/.test(embeddingSha256))
-      return {status:'FAILED',errorCode:'embedding_artifact_unverified',errorDetail:'Provider response failed model, dimension, numeric-vector and SHA-256 proof validation.',result:body}
-    return {status:'SUCCEEDED',embedding,model,dimensions,embeddingSha256,result:body}
+      return {status:'FAILED',errorCode:'embedding_artifact_unverified',errorDetail:'Provider response failed model, dimension, numeric-vector and SHA-256 proof validation.'}
+    return {status:'SUCCEEDED',embedding,model,dimensions,embeddingSha256,result:{provider:provider.provider_key,model,dimensions,embedding_sha256:embeddingSha256}}
   } catch(error) {
-    return {status:'FAILED',errorCode:'provider_request_failed',errorDetail:error instanceof Error?error.message:'Embedding provider request failed.'}
+    const errorCode=error instanceof RangeError&&error.message==='provider_response_too_large'?'provider_response_too_large':error instanceof TypeError&&error.message==='provider_response_invalid_json'?'provider_response_invalid_json':'provider_request_failed'
+    return {status:'FAILED',errorCode,errorDetail:'Embedding provider request failed.'}
   } finally { clearTimeout(timeout) }
 }
 
@@ -65,5 +75,5 @@ export default {fetch:withSupabase({auth:'secret'},async(req,ctx)=>{
     if(completionError) { if(String(completionError.message||'').includes('knowledge_embedding_job_stale_or_not_running')) stale++; else failed++ }
     else if(result.status==='SUCCEEDED') succeeded++; else if(result.status==='BLOCKED_PROVIDER') blocked++; else failed++
   }
-  return Response.json({ok:true,worker:WORKER_PREFIX,claimed:Array.isArray(jobs)?jobs.length:0,succeeded,failed,blocked,stale,provider_configured:Boolean(Deno.env.get('OMEGA_EMBEDDING_GATEWAY_URL')&&Deno.env.get('OMEGA_EMBEDDING_GATEWAY_SECRET'))})
+  return Response.json({ok:true,worker:WORKER_PREFIX,claimed:Array.isArray(jobs)?jobs.length:0,succeeded,failed,blocked,stale,provider_configured:Boolean(Deno.env.get('OMEGA_EMBEDDING_GATEWAY_URL')&&Deno.env.get('OMEGA_EMBEDDING_GATEWAY_SECRET')&&parseExactHostAllowlist(Deno.env.get('OMEGA_EMBEDDING_GATEWAY_ALLOWED_HOSTS')).size)})
 })}

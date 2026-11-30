@@ -1,7 +1,9 @@
 import importlib.util
 import json
 import pathlib
+from datetime import datetime, timezone
 import unittest
+from unittest.mock import patch
 from urllib.error import URLError
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
@@ -48,9 +50,228 @@ class ProductionHttpEvidenceTests(unittest.TestCase):
 
         def opener(url):
             if url.endswith("/"):
-                return response(url, headers=root_headers, body=b"<!doctype html><html></html>")
+                return response(
+                    url,
+                    headers=root_headers,
+                    body=b"<!doctype html><html><head><title>SYD OMEGA 91717</title></head></html>",
+                )
+            if any(url.endswith(route) for route in probe.CRITICAL_ROUTES):
+                return response(
+                    url,
+                    headers={"content-type": "text/html; charset=utf-8"},
+                    body=b"<!doctype html><html><head><title>SYD OMEGA 91717</title></head></html>",
+                )
             return response(url, status=manifest_status, headers=manifest_headers, body=manifest_body)
         return opener
+
+    def test_report_contains_utc_observation_timestamp_and_bounded_timeout(self):
+        import datetime
+
+        fetch_calls = []
+        def fake_fetch(url, **kwargs):
+            fetch_calls.append(kwargs)
+            return self.opener_for()(url)
+
+        with patch.object(probe.sys, "argv", ["production-http-evidence.py", "--base-url", "https://example.test", "--json", "--skip-public-edge-feed"]):
+            with patch.object(probe, "fetch", side_effect=fake_fetch):
+                with patch("builtins.print") as output:
+                    self.assertEqual(probe.main(), 0)
+        report = json.loads(output.call_args.args[0])
+        observed_at = report["observed_at"]
+        self.assertTrue(observed_at.endswith("Z"))
+        parsed = datetime.datetime.fromisoformat(observed_at.replace("Z", "+00:00"))
+        self.assertEqual(parsed.tzinfo, datetime.timezone.utc)
+        self.assertTrue(fetch_calls)
+        self.assertTrue(all(call["timeout"] == 8.0 for call in fetch_calls))
+
+    def feed_opener(self, payload, *, status=200, content_type="application/json", final_url=None):
+        body = json.dumps(payload).encode("utf-8")
+        headers = {"content-type": content_type, "cache-control": "public, max-age=300", "access-control-allow-origin": "*"}
+        def opener(url):
+            return response(final_url or url, status=status, headers=headers, body=body)
+        return opener
+
+    def valid_feed_payload(self, fetched_at="2026-11-30T11:55:00Z"):
+        return {
+            "fetched_at": fetched_at,
+            "items": [{
+                "title": "OpenAI releases a new research system",
+                "url": "https://news.ycombinator.com/item?id=123",
+                "points": 100,
+                "comments": 25,
+                "source": "Hacker News",
+                "age_h": 2,
+            }],
+        }
+
+    def test_live_public_edge_feed_requires_fresh_valid_hn_items(self):
+        result = probe.audit_public_edge_feed(
+            opener=self.feed_opener(self.valid_feed_payload()),
+            now=datetime(2026, 11, 30, 12, 0, tzinfo=timezone.utc),
+        )
+        self.assertTrue(result["passed"], result["failures"])
+        self.assertEqual(result["truth_state"], "LIVE")
+        self.assertEqual(result["item_count"], 1)
+        self.assertEqual(result["fresh_items_count"], 1)
+        self.assertEqual(result["newest_item_age_h"], 2.0)
+        self.assertEqual(result["age_seconds"], 300.0)
+
+    def test_empty_but_healthy_public_feed_is_not_mislabeled_live(self):
+        result = probe.audit_public_edge_feed(
+            opener=self.feed_opener({"fetched_at": "2026-11-30T11:55:00Z", "items": []}),
+            now=datetime(2026, 11, 30, 12, 0, tzinfo=timezone.utc),
+        )
+        self.assertTrue(result["passed"], result["failures"])
+        self.assertEqual(result["truth_state"], "UNAVAILABLE")
+        self.assertEqual(result["item_count"], 0)
+
+    def test_public_edge_feed_requires_browser_cors(self):
+        opener = self.feed_opener(self.valid_feed_payload())
+        def without_cors(url):
+            status, headers, body, final_url = opener(url)
+            headers.pop("access-control-allow-origin", None)
+            return status, headers, body, final_url
+        result = probe.audit_public_edge_feed(
+            opener=without_cors,
+            now=datetime(2026, 11, 30, 12, 0, tzinfo=timezone.utc),
+        )
+        self.assertFalse(result["passed"])
+        self.assertIn("feed_cors", {item["name"] for item in result["failures"]})
+
+    def test_old_but_valid_feed_is_partial_not_live(self):
+        payload = self.valid_feed_payload()
+        payload["items"][0]["age_h"] = 24
+        result = probe.audit_public_edge_feed(
+            opener=self.feed_opener(payload),
+            now=datetime(2026, 11, 30, 12, 0, tzinfo=timezone.utc),
+        )
+        self.assertTrue(result["passed"], result["failures"])
+        self.assertEqual(result["truth_state"], "PARTIAL")
+        self.assertEqual(result["fresh_items_count"], 0)
+        self.assertEqual(result["newest_item_age_h"], 24.0)
+
+    def test_stale_public_edge_feed_fails_freshness(self):
+        result = probe.audit_public_edge_feed(
+            opener=self.feed_opener(self.valid_feed_payload("2026-11-30T11:40:00Z")),
+            now=datetime(2026, 11, 30, 12, 0, tzinfo=timezone.utc),
+        )
+        self.assertFalse(result["passed"])
+        self.assertEqual(result["truth_state"], "UNAVAILABLE")
+        self.assertIn("feed_freshness", {item["name"] for item in result["failures"]})
+
+    def test_invalid_item_url_and_source_fail_closed(self):
+        payload = self.valid_feed_payload()
+        payload["items"][0]["url"] = "javascript:alert(1)"
+        payload["items"][0]["source"] = "Unknown"
+        result = probe.audit_public_edge_feed(
+            opener=self.feed_opener(payload),
+            now=datetime(2026, 11, 30, 12, 0, tzinfo=timezone.utc),
+        )
+        self.assertFalse(result["passed"])
+        self.assertIn("feed_item_schema", {item["name"] for item in result["failures"]})
+
+    def test_public_feed_rejects_boolean_fractional_and_nonfinite_metrics(self):
+        payload = self.valid_feed_payload()
+        payload["items"][0]["points"] = True
+        payload["items"][0]["comments"] = 1.5
+        payload["items"][0]["age_h"] = float("nan")
+        result = probe.audit_public_edge_feed(
+            opener=self.feed_opener(payload),
+            now=datetime(2026, 11, 30, 12, 0, tzinfo=timezone.utc),
+        )
+        self.assertFalse(result["passed"])
+        failures = {item["detail"] for item in result["failures"]}
+        self.assertTrue(any("item_0_points" in detail for detail in failures))
+        self.assertTrue(any("item_0_comments" in detail for detail in failures))
+        self.assertTrue(any("item_0_age_h" in detail for detail in failures))
+
+    def test_public_feed_rejects_non_json_and_non_200_responses(self):
+        now = datetime(2026, 11, 30, 12, 0, tzinfo=timezone.utc)
+        non_json = probe.audit_public_edge_feed(
+            opener=self.feed_opener(self.valid_feed_payload(), content_type="text/html"),
+            now=now,
+        )
+        self.assertFalse(non_json["passed"])
+        self.assertIn("feed_json", {item["name"] for item in non_json["failures"]})
+        unavailable = probe.audit_public_edge_feed(
+            opener=self.feed_opener({}, status=502),
+            now=now,
+        )
+        self.assertFalse(unavailable["passed"])
+        self.assertIn("feed_http", {item["name"] for item in unavailable["failures"]})
+
+    def test_public_feed_rejects_naive_timestamp_and_untrusted_redirect(self):
+        now = datetime(2026, 11, 30, 12, 0, tzinfo=timezone.utc)
+        naive = probe.audit_public_edge_feed(
+            opener=self.feed_opener(self.valid_feed_payload("2026-11-30T11:55:00")),
+            now=now,
+        )
+        self.assertFalse(naive["passed"])
+        self.assertIn("feed_freshness", {item["name"] for item in naive["failures"]})
+        redirected = probe.audit_public_edge_feed(
+            opener=self.feed_opener(self.valid_feed_payload(), final_url="https://untrusted.example/feed"),
+            now=now,
+        )
+        self.assertFalse(redirected["passed"])
+        self.assertIn("feed_redirect_host", {item["name"] for item in redirected["failures"]})
+
+    def test_main_includes_public_edge_feed_evidence_by_default(self):
+        fetched_at = datetime.now(timezone.utc).isoformat().replace("+00:00", "Z")
+        feed_payload = self.valid_feed_payload(fetched_at)
+        calls = []
+
+        def fake_fetch(url, **kwargs):
+            calls.append(url)
+            if url.endswith("/functions/v1/intel-feed"):
+                return response(
+                    url,
+                    headers={"content-type": "application/json", "access-control-allow-origin": "*"},
+                    body=json.dumps(feed_payload).encode("utf-8"),
+                )
+            return self.opener_for()(url)
+
+        with patch.object(probe.sys, "argv", [
+            "production-http-evidence.py", "--base-url", "https://example.test", "--json"
+        ]):
+            with patch.object(probe, "fetch", side_effect=fake_fetch):
+                with patch("builtins.print") as output:
+                    self.assertEqual(probe.main(), 0)
+        report = json.loads(output.call_args.args[0])
+        self.assertEqual(report["public_edge_feeds_checked"], 1)
+        self.assertEqual(report["public_edge_feeds"][0]["truth_state"], "LIVE")
+        self.assertTrue(any(url.endswith("/functions/v1/intel-feed") for url in calls))
+
+    def test_evidence_metadata_has_source_environment_correlation_and_expiry(self):
+        observed = datetime(2026, 11, 30, 21, 0, 0, tzinfo=timezone.utc)
+        metadata = probe.build_evidence_metadata(
+            ["https://sydomega.com", "https://www.sydomega.com"],
+            SHA_A,
+            {"GITHUB_RUN_ID": "12345", "GITHUB_RUN_ATTEMPT": "2", "GITHUB_SHA": SHA_A},
+            observed,
+        )
+        self.assertEqual(metadata["source"], "github-actions")
+        self.assertEqual(metadata["environment"], "production")
+        self.assertEqual(metadata["correlation_id"], "github-actions:12345:2")
+        self.assertEqual(metadata["commit_sha"], SHA_A)
+        self.assertEqual(metadata["observed_at_utc"], "2026-11-30T21:00:00Z")
+        self.assertEqual(metadata["fresh_until_utc"], "2026-12-01T09:00:00Z")
+        self.assertEqual(metadata["freshness_state_at_creation"], "FRESH")
+
+    def test_custom_local_probe_is_not_mislabeled_as_production(self):
+        observed = datetime(2026, 11, 30, 21, 0, 0, tzinfo=timezone.utc)
+        metadata = probe.build_evidence_metadata(
+            ["https://example.test"], None, {}, observed
+        )
+        self.assertEqual(metadata["source"], "local-cli")
+        self.assertEqual(metadata["environment"], "custom")
+        self.assertIsNone(metadata["workflow_run_id"])
+        self.assertTrue(metadata["correlation_id"].startswith("local-cli:"))
+
+    def test_evidence_metadata_rejects_naive_timestamps(self):
+        with self.assertRaises(ValueError):
+            probe.build_evidence_metadata(
+                ["https://sydomega.com"], SHA_A, {}, datetime(2026, 11, 30)
+            )
 
     def test_valid_origin_and_expected_release_pass(self):
         result = probe.audit_origin(
@@ -58,6 +279,84 @@ class ProductionHttpEvidenceTests(unittest.TestCase):
         )
         self.assertTrue(result["passed"], result["failures"])
         self.assertEqual(result["manifest"]["commit_sha"], SHA_A)
+
+    def test_wrong_html_page_with_http_200_fails_root_identity(self):
+        base = self.opener_for()
+
+        def opener(url):
+            if url.endswith("/"):
+                return response(
+                    url,
+                    headers=self.root_headers,
+                    body=b"<!doctype html><html><head><title>Provider Error</title></head></html>",
+                )
+            return base(url)
+
+        result = probe.audit_origin("https://example.test", opener=opener)
+        self.assertFalse(result["passed"])
+        self.assertIn("root_omega_identity", {item["name"] for item in result["failures"]})
+
+    def test_brand_marker_outside_title_does_not_prove_root_identity(self):
+        base = self.opener_for()
+
+        def opener(url):
+            if url.endswith("/"):
+                return response(
+                    url,
+                    headers=self.root_headers,
+                    body=b"<!doctype html><html><head><title>Provider Error</title></head><body>SYD OMEGA 91717</body></html>",
+                )
+            return base(url)
+
+        result = probe.audit_origin("https://example.test", opener=opener)
+        self.assertFalse(result["passed"])
+        self.assertIn("root_omega_identity", {item["name"] for item in result["failures"]})
+
+    def test_wrong_html_page_with_http_200_fails_critical_route_identity(self):
+        base = self.opener_for()
+
+        def opener(url):
+            if url.endswith("/account.html"):
+                return response(
+                    url,
+                    headers={"content-type": "text/html"},
+                    body=b"<!doctype html><html><head><title>Wrong Site</title></head></html>",
+                )
+            return base(url)
+
+        result = probe.audit_origin("https://example.test", opener=opener)
+        self.assertFalse(result["passed"])
+        self.assertIn(
+            "critical_route_account_identity",
+            {item["name"] for item in result["failures"]},
+        )
+
+    def test_missing_critical_route_fails_even_when_root_is_healthy(self):
+        base = self.opener_for()
+
+        def opener(url):
+            if url.endswith("/vault.html"):
+                return response(
+                    url,
+                    status=404,
+                    headers={"content-type": "text/html"},
+                    body=b"<!doctype html><html><head><title>SYD OMEGA 91717</title></head></html>",
+                )
+            return base(url)
+
+        result = probe.audit_origin("https://example.test", opener=opener)
+        self.assertFalse(result["passed"])
+        self.assertIn(
+            "critical_route_vault_http",
+            {item["name"] for item in result["failures"]},
+        )
+
+    def test_root_and_route_latency_are_recorded_as_observations(self):
+        result = probe.audit_origin(
+            "https://example.test", opener=self.opener_for()
+        )
+        self.assertIsInstance(result["root_latency_ms"], float)
+        self.assertEqual(set(result["route_latency_ms"]), set(probe.CRITICAL_ROUTES))
 
     def test_expected_commit_mismatch_fails(self):
         result = probe.audit_origin(
@@ -102,6 +401,10 @@ class ProductionHttpEvidenceTests(unittest.TestCase):
             item for item in result["failures"] if item["name"] == "manifest_request"
         )
         self.assertIn("URLError", manifest_failure["detail"])
+
+    def test_http_timeout_is_bounded_for_scheduled_probe_budget(self):
+        source = (ROOT / "production-http-evidence.py").read_text(encoding="utf-8")
+        self.assertIn("timeout: float = 8.0", source)
 
     def test_transport_uses_verified_tls_and_allowlisted_https_redirects(self):
         source = (ROOT / "production-http-evidence.py").read_text(encoding="utf-8")

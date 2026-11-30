@@ -111,8 +111,9 @@ class SecretCoverageAuditTests(unittest.TestCase):
             f"source_names={len(result['source_secret_names'])} "
             f"checker_names={len(result['checker_secret_names'])} "
             f"uncovered_names={len(result['uncovered_secret_names'])} "
-            f"dynamic_families={len(result['dynamic_secret_patterns'])} "
-            f"unresolved_reads={len(result['unresolved_dynamic_reads'])}"
+            f"uncovered_name_list={','.join(result['uncovered_secret_names']) or 'none'} "
+            f"dynamic_families={','.join(item['pattern'] for item in result['dynamic_secret_patterns']) or 'none'} "
+            f"unresolved_reads={','.join(result['unresolved_dynamic_reads']) or 'none'}"
         )
 
     def test_help_is_available(self):

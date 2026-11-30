@@ -11,6 +11,7 @@
 <script src="/omega-character-card.js" defer></script>
 <script src="/omega-ecosystem-home.js" defer></script>
 <script src="/omega-command-wall.js" defer></script>
+<script src="/omega-collapse.js" defer></script>
 <script src="/omega-daily.js" defer></script>
 <script src="/omega-weather.js" defer></script>
 <script src="/omega-genesis-command.js" defer></script>
@@ -322,7 +323,7 @@
       <div class="pad">
 <section class="oeh" data-omega-ecosystem-home aria-label="The Omega ecosystem">
   <aside class="oeh-col oeh-left">
-    <div class="oeh-box">
+    <div class="oeh-box" data-collapsible="oeh-agents">
       <h2 class="oeh-h"><span>AI Agents</span><a href="/agents.html">VIEW ALL</a></h2>
       <div data-oeh="agents"><div class="oeh-note">Reading the twelve agents.</div></div>
     </div>
@@ -345,21 +346,21 @@
              data-sculpt-label="The Legion of Wisdom winged lion above the Omega: faceted gold, wings beating, eyes glowing"></div>
       </div>
     </div>
-    <div class="oeh-box">
+    <div class="oeh-box" data-collapsible="oeh-universe">
       <h2 class="oeh-h"><span>Cinematic universe</span><a href="/movies.html">EXPLORE ALL</a></h2>
       <div data-oeh="universe"><div class="oeh-note">Reading the franchises.</div></div>
     </div>
     <div class="oeh-trio">
-      <div class="oeh-box">
+      <div class="oeh-box" data-collapsible="oeh-overview">
         <h2 class="oeh-h"><span>Ecosystem overview</span></h2>
         <div class="oeh-wheel" data-oeh="wheel"><div class="oeh-note">Reading the twelve.</div></div>
       </div>
-      <div class="oeh-box">
+      <div class="oeh-box" data-collapsible="oeh-standing">
         <h2 class="oeh-h"><span>Your standing</span></h2>
         <div data-oeh="axes"><div class="oeh-note">Reading your axes.</div></div>
         <div class="oeh-stats" data-oeh-honors></div>
       </div>
-      <div class="oeh-box">
+      <div class="oeh-box" data-collapsible="oeh-activity">
         <h2 class="oeh-h"><span>Recent activity</span></h2>
         <div data-oeh="activity"><div class="oeh-note">Reading your activity.</div></div>
       </div>
@@ -367,19 +368,19 @@
   </div>
   <aside class="oeh-col oeh-right">
     <div class="oeh-box"><div data-oeh="profile"><div class="oeh-note">Reading your profile.</div></div></div>
-    <div class="oeh-box">
+    <div class="oeh-box" data-collapsible="oeh-wallet">
       <h2 class="oeh-h"><span>Wallet</span></h2>
       <div data-oeh="wallet"><div class="oeh-note">Reading your points.</div></div>
     </div>
-    <div class="oeh-box">
+    <div class="oeh-box" data-collapsible="oeh-quick">
       <h2 class="oeh-h"><span>Quick access</span></h2>
       <div class="oeh-quick" data-oeh="quick"></div>
     </div>
-    <div class="oeh-box">
+    <div class="oeh-box" data-collapsible="oeh-news">
       <h2 class="oeh-h"><span>Latest news</span></h2>
       <div data-oeh="news"><div class="oeh-note">Reading the news.</div></div>
     </div>
-    <div class="oeh-box">
+    <div class="oeh-box" data-collapsible="oeh-ascension">
       <h2 class="oeh-h"><span>Ascension</span><a href="/character.html">MY TREE</a></h2>
       <div class="oeh-tree" data-omega-sculpture="chronos" data-oeh-tree data-sculpt-height="180px" data-sculpt-bloom="off"
            data-sculpt-label="Your place in the Chronos tree, your own house enlarged"></div>
@@ -498,7 +499,7 @@
     </div>
 
     <!-- SCIENCE -->
-    <div class="tab-pane" id="tab-science">
+    <div class="tab-pane" id="tab-science-pane">
       <div class="card" style="padding:clamp(18px,3vw,26px);border:1px solid rgba(201,168,76,.22);background:linear-gradient(130deg,rgba(201,168,76,.07),rgba(10,10,15,.82));margin-bottom:18px">
         <div class="lv" style="color:var(--gold);letter-spacing:2px">CANONICAL PROGRESSION REFERENCE</div>
         <div class="vv" style="font-family:var(--D);font-size:18px;margin-top:10px">One model. One gate definition.</div>
@@ -592,10 +593,10 @@
           <h2 class="ocw-title">Command wall</h2>
           <p class="ocw-sub">What the platform is made of and what is switched on, drawn from what it can actually measure. Nothing here is a simulated figure.</p>
           <div class="ocw-grid">
-            <div class="ocw-box"><h3 class="ocw-h">Sovereign foundation</h3><div data-ocw="foundation"><div class="ocw-note">Reading the foundation.</div></div></div>
-            <div class="ocw-box"><h3 class="ocw-h">The twelve agents</h3><div data-ocw="agents"><div class="ocw-note">Reading the roster.</div></div></div>
-            <div class="ocw-box"><h3 class="ocw-h">Ascension and certificates</h3><div data-ocw="ascension"><div class="ocw-note">Reading your gates.</div></div></div>
-            <div class="ocw-box"><h3 class="ocw-h">Live and dormant</h3><div data-ocw="flags"><div class="ocw-note">Reading what is on.</div></div></div>
+            <div class="ocw-box" data-collapsible="ocw-foundation"><h3 class="ocw-h">Sovereign foundation</h3><div data-ocw="foundation"><div class="ocw-note">Reading the foundation.</div></div></div>
+            <div class="ocw-box" data-collapsible="ocw-agents"><h3 class="ocw-h">The twelve agents</h3><div data-ocw="agents"><div class="ocw-note">Reading the roster.</div></div></div>
+            <div class="ocw-box" data-collapsible="ocw-ascension"><h3 class="ocw-h">Ascension and certificates</h3><div data-ocw="ascension"><div class="ocw-note">Reading your gates.</div></div></div>
+            <div class="ocw-box" data-collapsible="ocw-flags"><h3 class="ocw-h">Live and dormant</h3><div data-ocw="flags"><div class="ocw-note">Reading what is on.</div></div></div>
           </div>
         </section>
         <div class="sechead" data-i18n="dash_platform_index">PLATFORM COMMAND INDEX <span class="sechead-action" data-nav-action="/ecosystem.html" data-i18n="dash_ecosystem_map">ECOSYSTEM MAP &#8594;</span></div>

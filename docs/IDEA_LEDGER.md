@@ -6,13 +6,13 @@ source (`docs/idea-status.json` for a FEATURE_IDEAS entry, `ledger_status` +
 `evidence` on a blueprint point). `SHIPPED` means merged to `main`, not that
 production serves it.
 
-**539 ideas** — 999 blueprint 414, FEATURE_IDEAS.md 41, GAP_ANALYSIS.md S 65, IDEA_INTAKE.md 19.
+**540 ideas** — 999 blueprint 414, FEATURE_IDEAS.md 41, GAP_ANALYSIS.md S 65, IDEA_INTAKE.md 20.
 
 | status | count |
 |---|---|
 | NEEDS_DECISION | 16 |
-| PROPOSED | 18 |
-| PARTIAL | 57 |
+| PROPOSED | 16 |
+| PARTIAL | 60 |
 | OPEN_GAP | 38 |
 | DORMANT | 1 |
 | SHIPPED | 46 |
@@ -48,17 +48,15 @@ works this list top-down: it builds one LOW-RISK `PROPOSED` item per run and re-
 | I08 | IDEA_INTAKE.md | Member sticker and logo pack | from the Unified Blueprint board; no sticker surface exists in the repo (2026-10-13) |
 | I13 | IDEA_INTAKE.md | Align the passport PDF's 12 gate names with the canon tiers | omega-passport.js GATE_NAMES (INITIATE, ACOLYTE, SCHOLAR...) differ from omega-canon.json tiers (Initiate, Seeker, Adept...); its authority… |
 
-### PROPOSED (18)
+### PROPOSED (16)
 
 | id | source | idea | evidence |
 |---|---|---|---|
 | F21 | FEATURE_IDEAS.md | Faction-style team competition layer (COSMOS / ASCEND) — proposal, needs product scoping | 'Status: proposal. Do not build as-is — see the open decisions below.' |
-| F23 | FEATURE_IDEAS.md | Event-Driven Celebration Engine Expansion (ASCEND / VAULT / INTEL / COMMAND) — proposal | title '— proposal'; no tier-scaled celebration code found |
 | B018 | 999 blueprint [PRODUCT] | Mental Profile Alignment: The system analyzes the user's sentence structure and interests. If the user likes… | opt-in interests on the profile that pick metaphors and examples; never covert text analysis |
 | B043 | 999 blueprint [PROHIBITED_OR_REDESIGN] | 100-Year Market Crash Simulation: A recursive simulation using historical data from 1929 to 2026. Users are "… | play-money crash simulator on historical series (1929, 2008, 2020): teaching, never real trades |
 | B062 | 999 blueprint [INTELLIGENCE] | Zero-Waste Data: Every "failed" search by a user is analyzed. The system asks, "Why couldn't we fulfill this?… | log questions the copilot could not answer (opt-in, no content kept beyond review) so the owner can fill gaps |
 | B084 | 999 blueprint [DESIGN_CONCEPT] | Offline Burst Sync: As the 100% owner, your commands can be queued while you are offline. The moment you "Pin… | offline queue: actions taken offline replay on reconnect through sw.js, each write checked for .error |
-| B168 | 999 blueprint [DESIGN_CONCEPT] | Subliminal Interface Adaptation: The UI doesn't just change colors; it adjusts the "Information Density." A h… | member-chosen information density (simple / dense) in settings; never covert adaptation. Re-checked 2026-11-23: the platform already sets a density PROFILE per page (omega-page-world.js:128 -> html[data-omega-density-profile], rules in omega-platform-experience-v5.css:383-440), chosen by the page and not the member, so the covert half exists; but it moves page height by 0-0.2% (dashboard 4734 vs 4727-4735, analytics 1243 vs 1247, vault 3335 vs 3343, social 1179 flat), and a shared line-height/padding override measured -4%..+2% (profile.html got taller), inside run-to-run noise. A member toggle on either would be a control that does almost nothing. Real density needs per-page design (collapsing secondary panels), not a CSS switch, so it stays PROPOSED and is not low-risk. |
 | B195 | 999 blueprint [INTELLIGENCE] | Peer-to-Peer Calibration: The system creates "Logic Circles." Users are grouped with others who share a simil… | opt-in study circles grouped by stage |
 | B248 | 999 blueprint [INTELLIGENCE] | Cognitive Latency Reduction: Users are trained in "MFT (Medium Frequency) Reasoning." Using the Dojo, the sys… | timed decision drills in the Dojo with play money |
 | B283 | 999 blueprint [INTELLIGENCE] | Zero-Waste Search Logic: Every search query that doesn't result in 100% fulfillment is flagged for the Audito… | same unanswered-question log, reviewed weekly; HIGH-RISK pipeline (new table) |
@@ -69,12 +67,13 @@ works this list top-down: it builds one LOW-RISK `PROPOSED` item per run and re-
 | B769 | 999 blueprint [ECONOMIC_R&D] | The Ω-Confessional (Audit): The Auditor Agent (Agent 10) provides a "Self-Correction" interface. Users can su… | private reflection journal: the member writes what went wrong, the copilot suggests lessons |
 | N238 | 999 blueprint [APPENDIX_NODE] | The Mastery Promotion Trigger (stage -> sticker + certificate) | on a stage promotion, award the honors.html badge and issue the certificate via the already-callable private.omega_issue_certificate |
 | I18 | IDEA_INTAKE.md | Review scheduling that predicts recall (FSRS) instead of a fixed ease factor | one scheduler decides every flashcard and word review: omega-srs.js:45-68 sets the next interval as interval × a per-item ease (starting 2.… |
-| I19 | IDEA_INTAKE.md | Member-collapsible panels as the real density control | the 2026-11-23 re-check of blueprint 168 measured that the platform's density profiles move page height by 0-0.2% (omega-platform-experienc… |
+| I20 | IDEA_INTAKE.md | One member-controlled pause for every in-app nudge | omega-reminders.js (prefs omega_reminder_prefs, :44) and omega-microlesson.js (prefs omega_micro_prefs, :29) each keep their own on/off and… |
 
-### PARTIAL (57)
+### PARTIAL (60)
 
 | id | source | idea | evidence |
 |---|---|---|---|
+| F23 | FEATURE_IDEAS.md | Event-Driven Celebration Engine Expansion (ASCEND / VAULT / INTEL / COMMAND) — proposal | 2026-11-30 re-check corrects 'no tier-scaled celebration code found': omega-confetti.js:44-59 holds TIER_CONFIG for tiers 1-9 with a season/element-aware config and :210/:271/:291/:318 scale the bursts by it; :351-391 take a tier from the event detail. habits.html:430 dispatches omega:task-complete. Read from source only, not exercised in a render, and the remaining emitters the proposal names (goal milestones, streak records, social milestones, analytics.html, dashboard.html) were not located, so the expansion half stays open. |
 | F26 | FEATURE_IDEAS.md | 3D Environment Integration & Real-Time Geometry Binding (COSMOS / ASCEND / IDENTITY) — proposal | omega-sculpture.js delivers real-time geometry (entries 32, 35, 36); data-bound geometry beyond those scenes is not built |
 | B001 | 999 blueprint [INTELLIGENCE] | 100% Core Ownership: Every line of code, every pixel, and every neural weight of the SYD OMEGA 91717 platform… | code-level ownership is profiles.is_owner + is_platform_owner() (CLAUDE.md §1); legal title is outside code |
 | B005 | 999 blueprint [INTELLIGENCE] | Windsurf Permanent Directive: The core system instructions (like these 999 points) are written in an "Immutab… | the autonomous pipeline never merges to main and never flips a flag (CLAUDE.md §10); the weekly idea routine opens draft PRs only |
@@ -108,6 +107,7 @@ works this list top-down: it builds one LOW-RISK `PROPOSED` item per run and re-
 | B089 | 999 blueprint [PRODUCT] | Sticker Classification Permanence: Once a user reaches "Omegasydein," their status is "Etched." This rank car… | profiles.membership_tier carries the member's tier across pages (OmegaCanon.tierUnlocks) |
 | B092 | 999 blueprint [INTELLIGENCE] | The 99-Point Verification: The system "Heartbeat" requires all 99 points to be green. If one fails, the Audit… | CI and ci-local.sh block a release on any failing gate; public functions are not paused at runtime |
 | B130 | 999 blueprint [INTELLIGENCE] | The Ω-Education Singularity: The Tutor Agent (Agent 4) provides free, high-tier education to the world’s yout… | courses.html / academy.html teach for free inside the platform; no "loyal workforce" goal |
+| B168 | 999 blueprint [DESIGN_CONCEPT] | Subliminal Interface Adaptation: The UI doesn't just change colors; it adjusts the "Information Density." A h… | PARTIAL 2026-11-30: omega-collapse.js gives the member per-panel collapse on the dashboard (13 panels, omega-collapse.js:65/:77, dashboard.html data-collapsible, omega_collapsed in localStorage, never set for them, kept out of the server mirror at omega-member-state.js:121); no other page and no simple/dense switch. Earlier finding kept: member-chosen information density (simple / dense) in settings; never covert adaptation. Re-checked 2026-11-23: the platform already sets a density PROFILE per page (omega-page-world.js:128 -> html[data-omega-density-profile], rules in omega-platform-experience-v5.css:383-440), chosen by the page and not the member, so the covert half exists; but it moves page height by 0-0.2% (dashboard 4734 vs 4727-4735, analytics 1243 vs 1247, vault 3335 vs 3343, social 1179 flat), and a shared line-height/padding override measured -4%..+2% (profile.html got taller), inside run-to-run noise. A member toggle on either would be a control that does almost nothing. Real density needs per-page design (collapsing secondary panels), not a CSS switch, so the shipped form is collapse, dashboard only. |
 | B234 | 999 blueprint [INTELLIGENCE] | The 9x9x9 Geometry of Reason: The Academy is not a linear course; it is a 3D Cubic Matrix. Each of the 729 no… | matrix.html: three axes (Knowledge, Mastery, Contribution) to depth 9 = 729 nodes (matrix.html:389) |
 | B235 | 999 blueprint [INTELLIGENCE] | The First Plane (Foundation): Points 235-238 focus on the X-axis: Mathematical Numeracy. Users must demonstra… | matrix.html axis A (Knowledge); numeracy curriculum not built |
 | B236 | 999 blueprint [INTELLIGENCE] | The Second Plane (Strategy): Points 239-241 focus on the Y-axis: Agentic Synergy. Users learn to delegate tas… | matrix.html axis B (Mastery); agent-delegation lessons not built |
@@ -132,6 +132,7 @@ works this list top-down: it builds one LOW-RISK `PROPOSED` item per run and re-
 | N250 | 999 blueprint [APPENDIX_NODE] | Unified Need Fulfillment (meet every need inside the platform) | copilot + command.html TODAY; keeping members inside is not a goal |
 | N788 | 999 blueprint [APPENDIX_NODE] | The 10-Step Foresight Engine | web-trend-scout + the weekly idea routine scan for ideas; nothing auto-releases |
 | I17 | IDEA_INTAKE.md | Let text areas grow with what the member writes (field-sizing: content) | opt-in shipped, not global. The global form in the original plan was built and measured on 2026-11-16 and rejected: across the 37 pages wit… |
+| I19 | IDEA_INTAKE.md | Member-collapsible panels as the real density control | built 2026-11-30 on the dashboard only: omega-collapse.js (:65 enhance adds a labelled aria-expanded button to a panel heading; :36 hides e… |
 
 ### OPEN_GAP (38)
 

@@ -1,0 +1,106 @@
+#!/usr/bin/env python3
+"""Tests for the static Edge Function secret-name coverage audit."""
+
+import importlib.util
+import json
+import tempfile
+import unittest
+from pathlib import Path
+from unittest.mock import patch
+
+ROOT = Path(__file__).resolve().parents[2]
+SCRIPT = ROOT / "scripts" / "secret-coverage-audit.py"
+SPEC = importlib.util.spec_from_file_location("secret_coverage_audit", SCRIPT)
+if SPEC is None or SPEC.loader is None:
+    raise RuntimeError(f"cannot load {SCRIPT}")
+MODULE = importlib.util.module_from_spec(SPEC)
+SPEC.loader.exec_module(MODULE)
+
+
+class SecretCoverageAuditTests(unittest.TestCase):
+    def make_repo(self, root: Path) -> None:
+        (root / "supabase/functions/_shared").mkdir(parents=True)
+        (root / "supabase/functions/concierge").mkdir(parents=True)
+        (root / "scripts").mkdir(parents=True)
+        (root / "supabase/functions/concierge/index.ts").write_text(
+            'const url = Deno.env.get("SUPABASE_URL");\n'
+            'const keyName = provider === "anthropic" ? "ANTHROPIC_API_KEY" : "OPENAI_API_KEY";\n',
+            encoding="utf-8",
+        )
+        (root / "supabase/functions/_shared/provider.ts").write_text(
+            "const key = (p: string, s: string) => 'OMEGA_PROVIDER_' + p + '_' + s;\n"
+            "const secret = Deno.env.get(key(provider, 'SECRET'));\n"
+            'const worker = Deno.env.get("OMEGA_PROVIDER_WORKER_SECRET");\n'
+            'const platform = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");\n',
+            encoding="utf-8",
+        )
+        (root / "scripts/check-secrets.sh").write_text(
+            'REQUIRED["concierge"]="ANTHROPIC_API_KEY"\n',
+            encoding="utf-8",
+        )
+
+    def test_detects_missing_names_and_dynamic_provider_family(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            self.make_repo(root)
+            result = MODULE.audit(root)
+        self.assertEqual(result["status"], "FAIL")
+        self.assertIn("OPENAI_API_KEY", result["uncovered_secret_names"])
+        self.assertIn("OMEGA_PROVIDER_WORKER_SECRET", result["uncovered_secret_names"])
+        self.assertEqual(
+            result["dynamic_secret_patterns"][0]["pattern"],
+            "OMEGA_PROVIDER_*_SECRET",
+        )
+        self.assertNotIn(
+            "SUPABASE_SERVICE_ROLE_KEY",
+            result["uncovered_secret_names"],
+        )
+
+    def test_checker_coverage_is_read_from_declarations(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            self.make_repo(root)
+            (root / "scripts/check-secrets.sh").write_text(
+                'REQUIRED["concierge"]="ANTHROPIC_API_KEY OPENAI_API_KEY"\n'
+                'REQUIRED["worker"]="OMEGA_PROVIDER_WORKER_SECRET"\n',
+                encoding="utf-8",
+            )
+            result = MODULE.audit(root)
+        self.assertIn("OPENAI_API_KEY", result["checker_secret_names"])
+        self.assertIn("OMEGA_PROVIDER_WORKER_SECRET", result["checker_secret_names"])
+        self.assertNotIn("OPENAI_API_KEY", result["uncovered_secret_names"])
+
+    def test_missing_checker_is_reported_without_crashing(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "supabase/functions").mkdir(parents=True)
+            (root / "supabase/functions/index.ts").write_text(
+                'const key = Deno.env.get("EXAMPLE_API_KEY");', encoding="utf-8"
+            )
+            result = MODULE.audit(root)
+        self.assertEqual(result["status"], "FAIL")
+        self.assertTrue(result["issues"])
+
+    def test_json_mode_never_claims_secret_access(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            self.make_repo(root)
+            with patch("sys.argv", [
+                "secret-coverage-audit.py", "--root", str(root), "--json"
+            ]), patch("builtins.print") as printer:
+                exit_code = MODULE.main()
+        self.assertEqual(exit_code, 1)
+        payload = json.loads(printer.call_args.args[0])
+        self.assertFalse(payload["secret_values_read"])
+        self.assertFalse(payload["provider_calls_made"])
+        self.assertIn("uncovered_secret_names", payload)
+
+    def test_help_is_available(self):
+        with patch("sys.argv", ["secret-coverage-audit.py", "--help"]):
+            with self.assertRaises(SystemExit) as raised:
+                MODULE.main()
+        self.assertEqual(raised.exception.code, 0)
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -85,6 +85,22 @@ class ProductionHttpEvidenceTests(unittest.TestCase):
         self.assertFalse(result["passed"])
         self.assertIn("root_omega_identity", {item["name"] for item in result["failures"]})
 
+    def test_brand_marker_outside_title_does_not_prove_root_identity(self):
+        base = self.opener_for()
+
+        def opener(url):
+            if url.endswith("/"):
+                return response(
+                    url,
+                    headers=self.root_headers,
+                    body=b"<!doctype html><html><head><title>Provider Error</title></head><body>SYD OMEGA 91717</body></html>",
+                )
+            return base(url)
+
+        result = probe.audit_origin("https://example.test", opener=opener)
+        self.assertFalse(result["passed"])
+        self.assertIn("root_omega_identity", {item["name"] for item in result["failures"]})
+
     def test_wrong_html_page_with_http_200_fails_critical_route_identity(self):
         base = self.opener_for()
 

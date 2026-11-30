@@ -152,6 +152,17 @@ class ProductionSliAggregationTests(unittest.TestCase):
         self.assertEqual(result["status"], "PARTIAL")
         self.assertEqual(result["duplicate_conflicts"], ["github-actions:same:1"])
 
+    def test_invalid_manifest_does_not_discard_http_evidence(self):
+        report = sample(NOW - timedelta(hours=1), "1")
+        report["results"][0]["manifest"] = {"commit_sha": "invalid"}
+        result = self.aggregate_one(report)
+        self.assertEqual(result["unique_sample_count"], 1)
+        public = next(x for x in result["slis"] if x["id"] == "public_origin_availability")
+        self.assertEqual(public["by_origin"][ORIGINS[0]]["sampled_availability_percent"], 100.0)
+        release = next(x for x in result["slis"] if x["id"] == "release_freshness")
+        self.assertEqual(release["valid_manifest_runs"], 0)
+        self.assertEqual(release["missing_manifest_runs"], 1)
+
     def test_latency_p95_requires_twenty_observations(self):
         result = self.aggregate_one(sample(NOW - timedelta(hours=1), "1", route_latencies=False))
         latency = next(x for x in result["slis"] if x["id"] == "synthetic_http_latency_p95")

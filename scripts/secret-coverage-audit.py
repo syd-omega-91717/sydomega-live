@@ -17,7 +17,7 @@ from pathlib import Path
 from typing import Iterable
 
 SECRET_NAME_RE = re.compile(
-    r"(?:API_KEY|_SECRET(?:_KEY|S)?|_TOKEN|_PASSWORD|_PRIVATE_KEY|"
+    r"(?:API_KEY|_SECRET(?:_KEYS?|S)?|_TOKEN|_PASSWORD|_PRIVATE_KEY|"
     r"_SERVICE_ROLE_KEY|_CREDENTIALS?)$",
     re.IGNORECASE,
 )

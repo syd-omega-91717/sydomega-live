@@ -205,6 +205,12 @@ def audit_public_edge_feed(url: str = DEFAULT_PUBLIC_EDGE_FEED_URL, opener=fetch
         "application/json" in headers.get("content-type", "").lower(),
         f"content_type={headers.get('content-type', 'missing')}",
     )
+    allow_origin = headers.get("access-control-allow-origin", "").strip()
+    check(
+        "feed_cors",
+        allow_origin in {"*", "https://sydomega.com", "https://www.sydomega.com"},
+        f"allow_origin={allow_origin or 'missing'}",
+    )
     try:
         payload = json.loads(body.decode("utf-8"))
     except (UnicodeDecodeError, json.JSONDecodeError):

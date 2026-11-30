@@ -1,3 +1,47 @@
+## Current evidence snapshot — 2026-11-30
+
+**This section supersedes the older dated snapshot below for current status.** Historical entries remain for traceability; they must not be treated as current production evidence.
+
+- **Main at this snapshot:** `023307a9b6c6343ae04b157b7d5508c322c11040` (after PR #1679).
+- **Latest exact production-SHA proof in the current audit record:** Cloudflare Pages verified `058fbbcc5e57c4cdaaa02cfad215061ca63001bb` on both `sydomega.com` and `www.sydomega.com`, HTTP 200, required security headers, core routes, and same-origin reference smoke. Main has advanced beyond that SHA; exact production parity for `023307a9` has **not** been re-proven in this snapshot. Do not infer that a tooling-only merge was deployed.
+- **Production status:** PARTIAL / RELEASE BLOCKED. The Cloudflare evidence is a verified historical release check, not a fresh current-time probe or proof of authenticated journeys. Vercel production promotion is not claimed.
+- **Latest read-only Supabase inventory recorded 2026-11-30:** 22 Edge Functions listed ACTIVE; provider-registry inventory contains 13 rows, all UNCONFIGURED with `auth_verified=false`; `uploads` is private with a 50 MiB limit but no bucket MIME allowlist; `avatars` is public without a bucket-level size/MIME allowlist; zero Storage objects; 36 media catalog rows, zero PUBLISHED.
+- **Mission state:** 9 active mission definitions and 9 task definitions; no persisted member mission-state/task rows in the latest recorded query. Do not fabricate member progression.
+- **Monitoring state:** `incidents=0`, `slo_metrics=0`, `system_health=0`, `system_incidents=0`; latest recorded `client_errors=9,078`, `platform_events=9,467`, and `omega_platform_events=7`. These counts do not establish uptime or healthy operations.
+
+### Changes merged since the older snapshot
+
+| Workstream | Merged evidence | What it proves — and what it does not |
+|---|---|---|
+| Browser regression runner | PR #1665, merge `058fbbcc` | A fail-closed runner enables all eight browser flags and full Python unittest discovery. The dedicated browser workflow still must invoke it; the 22 browser-oriented tests are not claimed executed by that workflow. |
+| Secret-name coverage | PR #1666, merge `29bf9100` | Static source inventory runs in CI and reports names only. Four checker coverage gaps remain; it does not read or validate secret values. |
+| Production HTTP evidence | PR #1668, merge `0a55a88c` | Root and eight critical public routes verify title identity, timestamps, and bounded request timeouts. Six-hour sampling is not continuous uptime. |
+| Provider outbound egress | PR #1669, merge `3b1f9e33` | Source-backed handoff identifies URL validation, redirect, and response-size gaps in provider and embedding workers. The worker source itself was not changed; provider activation remains blocked. |
+| SLI/SLO catalog | PR #1670, merge `fc9cb933` | Defines measured indicators, proposed targets, unavailable indicators, freshness rules, and ownership. Proposed targets are not enforced SLOs. |
+| Payment pre-activation | PR #1675, merge `338d2a23` | Documents Stripe pre-activation security gates; no payment flag or production payment path was enabled. |
+| Browser service-worker coverage | PRs #1676 and #1678, merges `083e4796` and `8d981c85` | Adds real Chromium service-worker lifecycle/registration/offline-shell regression coverage. Does not substitute for the separate 22-test Python browser runner integration. |
+| Sampled SLO evaluator | PR #1674, merge `513e193f` | Aggregates downloaded read-only probe artifacts with freshness, coverage, sampled success ratios, and latency percentiles. It does not collect the rolling window automatically, persist metrics, alert, or claim continuous uptime. |
+| Upload-surface contract | PR #1679, merge `023307a9` | Regression contract limits direct Storage upload to the gated KYC callsite; the other attachment flows use governed registration. Does not complete KYC signature/retention controls, malware scanning, MIME allowlisting, rights clearance, or production upload lifecycle evidence. |
+
+### P0/P1 blockers still open
+
+1. **Credential containment (#682 / #833):** five attached project documents produced 30 credential-shaped candidate occurrences representing 22 distinct candidate values. These are not confirmed active credentials. Provider-side verification and rotation remain owner actions; no values were copied into this repository and no rotation was performed.
+2. **Owner MFA (#692):** enrollment, enforcement, challenge, and recovery evidence remain unverified. This requires the authorized owner identity-provider workflow.
+3. **Main branch protection (#1338):** repository ruleset activation remains an administrator action; do not weaken required checks or bypass protection.
+4. **Supabase Preview branching (#1657):** the current Free plan has no isolated PR preview database. No plan upgrade or billing action was taken.
+5. **Provider readiness (#688 / #802):** all 13 registry rows were recorded UNCONFIGURED and unauthenticated. Conversational AI, embeddings, and creative adapters must remain unavailable until provider approval, secret rotation/configuration, egress hardening, and authenticated negative/positive tests are evidenced.
+6. **Edge Function parity (#844):** 22 ACTIVE functions were recorded and the 2026-11-20 snapshot had entrypoint/JWT parity, but secret-presence fingerprints and authorized/unauthorized/malformed/replay tests remain NOT_CHECKED/NOT_RUN; transitive imports and complete deployed bundle fingerprints are not covered.
+7. **Storage/media (#1340 / #1341):** no MIME allowlist, malware scanning/quarantine, rights clearance for the frozen baseline, or controlled production upload/download/delete evidence. The KYC intake remains gated.
+8. **Monitoring and recovery (#1048):** no persisted SLO/health/incident time series, external pager, alert destination, or restore drill with measured RPO/RTO. The SLI catalog and local evaluator are groundwork only.
+9. **Missions (#925):** mission catalogue exists, but no persisted member mission lifecycle was observed.
+10. **Browser regression (#1658):** runner and Chromium tests exist; the workflow owner must wire the runner into the dedicated browser workflow and capture two consecutive clean runs before required-check promotion.
+
+PR #1681 adds SLO artifact-integrity validation and PR #1683 adds an incident-response operating runbook; both were still open and awaiting CI at this snapshot. They are not counted as merged or complete here.
+
+### Release decision
+
+**NOT 10/10 — RELEASE BLOCKED.** The repository has gained meaningful tests, source audits, runbooks, and evidence evaluators, but production provider readiness, credential containment, owner MFA, branch protection, current main-to-production parity, browser workflow execution, media rights/scanning, live monitoring/alerting, and restore evidence remain open. No missing evidence is replaced with a simulated success state.
+
 # Ω SYD OMEGA — Production 10/10 Gate
 
 This is an evidence gate, not a feature checklist. A domain is PASS only when deterministic evidence exists and, where applicable, the live provider independently confirms it. This document deliberately distinguishes repository/CI evidence from live-provider evidence.

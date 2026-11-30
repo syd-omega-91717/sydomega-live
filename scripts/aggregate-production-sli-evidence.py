@@ -219,6 +219,14 @@ def _nearest_rank_p95(values: list[float]) -> float | None:
     return round(ordered[index], 1)
 
 
+
+def load_catalog(path: Path = DEFAULT_CATALOG) -> dict[str, Any]:
+    """Load and minimally validate the SLI/SLO catalog."""
+    catalog = json.loads(path.read_text(encoding="utf-8"))
+    if not isinstance(catalog, dict) or not isinstance(catalog.get("slis"), list):
+        raise ValueError("SLI/SLO catalog must contain a slis array")
+    return catalog
+
 def _target(catalog: dict[str, Any], identifier: str) -> dict[str, Any]:
     for item in catalog.get("slis", []):
         if isinstance(item, dict) and item.get("id") == identifier:
@@ -488,7 +496,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--json", action="store_true")
     args = parser.parse_args(argv)
     try:
-        catalog = json.loads(args.catalog.read_text(encoding="utf-8"))
+        catalog = load_catalog(args.catalog)
         now = parse_utc(args.now, "--now") if args.now else datetime.now(timezone.utc)
         result = aggregate(args.input_dir, catalog, now, args.window_days)
     except (OSError, json.JSONDecodeError, ValueError) as exc:

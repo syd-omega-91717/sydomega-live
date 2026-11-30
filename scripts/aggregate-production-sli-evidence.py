@@ -517,7 +517,7 @@ def main(argv: list[str] | None = None) -> int:
         for item in result["rejected_artifacts"]:
             print(f"  REJECTED {item['file']}: {item['reason']}")
         print("LIVE_SERVICES_TOUCHED=NO")
-    return 0 if result["status"] != "UNAVAILABLE" else 2
+    return 0 if result["status"] == "AGGREGATED_NOT_ENFORCED" else 2
 
 
 if __name__ == "__main__":

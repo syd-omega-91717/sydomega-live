@@ -106,6 +106,8 @@ class SecretCoverageAuditTests(unittest.TestCase):
         self.assertFalse(result["secret_values_read"])
         self.assertFalse(result["provider_calls_made"])
         self.assertIsInstance(result["source_secret_names"], list)
+        self.assertIn("SUPABASE_SECRET_KEYS", result["source_secret_names"])
+        self.assertIn("SUPABASE_SECRET_KEYS", result["platform_managed_excluded_from_checker_gap"])
         self.assertIsInstance(result["uncovered_secret_names"], list)
         resolved_files = {item["file"] for item in result["resolved_dynamic_reads"]}
         self.assertIn("supabase/functions/_shared/omega-model-router.ts", resolved_files)

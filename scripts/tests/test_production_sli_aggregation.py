@@ -125,6 +125,42 @@ class ProductionSliAggregationTests(unittest.TestCase):
         self.assertEqual(origin["successful_runs"], 1)
         self.assertEqual(origin["sampled_availability_percent"], 50.0)
 
+    def test_root_request_exception_counts_as_completed_failure(self):
+        report = sample(NOW - timedelta(hours=1), "root-failure")
+        result = report["results"][0]
+        result["checks"] = [
+            {"name": "origin_url", "passed": True},
+            {"name": "root_request", "passed": False},
+        ]
+        result["passed"] = False
+        result["manifest"] = None
+        result.pop("root_latency_ms", None)
+        result.pop("route_latency_ms", None)
+        report["passed"] = False
+        aggregate = self.aggregate_one(report)
+        public = next(x for x in aggregate["slis"] if x["id"] == "public_origin_availability")
+        origin = public["by_origin"][ORIGINS[0]]
+        self.assertEqual(origin["completed_runs"], 1)
+        self.assertEqual(origin["successful_runs"], 0)
+        self.assertEqual(origin["incomplete_runs"], 0)
+
+    def test_route_request_exception_counts_as_completed_failure(self):
+        report = sample(NOW - timedelta(hours=1), "route-failure")
+        result = report["results"][0]
+        result["checks"] = [
+            check for check in result["checks"]
+            if check["name"] not in {"critical_route_account_http", "critical_route_account_identity"}
+        ]
+        result["checks"].append({"name": "critical_route_account_request", "passed": False})
+        result["passed"] = False
+        report["passed"] = False
+        aggregate = self.aggregate_one(report)
+        public = next(x for x in aggregate["slis"] if x["id"] == "public_origin_availability")
+        origin = public["by_origin"][ORIGINS[0]]
+        self.assertEqual(origin["completed_runs"], 1)
+        self.assertEqual(origin["successful_runs"], 0)
+        self.assertEqual(origin["incomplete_runs"], 0)
+
     def test_missing_samples_reduce_coverage_not_failure_rate(self):
         result = self.aggregate_one(sample(NOW - timedelta(hours=1), "1"))
         self.assertLess(result["minimum_origin_probe_coverage_percent"], 1.0)

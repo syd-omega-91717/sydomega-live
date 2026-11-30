@@ -40,11 +40,11 @@
 11. **Missions (#925):** mission catalogue exists, but no persisted member mission lifecycle was observed.
 12. **Browser regression (#1658):** runner and Chromium tests exist; the workflow owner must wire the runner into the dedicated browser workflow and capture two consecutive clean runs before required-check promotion.
 
-PR #1688 adds a local read-only GitHub Actions artifact collector that matches artifact workflow/run/commit metadata before evaluation. It remains open and is not counted as merged or operational automation here. Its provenance correlation is not a cryptographic artifact signature.
+PR #1690 adds a local read-only GitHub Actions artifact collector that matches artifact workflow/run/commit metadata before evaluation. It remains open and is not counted as merged or operational automation here. Its provenance correlation is not a cryptographic artifact signature.
 
 ### Release decision
 
-**NOT 10/10 — RELEASE BLOCKED.** The repository has gained meaningful tests, source audits, runbooks, and evidence evaluators, but production provider readiness, credential containment, owner MFA, branch protection, current main-to-production parity, browser workflow execution, media rights/scanning, live monitoring/alerting, and restore evidence remain open. No missing evidence is replaced with a simulated success state.
+**NOT 10/10 — RELEASE BLOCKED.** The repository has gained meaningful tests, source audits, runbooks, and evidence evaluators, but credential containment, owner MFA, leaked-password protection, branch protection, payment lifecycle, provider readiness, current main-to-production parity, browser workflow execution, media rights/scanning, live monitoring/alerting, and restore evidence remain open. No missing evidence is replaced with a simulated success state.
 
 # Ω SYD OMEGA — Production 10/10 Gate
 

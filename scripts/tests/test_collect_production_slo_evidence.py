@@ -94,6 +94,7 @@ class CollectProductionSloEvidenceTests(unittest.TestCase):
         self.assertEqual(report["collection"]["artifacts_missing"], 0)
         self.assertFalse(report["collection"]["production_services_touched"])
         self.assertFalse(report["collection"]["telemetry_written"])
+        self.assertIn("no cryptographic artifact signature", report["collection"]["artifact_provenance"])
         self.assertEqual(report["origins"]["https://sydomega.com"]["status"], "OBSERVED")
 
     def test_artifact_commit_must_match_github_run(self):

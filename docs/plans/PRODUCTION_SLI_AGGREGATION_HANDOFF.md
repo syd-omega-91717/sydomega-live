@@ -24,7 +24,7 @@ The artifact records provenance, UTC observation time, a 12-hour freshness TTL, 
 - Validates provenance, UTC timestamps, the 12-hour freshness envelope, expected production origins, and result/check consistency.
 - Deduplicates exact repeated artifacts by correlation ID and excludes conflicting duplicates.
 - Keeps historical samples in the 30-day window even when the newest sample has become stale; current freshness and historical coverage are reported separately.
-- Counts only complete root-plus-critical-route HTTP runs in the sampled availability denominator.
+- Counts root and all critical-route request attempts in the sampled availability denominator. A request exception is a completed failed attempt; a missing route attempt is incomplete and reduces coverage.
 - Measures route identity, release-manifest parity, and required response-header presence separately.
 - Computes nearest-rank p95 only from successful HTTP observations and only when at least 20 observations exist.
 - Reports expected six-hour sample slots (120 per origin for 30 days), actual coverage, rejected artifacts, missing manifests/headers, and freshness.

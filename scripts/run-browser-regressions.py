@@ -26,19 +26,6 @@ from typing import Sequence
 ROOT = Path(__file__).resolve().parents[1]
 HARNESS = ROOT / ".claude" / "skills" / "verify-in-browser" / "harness" / "sbstub.js"
 
-# Keep this list explicit: adding a browser-only test module requires adding it
-# here and its corresponding opt-in environment switch below.
-BROWSER_MODULES = (
-    "scripts.tests.test_certificate_console",
-    "scripts.tests.test_elements_canvas_aspect",
-    "scripts.tests.test_hidpi_charts",
-    "scripts.tests.test_ladder_merge",
-    "scripts.tests.test_nav_brand_emblem",
-    "scripts.tests.test_series_emblems",
-    "scripts.tests.test_sigma_canvases",
-    "scripts.tests.test_watch_extras",
-)
-
 BROWSER_FLAGS = (
     "OMEGA_CERT_BROWSER",
     "OMEGA_ELEMENTS_BROWSER",
@@ -108,7 +95,7 @@ def main(argv: Sequence[str] | None = None) -> int:
 
     print("SYD OMEGA — opt-in browser regression suite")
     print(f"Repository root: {root}")
-    print(f"Browser test modules: {len(BROWSER_MODULES)}")
+    print("Test discovery: all scripts/tests/test_*.py")
     print("Skip policy: fail closed (OMEGA_REQUIRE_BROWSER=1)")
 
     ready, detail = preflight(root)
@@ -116,7 +103,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     if not ready:
         return 2
 
-    command = [sys.executable, "-m", "unittest", "-v", *BROWSER_MODULES]
+    command = [sys.executable, "-m", "unittest", "discover", "-s", "scripts/tests", "-v"]
     result = subprocess.run(
         command,
         cwd=root,
@@ -126,7 +113,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     if result.returncode:
         print(f"FAILED: browser regression unittest exit code {result.returncode}")
         return result.returncode
-    print("PASSED: all selected browser regression tests completed without skips.")
+    print("PASSED: full scripts/tests discovery completed with browser checks enabled.")
     return 0
 
 

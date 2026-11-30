@@ -64,3 +64,5 @@ The remaining #1048 work is operational: automatically collect and retain probe 
 The evaluator rejects a report when the origin-level `passed` flag disagrees with its individual checks, or when a report repeats a check name. For the same origin and observation timestamp, byte-level file identity is not required, but the normalized measurement must agree: pass state, check results, root latency, route latencies, and failure names. Identical repeated samples are counted once; conflicting duplicates are rejected rather than silently selecting whichever file happens to be processed first.
 
 These checks protect the aggregation from inconsistent or conflicting downloaded artifacts. They do not cryptographically authenticate the artifact producer. Preserve the original workflow artifact and its GitHub run/attempt metadata as provenance evidence.
+
+The artifact validator also requires each measurement origin to be a bare HTTPS origin (no credentials, non-root path, query, fragment, or non-standard port) and requires a non-empty, uniquely named check list. The top-level pass state must equal the conjunction of all check results.

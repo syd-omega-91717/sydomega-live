@@ -173,6 +173,32 @@ class ProductionHttpEvidenceTests(unittest.TestCase):
         self.assertFalse(redirected["passed"])
         self.assertIn("feed_redirect_host", {item["name"] for item in redirected["failures"]})
 
+    def test_main_includes_public_edge_feed_evidence_by_default(self):
+        fetched_at = datetime.now(timezone.utc).isoformat().replace("+00:00", "Z")
+        feed_payload = self.valid_feed_payload(fetched_at)
+        calls = []
+
+        def fake_fetch(url, **kwargs):
+            calls.append(url)
+            if url.endswith("/functions/v1/intel-feed"):
+                return response(
+                    url,
+                    headers={"content-type": "application/json"},
+                    body=json.dumps(feed_payload).encode("utf-8"),
+                )
+            return self.opener_for()(url)
+
+        with patch.object(probe.sys, "argv", [
+            "production-http-evidence.py", "--base-url", "https://example.test", "--json"
+        ]):
+            with patch.object(probe, "fetch", side_effect=fake_fetch):
+                with patch("builtins.print") as output:
+                    self.assertEqual(probe.main(), 0)
+        report = json.loads(output.call_args.args[0])
+        self.assertEqual(report["public_edge_feeds_checked"], 1)
+        self.assertEqual(report["public_edge_feeds"][0]["truth_state"], "LIVE")
+        self.assertTrue(any(url.endswith("/functions/v1/intel-feed") for url in calls))
+
     def test_evidence_metadata_has_source_environment_correlation_and_expiry(self):
         observed = datetime(2026, 11, 30, 21, 0, 0, tzinfo=timezone.utc)
         metadata = probe.build_evidence_metadata(

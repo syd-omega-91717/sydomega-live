@@ -151,7 +151,7 @@ class UploadCallContract(unittest.TestCase):
             page = fh.read()
         tag = input_tag(page, "kyc-file")
         self.assertTrue(tag, "KYC file input not found")
-                match = re.search(r'accept="([^"]+)"', tag)
+        match = re.search(r'accept="([^"]+)"', tag)
         self.assertIsNotNone(match)
         self.assertEqual(
             set(match.group(1).split(",")),

@@ -1,6 +1,7 @@
 import importlib.util
 import json
 import pathlib
+from datetime import datetime, timezone
 import unittest
 from unittest.mock import patch
 from urllib.error import URLError
@@ -75,6 +76,38 @@ class ProductionHttpEvidenceTests(unittest.TestCase):
         self.assertTrue(observed_at.endswith("Z"))
         parsed = datetime.datetime.fromisoformat(observed_at.replace("Z", "+00:00"))
         self.assertEqual(parsed.tzinfo, datetime.timezone.utc)
+
+    def test_evidence_metadata_has_source_environment_correlation_and_expiry(self):
+        observed = datetime(2026, 11, 30, 21, 0, 0, tzinfo=timezone.utc)
+        metadata = probe.build_evidence_metadata(
+            ["https://sydomega.com", "https://www.sydomega.com"],
+            SHA_A,
+            {"GITHUB_RUN_ID": "12345", "GITHUB_RUN_ATTEMPT": "2", "GITHUB_SHA": SHA_A},
+            observed,
+        )
+        self.assertEqual(metadata["source"], "github-actions")
+        self.assertEqual(metadata["environment"], "production")
+        self.assertEqual(metadata["correlation_id"], "github-actions:12345:2")
+        self.assertEqual(metadata["commit_sha"], SHA_A)
+        self.assertEqual(metadata["observed_at_utc"], "2026-11-30T21:00:00Z")
+        self.assertEqual(metadata["fresh_until_utc"], "2026-12-01T09:00:00Z")
+        self.assertEqual(metadata["freshness_state_at_creation"], "FRESH")
+
+    def test_custom_local_probe_is_not_mislabeled_as_production(self):
+        observed = datetime(2026, 11, 30, 21, 0, 0, tzinfo=timezone.utc)
+        metadata = probe.build_evidence_metadata(
+            ["https://example.test"], None, {}, observed
+        )
+        self.assertEqual(metadata["source"], "local-cli")
+        self.assertEqual(metadata["environment"], "custom")
+        self.assertIsNone(metadata["workflow_run_id"])
+        self.assertTrue(metadata["correlation_id"].startswith("local-cli:"))
+
+    def test_evidence_metadata_rejects_naive_timestamps(self):
+        with self.assertRaises(ValueError):
+            probe.build_evidence_metadata(
+                ["https://sydomega.com"], SHA_A, {}, datetime(2026, 11, 30)
+            )
 
     def test_valid_origin_and_expected_release_pass(self):
         result = probe.audit_origin(

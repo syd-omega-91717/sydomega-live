@@ -9,12 +9,15 @@
 | Measure | Result |
 |---|---:|
 | Edge Function source files scanned | 34 |
-| Secret-shaped source names | 10 |
+| Secret-shaped source names | 11 |
 | Names in `scripts/check-secrets.sh` | 5 |
 | Names without checker coverage | 4 |
+| Platform-managed names excluded from app checker gap | 2 |
 | Dynamic provider secret families | 1 |
 | Resolved dynamic environment reads | 1 |
 | Unresolved dynamic environment reads | 0 |
+
+Two platform-managed source names are excluded from the app-managed checker gap: `SUPABASE_SECRET_KEYS` and `SUPABASE_SERVICE_ROLE_KEY`. The audit inventories both but does not require them to be duplicated in the third-party checker.
 
 The four uncovered source names are:
 

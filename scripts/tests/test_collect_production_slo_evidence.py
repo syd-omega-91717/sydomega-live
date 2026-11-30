@@ -165,6 +165,14 @@ class CollectProductionSloEvidenceTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "GitHub CLI"):
                 COLLECTOR.gh_json(["run", "list"])
 
+    def test_invalid_collection_parameters_fail_before_gh_access(self):
+        with patch.object(COLLECTOR.shutil, "which") as which:
+            with self.assertRaisesRegex(ValueError, "window, sample interval"):
+                COLLECTOR.collect(window_hours=0)
+            with self.assertRaisesRegex(ValueError, "minimum coverage"):
+                COLLECTOR.collect(min_coverage=0)
+            which.assert_not_called()
+
     def test_timezone_naive_as_of_is_rejected(self):
         with patch.object(COLLECTOR.shutil, "which", return_value="/usr/bin/gh"):
             with self.assertRaisesRegex(ValueError, "timezone"):

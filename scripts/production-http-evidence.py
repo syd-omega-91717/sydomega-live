@@ -12,6 +12,7 @@ from datetime import datetime, timedelta, timezone
 import http.client
 import html
 import json
+import math
 import os
 import re
 import ssl
@@ -22,6 +23,8 @@ from urllib.parse import urljoin, urlparse
 
 DEFAULT_ORIGINS = ("https://sydomega.com", "https://www.sydomega.com", "https://sydomega.pages.dev")
 RELEASE_PATH = "/.well-known/omega-release.json"
+DEFAULT_PUBLIC_EDGE_FEED_URL = "https://ydqhzvvoyufiiqvzcjns.supabase.co/functions/v1/intel-feed"
+PUBLIC_EDGE_FEED_MAX_AGE_SECONDS = 900
 BRAND_MARKER = b"SYD OMEGA 91717"
 CRITICAL_ROUTES = (
     "/account.html",
@@ -149,6 +152,128 @@ def has_platform_title(body: bytes) -> bool:
         return False
     title = html.unescape(re.sub(r"<[^>]+>", "", match.group(1)))
     return BRAND_MARKER.decode("ascii") in title.upper()
+
+
+def audit_public_edge_feed(url: str = DEFAULT_PUBLIC_EDGE_FEED_URL, opener=fetch, now: datetime | None = None) -> dict:
+    """Probe the public Hacker News Edge Function without credentials or data writes."""
+    observed = now or datetime.now(timezone.utc)
+    if observed.tzinfo is None or observed.utcoffset() is None:
+        raise ValueError("public feed probe time must be timezone-aware")
+    observed = observed.astimezone(timezone.utc)
+    parsed = urlparse(url)
+    result = {
+        "endpoint": url,
+        "checks": [],
+        "failures": [],
+        "item_count": None,
+        "truth_state": "UNAVAILABLE",
+        "fetched_at": None,
+        "age_seconds": None,
+    }
+
+    def check(name: str, passed: bool, detail: str) -> None:
+        result["checks"].append({"name": name, "passed": bool(passed), "detail": detail})
+        if not passed:
+            result["failures"].append({"name": name, "detail": detail})
+
+    if parsed.scheme != "https" or not parsed.hostname or parsed.username or parsed.password:
+        check("feed_url", False, "feed URL must be credential-free HTTPS")
+        result["passed"] = False
+        result["truth_state"] = "BLOCKED"
+        return result
+    check("feed_url", True, "credential-free HTTPS endpoint")
+    try:
+        status, headers, body, final_url = opener(url)
+    except (http.client.HTTPException, HTTPError, URLError, TimeoutError, OSError, ValueError) as exc:
+        check("feed_request", False, f"{type(exc).__name__}: {exc}")
+        result["passed"] = False
+        return result
+
+    final = urlparse(final_url)
+    check("feed_http", status == 200, f"status={status}")
+    check("feed_redirect_https", final.scheme == "https", f"scheme={final.scheme or 'missing'}")
+    check(
+        "feed_redirect_host",
+        bool(final.hostname and final.hostname.lower() == parsed.hostname.lower()),
+        f"host={final.hostname or 'missing'}",
+    )
+    check(
+        "feed_json",
+        "application/json" in headers.get("content-type", "").lower(),
+        f"content_type={headers.get('content-type', 'missing')}",
+    )
+    try:
+        payload = json.loads(body.decode("utf-8"))
+    except (UnicodeDecodeError, json.JSONDecodeError):
+        payload = None
+    shape_ok = isinstance(payload, dict) and isinstance(payload.get("items"), list)
+    check("feed_payload_schema", shape_ok, "JSON object with items array" if shape_ok else "invalid JSON or items array missing")
+    if not shape_ok:
+        result["passed"] = False
+        result["truth_state"] = "BLOCKED"
+        return result
+
+    items = payload["items"]
+    result["item_count"] = len(items)
+    check("feed_item_limit", len(items) <= 15, f"items={len(items)} max=15")
+    fetched_raw = payload.get("fetched_at")
+    try:
+        fetched_at = datetime.fromisoformat(str(fetched_raw).replace("Z", "+00:00"))
+        if fetched_at.tzinfo is None or fetched_at.utcoffset() is None:
+            raise ValueError("timezone missing")
+        fetched_at = fetched_at.astimezone(timezone.utc)
+        age_seconds = (observed - fetched_at).total_seconds()
+        result["fetched_at"] = fetched_at.isoformat().replace("+00:00", "Z")
+        result["age_seconds"] = round(age_seconds, 1)
+        fresh = -300 <= age_seconds <= PUBLIC_EDGE_FEED_MAX_AGE_SECONDS
+    except (TypeError, ValueError):
+        fetched_at = None
+        age_seconds = None
+        fresh = False
+    check(
+        "feed_freshness",
+        fresh,
+        f"age_seconds={round(age_seconds, 1) if age_seconds is not None else 'invalid'} max_age={PUBLIC_EDGE_FEED_MAX_AGE_SECONDS}",
+    )
+
+    item_errors = []
+    for index, item in enumerate(items):
+        if not isinstance(item, dict):
+            item_errors.append(f"item_{index}_not_object")
+            continue
+        title = item.get("title")
+        raw_url = item.get("url")
+        parsed_item = urlparse(raw_url) if isinstance(raw_url, str) else None
+        valid_url = bool(
+            parsed_item
+            and parsed_item.scheme in {"http", "https"}
+            and parsed_item.hostname
+            and not parsed_item.username
+            and not parsed_item.password
+        )
+        if not isinstance(title, str) or not title.strip():
+            item_errors.append(f"item_{index}_title")
+        if not valid_url:
+            item_errors.append(f"item_{index}_url")
+        if item.get("source") != "Hacker News":
+            item_errors.append(f"item_{index}_source")
+        for field in ("points", "comments", "age_h"):
+            value = item.get(field)
+            if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value) or value < 0:
+                item_errors.append(f"item_{index}_{field}")
+    check(
+        "feed_item_schema",
+        not item_errors,
+        f"valid_items={len(items)}" if not item_errors else ",".join(item_errors[:10]),
+    )
+    result["passed"] = not result["failures"]
+    if not result["passed"]:
+        result["truth_state"] = "UNAVAILABLE" if not fresh else "BLOCKED"
+    elif items:
+        result["truth_state"] = "LIVE"
+    else:
+        result["truth_state"] = "UNAVAILABLE"
+    return result
 
 
 def audit_origin(base_url: str, expected_sha: str | None = None, opener=fetch, allowed_hosts: set[str] | None = None) -> dict:

@@ -136,6 +136,45 @@ class ProductionSloEvidenceTests(unittest.TestCase):
         self.assertEqual(result["duplicate_origin_samples_ignored"], 1)
         self.assertEqual(result["origins"][ORIGIN]["samples"], 1)
 
+    def test_passed_flag_must_match_all_individual_checks(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            payload = artifact("2026-11-30T06:00:00Z", route_passed=False)
+            payload["results"][0]["passed"] = True
+            path = self.write_artifact(tmp, "inconsistent.json", payload)
+            with self.assertRaisesRegex(ValueError, "passed flag conflicts with individual checks"):
+                EVALUATOR.evaluate(
+                    [path], as_of=AS_OF, window_hours=24,
+                    sample_interval_hours=6, max_age_hours=24,
+                )
+
+    def test_duplicate_check_names_are_rejected(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            payload = artifact("2026-11-30T06:00:00Z")
+            payload["results"][0]["checks"].append(
+                dict(payload["results"][0]["checks"][0])
+            )
+            path = self.write_artifact(tmp, "duplicate-check.json", payload)
+            with self.assertRaisesRegex(ValueError, "duplicate check names"):
+                EVALUATOR.evaluate(
+                    [path], as_of=AS_OF, window_hours=24,
+                    sample_interval_hours=6, max_age_hours=24,
+                )
+
+    def test_conflicting_duplicate_origin_timestamp_is_rejected(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            good = self.write_artifact(
+                tmp, "good.json", artifact("2026-11-30T06:00:00Z")
+            )
+            failed = self.write_artifact(
+                tmp, "failed.json",
+                artifact("2026-11-30T06:00:00Z", route_passed=False),
+            )
+            with self.assertRaisesRegex(ValueError, "conflicting duplicate sample"):
+                EVALUATOR.evaluate(
+                    [good, failed], as_of=AS_OF, window_hours=24,
+                    sample_interval_hours=6, max_age_hours=24,
+                )
+
     def test_samples_outside_window_are_ignored(self):
         with tempfile.TemporaryDirectory() as tmp:
             path = self.write_artifact(

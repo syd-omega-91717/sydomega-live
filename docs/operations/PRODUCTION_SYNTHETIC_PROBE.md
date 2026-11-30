@@ -23,6 +23,17 @@ A generic provider error page or unrelated HTML page returning HTTP 200 is not a
 
 The scheduled workflow writes machine-readable JSON, uploads it as a 30-day artifact even when the probe fails, and fails the workflow if any origin or required check fails. The report includes a provenance envelope with source workflow, production/custom environment, checked commit SHA, UTC observation time, correlation ID, workflow run ID/attempt, and a 12-hour freshness expiry. It also records per-origin checks, failures, manifest identity, and observed HTTP latency. It does not contain user data or credentials.
 
+## Public Hacker News Edge Function probe
+
+The same scheduled run also probes the public `intel-feed` Edge Function at the configured Supabase project URL. It checks HTTPS/redirect host, HTTP 200, JSON response shape, a timezone-aware `fetched_at` no older than 15 minutes, item count, and each returned item's title, HTTP(S) URL, source label, points, comments, and age.
+
+- A fresh, valid, non-empty feed is reported as `truth_state=LIVE`.
+- A fresh, valid but empty feed is reported as `truth_state=UNAVAILABLE` while the endpoint transport/schema check can still pass. It is never mislabeled as live data.
+- A stale, malformed, non-JSON, wrong-host, or failed response fails the feed probe.
+- The probe records counts and status only; it does not copy headline text into telemetry or mutate the source registry.
+
+This verifies the deployed public proxy and its upstream-derived response shape. It does **not** complete the wider data-ingestion pipeline: there is no persisted ingestion run, normalized canonical record, content hash, lineage edge, event/evidence record, or automatic `omega_data_sources` truth-state transition. Hacker News remains `UNVERIFIED` until that full pipeline and authorized source-registry verification are complete.
+
 ## SLI/SLO interpretation
 
 The probe supplies evidence for:

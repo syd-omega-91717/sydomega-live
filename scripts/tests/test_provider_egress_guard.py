@@ -110,7 +110,8 @@ console.log("PASS provider egress primitives");
                 self.assertIn("isJsonContentType", source)
                 self.assertIn("readBoundedText", source)
                 self.assertIn("redirect:'error'", source)
-                self.assertNotRegex(source, r"await\\s+(?:r|response)\\.text\\s*\\(")
+                self.assertNotIn("await r.text()", source)
+                self.assertNotIn("await response.text()", source)
                 self.assertNotIn("result:body", source)
                 self.assertNotIn("result: body", source)
 

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Regression tests for the remaining legacy KYC upload call and governed Marketplace, Marketing and Publishing attachment paths.
+Regression tests for the single remaining legacy KYC upload call and governed Marketplace, Marketing and Publishing attachment paths.
 
 WHY THIS EXISTS
 
@@ -99,8 +99,25 @@ class UploadCallContract(unittest.TestCase):
                 )
 
     def test_there_are_call_sites_to_check(self):
-        """The remaining direct KYC Storage caller must stay covered until its dedicated byte-signature and retention path is hardened."""
-        self.assertGreaterEqual(len(call_sites()), 1)
+        """Exactly one direct Storage upload remains: the deliberately gated KYC flow. New direct upload paths must use governed content registration."""
+        self.assertEqual([site[0] for site in call_sites()], ["profile.html"])
+
+    def test_only_the_dormant_kyc_flow_keeps_a_direct_storage_upload(self):
+        sites = call_sites()
+        self.assertEqual(len(sites), 1)
+        self.assertEqual(sites[0][0], "profile.html")
+        self.assertIn("window.OmegaStorage.upload('uploads',fileEl.files[0])", sites[0][3][0])
+
+    def test_kyc_direct_upload_is_gated_by_intake_flag_and_explicit_consent(self):
+        with open(os.path.join(ROOT, "profile.html"), encoding="utf-8") as fh:
+            page = fh.read()
+        start = page.index("async function submitKyc()")
+        end = page.index("async function withdrawKyc()", start)
+        submit = page[start:end]
+        self.assertLess(submit.index("if(!(await kycIntakeOpen()))"), submit.index("OmegaStorage.upload("))
+        self.assertLess(submit.index("if(!consentEl || !consentEl.checked)"), submit.index("OmegaStorage.upload("))
+        self.assertIn("submit_kyc", submit)
+        self.assertIn("OmegaStorage.remove('uploads',path)", submit)
 
     def test_publishing_attachment_uses_governed_registration_instead_of_legacy_direct_upload(self):
         with open(os.path.join(ROOT, "publishing.html"), encoding="utf-8") as fh:

@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import argparse
 import http.client
+import html
 import json
 import re
 import ssl
@@ -96,6 +97,16 @@ def fetch(
     raise ValueError("too many HTTPS redirects")
 
 
+def has_platform_title(body: bytes) -> bool:
+    """Return true only when the HTML title itself identifies this platform."""
+    document = body.decode("utf-8", errors="replace")
+    match = re.search(r"<title\\b[^>]*>(.*?)</title\\s*>", document, re.IGNORECASE | re.DOTALL)
+    if not match:
+        return False
+    title = html.unescape(re.sub(r"<[^>]+>", "", match.group(1)))
+    return BRAND_MARKER.decode("ascii") in title.upper()
+
+
 def audit_origin(base_url: str, expected_sha: str | None = None, opener=fetch, allowed_hosts: set[str] | None = None) -> dict:
     base = base_url.rstrip("/")
     parsed = urlparse(base)
@@ -125,7 +136,7 @@ def audit_origin(base_url: str, expected_sha: str | None = None, opener=fetch, a
         check("root_html", "text/html" in headers.get("content-type", "").lower(), f"content_type={headers.get('content-type', 'missing')}")
         html_marker = b"<!doctype html" in body.lower() or b"<html" in body.lower()
         check("root_html_marker", html_marker, "HTML document marker present" if html_marker else "HTML document marker missing")
-        brand_identity = b"<title" in body.lower() and BRAND_MARKER.lower() in body.lower()
+        brand_identity = has_platform_title(body)
         check("root_omega_identity", brand_identity, "SYD OMEGA title marker present" if brand_identity else "SYD OMEGA title marker missing")
         for header, label in REQUIRED_HEADERS.items():
             value = headers.get(header, "")
@@ -153,7 +164,7 @@ def audit_origin(base_url: str, expected_sha: str | None = None, opener=fetch, a
                 )
                 route_html = "text/html" in route_headers.get("content-type", "").lower()
                 check(f"critical_route_{route_id}_html", route_html, f"content_type={route_headers.get('content-type', 'missing')}")
-                route_identity = b"<title" in route_body.lower() and BRAND_MARKER.lower() in route_body.lower()
+                route_identity = has_platform_title(route_body)
                 check(
                     f"critical_route_{route_id}_identity",
                     route_identity,

@@ -31,7 +31,8 @@ class SecretCoverageAuditTests(unittest.TestCase):
             "const key = (p: string, s: string) => 'OMEGA_PROVIDER_' + p + '_' + s;\n"
             "const secret = Deno.env.get(key(provider, 'SECRET'));\n"
             'const worker = Deno.env.get("OMEGA_PROVIDER_WORKER_SECRET");\n'
-            'const platform = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");\n',
+            'const platform = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");\n'
+            'const platformKeys = Deno.env.get("SUPABASE_SECRET_KEYS");\n',
             encoding="utf-8",
         )
         (root / "scripts/check-secrets.sh").write_text(
@@ -55,6 +56,8 @@ class SecretCoverageAuditTests(unittest.TestCase):
             "SUPABASE_SERVICE_ROLE_KEY",
             result["uncovered_secret_names"],
         )
+        self.assertIn("SUPABASE_SECRET_KEYS", result["source_secret_names"])
+        self.assertIn("SUPABASE_SECRET_KEYS", result["platform_managed_excluded_from_checker_gap"])
         self.assertNotIn("SUPABASE_SECRET_KEY", result["source_secret_names"])
 
     def test_checker_coverage_is_read_from_declarations(self):

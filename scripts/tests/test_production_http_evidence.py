@@ -64,11 +64,16 @@ class ProductionHttpEvidenceTests(unittest.TestCase):
             return response(url, status=manifest_status, headers=manifest_headers, body=manifest_body)
         return opener
 
-    def test_report_contains_utc_observation_timestamp(self):
+    def test_report_contains_utc_observation_timestamp_and_bounded_timeout(self):
         import datetime
 
+        fetch_calls = []
+        def fake_fetch(url, **kwargs):
+            fetch_calls.append(kwargs)
+            return self.opener_for()(url)
+
         with patch.object(probe.sys, "argv", ["production-http-evidence.py", "--base-url", "https://example.test", "--json"]):
-            with patch.object(probe, "fetch", side_effect=lambda url, **kwargs: self.opener_for()(url)):
+            with patch.object(probe, "fetch", side_effect=fake_fetch):
                 with patch("builtins.print") as output:
                     self.assertEqual(probe.main(), 0)
         report = json.loads(output.call_args.args[0])
@@ -76,6 +81,8 @@ class ProductionHttpEvidenceTests(unittest.TestCase):
         self.assertTrue(observed_at.endswith("Z"))
         parsed = datetime.datetime.fromisoformat(observed_at.replace("Z", "+00:00"))
         self.assertEqual(parsed.tzinfo, datetime.timezone.utc)
+        self.assertTrue(fetch_calls)
+        self.assertTrue(all(call["timeout"] == 8.0 for call in fetch_calls))
 
     def test_evidence_metadata_has_source_environment_correlation_and_expiry(self):
         observed = datetime(2026, 11, 30, 21, 0, 0, tzinfo=timezone.utc)

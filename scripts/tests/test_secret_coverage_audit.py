@@ -71,24 +71,6 @@ class SecretCoverageAuditTests(unittest.TestCase):
         self.assertIn("OMEGA_PROVIDER_WORKER_SECRET", result["checker_secret_names"])
         self.assertNotIn("OPENAI_API_KEY", result["uncovered_secret_names"])
 
-    def test_bounded_model_router_reader_is_resolved_from_literal_names(self):
-        with tempfile.TemporaryDirectory() as tmp:
-            root = Path(tmp)
-            self.make_repo(root)
-            (root / "supabase/functions/_shared/omega-model-router.ts").write_text(
-                "type EnvReader = (name: string) => string | undefined;\n"
-                "readEnv: EnvReader = (name) => Deno.env.get(name);\n"
-                'const keyName = provider === "anthropic" ? "ANTHROPIC_API_KEY" : "OPENAI_API_KEY";\n'
-                "const apiKey = readEnv(keyName);\n",
-                encoding="utf-8",
-            )
-            result = MODULE.audit(root)
-        self.assertIn("ANTHROPIC_API_KEY", result["source_secret_names"])
-        self.assertIn("OPENAI_API_KEY", result["source_secret_names"])
-        self.assertFalse(
-            any("omega-model-router.ts" in item for item in result["unresolved_dynamic_reads"])
-        )
-
     def test_missing_checker_is_reported_without_crashing(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)

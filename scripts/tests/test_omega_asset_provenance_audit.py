@@ -61,7 +61,7 @@ class AssetProvenanceAuditTests(unittest.TestCase):
             root = Path(temp)
             assets = root / "assets"
             assets.mkdir()
-            png = b"\\x89PNG\\r\\n\\x1a\\n" + b"fixture-png"
+            png = b"\x89PNG\r\n\x1a\n" + b"fixture-png"
             (assets / "correct.png").write_bytes(png)
             (assets / "mislabelled.jpg").write_bytes(png)
             result = subprocess.run(
@@ -95,13 +95,13 @@ class AssetProvenanceAuditTests(unittest.TestCase):
                 '<?xml version="1.0"?><svg xmlns="http://www.w3.org/2000/svg"></svg>',
                 encoding="utf-8",
             )
-            (root / "clip.mp4").write_bytes(b"\\x00\\x00\\x00\\x18ftypisom\\x00\\x00\\x00\\x00")
-            (root / "clip.webm").write_bytes(b"\\x1a\\x45\\xdf\\xa3" + b"fixture")
+            (root / "clip.mp4").write_bytes(b"\x00\x00\x00\x18ftypisom\x00\x00\x00\x00")
+            (root / "clip.webm").write_bytes(b"\x1a\x45\xdf\xa3" + b"fixture")
             (root / "scene.gltf").write_text(
                 json.dumps({"asset": {"version": "2.0"}}), encoding="utf-8"
             )
             (root / "mesh.obj").write_text(
-                "v 0 0 0\\nv 1 0 0\\nv 0 1 0\\nf 1 2 3\\n",
+                "v 0 0 0\nv 1 0 0\nv 0 1 0\nf 1 2 3\n",
                 encoding="utf-8",
             )
             result = subprocess.run(

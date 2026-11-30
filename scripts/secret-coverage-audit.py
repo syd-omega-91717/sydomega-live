@@ -122,8 +122,7 @@ def audit(root: Path) -> dict[str, object]:
                 # literal names collected above. Do not report this known,
                 # source-resolved indirection as an unknown dynamic read.
                 if (
-                    path.name == "omega-model-router.ts"
-                    and path.parent.name == "_shared"
+                    relative == "supabase/functions/_shared/omega-model-router.ts"
                     and 'readEnv: EnvReader = (name) => Deno.env.get(name)' in source
                     and 'const keyName = provider === "anthropic" ? "ANTHROPIC_API_KEY" : "OPENAI_API_KEY";' in source
                 ):

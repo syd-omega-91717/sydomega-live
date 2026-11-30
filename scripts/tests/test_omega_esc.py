@@ -251,5 +251,77 @@ class CopyRatchet(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
 
 
+@unittest.skipUnless(NODE, "node not installed")
+class MediaNativeDelegation(unittest.TestCase):
+    def test_media_module_looks_up_shared_escaper_at_call_time(self):
+        # The module can load before bg.js publishes OmegaEsc. Rendering happens later;
+        # the helper must be resolved then, not captured as a blank fallback at load time.
+        js = r"""
+const vm = require('vm');
+const fs = require('fs');
+let output = '';
+const context = {
+  document: {
+    getElementById: () => ({ set innerHTML(value) { output = value; } }),
+    querySelectorAll: () => []
+  }
+};
+context.window = context;
+vm.createContext(context);
+vm.runInContext(fs.readFileSync(process.argv[1], 'utf8'), context);
+if (!context.OmegaMediaNative) throw new Error('MEDIA_MODULE_NOT_REGISTERED');
+context.OmegaEsc = {
+  esc(value) {
+    return String(value == null ? '' : value).replace(/[&<>"']/g, c => ({
+      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+    })[c]);
+  }
+};
+const hostile = '<img src=x onerror=alert(1)> &';
+context.OmegaMediaNative.render({
+  truth_state: 'UNAVAILABLE',
+  items: [],
+  errors: [hostile]
+});
+if (!output.includes('&lt;img')) throw new Error('SHARED_ESCAPER_NOT_USED_AT_RENDER_TIME');
+if (output.includes(hostile) || output.includes('<img')) throw new Error('HOSTILE_MARKUP_REACHED_HTML_SINK');
+"""
+        result = subprocess.run(
+            [NODE, "-e", js, str(ROOT / "omega-media-native.js")],
+            capture_output=True, text=True
+        )
+        self.assertEqual(result.returncode, 0, result.stderr or result.stdout)
+
+    def test_media_module_fails_closed_when_shared_escaper_is_missing(self):
+        js = r"""
+const vm = require('vm');
+const fs = require('fs');
+let output = '';
+const context = {
+  document: {
+    getElementById: () => ({ set innerHTML(value) { output = value; } }),
+    querySelectorAll: () => []
+  }
+};
+context.window = context;
+vm.createContext(context);
+vm.runInContext(fs.readFileSync(process.argv[1], 'utf8'), context);
+const hostile = '<img src=x onerror=alert(1)> &';
+context.OmegaMediaNative.render({
+  truth_state: 'UNAVAILABLE',
+  items: [],
+  errors: [hostile]
+});
+if (output.includes(hostile) || output.includes('onerror=alert(1)') || output.includes('<img')) {
+  throw new Error('RAW_HOSTILE_VALUE_RENDERED_WITHOUT_SHARED_ESCAPER');
+}
+"""
+        result = subprocess.run(
+            [NODE, "-e", js, str(ROOT / "omega-media-native.js")],
+            capture_output=True, text=True
+        )
+        self.assertEqual(result.returncode, 0, result.stderr or result.stdout)
+
+
 if __name__ == "__main__":
     unittest.main()

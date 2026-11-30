@@ -195,6 +195,23 @@ class ProductionSliAggregationTests(unittest.TestCase):
         self.assertEqual(result["status"], "PARTIAL")
         self.assertEqual(result["duplicate_conflicts"], ["github-actions:same:1"])
 
+    def test_manifest_sha_mismatch_is_measured_without_erasing_http_availability(self):
+        report = sample(NOW - timedelta(hours=1), "sha-mismatch")
+        for result in report["results"]:
+            result["manifest"]["commit_sha"] = "b" * 40
+            for check in result["checks"]:
+                if check["name"] == "expected_release_sha":
+                    check["passed"] = False
+            result["passed"] = False
+        report["passed"] = False
+        aggregate = self.aggregate_one(report)
+        release = next(x for x in aggregate["slis"] if x["id"] == "release_freshness")
+        self.assertEqual(release["valid_manifest_runs"], 1)
+        self.assertEqual(release["matching_runs"], 0)
+        self.assertEqual(release["parity_percent"], 0.0)
+        public = next(x for x in aggregate["slis"] if x["id"] == "public_origin_availability")
+        self.assertEqual(public["by_origin"][ORIGINS[0]]["sampled_availability_percent"], 100.0)
+
     def test_invalid_manifest_does_not_discard_http_evidence(self):
         report = sample(NOW - timedelta(hours=1), "1")
         report["results"][0]["manifest"] = {"commit_sha": "invalid"}

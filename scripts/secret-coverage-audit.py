@@ -23,7 +23,7 @@ SECRET_NAME_RE = re.compile(
 )
 STRING_NAME_RE = re.compile(r"""(?P<quote>["'`])(?P<name>[A-Z][A-Z0-9_]{2,})(?P=quote)""")
 DENO_ENV_DYNAMIC_RE = re.compile(
-    r'''Deno\\.env\\.get\\s*\\(\\s*([^)'"]+)'''
+    r'''Deno\.env\.get\s*\(\s*([^)'"]+)'''
 )
 PROVIDER_SECRET_RE = re.compile(
     r"""Deno\.env\.get\s*\(\s*key\s*\([^,]+,\s*(['"])SECRET\1\s*\)\s*\)"""

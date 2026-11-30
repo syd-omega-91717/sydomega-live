@@ -1,0 +1,234 @@
+{
+  "schema_version": 1,
+  "project": "SYD OMEGA 91717",
+  "status": "PARTIAL",
+  "policy": {
+    "unknown_is_healthy": false,
+    "freshness_ttl_seconds": 43200,
+    "freshness_states": {
+      "fresh": "FRESH",
+      "expired": "STALE",
+      "missing": "UNAVAILABLE"
+    },
+    "synthetic_probe_cadence_seconds": 21600,
+    "synthetic_artifact_retention_days": 30,
+    "percentile_minimum_samples": 20
+  },
+  "slis": [
+    {
+      "id": "public_origin_availability",
+      "name": "Public origin availability",
+      "state": "OBSERVED_NOT_AGGREGATED",
+      "formula": "100 * completed origin probe runs with root and all critical routes passing / completed origin probe runs",
+      "source": {
+        "kind": "github_actions_artifact",
+        "workflow": ".github/workflows/production-http-evidence.yml",
+        "artifact": "production-http-evidence-<run_id>",
+        "cadence_seconds": 21600,
+        "aggregation_status": "NOT_AGGREGATED",
+        "limitations": "Six-hour sampling is sparse evidence, not continuous uptime measurement."
+      },
+      "window": "rolling_30_days",
+      "target": {
+        "state": "PROPOSED",
+        "operator": ">=",
+        "value": 99.5,
+        "unit": "percent"
+      },
+      "owner": "Release Engineering"
+    },
+    {
+      "id": "critical_route_identity",
+      "name": "Critical route application identity",
+      "state": "OBSERVED_NOT_AGGREGATED",
+      "formula": "100 * critical route responses whose HTML title identifies SYD OMEGA 91717 / critical route responses attempted",
+      "source": {
+        "kind": "github_actions_artifact",
+        "workflow": ".github/workflows/production-http-evidence.yml",
+        "artifact": "production-http-evidence-<run_id>",
+        "cadence_seconds": 21600,
+        "aggregation_status": "NOT_AGGREGATED",
+        "limitations": "Identity is verified at probe time; this does not prove browser execution or member journeys."
+      },
+      "window": "rolling_30_days",
+      "target": {
+        "state": "PROPOSED",
+        "operator": "==",
+        "value": 100,
+        "unit": "percent"
+      },
+      "owner": "Release Engineering"
+    },
+    {
+      "id": "release_freshness",
+      "name": "Production release SHA parity",
+      "state": "OBSERVED_NOT_AGGREGATED",
+      "formula": "100 * probe runs where all origin release-manifest SHAs equal the checked-out main SHA / probe runs with valid manifests",
+      "source": {
+        "kind": "github_actions_artifact",
+        "workflow": ".github/workflows/production-http-evidence.yml",
+        "artifact": "production-http-evidence-<run_id>",
+        "cadence_seconds": 21600,
+        "aggregation_status": "NOT_AGGREGATED",
+        "limitations": "A matching manifest proves release identity, not application correctness."
+      },
+      "window": "per_release_and_rolling_30_days",
+      "target": {
+        "state": "PROPOSED",
+        "operator": "==",
+        "value": 100,
+        "unit": "percent"
+      },
+      "owner": "Release Engineering"
+    },
+    {
+      "id": "transport_security_headers",
+      "name": "Required transport and browser security headers",
+      "state": "OBSERVED_NOT_AGGREGATED",
+      "formula": "100 * root responses containing all required headers / root responses attempted",
+      "source": {
+        "kind": "github_actions_artifact",
+        "workflow": ".github/workflows/production-http-evidence.yml",
+        "artifact": "production-http-evidence-<run_id>",
+        "cadence_seconds": 21600,
+        "aggregation_status": "NOT_AGGREGATED",
+        "limitations": "The probe checks header presence; policy quality and browser enforcement require separate validation."
+      },
+      "window": "rolling_30_days",
+      "target": {
+        "state": "PROPOSED",
+        "operator": "==",
+        "value": 100,
+        "unit": "percent"
+      },
+      "owner": "Security Engineering"
+    },
+    {
+      "id": "synthetic_http_latency_p95",
+      "name": "Synthetic root and critical-route response latency",
+      "state": "OBSERVED_NOT_AGGREGATED",
+      "formula": "95th percentile of successful root and critical-route HTTP request durations in milliseconds",
+      "source": {
+        "kind": "github_actions_artifact",
+        "workflow": ".github/workflows/production-http-evidence.yml",
+        "artifact": "production-http-evidence-<run_id>",
+        "cadence_seconds": 21600,
+        "aggregation_status": "NOT_AGGREGATED",
+        "limitations": "Do not calculate p95 with fewer than 20 observations; network and runner location affect results."
+      },
+      "window": "rolling_30_days",
+      "target": {
+        "state": "PROPOSED",
+        "operator": "<=",
+        "value": 2500,
+        "unit": "milliseconds"
+      },
+      "owner": "Performance Engineering"
+    },
+    {
+      "id": "supabase_auth_availability",
+      "name": "Supabase Auth dependency availability",
+      "state": "UNAVAILABLE",
+      "formula": "successful authenticated-boundary health responses / total independent Auth health probes",
+      "source": {
+        "kind": "not_aggregated",
+        "reference": ".github/workflows/production-smoke.yml currently checks transport reachability but does not persist a normalized Auth SLI series.",
+        "cadence_seconds": null,
+        "aggregation_status": "UNAVAILABLE",
+        "limitations": "The current smoke check accepts non-5xx responses and is not a sufficiently strict normalized Auth SLI."
+      },
+      "window": "not_measurable_until_normalized_probe_and_aggregation_exist",
+      "target": {
+        "state": "UNAVAILABLE",
+        "operator": null,
+        "value": null,
+        "unit": "percent"
+      },
+      "owner": "Supabase Platform Engineering"
+    },
+    {
+      "id": "edge_function_success_rate",
+      "name": "Critical Edge Function success rate",
+      "state": "UNAVAILABLE",
+      "formula": "successful authenticated invocations by function and operation / total valid invocations by function and operation",
+      "source": {
+        "kind": "not_instrumented",
+        "reference": "No normalized, persisted invocation totals and outcome series are currently established for every critical Edge Function.",
+        "cadence_seconds": null,
+        "aggregation_status": "UNAVAILABLE",
+        "limitations": "Client-side error rows cannot substitute for server invocation denominators."
+      },
+      "window": "not_measurable_until_server_invocation_telemetry_exists",
+      "target": {
+        "state": "UNAVAILABLE",
+        "operator": null,
+        "value": null,
+        "unit": "percent"
+      },
+      "owner": "Supabase Platform Engineering"
+    },
+    {
+      "id": "backend_error_rate",
+      "name": "Backend request error rate",
+      "state": "UNAVAILABLE",
+      "formula": "5xx and classified application failures / all valid backend requests, segmented by service and operation",
+      "source": {
+        "kind": "not_instrumented",
+        "reference": "No complete request denominator and normalized backend outcome series are currently established.",
+        "cadence_seconds": null,
+        "aggregation_status": "UNAVAILABLE",
+        "limitations": "Do not infer a zero error rate from an empty incident table."
+      },
+      "window": "not_measurable_until_request_telemetry_exists",
+      "target": {
+        "state": "UNAVAILABLE",
+        "operator": null,
+        "value": null,
+        "unit": "percent"
+      },
+      "owner": "Platform Engineering"
+    },
+    {
+      "id": "incident_acknowledgement",
+      "name": "Incident acknowledgement time",
+      "state": "UNAVAILABLE",
+      "formula": "time from verified incident creation to first accountable human acknowledgement",
+      "source": {
+        "kind": "not_instrumented",
+        "reference": "No verified paging and acknowledgement event source is connected to the incident lifecycle.",
+        "cadence_seconds": null,
+        "aggregation_status": "UNAVAILABLE",
+        "limitations": "Incident creation alone does not prove alert delivery or acknowledgement."
+      },
+      "window": "per_incident_and_rolling_90_days",
+      "target": {
+        "state": "UNAVAILABLE",
+        "operator": null,
+        "value": null,
+        "unit": "minutes"
+      },
+      "owner": "Operations and Incident Commander"
+    },
+    {
+      "id": "backup_restore_rpo_rto",
+      "name": "Database backup restore RPO and RTO",
+      "state": "UNAVAILABLE",
+      "formula": "RPO = data loss interval demonstrated by restore drill; RTO = elapsed time from restore start to verified service recovery",
+      "source": {
+        "kind": "not_verified",
+        "reference": "No current backup posture evidence or completed restore drill is attached to this monitoring catalog.",
+        "cadence_seconds": null,
+        "aggregation_status": "UNAVAILABLE",
+        "limitations": "Provider backup settings and a successful restore drill must be evidenced before setting targets."
+      },
+      "window": "per_restore_drill",
+      "target": {
+        "state": "UNAVAILABLE",
+        "operator": null,
+        "value": null,
+        "unit": "minutes"
+      },
+      "owner": "Database Operations"
+    }
+  ]
+}

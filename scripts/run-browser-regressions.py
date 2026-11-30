@@ -4,8 +4,7 @@
 The fast Python suite intentionally skips these real-render checks unless their
 individual OMEGA_*_BROWSER switches are enabled. This runner enables every
 currently documented opt-in browser module, verifies Node, Playwright,
-Chromium, and the shared Supabase test harness are available, then runs those
-modules through unittest.
+Chromium, and the shared Supabase test harness are available, then runs the complete Python test suite with unittest discovery.
 
 Run after installing the repository's pinned browser test dependencies:
     npm install --no-save --ignore-scripts @playwright/test@1.63.0 @axe-core/playwright@4.13.0
@@ -24,8 +23,6 @@ from pathlib import Path
 from typing import Sequence
 
 ROOT = Path(__file__).resolve().parents[1]
-HARNESS = ROOT / ".claude" / "skills" / "verify-in-browser" / "harness" / "sbstub.js"
-
 BROWSER_FLAGS = (
     "OMEGA_CERT_BROWSER",
     "OMEGA_ELEMENTS_BROWSER",
@@ -77,7 +74,6 @@ def preflight(root: Path = ROOT) -> tuple[bool, str]:
         detail = (result.stderr or result.stdout).strip()
         return False, "Playwright Chromium could not launch. " + detail[-1200:]
     return True, "Node.js, Playwright Chromium, and the shared harness are available."
-
 
 
 def unittest_command(python_executable: str = sys.executable) -> list[str]:

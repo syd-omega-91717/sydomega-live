@@ -143,9 +143,9 @@ class SecretCoverageAuditTests(unittest.TestCase):
             self.make_repo(root)
             router = root / "supabase/functions/_shared/omega-model-router.ts"
             router.write_text(
-                "readEnv: EnvReader = (name) => Deno.env.get(name);\\n"
-                'const keyName = provider === "anthropic" ? "ANTHROPIC_API_KEY" : "OPENAI_API_KEY";\\n'
-                "const apiKey = readEnv(keyName);\\n",
+                "readEnv: EnvReader = (name) => Deno.env.get(name);\n"
+                'const keyName = provider === "anthropic" ? "ANTHROPIC_API_KEY" : "OPENAI_API_KEY";\n'
+                "const apiKey = readEnv(keyName);\n",
                 encoding="utf-8",
             )
             result = MODULE.audit(root)
@@ -161,9 +161,9 @@ class SecretCoverageAuditTests(unittest.TestCase):
             self.make_repo(root)
             router = root / "supabase/functions/_shared/omega-model-router.ts"
             router.write_text(
-                "readEnv: EnvReader = (name) => Deno.env.get(name);\\n"
-                'const keyName = provider === "custom" ? "CUSTOM_PROVIDER_SECRET" : "OTHER_SECRET";\\n'
-                "const apiKey = readEnv(keyName);\\n",
+                "readEnv: EnvReader = (name) => Deno.env.get(name);\n"
+                'const keyName = provider === "custom" ? "CUSTOM_PROVIDER_SECRET" : "OTHER_SECRET";\n'
+                "const apiKey = readEnv(keyName);\n",
                 encoding="utf-8",
             )
             result = MODULE.audit(root)
@@ -178,7 +178,7 @@ class SecretCoverageAuditTests(unittest.TestCase):
             root = Path(tmp)
             (root / "supabase/functions/unknown").mkdir(parents=True)
             (root / "supabase/functions/unknown/index.ts").write_text(
-                "const value = Deno.env.get(name);\\n",
+                "const value = Deno.env.get(name);\n",
                 encoding="utf-8",
             )
             result = MODULE.audit(root)

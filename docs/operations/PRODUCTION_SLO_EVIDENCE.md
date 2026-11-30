@@ -57,3 +57,24 @@ The `--as-of` option makes historical evaluations reproducible. It must include 
 ## Next integration gate
 
 The remaining #1048 work is operational: automatically collect and retain probe artifacts for the full rolling window, run this evaluator on a schedule, define approved SLO targets and alert thresholds, persist only evidence-backed health/incident state, and prove alert delivery and recovery. Do not create green records when samples are missing or stale.
+
+
+## Automated read-only artifact collection
+
+After authenticating the GitHub CLI for the repository, collect the most recent rolling-window artifacts and evaluate them in one command:
+
+```sh
+gh auth status
+python3 scripts/collect-production-slo-evidence.py --json
+```
+
+The collector lists completed runs of the main-branch production HTTP evidence workflow, downloads each matching run-specific artifact into a temporary directory, verifies the artifact's workflow path, run ID, and commit SHA against GitHub run metadata, then invokes the local evaluator. It includes failed completed runs when their artifacts exist; cancelled and incomplete runs are excluded. Missing artifacts are counted and never replaced with synthetic samples.
+
+Useful controls:
+
+```sh
+python3 scripts/collect-production-slo-evidence.py --window-hours 24 --sample-interval-hours 6 --max-age-hours 12 --min-coverage 0.8
+python3 scripts/collect-production-slo-evidence.py --as-of 2026-11-30T12:00:00Z --json
+```
+
+The collector requires an authenticated GitHub CLI session and read access to Actions artifacts. It does not call the production domains, change workflow runs, write repository files, persist metrics, create incidents, or send alerts. Downloaded files are held in a temporary directory and removed after evaluation. A report remains sampled evidence, not continuous uptime or an approved SLO.

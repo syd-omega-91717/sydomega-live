@@ -266,6 +266,7 @@ const context = {
     querySelectorAll: () => []
   }
 };
+context.window = context;
 vm.createContext(context);
 vm.runInContext(fs.readFileSync(process.argv[1], 'utf8'), context);
 if (!context.OmegaMediaNative) throw new Error('MEDIA_MODULE_NOT_REGISTERED');
@@ -302,6 +303,7 @@ const context = {
     querySelectorAll: () => []
   }
 };
+context.window = context;
 vm.createContext(context);
 vm.runInContext(fs.readFileSync(process.argv[1], 'utf8'), context);
 const hostile = '<img src=x onerror=alert(1)> &';

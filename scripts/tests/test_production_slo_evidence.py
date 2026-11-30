@@ -136,6 +136,38 @@ class ProductionSloEvidenceTests(unittest.TestCase):
         self.assertEqual(result["duplicate_origin_samples_ignored"], 1)
         self.assertEqual(result["origins"][ORIGIN]["samples"], 1)
 
+    def test_origin_must_be_a_bare_credential_free_https_origin(self):
+        invalid_origins = (
+            "http://sydomega.com",
+            "https://user:pass@sydomega.com",
+            "https://sydomega.com/private/path",
+            "https://sydomega.com?debug=1",
+            "https://sydomega.com#fragment",
+            "https://sydomega.com:8443",
+            "https://",
+        )
+        for origin in invalid_origins:
+            with self.subTest(origin=origin), tempfile.TemporaryDirectory() as tmp:
+                payload = artifact("2026-11-30T06:00:00Z")
+                payload["results"][0]["origin"] = origin
+                path = self.write_artifact(tmp, "invalid-origin.json", payload)
+                with self.assertRaisesRegex(ValueError, "invalid HTTPS origin"):
+                    EVALUATOR.evaluate(
+                        [path], as_of=AS_OF, window_hours=24,
+                        sample_interval_hours=6, max_age_hours=24,
+                    )
+
+    def test_empty_check_evidence_is_rejected(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            payload = artifact("2026-11-30T06:00:00Z")
+            payload["results"][0]["checks"] = []
+            path = self.write_artifact(tmp, "empty-checks.json", payload)
+            with self.assertRaisesRegex(ValueError, "checks do not match the evidence contract"):
+                EVALUATOR.evaluate(
+                    [path], as_of=AS_OF, window_hours=24,
+                    sample_interval_hours=6, max_age_hours=24,
+                )
+
     def test_passed_flag_must_match_all_individual_checks(self):
         with tempfile.TemporaryDirectory() as tmp:
             payload = artifact("2026-11-30T06:00:00Z", route_passed=False)

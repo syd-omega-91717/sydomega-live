@@ -148,8 +148,14 @@ class SecretCoverageAuditTests(unittest.TestCase):
                 "const apiKey = readEnv(keyName);\n",
                 encoding="utf-8",
             )
+            self.assertEqual(router.relative_to(root).as_posix(), "supabase/functions/_shared/omega-model-router.ts")
+            fixture_source = router.read_text(encoding="utf-8")
+            self.assertIn("Deno.env.get(name)", fixture_source)
+            self.assertIn("readEnv(keyName)", fixture_source)
+            self.assertIn('keyName = provider === "anthropic"', fixture_source)
             result = MODULE.audit(root)
         self.assertEqual(result["unresolved_dynamic_reads"], [])
+        self.assertEqual(len(result["resolved_dynamic_reads"]), 1)
         self.assertEqual(
             result["resolved_dynamic_reads"][0]["file"],
             "supabase/functions/_shared/omega-model-router.ts",

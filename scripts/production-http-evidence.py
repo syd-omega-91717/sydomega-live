@@ -8,10 +8,11 @@ signed-in flows work. Run with --expected-sha to verify a specific release.
 from __future__ import annotations
 
 import argparse
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 import http.client
 import html
 import json
+import os
 import re
 import ssl
 import sys
@@ -96,6 +97,48 @@ def fetch(
             continue
         return status, headers, body, current
     raise ValueError("too many HTTPS redirects")
+
+
+def build_evidence_metadata(
+    origins: list[str],
+    expected_sha: str | None,
+    environ: dict[str, str] | None = None,
+    now: datetime | None = None,
+) -> dict:
+    """Build a non-secret, freshness-bounded provenance envelope for this probe."""
+    environment = os.environ if environ is None else environ
+    observed = now or datetime.now(timezone.utc)
+    if observed.tzinfo is None:
+        raise ValueError("evidence timestamp must be timezone-aware")
+    observed = observed.astimezone(timezone.utc)
+    production_hosts = {"sydomega.com", "www.sydomega.com", "sydomega.pages.dev"}
+    hosts = {
+        parsed.hostname.lower()
+        for origin in origins
+        if (parsed := urlparse(origin.rstrip("/"))).hostname
+    }
+    run_id = environment.get("GITHUB_RUN_ID", "")
+    attempt = environment.get("GITHUB_RUN_ATTEMPT", "")
+    correlation_id = (
+        f"github-actions:{run_id}:{attempt}"
+        if run_id and attempt
+        else f"local-cli:{observed.strftime('%Y%m%dT%H%M%S.%fZ')}"
+    )
+    fresh_until = observed + timedelta(seconds=43_200)
+    return {
+        "schema_version": 1,
+        "source": "github-actions" if run_id else "local-cli",
+        "source_workflow": ".github/workflows/production-http-evidence.yml" if run_id else None,
+        "environment": "production" if hosts and hosts.issubset(production_hosts) else "custom",
+        "observed_at_utc": observed.isoformat(timespec="seconds").replace("+00:00", "Z"),
+        "fresh_until_utc": fresh_until.isoformat(timespec="seconds").replace("+00:00", "Z"),
+        "freshness_ttl_seconds": 43_200,
+        "freshness_state_at_creation": "FRESH",
+        "commit_sha": environment.get("GITHUB_SHA") or expected_sha,
+        "correlation_id": correlation_id,
+        "workflow_run_id": run_id or None,
+        "workflow_run_attempt": attempt or None,
+    }
 
 
 def has_platform_title(body: bytes) -> bool:
@@ -247,9 +290,11 @@ def main(argv: list[str] | None = None) -> int:
                 item["failures"].append({"name": "cross_origin_release_parity", "detail": "origins serve different commit SHAs"})
                 item["passed"] = False
 
+    observed_at = datetime.now(timezone.utc)
     report = {
         "schema_version": 1,
-        "observed_at": datetime.now(timezone.utc).isoformat().replace("+00:00", "Z"),
+        "observed_at": observed_at.isoformat().replace("+00:00", "Z"),
+        "evidence": build_evidence_metadata(origins, expected, os.environ, observed_at),
         "probe": "SYD OMEGA 91717 independent production evidence",
         "read_only": True,
         "origins_checked": len(results),

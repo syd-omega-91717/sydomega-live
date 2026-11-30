@@ -8,6 +8,7 @@ signed-in flows work. Run with --expected-sha to verify a specific release.
 from __future__ import annotations
 
 import argparse
+from datetime import datetime, timezone
 import http.client
 import html
 import json
@@ -248,6 +249,7 @@ def main(argv: list[str] | None = None) -> int:
 
     report = {
         "schema_version": 1,
+        "observed_at": datetime.now(timezone.utc).isoformat().replace("+00:00", "Z"),
         "probe": "SYD OMEGA 91717 independent production evidence",
         "read_only": True,
         "origins_checked": len(results),

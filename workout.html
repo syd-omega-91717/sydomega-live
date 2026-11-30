@@ -298,7 +298,7 @@ function addExercise(){
   var div=document.createElement('div'); div.className='exer-block'; div.id=id;
   div.innerHTML=
     '<div class="exer-top">'+
-      '<div class="exer-name-wrap"><input class="exer-name-input" type="text" list="exercise-datalist" placeholder="Exercise name (e.g. Bench Press)"/></div>'+
+      '<div class="exer-name-wrap"><input class="exer-name-input" type="text" list="exercise-datalist" aria-label="Exercise name" placeholder="Exercise name (e.g. Bench Press)"/></div>'+
       '<select class="exer-muscle" aria-label="Muscle group">'+MUSCLES.map(function(m){return'<option>'+m+'</option>';}).join('')+'</select>'+
     '</div>'+
     '<div class="tbl-wrap sets-table">'+
@@ -309,7 +309,7 @@ function addExercise(){
       '<button class="btn-sm" onclick="addSet(\''+id+'\')">+ SET</button>'+
       '<button class="btn-sm del" onclick="document.getElementById(\''+id+'\').remove()">REMOVE EXERCISE</button>'+
     '</div>'+
-    '<input class="exer-notes" type="text" placeholder="Notes: form cues, variations, RPE..."/>';
+    '<input class="exer-notes" type="text" aria-label="Exercise notes" placeholder="Notes: form cues, variations, RPE..."/>';
   list.appendChild(div);
   addSet(id); addSet(id); addSet(id);
   var nameInput=div.querySelector('.exer-name-input');
@@ -326,10 +326,10 @@ function addSet(exId){
   var i=tbody.children.length+1;
   var row=document.createElement('div');row.className='tbl-row';row.style.gridTemplateColumns='30px 90px 70px 60px 40px 40px';
   row.innerHTML='<span style="font-family:var(--M);font-size:12px;letter-spacing:1px;color:var(--dim)">'+i+'</span>'+
-    '<span><input class="set-input" type="number" placeholder="0" min="0" step="2.5"/></span>'+
-    '<span><input class="set-input" type="number" placeholder="0" min="0"/></span>'+
-    '<span><input class="set-input" type="number" placeholder="0" min="0" max="5" title="Reps in Reserve"/></span>'+
-    '<span><input class="set-done" type="checkbox"/></span>'+
+    '<span><input class="set-input" type="number" aria-label="Weight in kilograms" placeholder="0" min="0" step="2.5"/></span>'+
+    '<span><input class="set-input" type="number" aria-label="Repetitions" placeholder="0" min="0"/></span>'+
+    '<span><input class="set-input" type="number" aria-label="Reps in reserve" placeholder="0" min="0" max="5" title="Reps in Reserve"/></span>'+
+    '<span><input class="set-done" type="checkbox" aria-label="Set completed"/></span>'+
     '<span><button class="set-rm" aria-label="Remove set" onclick="this.closest(\'.tbl-row\').remove()">✕</button></span>';
   tbody.appendChild(row);
 }

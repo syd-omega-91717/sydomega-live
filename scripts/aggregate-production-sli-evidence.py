@@ -349,6 +349,8 @@ def aggregate(
                     passed += int(result["checks"][name])
             route_identity[origin][route] = {
                 "attempted": attempted,
+                "expected_slots": expected_slots,
+                "coverage_percent": round(attempted / expected_slots * 100, 2) if expected_slots else 0.0,
                 "passed": passed,
                 "identity_percent": round(passed / attempted * 100, 3) if attempted else None,
             }
@@ -507,7 +509,7 @@ def main(argv: list[str] | None = None) -> int:
         print(
             f"PRODUCTION_SLI_AGGREGATION={result['status']} "
             f"samples={result['unique_sample_count']} "
-            f"coverage={result['sample_coverage_percent']}% "
+            f"min_origin_coverage={result['minimum_origin_probe_coverage_percent']}% "
             f"freshness={result['latest_evidence_freshness']}"
         )
         for sli in result["slis"]:

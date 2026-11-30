@@ -82,11 +82,8 @@ def call_sites():
 
 
 def input_tag(page: str, input_id: str) -> str:
-    match = re.search(
-        r"<input\\b(?=[^>]*\\bid=[\"']" + re.escape(input_id) + r"[\"'])[^>]*>",
-        page,
-        re.IGNORECASE,
-    )
+    pattern = r"""<input[^>]*id=["']""" + re.escape(input_id) + r"""["'][^>]*>"""
+    match = re.search(pattern, page, re.IGNORECASE)
     return match.group(0) if match else ""
 
 
@@ -137,7 +134,7 @@ class UploadCallContract(unittest.TestCase):
                     page = fh.read()
                 tag = input_tag(page, input_id)
                 self.assertTrue(tag, f"{page_name} file input not found")
-                match = re.search(r'\\baccept="([^"]+)"', tag)
+                match = re.search(r'accept="([^"]+)"', tag)
                 self.assertIsNotNone(match, f"{page_name} file input lacks an accept hint")
                 accepted = set(match.group(1).split(","))
                 self.assertTrue(accepted)
@@ -154,7 +151,7 @@ class UploadCallContract(unittest.TestCase):
             page = fh.read()
         tag = input_tag(page, "kyc-file")
         self.assertTrue(tag, "KYC file input not found")
-        match = re.search(r'\\baccept="([^"]+)"', tag)
+                match = re.search(r'accept="([^"]+)"', tag)
         self.assertIsNotNone(match)
         self.assertEqual(
             set(match.group(1).split(",")),

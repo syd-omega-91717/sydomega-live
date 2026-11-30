@@ -68,7 +68,7 @@ gh auth status
 python3 scripts/collect-production-slo-evidence.py --json
 ```
 
-The collector lists completed runs of the main-branch production HTTP evidence workflow, downloads each matching run-specific artifact into a temporary directory, verifies the artifact's workflow path, run ID, and commit SHA against GitHub run metadata, then invokes the local evaluator. It includes failed completed runs when their artifacts exist; cancelled and incomplete runs are excluded. Missing artifacts are counted and never replaced with synthetic samples.
+The collector lists completed runs of the main-branch production HTTP evidence workflow, downloads each matching run-specific artifact into a temporary directory, verifies the artifact's workflow path, run ID, and commit SHA against GitHub run metadata, then invokes the local evaluator. This is provenance correlation, not a cryptographic signature or independent attestation of the artifact contents. It includes failed completed runs when their artifacts exist; cancelled and incomplete runs are excluded. Missing artifacts are counted and never replaced with synthetic samples.
 
 Useful controls:
 

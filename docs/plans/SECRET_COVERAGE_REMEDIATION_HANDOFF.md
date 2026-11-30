@@ -24,7 +24,7 @@ The four uncovered source names are:
 
 The dynamic family is `OMEGA_PROVIDER_*_SECRET`, constructed from `provider_key` by `omega-provider-worker`. Concrete provider names must be reconciled against the provider registry. Do not require all 12 creative adapters to have credentials while their registry state is `UNCONFIGURED`; a provider-specific secret becomes a requirement only when the provider is intentionally moved to `READY`.
 
-The one unresolved read is `Deno.env.get(name)` in `supabase/functions/_shared/omega-model-router.ts`. Its call sites should be reviewed and documented as a known environment-reader helper. The source currently selects `ANTHROPIC_API_KEY` or `OPENAI_API_KEY` through `keyName`; model/profile override variables are configuration, not credentials.
+The initial scan reported one unresolved read: `Deno.env.get(name)` in `supabase/functions/_shared/omega-model-router.ts`. Source review confirmed that the reader is used through `readEnv`, and the secret-bearing argument is constrained by the exact `keyName` branch to `ANTHROPIC_API_KEY` or `OPENAI_API_KEY`; model/profile override variables are configuration, not credentials. The follow-up scanner now records this as a `resolved_dynamic_reads` entry only while that exact mapping and `readEnv(keyName)` call remain present. If the source changes, the read returns to the unresolved list. Positive and negative regression tests cover both cases.
 
 ## Required owner-lane remediation
 
@@ -34,7 +34,7 @@ The one unresolved read is `Deno.env.get(name)` in `supabase/functions/_shared/o
 2. Represent `OPENAI_API_KEY` as optional or profile-conditional; it must not cause a false failure when the selected profile uses Anthropic.
 3. Add a registry-aware check for `OMEGA_PROVIDER_*_SECRET` only for provider rows intentionally marked `READY`. Do not print values or infer that a registry row is configured from source alone.
 4. Decide whether URL/configuration variables such as `OMEGA_EMBEDDING_GATEWAY_URL` and `OMEGA_MEDIA_PROVIDER_URL` belong in a separate required-configuration check; they are not secrets but are required for those provider paths.
-5. Reconcile the model-router helper read so the scanner can distinguish a reviewed generic reader from an unreviewed dynamic secret name.
+5. Preserve the model-router source-pattern regression: the reviewed generic reader is resolved only while the static API-key mapping remains intact; unrelated dynamic reads must remain unresolved.
 6. Run the checker only in an authenticated owner-controlled environment. It must continue to print names/status only, never values.
 
 ## Non-actions and evidence boundary

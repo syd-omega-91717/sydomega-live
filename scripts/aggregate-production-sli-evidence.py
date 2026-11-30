@@ -114,6 +114,8 @@ def validate_artifact(
         raise ValueError("unsupported production probe schema or identity")
     if report.get("read_only") is not True:
         raise ValueError("report is not explicitly read-only")
+    if not isinstance(report.get("passed"), bool):
+        raise ValueError("report passed state must be boolean")
     evidence = report.get("evidence")
     if not isinstance(evidence, dict):
         raise ValueError("evidence provenance is missing")
@@ -159,6 +161,8 @@ def validate_artifact(
         if not isinstance(result.get("passed"), bool):
             raise ValueError(f"{origin} passed state must be boolean")
         checks = _check_map(result)
+        if result["passed"] != all(checks.values()):
+            raise ValueError(f"{origin} passed state disagrees with check results")
         manifest = result.get("manifest")
         if manifest is not None:
             if not isinstance(manifest, dict):
@@ -247,8 +251,11 @@ def aggregate(
 
     by_correlation: dict[str, dict[str, Any]] = {}
     duplicate_conflicts: list[str] = []
+    conflicted_ids: set[str] = set()
     for sample in valid:
         key = sample["correlation_id"]
+        if key in conflicted_ids:
+            continue
         previous = by_correlation.get(key)
         if previous is None:
             by_correlation[key] = sample
@@ -258,6 +265,7 @@ def aggregate(
             or previous["results"] != sample["results"]
         ):
             duplicate_conflicts.append(key)
+            conflicted_ids.add(key)
             by_correlation.pop(key, None)
         # Exact duplicates are intentionally deduplicated.
 
@@ -269,7 +277,7 @@ def aggregate(
         else "STALE"
     )
     sample_count = len(samples)
-    coverage_pct = round(min(sample_count / expected_slots, 1.0) * 100, 2) if expected_slots else 0.0
+    artifact_coverage_pct = round(min(sample_count / expected_slots, 1.0) * 100, 2) if expected_slots else 0.0
 
     # Per-origin availability: a completed sample requires root HTTP plus all
     # eight critical route HTTP checks. Missing checks never count as success.
@@ -304,6 +312,11 @@ def aggregate(
             "interpretation": "sampled evidence only; not continuous uptime",
         }
 
+    minimum_origin_coverage_pct = min(
+        (item["sample_coverage_percent"] for item in origin_availability.values()),
+        default=0.0,
+    )
+
     # Critical route identity is measured per route and origin, with missing
     # check entries excluded from the denominator and reported as incomplete.
     route_identity = {}
@@ -334,6 +347,7 @@ def aggregate(
             matched_runs += int(all(sha == sample["commit_sha"] for sha in manifests))
     release_freshness = {
         "valid_manifest_runs": manifest_runs,
+        "missing_manifest_runs": sample_count - manifest_runs,
         "matching_runs": matched_runs,
         "parity_percent": round(matched_runs / manifest_runs * 100, 3) if manifest_runs else None,
     }
@@ -351,6 +365,7 @@ def aggregate(
                 header_passes += int(all(checks[name] for name in REQUIRED_HEADER_CHECKS))
     transport_headers = {
         "attempted": header_runs,
+        "missing": sample_count * len(expected_origins) - header_runs,
         "passed": header_passes,
         "all_required_headers_percent": round(header_passes / header_runs * 100, 3) if header_runs else None,
     }
@@ -382,13 +397,15 @@ def aggregate(
     slis = [
         {
             "id": "public_origin_availability",
-            "state": "AGGREGATED_NOT_ENFORCED" if sample_count else "UNAVAILABLE",
+            "state": "AGGREGATED_NOT_ENFORCED" if any(item["completed_runs"] for item in origin_availability.values()) else "UNAVAILABLE",
             "target": _target(catalog, "public_origin_availability"),
             "by_origin": origin_availability,
         },
         {
             "id": "critical_route_identity",
-            "state": "AGGREGATED_NOT_ENFORCED" if sample_count else "UNAVAILABLE",
+            "state": "AGGREGATED_NOT_ENFORCED" if any(
+                item["attempted"] for routes in route_identity.values() for item in routes.values()
+            ) else "UNAVAILABLE",
             "target": _target(catalog, "critical_route_identity"),
             "by_origin_and_route": route_identity,
         },
@@ -412,9 +429,16 @@ def aggregate(
         },
     ]
 
+    has_unavailable_sli = any(item["state"] == "UNAVAILABLE" for item in slis)
     if not samples:
-        status = "UNAVAILABLE"
-    elif rejected or duplicate_conflicts or freshness_state != "FRESH" or coverage_pct < 100:
+        status = "PARTIAL" if rejected or duplicate_conflicts else "UNAVAILABLE"
+    elif (
+        rejected
+        or duplicate_conflicts
+        or freshness_state != "FRESH"
+        or minimum_origin_coverage_pct < 100
+        or has_unavailable_sli
+    ):
         status = "PARTIAL"
     else:
         status = "AGGREGATED_NOT_ENFORCED"
@@ -430,7 +454,8 @@ def aggregate(
         "expected_cadence_seconds": CADENCE_SECONDS,
         "expected_sample_slots_per_origin": expected_slots,
         "unique_sample_count": sample_count,
-        "sample_coverage_percent": coverage_pct,
+        "artifact_sample_coverage_percent": artifact_coverage_pct,
+        "minimum_origin_probe_coverage_percent": minimum_origin_coverage_pct,
         "latest_observation_utc": latest["observed_at"].isoformat().replace("+00:00", "Z") if latest else None,
         "latest_evidence_freshness": freshness_state,
         "rejected_artifacts": rejected,

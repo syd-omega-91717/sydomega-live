@@ -1,4 +1,5 @@
 import { withSupabase } from 'npm:@supabase/server@1'
+import { isJsonContentType, parseJsonObject, parseProviderHostAllowlist, readBoundedText, validateHttpsProviderUrl } from '../_shared/provider-egress.mjs'
 
 const WORKER_PREFIX = 'omega-provider-worker'
 const TIMEOUT_MS = 30000
@@ -9,20 +10,30 @@ type Provider = { provider_key:string; status:string }
 const key=(p:string,s:string)=>'OMEGA_PROVIDER_'+p.toUpperCase().replace(/[^A-Z0-9]+/g,'_')+'_'+s
 
 async function dispatch(p:Provider,j:Job){
-  const url=Deno.env.get(key(p.provider_key,'URL'))
+  const rawUrl=Deno.env.get(key(p.provider_key,'URL'))
   const secret=Deno.env.get(key(p.provider_key,'SECRET'))
-  if(p.status!=='READY'||!url||!secret) return {status:'BLOCKED_PROVIDER',errorCode:'provider_not_configured',errorDetail:'Provider is not READY or server-side credentials are not configured.'}
+  if(p.status!=='READY'||!rawUrl||!secret) return {status:'BLOCKED_PROVIDER',errorCode:'provider_not_configured',errorDetail:'Provider is not READY or server-side credentials are not configured.'}
+  const allowedHosts=parseProviderHostAllowlist(Deno.env.get('OMEGA_PROVIDER_HOST_ALLOWLIST'),p.provider_key)
+  let endpoint:URL
+  try{endpoint=validateHttpsProviderUrl(rawUrl,allowedHosts)}
+  catch{return {status:'BLOCKED_PROVIDER',errorCode:'provider_destination_not_allowed',errorDetail:'Provider endpoint is not covered by the exact HTTPS host allowlist.'}}
   const c=new AbortController(); const t=setTimeout(()=>c.abort(),TIMEOUT_MS)
   try{
-    const r=await fetch(url,{method:'POST',headers:{'content-type':'application/json',authorization:`Bearer ${secret}`,'idempotency-key':j.id},body:JSON.stringify({job_id:j.id,provider:p.provider_key,capability:j.capability,request:j.request,asset_id:j.asset_id}),signal:c.signal})
-    const raw=await r.text(); let body:Record<string,unknown>={}
-    try{body=raw?JSON.parse(raw):{}}catch{body={raw}}
-    if(!r.ok)return {status:'FAILED',errorCode:`provider_http_${r.status}`,errorDetail:typeof body.error==='string'?body.error:'Provider adapter rejected the job.',result:body}
+    const r=await fetch(endpoint,{method:'POST',headers:{'content-type':'application/json',authorization:`Bearer ${secret}`,'idempotency-key':j.id},body:JSON.stringify({job_id:j.id,provider:p.provider_key,capability:j.capability,request:j.request,asset_id:j.asset_id}),signal:c.signal,redirect:'error'})
+    if(!isJsonContentType(r.headers.get('content-type')||'')){
+      await r.body?.cancel()
+      return {status:'FAILED',errorCode:'provider_unexpected_content_type',errorDetail:'Provider response was not JSON.'}
+    }
+    const raw=await readBoundedText(r,256*1024)
+    const body=parseJsonObject(raw)
+    if(!r.ok)return {status:'FAILED',errorCode:`provider_http_${r.status}`,errorDetail:'Provider adapter rejected the request.'}
     const patch=typeof body.provider_asset_id==='string'&&body.provider_asset_id.trim()!==''&&typeof body.source_uri==='string'&&body.source_uri.trim()!==''&&typeof body.content_sha256==='string'&&/^[a-fA-F0-9]{64}$/.test(body.content_sha256.trim())?{provider:p.provider_key,provider_asset_id:body.provider_asset_id,source_uri:body.source_uri,storage_path:typeof body.storage_path==='string'?body.storage_path:null,content_sha256:body.content_sha256.toLowerCase(),license:typeof body.license==='string'?body.license:null,provenance:body.provenance??{},metadata:body.metadata??{}}:null
-    if(!patch)return {status:'FAILED',errorCode:'provider_artifact_unverified',errorDetail:'Provider returned success without a valid provider_asset_id, source_uri and 64-character SHA-256 content hash.',result:body}
-    return {status:'SUCCEEDED',providerJobId:typeof body.job_id==='string'?body.job_id:null,result:body,assetPatch:patch}
-  }catch(e){return {status:'FAILED',errorCode:'provider_request_failed',errorDetail:e instanceof Error?e.message:'Provider adapter request failed.'}}
-  finally{clearTimeout(t)}
+    if(!patch)return {status:'FAILED',errorCode:'provider_artifact_unverified',errorDetail:'Provider returned success without a valid asset ID, source URI and SHA-256 proof.'}
+    return {status:'SUCCEEDED',providerJobId:typeof body.job_id==='string'?body.job_id:null,result:{provider_job_id:typeof body.job_id==='string'?body.job_id:null,provider_asset_id:patch.provider_asset_id,content_sha256:patch.content_sha256},assetPatch:patch}
+  }catch(e){
+    const errorCode=e instanceof RangeError&&e.message==='provider_response_too_large'?'provider_response_too_large':e instanceof TypeError&&e.message==='provider_response_invalid_json'?'provider_response_invalid_json':'provider_request_failed'
+    return {status:'FAILED',errorCode,errorDetail:'Provider adapter request failed.'}
+  }finally{clearTimeout(t)}
 }
 
 export default {fetch:withSupabase({auth:'secret'},async(req,ctx)=>{

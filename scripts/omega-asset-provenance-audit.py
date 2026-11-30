@@ -84,7 +84,7 @@ def detect_signature(path: Path) -> str | None:
         brand = header[8:12].lower()
         if brand in {b"avif", b"avis"}:
             return "image/avif"
-        if brand in {b"M4A ", b"M4B ", b"M4P "}:
+        if brand in {b"m4a ", b"m4b ", b"m4p "}:
             return "audio/mp4"
         if brand == b"qt  ":
             return "video/quicktime"
@@ -92,13 +92,10 @@ def detect_signature(path: Path) -> str | None:
     text = header.decode("utf-8", errors="ignore").lstrip("\ufeff\r\n\t ")
     if re.search(r"<svg(?:\s|>)", text, re.I):
         return "image/svg+xml"
-    if path.suffix.lower() == ".gltf":
-        try:
-            document = json.loads(text)
-            if isinstance(document, dict) and isinstance(document.get("asset"), dict) and document["asset"].get("version"):
-                return "model/gltf+json"
-        except json.JSONDecodeError:
-            pass
+    if path.suffix.lower() == ".gltf" and re.search(
+        r'"asset"\s*:\s*\{[^}]*"version"\s*:\s*"[^"]+"', text
+    ):
+        return "model/gltf+json"
     if path.suffix.lower() == ".obj":
         lines = text.splitlines()
         if any(line.startswith("v ") for line in lines) and any(line.startswith("f ") for line in lines):

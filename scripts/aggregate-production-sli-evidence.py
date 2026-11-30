@@ -246,8 +246,8 @@ def aggregate(
     current = now or datetime.now(timezone.utc)
     if current.tzinfo is None or current.utcoffset() != timedelta(0):
         raise ValueError("aggregation time must be timezone-aware UTC")
-    if window_days < 1 or window_days > 90:
-        raise ValueError("window_days must be between 1 and 90")
+    if window_days < 1 or window_days > 30:
+        raise ValueError("window_days must be between 1 and 30")
     start = current - timedelta(days=window_days)
     expected_slots = math.ceil(window_days * 86_400 / CADENCE_SECONDS)
 

@@ -79,6 +79,19 @@ def preflight(root: Path = ROOT) -> tuple[bool, str]:
     return True, "Node.js, Playwright Chromium, and the shared harness are available."
 
 
+
+def unittest_command(python_executable: str = sys.executable) -> list[str]:
+    """Return the complete repository unittest discovery command."""
+    return [
+        python_executable,
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "scripts/tests",
+        "-v",
+    ]
+
 def main(argv: Sequence[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
         description=__doc__,
@@ -103,7 +116,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     if not ready:
         return 2
 
-    command = [sys.executable, "-m", "unittest", "discover", "-s", "scripts/tests", "-v"]
+    command = unittest_command()
     result = subprocess.run(
         command,
         cwd=root,

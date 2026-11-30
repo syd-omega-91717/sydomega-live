@@ -1,0 +1,175 @@
+import importlib.util
+import json
+import pathlib
+import tempfile
+import unittest
+from datetime import datetime, timezone
+
+ROOT = pathlib.Path(__file__).resolve().parents[1]
+SPEC = importlib.util.spec_from_file_location(
+    "production_slo_evaluator", ROOT / "production-slo-evaluator.py"
+)
+EVALUATOR = importlib.util.module_from_spec(SPEC)
+SPEC.loader.exec_module(EVALUATOR)
+
+AS_OF = datetime(2026, 11, 30, 12, 0, tzinfo=timezone.utc)
+ORIGIN = "https://sydomega.com"
+ROUTE = "/account.html"
+
+
+def artifact(observed_at, *, passed=True, route_passed=True, latency=100.0):
+    route_id = "account"
+    checks = [
+        {"name": "root_http", "passed": passed},
+        {"name": "root_omega_identity", "passed": passed},
+        {"name": f"critical_route_{route_id}_http", "passed": route_passed},
+        {"name": f"critical_route_{route_id}_https", "passed": route_passed},
+        {"name": f"critical_route_{route_id}_host", "passed": route_passed},
+        {"name": f"critical_route_{route_id}_html", "passed": route_passed},
+        {"name": f"critical_route_{route_id}_identity", "passed": route_passed},
+    ]
+    return {
+        "schema_version": 1,
+        "observed_at": observed_at,
+        "probe": EVALUATOR.PROBE_NAME,
+        "read_only": True,
+        "origins_checked": 1,
+        "passed": passed and route_passed,
+        "results": [{
+            "origin": ORIGIN,
+            "passed": passed and route_passed,
+            "checks": checks,
+            "root_latency_ms": latency,
+            "route_latency_ms": {ROUTE: latency + 10},
+        }],
+    }
+
+
+class ProductionSloEvidenceTests(unittest.TestCase):
+    def write_artifact(self, directory, name, payload):
+        path = pathlib.Path(directory) / name
+        path.write_text(json.dumps(payload), encoding="utf-8")
+        return path
+
+    def test_full_window_reports_observed_sampled_evidence_and_percentiles(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            paths = []
+            for index, timestamp in enumerate((
+                "2026-11-29T12:00:00Z",
+                "2026-11-29T18:00:00Z",
+                "2026-11-30T00:00:00Z",
+                "2026-11-30T06:00:00Z",
+            )):
+                paths.append(self.write_artifact(
+                    tmp, f"sample-{index}.json",
+                    artifact(timestamp, latency=(index + 1) * 100),
+                ))
+            result = EVALUATOR.evaluate(
+                paths, as_of=AS_OF, window_hours=24,
+                sample_interval_hours=6, max_age_hours=24, min_coverage=1.0,
+            )
+        origin = result["origins"][ORIGIN]
+        self.assertEqual(origin["status"], "OBSERVED")
+        self.assertEqual(origin["samples"], 4)
+        self.assertEqual(origin["sample_success_rate"], 1.0)
+        self.assertEqual(origin["root_latency_ms"]["p50"], 200.0)
+        self.assertEqual(origin["root_latency_ms"]["p95"], 400.0)
+        self.assertEqual(origin["routes"][ROUTE]["sample_success_rate"], 1.0)
+        self.assertIn("not continuous uptime", result["interpretation"])
+
+    def test_failed_route_is_counted_without_calling_origin_healthy(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            paths = [
+                self.write_artifact(
+                    tmp, f"sample-{index}.json",
+                    artifact(timestamp, route_passed=index != 3, latency=100),
+                )
+                for index, timestamp in enumerate((
+                    "2026-11-29T12:00:00Z",
+                    "2026-11-29T18:00:00Z",
+                    "2026-11-30T00:00:00Z",
+                    "2026-11-30T06:00:00Z",
+                ))
+            ]
+            result = EVALUATOR.evaluate(
+                paths, as_of=AS_OF, window_hours=24,
+                sample_interval_hours=6, max_age_hours=24, min_coverage=1.0,
+            )
+        origin = result["origins"][ORIGIN]
+        self.assertEqual(origin["failed_samples"], 1)
+        self.assertEqual(origin["sample_success_rate"], 0.75)
+        self.assertEqual(origin["routes"][ROUTE]["successful_samples"], 3)
+
+    def test_low_sample_coverage_is_insufficient_data(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            paths = [
+                self.write_artifact(tmp, "one.json", artifact("2026-11-30T00:00:00Z")),
+                self.write_artifact(tmp, "two.json", artifact("2026-11-30T06:00:00Z")),
+            ]
+            result = EVALUATOR.evaluate(
+                paths, as_of=AS_OF, window_hours=24,
+                sample_interval_hours=6, max_age_hours=24, min_coverage=0.8,
+            )
+        self.assertEqual(result["origins"][ORIGIN]["status"], "INSUFFICIENT_DATA")
+
+    def test_stale_latest_sample_is_not_reported_as_observed(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = self.write_artifact(
+                tmp, "stale.json", artifact("2026-11-29T00:00:00Z")
+            )
+            result = EVALUATOR.evaluate(
+                [path], as_of=AS_OF, window_hours=48,
+                sample_interval_hours=6, max_age_hours=24, min_coverage=0.1,
+            )
+        self.assertEqual(result["origins"][ORIGIN]["status"], "STALE")
+
+    def test_duplicate_origin_timestamp_is_counted_once(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            paths = [
+                self.write_artifact(tmp, "a.json", artifact("2026-11-30T06:00:00Z")),
+                self.write_artifact(tmp, "b.json", artifact("2026-11-30T06:00:00Z")),
+            ]
+            result = EVALUATOR.evaluate(
+                paths, as_of=AS_OF, window_hours=24,
+                sample_interval_hours=6, max_age_hours=24, min_coverage=0.1,
+            )
+        self.assertEqual(result["duplicate_origin_samples_ignored"], 1)
+        self.assertEqual(result["origins"][ORIGIN]["samples"], 1)
+
+    def test_samples_outside_window_are_ignored(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = self.write_artifact(
+                tmp, "old.json", artifact("2026-11-20T00:00:00Z")
+            )
+            result = EVALUATOR.evaluate(
+                [path], as_of=AS_OF, window_hours=24,
+                sample_interval_hours=6, max_age_hours=24,
+            )
+        self.assertEqual(result["ignored_outside_window_origin_samples"], 1)
+        self.assertEqual(result["origins"], {})
+
+    def test_naive_timestamp_is_rejected(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = self.write_artifact(
+                tmp, "naive.json", artifact("2026-11-30T06:00:00")
+            )
+            with self.assertRaisesRegex(ValueError, "must include a timezone"):
+                EVALUATOR.evaluate([path], as_of=AS_OF)
+
+    def test_invalid_probe_contract_is_rejected(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            payload = artifact("2026-11-30T06:00:00Z")
+            payload["read_only"] = False
+            path = self.write_artifact(tmp, "invalid.json", payload)
+            with self.assertRaisesRegex(ValueError, "unsupported or untrusted"):
+                EVALUATOR.evaluate([path], as_of=AS_OF)
+
+    def test_invalid_thresholds_fail_closed(self):
+        with self.assertRaisesRegex(ValueError, "minimum coverage"):
+            EVALUATOR.evaluate(
+                [pathlib.Path("unused.json")], as_of=AS_OF, min_coverage=0
+            )
+
+
+if __name__ == "__main__":
+    unittest.main()

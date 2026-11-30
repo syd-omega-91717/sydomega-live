@@ -294,7 +294,7 @@ def audit_public_edge_feed(url: str = DEFAULT_PUBLIC_EDGE_FEED_URL, opener=fetch
         f"valid_items={len(items)}" if not item_errors else ",".join(item_errors[:10]),
     )
     if item_ages:
-        result["fresh_items_count"] = sum(1 for age in item_ages if age <= 24)
+        result["fresh_items_count"] = sum(1 for age in item_ages if age <= 23)
         result["newest_item_age_h"] = round(min(item_ages), 1)
         result["oldest_item_age_h"] = round(max(item_ages), 1)
     result["passed"] = not result["failures"]

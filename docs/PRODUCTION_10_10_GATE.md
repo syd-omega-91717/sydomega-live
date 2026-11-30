@@ -2,7 +2,7 @@
 
 **This section supersedes the older dated snapshot below for current status.** Historical entries remain for traceability; they must not be treated as current production evidence.
 
-- **Main at this snapshot:** `023307a9b6c6343ae04b157b7d5508c322c11040` (after PR #1679).
+- **Main at this refreshed snapshot:** `837377c27bcc019fdd4a9c1fc88076d6a9fb84a3` (after PRs #1681, #1682, and #1683).
 - **Latest exact production-SHA proof in the current audit record:** Cloudflare Pages verified `058fbbcc5e57c4cdaaa02cfad215061ca63001bb` on both `sydomega.com` and `www.sydomega.com`, HTTP 200, required security headers, core routes, and same-origin reference smoke. Main has advanced beyond that SHA; exact production parity for `023307a9` has **not** been re-proven in this snapshot. Do not infer that a tooling-only merge was deployed.
 - **Production status:** PARTIAL / RELEASE BLOCKED. The Cloudflare evidence is a verified historical release check, not a fresh current-time probe or proof of authenticated journeys. Vercel production promotion is not claimed.
 - **Latest read-only Supabase inventory recorded 2026-11-30:** 22 Edge Functions listed ACTIVE; provider-registry inventory contains 13 rows, all UNCONFIGURED with `auth_verified=false`; `uploads` is private with a 50 MiB limit but no bucket MIME allowlist; `avatars` is public without a bucket-level size/MIME allowlist; zero Storage objects; 36 media catalog rows, zero PUBLISHED.
@@ -20,8 +20,10 @@
 | SLI/SLO catalog | PR #1670, merge `fc9cb933` | Defines measured indicators, proposed targets, unavailable indicators, freshness rules, and ownership. Proposed targets are not enforced SLOs. |
 | Payment pre-activation | PR #1675, merge `338d2a23` | Documents Stripe pre-activation security gates; no payment flag or production payment path was enabled. |
 | Browser service-worker coverage | PRs #1676 and #1678, merges `083e4796` and `8d981c85` | Adds real Chromium service-worker lifecycle/registration/offline-shell regression coverage. Does not substitute for the separate 22-test Python browser runner integration. |
-| Sampled SLO evaluator | PR #1674, merge `513e193f` | Aggregates downloaded read-only probe artifacts with freshness, coverage, sampled success ratios, and latency percentiles. It does not collect the rolling window automatically, persist metrics, alert, or claim continuous uptime. |
+| Sampled SLO evaluator and evidence integrity | PR #1674, merge `513e193f`; PR #1681, merge `6320853e` | Aggregates downloaded read-only probe artifacts with freshness, coverage, sampled success ratios, and latency percentiles. The evaluator now rejects contradictory pass flags, empty/duplicate checks, malformed origins, and conflicting duplicate samples. It does not collect the rolling window automatically, persist metrics, alert, or claim continuous uptime. |
 | Upload-surface contract | PR #1679, merge `023307a9` | Regression contract limits direct Storage upload to the gated KYC callsite; the other attachment flows use governed registration. Does not complete KYC signature/retention controls, malware scanning, MIME allowlisting, rights clearance, or production upload lifecycle evidence. |
+| Asset byte-signature inventory | PR #1682, merge `c15f08af` | Adds conservative signature MATCH / MISMATCH / UNDETERMINED checks to the local SHA-256 asset inventory. This is not malware scanning, structural validation, rights clearance, or publication approval. |
+| Incident response procedure | PR #1683, merge `837377c2` | Adds evidence-led severity, roles, lifecycle, containment, recovery verification, and post-incident review. External paging, alert delivery, and measured RPO/RTO remain unavailable. |
 
 ### P0/P1 blockers still open
 
@@ -36,7 +38,7 @@
 9. **Missions (#925):** mission catalogue exists, but no persisted member mission lifecycle was observed.
 10. **Browser regression (#1658):** runner and Chromium tests exist; the workflow owner must wire the runner into the dedicated browser workflow and capture two consecutive clean runs before required-check promotion.
 
-PR #1681 adds SLO artifact-integrity validation and PR #1683 adds an incident-response operating runbook; both were still open and awaiting CI at this snapshot. They are not counted as merged or complete here.
+PR #1688 adds a local read-only GitHub Actions artifact collector that matches artifact workflow/run/commit metadata before evaluation. It remains open and is not counted as merged or operational automation here. Its provenance correlation is not a cryptographic artifact signature.
 
 ### Release decision
 

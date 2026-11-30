@@ -169,6 +169,9 @@ def audit_public_edge_feed(url: str = DEFAULT_PUBLIC_EDGE_FEED_URL, opener=fetch
         "checks": [],
         "failures": [],
         "item_count": None,
+        "fresh_items_count": 0,
+        "newest_item_age_h": None,
+        "oldest_item_age_h": None,
         "truth_state": "UNAVAILABLE",
         "fetched_at": None,
         "age_seconds": None,
@@ -246,6 +249,7 @@ def audit_public_edge_feed(url: str = DEFAULT_PUBLIC_EDGE_FEED_URL, opener=fetch
     )
 
     item_errors = []
+    item_ages = []
     for index, item in enumerate(items):
         if not isinstance(item, dict):
             item_errors.append(f"item_{index}_not_object")
@@ -280,6 +284,8 @@ def audit_public_edge_feed(url: str = DEFAULT_PUBLIC_EDGE_FEED_URL, opener=fetch
                     and value >= 0
                     and (not isinstance(value, float) or math.isfinite(value))
                 )
+                if valid_number:
+                    item_ages.append(float(value))
             if not valid_number:
                 item_errors.append(f"item_{index}_{field}")
     check(
@@ -287,13 +293,19 @@ def audit_public_edge_feed(url: str = DEFAULT_PUBLIC_EDGE_FEED_URL, opener=fetch
         not item_errors,
         f"valid_items={len(items)}" if not item_errors else ",".join(item_errors[:10]),
     )
+    if item_ages:
+        result["fresh_items_count"] = sum(1 for age in item_ages if age <= 24)
+        result["newest_item_age_h"] = round(min(item_ages), 1)
+        result["oldest_item_age_h"] = round(max(item_ages), 1)
     result["passed"] = not result["failures"]
     if not result["passed"]:
         result["truth_state"] = "UNAVAILABLE" if not fresh else "BLOCKED"
-    elif items:
+    elif not items:
+        result["truth_state"] = "UNAVAILABLE"
+    elif result["fresh_items_count"] > 0:
         result["truth_state"] = "LIVE"
     else:
-        result["truth_state"] = "UNAVAILABLE"
+        result["truth_state"] = "PARTIAL"
     return result
 
 

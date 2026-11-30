@@ -191,6 +191,10 @@ class ProductionHttpEvidenceTests(unittest.TestCase):
         )
         self.assertIn("URLError", manifest_failure["detail"])
 
+    def test_http_timeout_is_bounded_for_scheduled_probe_budget(self):
+        source = (ROOT / "production-http-evidence.py").read_text(encoding="utf-8")
+        self.assertIn("timeout: float = 8.0", source)
+
     def test_transport_uses_verified_tls_and_allowlisted_https_redirects(self):
         source = (ROOT / "production-http-evidence.py").read_text(encoding="utf-8")
         self.assertIn("context=ssl.create_default_context()", source)

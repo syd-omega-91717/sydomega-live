@@ -27,7 +27,7 @@ The scheduled workflow writes machine-readable JSON, uploads it as a 30-day arti
 
 The same scheduled run also probes the public `intel-feed` Edge Function at the configured Supabase project URL. It checks HTTPS/redirect host, HTTP 200, JSON response shape, browser CORS allowance, a timezone-aware `fetched_at` no older than 15 minutes, item count, and each returned item's title, HTTP(S) URL, source label, points, comments, and age.
 
-- A fresh, valid, non-empty feed with at least one item no older than 24 hours is reported as `truth_state=LIVE`.
+- A fresh, valid, non-empty feed with at least one item whose rounded age is 23 hours or less (the feed rounds item age to whole hours) is reported as `truth_state=LIVE`.
 - A fresh, valid feed containing only older items is reported as `truth_state=PARTIAL`.
 - A fresh, valid but empty feed is reported as `truth_state=UNAVAILABLE` while the endpoint transport/schema check can still pass. It is never mislabeled as live data.
 - The probe records fresh-item count and newest/oldest item age in hours, not headline text.

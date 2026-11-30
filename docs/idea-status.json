@@ -29,8 +29,8 @@
     "evidence": "'Status: proposal. Do not build as-is — see the open decisions below.'"
   },
   "F23": {
-    "status": "PROPOSED",
-    "evidence": "title '— proposal'; no tier-scaled celebration code found"
+    "status": "PARTIAL",
+    "evidence": "2026-11-30 re-check corrects 'no tier-scaled celebration code found': omega-confetti.js:44-59 holds TIER_CONFIG for tiers 1-9 with a season/element-aware config and :210/:271/:291/:318 scale the bursts by it; :351-391 take a tier from the event detail. habits.html:430 dispatches omega:task-complete. Read from source only, not exercised in a render, and the remaining emitters the proposal names (goal milestones, streak records, social milestones, analytics.html, dashboard.html) were not located, so the expansion half stays open."
   },
   "F25": {
     "status": "SHIPPED",

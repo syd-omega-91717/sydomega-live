@@ -42,22 +42,18 @@ const base = process.argv[1];
       }
     });
     await page.goto(base, { waitUntil: 'domcontentloaded' });
-
-    await page.waitForFunction(async () => {
-      const registrations = await navigator.serviceWorker.getRegistrations();
-      return registrations.length === 1 && !!registrations[0].active;
-    }, null, { timeout: 20000 });
-    await page.waitForFunction(() => !!navigator.serviceWorker.controller, null, { timeout: 20000 });
     await Promise.race([
       controllerReload,
       new Promise((_, reject) => setTimeout(() => reject(new Error('service-worker controllerchange reload did not complete')), 20000))
     ]);
     await page.waitForLoadState('load');
-    await page.waitForFunction(
-      () => !!navigator.serviceWorker.controller && !!(window.OmegaSW && window.OmegaSW.reg),
-      null,
-      { timeout: 20000 }
-    );
+    await page.waitForFunction(async () => {
+      const registrations = await navigator.serviceWorker.getRegistrations();
+      return registrations.length === 1
+        && !!registrations[0].active
+        && !!navigator.serviceWorker.controller
+        && !!(window.OmegaSW && window.OmegaSW.reg);
+    }, null, { timeout: 20000 });
 
     const registration = await page.evaluate(async () => {
       const all = await navigator.serviceWorker.getRegistrations();

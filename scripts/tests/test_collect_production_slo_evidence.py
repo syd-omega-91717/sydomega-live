@@ -64,7 +64,7 @@ class CollectProductionSloEvidenceTests(unittest.TestCase):
             "status": "completed",
             "conclusion": "success",
             "headSha": SHA,
-            "runAttempt": 1,
+            "attempt": 1,
         }
 
     def fake_runner(self, payload=None):

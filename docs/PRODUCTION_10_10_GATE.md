@@ -31,9 +31,9 @@ This proves delivery of the real MP4, not a text LFS pointer. It does **not** cl
 
 ### Main CI state at capture
 
-The following current-main checks had passed: production surface verification, production smoke, secret detection, Supabase migration security audit, Supabase Edge Runtime Reconciliation, Supabase Runtime Contract, Production Contract, Omega Release Readiness, Workflow Contract, Runtime Contract, Omega Object Contract, Repository Integrity, Omega Intelligence Fabric, and Cloudflare exact-SHA release verification.
+The current-main checks have now passed for production surface verification, production smoke, secret detection, Supabase migration security audit, Supabase Edge Runtime Reconciliation, Supabase Runtime Contract, Production Contract, Omega Release Readiness, Workflow Contract, Runtime Contract, Omega Object Contract, Repository Integrity, Omega Intelligence Fabric, Cloudflare exact-SHA release verification, CI, CodeQL, Capability Evidence, and Supply Chain/SBOM.
 
-The following were still running at the capture time: CI, CodeQL, Supabase Full Migration Replay, Capability Evidence, and Supply Chain/SBOM. Do not interpret in-progress checks as passes. Refresh this section after they complete.
+At the latest refresh, **21 of 22** main-branch workflow runs had completed successfully. The only remaining run was Supabase Full Migration Replay, which had started the isolated Supabase stack and was replaying the migration chain. No failure had been observed, but an in-progress replay is not a pass. Refresh the final count after that run completes.
 
 ### Hosting
 

@@ -86,7 +86,7 @@ def list_evidence_runs(
             "--workflow", WORKFLOW,
             "--branch", "main",
             "--limit", "1000",
-            "--json", "databaseId,createdAt,status,conclusion,headSha,runAttempt",
+            "--json", "databaseId,createdAt,status,conclusion,headSha,attempt",
         ],
         runner=runner,
     )
@@ -100,7 +100,7 @@ def list_evidence_runs(
             continue
         run_id = run.get("databaseId")
         head_sha = run.get("headSha")
-        attempt = run.get("runAttempt")
+        attempt = run.get("attempt")
         if not isinstance(run_id, int) or isinstance(run_id, bool):
             raise ValueError("GitHub run is missing a numeric databaseId")
         if not isinstance(head_sha, str) or len(head_sha) != 40:

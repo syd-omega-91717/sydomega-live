@@ -1,29 +1,73 @@
 name: Browser Accessibility and Performance Evidence
 
-# This job tests LIVE production, not PR previews. Cloudflare Pages is the
-# production host. Keep the full browser suite off every PR; run weekly, on
-# demand, and after relevant shared-runtime/visual changes reach main. The
-# pushed SHA is checked against Cloudflare's deployment status before testing.
+# The production browser job tests LIVE Cloudflare Pages after the pushed SHA
+# is deployed. The opt-in Python Chromium regression suite runs independently
+# against the checked-out source on PRs and main, so it never mistakes live
+# production for a PR preview and never blocks the fast unit-test job.
 on:
   schedule:
     - cron: "41 6 * * 1"
   workflow_dispatch:
-  push:
+  pull_request:
     branches: [main]
     paths:
-      - "omega-live.js"
-      - "bg.js"
-      - "omega-a11y.js"
-      - "omega-world-engine.js"
-      - "omega-sculpture.js"
+      - ".claude/skills/verify-in-browser/harness/**"
+      - "scripts/run-browser-regressions.py"
+      - "scripts/tests/**"
+      - "scripts/verify-*.js"
+      - "tests/release/browser.spec.cjs"
+      - "playwright.config.cjs"
+      - "omega-sw-register.js"
+      - "sw.js"
+      - "omega-certificate-console.js"
+      - "approvals.html"
+      - "elements.html"
+      - "elemental-resonance.js"
+      - "assets/elemental-resonance.css"
+      - "omega-canvas-hidpi.js"
+      - "sigma.html"
+      - "movies.html"
+      - "series.html"
+      - "omega-watch-extras.js"
       - "omega-visual-universe.css"
       - "omega-world-engine.css"
       - "omega-spatial-system.css"
       - "omega-opening-system.css"
       - "omega-page-elevation.css"
       - "omega-cinematic-system.css"
+      - "bg.js"
+      - "omega-live.js"
+  push:
+    branches: [main]
+    paths:
+      - ".claude/skills/verify-in-browser/harness/**"
+      - "scripts/run-browser-regressions.py"
+      - "scripts/tests/**"
+      - "scripts/verify-*.js"
       - "tests/release/browser.spec.cjs"
       - "playwright.config.cjs"
+      - "omega-sw-register.js"
+      - "sw.js"
+      - "omega-certificate-console.js"
+      - "approvals.html"
+      - "elements.html"
+      - "elemental-resonance.js"
+      - "assets/elemental-resonance.css"
+      - "omega-canvas-hidpi.js"
+      - "sigma.html"
+      - "movies.html"
+      - "series.html"
+      - "omega-watch-extras.js"
+      - "omega-live.js"
+      - "bg.js"
+      - "omega-a11y.js"
+      - "omega-world-engine.js"
+      - "omega-visual-universe.css"
+      - "omega-world-engine.css"
+      - "omega-spatial-system.css"
+      - "omega-opening-system.css"
+      - "omega-page-elevation.css"
+      - "omega-cinematic-system.css"
 
 permissions:
   contents: read
@@ -31,11 +75,54 @@ permissions:
 
 concurrency:
   group: browser-release-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
+  browser-regressions:
+    name: Opt-in Chromium regression suite
+    runs-on: ubuntu-24.04
+    timeout-minutes: 50
+    steps:
+      - name: Checkout tested source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Setup Node
+        uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version: "22"
+
+      - name: Setup Python
+        uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: "3.12"
+
+      - name: Install isolated browser test dependencies
+        run: npm install --no-save --ignore-scripts @playwright/test@1.63.0 @axe-core/playwright@4.13.0
+
+      - name: Install Chromium and system dependencies
+        run: npx --no-install playwright install --with-deps chromium
+
+      - name: Run every opt-in Python browser regression (fail closed)
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 scripts/run-browser-regressions.py 2>&1 | tee browser-regression.log
+
+      - name: Upload Python browser diagnostics
+        if: always()
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: omega-python-browser-regressions
+          path: |
+            browser-regression.log
+            test-results
+            playwright-report
+          if-no-files-found: warn
+          retention-days: 30
+
   browser:
-    name: Chromium release evidence
+    if: github.event_name != 'pull_request'
+    name: Chromium production release evidence
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     env:
@@ -48,7 +135,7 @@ jobs:
       - name: Setup Node
         uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
         with:
-          node-version: '22'
+          node-version: "22"
 
       - name: Wait for Cloudflare Pages to deploy the pushed SHA
         if: github.event_name == 'push'

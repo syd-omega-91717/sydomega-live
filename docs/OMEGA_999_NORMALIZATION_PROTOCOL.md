@@ -22,6 +22,18 @@ All 413 current entries start at `NOT_STARTED`. This is an explicit backlog stat
 - `implementation_evidence`: evidence references for implementation claims; empty until verified.
 - `reviewed_at`: ISO date of the explicit review.
 
+## First point-specific draft: P250
+
+P250's source wording describes a Bayesian Digital Twin and exact memory-decay prediction. Repository evidence supports a narrower feature: a shared SM-2 scheduler for flashcards. The registry therefore changes the point disposition from `SHIPPED` to `PARTIAL` and records this draft:
+
+- **Normalized scope:** schedule member-created flashcard reviews using the shared SM-2 scheduler and stored repetition count, interval and ease factor.
+- **Explicit exclusions:** no Digital Twin, biological forgetting prediction or guaranteed recall.
+- **Canonical reference:** page `flashcard`.
+- **Owner decision:** `NOT_REVIEWED`; the draft is not approved.
+- **Runtime verification:** `node scripts/tests/omega-srs-runtime.test.js` plus the existing `scripts/tests/test_review_queue.py` source contract.
+
+This is the first mapped example, not a claim that the other 412 entries have been normalized.
+
 ## Approval rules
 
 - A source `ledger_status` is not a normalized acceptance state.

@@ -105,13 +105,15 @@ class ProductionLfsAssetSmokeTests(unittest.TestCase):
         self.assertFalse(result["ok"])
         self.assertEqual(result["error"], "asset_sha256_mismatch")
 
-    def test_cross_origin_redirect_is_blocked(self):
-        redirect = FakeResponse(status=302, headers={"Location": "https://evil.example/video.mp4"})
-        result, session = self.run_with([redirect])
-        self.assertFalse(result["ok"])
-        self.assertEqual(result["error"], "cross_origin_redirect_blocked")
-        self.assertEqual(len(session.calls), 1)
-        self.assertTrue(redirect.closed)
+    def test_cross_origin_and_nonstandard_port_redirects_are_blocked(self):
+        for location in ("https://evil.example/video.mp4", "https://sydomega.com:0/video.mp4"):
+            with self.subTest(location=location):
+                redirect = FakeResponse(status=302, headers={"Location": location})
+                result, session = self.run_with([redirect])
+                self.assertFalse(result["ok"])
+                self.assertEqual(result["error"], "cross_origin_redirect_blocked")
+                self.assertEqual(len(session.calls), 1)
+                self.assertTrue(redirect.closed)
 
     def test_same_origin_redirect_is_followed(self):
         redirect = FakeResponse(status=302, headers={"Location": "/assets/large/agents/agents-showreel.mp4"})

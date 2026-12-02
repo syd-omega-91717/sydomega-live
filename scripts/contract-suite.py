@@ -396,7 +396,7 @@ def run_gate(argv):
     contract fail with "can't open file .../node" instead of executing it.
     """
     if not argv:
-        return 2, 'empty gate command\\n'
+        return 2, 'empty gate command\n'
     command = ([sys.executable] + argv) if argv[0].lower().endswith('.py') else argv
     try:
         proc = subprocess.run(
@@ -404,7 +404,7 @@ def run_gate(argv):
             errors='replace',
         )
     except OSError as exc:
-        return 127, 'could not execute %r: %s\\n' % (command[0], exc)
+        return 127, 'could not execute %r: %s\n' % (command[0], exc)
     return proc.returncode, (proc.stdout or '') + (proc.stderr or '')
 
 
@@ -491,10 +491,10 @@ def main(argv):
         summary = os.environ.get('GITHUB_STEP_SUMMARY')
         if summary:
             with open(summary, 'a', encoding='utf-8') as fh:
-                fh.write('## Contract suite failures\\n\\n')
+                fh.write('## Contract suite failures\n\n')
                 for gate_id, rc, elapsed in results:
                     if rc:
-                        fh.write('- **%s** — exit %d\\n' % (gate_id, rc))
+                        fh.write('- **%s** — exit %d\n' % (gate_id, rc))
         for gate_id in failed:
             print('::error title=Contract gate failed::%s' % gate_id)
         return 1

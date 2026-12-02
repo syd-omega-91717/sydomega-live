@@ -359,6 +359,9 @@ GATES = [
     ('blueprint-classification-register',
      'all explicit blueprint occurrences and appendix nodes join to governed dispositions without inventing missing points',
      ['scripts/omega-999-classification-register.py', '--check']),
+    ('contract-suite-runner',
+     'the unified runner invokes Python scripts with Python and native runtime gates with their own executable',
+     ['scripts/tests/test_contract_suite_runner.py']),
     ('omega-srs-runtime',
      'the shared SM-2 scheduler preserves grade mapping, interval, ease-factor, reset and due-date semantics',
      ['node', 'scripts/tests/omega-srs-runtime.test.js']),
@@ -386,12 +389,22 @@ def _sha256(path):
 
 
 def run_gate(argv):
-    """Run one gate. Returns (returncode, combined output)."""
-    proc = subprocess.run(
-        [sys.executable] + argv,
-        cwd=ROOT, capture_output=True, text=True,
-        errors='replace',
-    )
+    """Run one gate with its native interpreter.
+
+    Python scripts use the current interpreter; other executables (Node, shell
+    tools, etc.) run directly. Treating every command as Python made a Node
+    contract fail with "can't open file .../node" instead of executing it.
+    """
+    if not argv:
+        return 2, 'empty gate command\\n'
+    command = ([sys.executable] + argv) if argv[0].lower().endswith('.py') else argv
+    try:
+        proc = subprocess.run(
+            command, cwd=ROOT, capture_output=True, text=True,
+            errors='replace',
+        )
+    except OSError as exc:
+        return 127, 'could not execute %r: %s\\n' % (command[0], exc)
     return proc.returncode, (proc.stdout or '') + (proc.stderr or '')
 
 

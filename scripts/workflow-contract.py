@@ -101,14 +101,14 @@ for name, required in REQUIRED.items():
     jobs_text = text[jobs_match.end():] if jobs_match else ""
     job_starts = list(re.finditer(r"^  ([A-Za-z0-9_-]+):[ \t]*$", jobs_text, re.M))
     if not job_starts:
-        ERRORS.append(f"${name}: no jobs declared")
+        ERRORS.append(f"{name}: no jobs declared")
     for job_index, job_start in enumerate(job_starts):
         job_end = job_starts[job_index + 1].start() if job_index + 1 < len(job_starts) else len(jobs_text)
         job_id = job_start.group(1)
         job_block = jobs_text[job_start.end():job_end]
         runner = re.search(r"^    runs-on:\s*(\[[^\]]*\]|[^\n#]+)", job_block, re.M)
         if not runner:
-            ERRORS.append(f"${name}: job {job_id}: no runs-on declared")
+            ERRORS.append(f"{name}: job {job_id}: no runs-on declared")
             continue
 
         raw_label = runner.group(1).strip()
@@ -129,7 +129,7 @@ for name, required in REQUIRED.items():
 
         if not any(recognised):
             ERRORS.append(
-                f"${name}: job {job_id}: runs-on {raw_label!r} is neither self-hosted nor a recognised "
+                f"{name}: job {job_id}: runs-on {raw_label!r} is neither self-hosted nor a recognised "
                 f"GitHub-hosted image (ubuntu-/windows-/macos-latest or a version)"
             )
     if not re.search(r"timeout-minutes:\s*\d+", text):

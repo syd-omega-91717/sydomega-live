@@ -31,10 +31,10 @@ EXPECTED_LOCAL_ONLY = {
 
 class SupabaseEdgeRuntimeSnapshotTests(unittest.TestCase):
     def test_provider_inventory_matches_config_and_auth_registry(self):
-        self.assertEqual(len(DEPLOYED), 20)
-        self.assertEqual(set(PENDING), {"omega-provider-worker", "omega-knowledge-embedding-worker"})
-        self.assertEqual(set(DEPLOYED) | set(PENDING), set(AUTH))
-        self.assertEqual(set(DEPLOYED) | set(PENDING), CONFIGURED)
+        self.assertEqual(len(DEPLOYED), 22)
+        self.assertEqual(PENDING, {})
+        self.assertEqual(set(DEPLOYED), set(AUTH))
+        self.assertEqual(set(DEPLOYED), CONFIGURED)
         self.assertEqual(SNAPSHOT["inventory_summary"]["provider_active_count"], 22)
         self.assertEqual(SNAPSHOT["inventory_summary"]["configured_count"], 22)
         self.assertEqual(SNAPSHOT["inventory_summary"]["auth_registry_count"], 22)
@@ -52,15 +52,14 @@ class SupabaseEdgeRuntimeSnapshotTests(unittest.TestCase):
                 self.assertEqual(item["source_parity"], "EXACT_ENTRYPOINT_MATCH")
                 self.assertEqual(item["provider_observed_at"], SNAPSHOT["captured_at"])
 
-    def test_pending_workers_are_not_misrepresented_as_source_matched_deployments(self):
-        for name, item in PENDING.items():
+    def test_outbound_egress_workers_have_current_source_parity(self):
+        for name in ("omega-provider-worker", "omega-knowledge-embedding-worker"):
             with self.subTest(function=name):
+                item = DEPLOYED[name]
                 self.assertEqual(item["provider_status"], "ACTIVE")
-                self.assertEqual(item["source_parity"], "PENDING_DEPLOY")
-                self.assertEqual(item["verify_jwt"], AUTH[name]["verify_jwt"])
-                self.assertRegex(item["live_sha256"], r"^[0-9a-f]{64}$")
-                self.assertRegex(item["repository_blob_sha"], r"^[0-9a-f]{40}$")
-                self.assertEqual(item["provider_observed_at"], SNAPSHOT["captured_at"])
+                self.assertEqual(item["source_parity"], "EXACT_ENTRYPOINT_MATCH")
+                self.assertIn("../_shared/provider-egress.mjs", item["repository_files_blob_sha"])
+                self.assertRegex(item["repository_files_blob_sha"]["../_shared/provider-egress.mjs"], r"^[0-9a-f]{40}$")
 
     def test_local_only_inventory_is_explicit_and_not_claimed_deployed(self):
         self.assertEqual(LOCAL_ONLY, EXPECTED_LOCAL_ONLY)
@@ -91,9 +90,9 @@ class SupabaseEdgeRuntimeSnapshotTests(unittest.TestCase):
             line for line in GO_LIVE.splitlines()
             if line.startswith("| `") and "| Exact entrypoint match |" in line
         ]
-        self.assertEqual(len(table_rows), 20)
+        self.assertEqual(len(table_rows), 22)
         self.assertIn("22 ACTIVE", GO_LIVE)
-        self.assertIn("PENDING_DEPLOY", GO_LIVE)
+        self.assertNotIn("PENDING_DEPLOY", GO_LIVE)
         self.assertIn("22 ACTIVE Edge Functions", AUDIT)
         self.assertIn("notify-access` v2 is ACTIVE", GAP)
         self.assertNotIn("9 of 25 functions are", GAP)

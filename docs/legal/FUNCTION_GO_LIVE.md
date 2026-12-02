@@ -7,11 +7,14 @@ deploys to production, so "go live" is always a reviewed PR that also updates
 `config/omega-edge-function-auth.json` and `docs/runtime/supabase-edge-functions-live.json`
 (`scripts/edge-function-auth-config-contract.py` fails if the three disagree).
 
-## Live now (22 ACTIVE, provider inventory read 2026-11-17)
+## Provider inventory (22 ACTIVE historically; 20 source-matched, 2 pending deployment reconciliation; captured 2026-11-22)
 
 All 22 names below match both `supabase/config.toml` and `config/omega-edge-function-auth.json`. `verify_jwt` matches the provider. The live entrypoint source was compared byte-for-byte with main for every function; the two Studios functions also had their returned shared and generated data files compared. A deployed function is not automatically a proven working business flow: secret presence, invocation results and downstream delivery still require separate tests.
 
 | Function | Provider version | `verify_jwt` | Auth mode | Source parity | Security boundary / purpose |
+
+**Deployment truth:** 22 functions were reported ACTIVE by the provider at the historical capture. Twenty have exact repository source parity. `omega-provider-worker` and `omega-knowledge-embedding-worker` are `PENDING_DEPLOY`; do not treat their historical ACTIVE state as proof that the current guarded source is deployed. Source parity does not prove runtime request behavior, secret availability, quotas, or end-to-end workflows.
+
 |---|---:|---:|---|---|---|
 | `agent-execute` | 9 | true | `SUPABASE_JWT` | Exact entrypoint match | Requires a valid Supabase JWT; handler performs its own authorization. |
 | `concierge` | 16 | true | `SUPABASE_JWT` | Exact entrypoint match | Authenticated orchestration endpoint. |
@@ -23,10 +26,10 @@ All 22 names below match both `supabase/config.toml` and `config/omega-edge-func
 | `intel-feed` | 3 | false | `PUBLIC_READONLY` | Exact entrypoint match | Public GET-only Hacker News industry feed; no privileged database writes. |
 | `market-price` | 4 | false | `PUBLIC_READONLY` | Exact entrypoint match | Public GET-only stock/ETF quote proxy; dormant (configured:false) until TWELVE_DATA_API_KEY is set; no privileged database access. |
 | `notify-access` | 2 | false | `SHARED_SECRET` | Exact entrypoint match | Called by the database through pg_net, never by a member. Requires x-omega-webhook-secret to match the Vault secret notify_access_webhook_secret, read through the server-only RPC public.omega_notify_access_secret(); rejects any other caller with 401 (migration 20261025100000). |
-| `omega-knowledge-embedding-worker` | 434 | false | `SHARED_SECRET` | Exact entrypoint match | Worker verifies OMEGA_PROVIDER_WORKER_SECRET in x-omega-worker-secret. |
+| `omega-knowledge-embedding-worker` | 434 | false | `SHARED_SECRET` | PENDING_DEPLOY | Provider was ACTIVE in the 2026-11-22 inventory; current repository source adds outbound-egress guards and is not yet verified deployed. |
 | `omega-media-worker` | 524 | false | `SHARED_SECRET` | Exact entrypoint match | Supabase server adapter enforces auth=secret. |
 | `omega-notification-worker` | 524 | false | `SHARED_SECRET` | Exact entrypoint match | Supabase server adapter enforces auth=secret. |
-| `omega-provider-worker` | 345 | false | `SHARED_SECRET` | Exact entrypoint match | Worker verifies OMEGA_PROVIDER_WORKER_SECRET in x-omega-worker-secret. |
+| `omega-provider-worker` | 345 | false | `SHARED_SECRET` | PENDING_DEPLOY | Provider was ACTIVE in the 2026-11-22 inventory; current repository source adds outbound-egress guards and is not yet verified deployed. |
 | `omega-runtime-gateway` | 529 | true | `SUPABASE_JWT` | Exact entrypoint match | User-authenticated governed runtime gateway. |
 | `product-orchestrator` | 13 | true | `SUPABASE_JWT` | Exact entrypoint match | Authenticated orchestration endpoint. |
 | `rankings` | 2 | true | `SUPABASE_JWT` | Exact entrypoint match | Authenticated member leaderboard; caller rank derives only from the verified JWT, body user_id is never trusted. |

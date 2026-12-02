@@ -150,6 +150,10 @@ def main() -> int:
     generated = render(rows)
     if args.check:
         current_text = OUTPUT.read_text(encoding="utf-8") if OUTPUT.is_file() else ""
+        current_rows = []
+        current_fields = []
+        parsed_rows = []
+        expected_rows = []
         try:
             reader = csv.DictReader(io.StringIO(current_text, newline=""))
             current_rows = list(reader)

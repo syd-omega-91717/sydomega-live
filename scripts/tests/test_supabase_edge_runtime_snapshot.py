@@ -97,6 +97,27 @@ class SupabaseEdgeRuntimeSnapshotTests(unittest.TestCase):
         self.assertIn("notify-access` v2 is ACTIVE", GAP)
         self.assertNotIn("9 of 25 functions are", GAP)
 
+    def test_owner_go_live_versions_and_auth_contract_match_provider_snapshot(self):
+        rows = [
+            line for line in GO_LIVE.splitlines()
+            if line.startswith("| `") and "| Exact entrypoint match |" in line
+        ]
+        self.assertEqual(len(rows), 22)
+        pattern = re.compile(
+            r"^\| `([^\`]+)` \| (\d+) \| (true|false) \| `([A-Z_]+)` \| Exact entrypoint match \|"
+        )
+        for line in rows:
+            match = pattern.match(line)
+            self.assertIsNotNone(match, line)
+            name, version, verify_jwt, auth_mode = match.groups()
+            with self.subTest(function=name):
+                item = SNAPSHOT["functions"][name]
+                self.assertEqual(item["state"], "DEPLOYED")
+                self.assertEqual(int(version), item["version"])
+                self.assertEqual(verify_jwt == "true", item["verify_jwt"])
+                self.assertEqual(auth_mode, AUTH[name]["auth_mode"])
+                self.assertEqual(item["source_parity"], "EXACT_ENTRYPOINT_MATCH")
+
     def test_snapshot_does_not_claim_runtime_health_or_publish_project_ref(self):
         self.assertNotIn("project_ref", SNAPSHOT)
         note = SNAPSHOT["verification_note"].lower()

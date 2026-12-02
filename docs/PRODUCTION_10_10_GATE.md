@@ -34,7 +34,7 @@ This proves delivery of the real MP4, not a text LFS pointer. It does **not** cl
 
 The checks for the evidence capture commit have passed for production surface verification, production smoke, secret detection, Supabase migration security audit, Supabase Edge Runtime Reconciliation, Supabase Runtime Contract, Production Contract, Omega Release Readiness, Workflow Contract, Runtime Contract, Omega Object Contract, Repository Integrity, Omega Intelligence Fabric, Cloudflare exact-SHA release verification, CI, CodeQL, Capability Evidence, and Supply Chain/SBOM.
 
-At the final refresh, **22 of 22** workflow runs for this evidence capture commit completed successfully, including Supabase Full Migration Replay from zero, the 54 module runtime adapter probes, family-access authorization/privacy probes, the authenticated content pipeline probe, and the refund-ledger lifecycle probe. CI, CodeQL, Capability Evidence, Supply Chain/SBOM, production smoke/surface and Cloudflare exact-SHA/media verification all passed for this SHA.
+At the final refresh, **22 of 22** workflow runs for this evidence capture commit completed successfully. The 443-migration fresh replay passed from zero, the post-replay inventory and migration security audit passed, the Stripe refund-ledger contract suite passed, and the authenticated content-pipeline probe passed in its explicitly **local-only** test mode (auth, upload, registration, idempotency, path guard, JWT, owner download, expiry and audit). CI, CodeQL, Capability Evidence, Supply Chain/SBOM, production smoke/surface and Cloudflare exact-SHA/media verification also passed for this SHA. The local-only content pipeline probe is not evidence of a live member upload transaction.
 
 ### Hosting
 

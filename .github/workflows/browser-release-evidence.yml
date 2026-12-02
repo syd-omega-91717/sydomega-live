@@ -8,35 +8,6 @@ on:
   schedule:
     - cron: "41 6 * * 1"
   workflow_dispatch:
-  pull_request:
-    branches: [main]
-    paths:
-      - ".claude/skills/verify-in-browser/harness/**"
-      - "scripts/run-browser-regressions.py"
-      - "scripts/tests/**"
-      - "scripts/verify-*.js"
-      - "tests/release/browser.spec.cjs"
-      - "playwright.config.cjs"
-      - "omega-sw-register.js"
-      - "sw.js"
-      - "omega-certificate-console.js"
-      - "approvals.html"
-      - "elements.html"
-      - "elemental-resonance.js"
-      - "assets/elemental-resonance.css"
-      - "omega-canvas-hidpi.js"
-      - "sigma.html"
-      - "movies.html"
-      - "series.html"
-      - "omega-watch-extras.js"
-      - "omega-visual-universe.css"
-      - "omega-world-engine.css"
-      - "omega-spatial-system.css"
-      - "omega-opening-system.css"
-      - "omega-page-elevation.css"
-      - "omega-cinematic-system.css"
-      - "bg.js"
-      - "omega-live.js"
   push:
     branches: [main]
     paths:

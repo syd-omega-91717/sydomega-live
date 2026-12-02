@@ -61,13 +61,13 @@ for (const url of [
 assert.equal(isJsonContentType("application/json; charset=utf-8"), true);
 assert.equal(isJsonContentType("application/problem+json"), true);
 assert.equal(isJsonContentType("text/plain"), false);
-assert.deepEqual(parseJsonObject('{"ok":true}'), {{ok:true}});
+assert.deepEqual(parseJsonObject('{{"ok":true}}'), {{ok:true}});
 assert.throws(() => parseJsonObject("[]"), /provider_response_invalid_json/);
 
-const validResponse = new Response('{"ok":true}', {{
+const validResponse = new Response('{{"ok":true}}', {{
   headers: {{"content-length": "11", "content-type": "application/json"}}
 }});
-assert.equal(await readBoundedText(validResponse, 11), '{"ok":true}');
+assert.equal(await readBoundedText(validResponse, 11), '{{"ok":true}}');
 
 const declaredOversize = new Response("123456789012", {{
   headers: {{"content-length": "12"}}

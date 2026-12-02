@@ -105,7 +105,7 @@ class ProductionSloEvidenceTests(unittest.TestCase):
         origin = result["origins"][ORIGIN]
         self.assertEqual(origin["failed_samples"], 1)
         self.assertEqual(origin["sample_success_rate"], 0.75)
-        self.assertEqual(origin["routes"][ROUTE]["successful_samples"], 3)
+        self.assertEqual(origin["critical_routes"][ROUTE]["successful_samples"], 3)
 
     def test_low_sample_coverage_is_insufficient_data(self):
         with tempfile.TemporaryDirectory() as tmp:

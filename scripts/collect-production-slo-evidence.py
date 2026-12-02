@@ -86,7 +86,7 @@ def list_evidence_runs(
             "--workflow", WORKFLOW,
             "--branch", "main",
             "--limit", "1000",
-            "--json", "databaseId,createdAt,status,conclusion,headSha",
+            "--json", "databaseId,createdAt,status,conclusion,headSha,runAttempt",
         ],
         runner=runner,
     )
@@ -100,16 +100,20 @@ def list_evidence_runs(
             continue
         run_id = run.get("databaseId")
         head_sha = run.get("headSha")
+        attempt = run.get("runAttempt")
         if not isinstance(run_id, int) or isinstance(run_id, bool):
             raise ValueError("GitHub run is missing a numeric databaseId")
         if not isinstance(head_sha, str) or len(head_sha) != 40:
             raise ValueError(f"GitHub run {run_id} has an invalid head SHA")
+        if not isinstance(attempt, int) or isinstance(attempt, bool) or attempt < 1:
+            raise ValueError(f"GitHub run {run_id} has an invalid run attempt")
         created_at = parse_timestamp(run.get("createdAt"), f"GitHub run {run_id} createdAt")
         if start <= created_at <= end:
             selected.append({
                 "id": run_id,
                 "created_at": created_at,
                 "head_sha": head_sha.lower(),
+                "workflow_run_attempt": str(attempt),
                 "conclusion": run.get("conclusion"),
             })
     return sorted(selected, key=lambda item: (item["created_at"], item["id"]))
@@ -165,6 +169,8 @@ def download_artifact(
         raise ValueError(f"run {run_id} artifact names an unexpected source workflow")
     if str(evidence.get("workflow_run_id")) != str(run_id):
         raise ValueError(f"run {run_id} artifact workflow run ID does not match")
+    if str(evidence.get("workflow_run_attempt")) != run["workflow_run_attempt"]:
+        raise ValueError(f"run {run_id} artifact workflow run attempt does not match")
     if str(evidence.get("commit_sha", "")).lower() != run["head_sha"]:
         raise ValueError(f"run {run_id} artifact commit SHA does not match GitHub run")
     return candidates[0]

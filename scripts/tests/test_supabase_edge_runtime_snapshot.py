@@ -85,7 +85,7 @@ class SupabaseEdgeRuntimeSnapshotTests(unittest.TestCase):
         })
 
     def test_public_claim_and_owner_go_live_document_match_snapshot(self):
-        self.assertRegex(INDEX, r"22\\s+edge services\\s+—\\s+DEPLOYED")
+        self.assertRegex(INDEX, r"22\s+edge services\s+—\s+DEPLOYED")
         table_rows = [
             line for line in GO_LIVE.splitlines()
             if line.startswith("| `") and "| Exact entrypoint match |" in line

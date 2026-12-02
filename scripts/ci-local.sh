@@ -29,7 +29,7 @@ for arg in "$@"; do
   case "$arg" in
     --all) RUN_ALL=1 ;;
     --browser) RUN_BROWSER=1 ;;
-    *) printf 'Unknown option: %s\\n' "$arg" >&2; exit 2 ;;
+    *) printf 'Unknown option: %s\n' "$arg" >&2; exit 2 ;;
   esac
 done
 

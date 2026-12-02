@@ -406,7 +406,12 @@
        does not cover. */
     msg.className='msg'; msg.textContent='Checking password...';
     const guard = window.OmegaPasswordGuard;
-    if(guard){
+    if(!guard){
+      msg.className='msg bad';
+      msg.textContent='Password security checks are unavailable. Reload and try again.';
+      return;
+    }
+    {
       const verdict = await guard.evaluate(pw, email);
       if(!verdict.allow){
         msg.className='msg bad'; msg.textContent=verdict.reasons.join(' ');
@@ -420,8 +425,6 @@
       } else {
         msg.className='msg'; msg.textContent='Creating your account...';
       }
-    } else {
-      msg.className='msg'; msg.textContent='Creating your account...';
     }
     const { data, error } = await supabase.auth.signUp({
       email, password:pw,

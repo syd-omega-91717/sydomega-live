@@ -9,11 +9,12 @@ case "${1:-}" in
     cat <<'OMEGA_HELP'
 Run the complete deterministic production verification suite locally.
 
-Usage: scripts/ci-local.sh [--all] [--browser] [--help]
+Usage: scripts/ci-local.sh [--all] [--browser] [--hidpi] [--help]
 
   (no flags)  run every blocking repository contract
   --all       also run advisory checks
-  --browser   additionally run the fail-closed Chromium regression suite
+  --browser   run core Chromium regressions (HiDPI isolated)
+  --hidpi     run the separate long HiDPI Chromium regression suite
   --help      show this text
 OMEGA_HELP
     exit 0
@@ -25,10 +26,12 @@ cd "$(dirname "$0")/.." || exit 1
 
 RUN_ALL=0
 RUN_BROWSER=0
+RUN_HIDPI=0
 for arg in "$@"; do
   case "$arg" in
     --all) RUN_ALL=1 ;;
     --browser) RUN_BROWSER=1 ;;
+    --hidpi) RUN_HIDPI=1 ;;
     *) printf 'Unknown option: %s\n' "$arg" >&2; exit 2 ;;
   esac
 done
@@ -287,7 +290,10 @@ fi
 # the pinned Playwright packages and an installed Chromium browser. The
 # pull-request workflow runs this same fail-closed entrypoint on hosted Linux.
 if [ "$RUN_BROWSER" -eq 1 ]; then
-  step "12.  Fail-closed Chromium browser regressions" python3 scripts/run-browser-regressions.py
+  step "12.  Core Chromium browser regressions" python3 scripts/run-browser-regressions.py --suite core
+fi
+if [ "$RUN_HIDPI" -eq 1 ]; then
+  step "13.  Isolated HiDPI Chromium regressions" python3 scripts/run-browser-regressions.py --suite hidpi
 fi
 
 printf '\n══════════════════════════════════════════════════════════\n'

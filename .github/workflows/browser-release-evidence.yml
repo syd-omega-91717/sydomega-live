@@ -56,6 +56,8 @@ jobs:
     name: Core Chromium regression suite (HiDPI isolated)
     runs-on: ubuntu-24.04
     timeout-minutes: 20
+    env:
+      npm_config_package_lock: 'false'
     steps:
       - name: Checkout tested source
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1

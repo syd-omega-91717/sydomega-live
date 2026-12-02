@@ -11,6 +11,7 @@ import json
 from pathlib import Path
 import re
 import sys
+import time
 from urllib.parse import urldefrag, urljoin, urlsplit
 
 try:
@@ -89,6 +90,28 @@ class RefParser(HTMLParser):
                 url = candidate.strip().split(" ", 1)[0]
                 if url:
                     self.refs.add(url)
+
+TRANSIENT_HTTP_STATUSES = frozenset({408, 425, 429, 500, 502, 503, 504})
+
+
+def request_with_retry(
+    url: str, method: str, timeout: int, attempts: int = 3,
+    redirect_trace: list[str] | None = None,
+) -> tuple[int, str, str]:
+    """Retry transient edge/origin responses without hiding persistent failures."""
+    if attempts < 1:
+        raise ValueError("attempts must be at least one")
+    last = (0, "", "request was not attempted")
+    for attempt in range(attempts):
+        trace = [url]
+        last = request_url(url, method, timeout, redirect_trace=trace)
+        if last[0] not in TRANSIENT_HTTP_STATUSES or attempt == attempts - 1:
+            if redirect_trace is not None:
+                redirect_trace[:] = trace
+            return last
+        time.sleep(1 * (2 ** attempt))
+    return last
+
 
 def page_identity(body: bytes | str) -> tuple[str, str]:
     """Return the normalized HTML title and stable Omega realm marker."""
@@ -311,7 +334,7 @@ def main() -> int:
 
         def fetch_page(url: str):
             trace = [url]
-            result = request_url(url, "GET", args.timeout, redirect_trace=trace)
+            result = request_with_retry(url, "GET", args.timeout, redirect_trace=trace)
             return url, result, trace
 
         with ThreadPoolExecutor(max_workers=args.workers) as pool:
@@ -355,7 +378,7 @@ def main() -> int:
             versioned_path = expected_global_asset_url(path, asset_version)
             asset_url = urljoin(base, versioned_path.lstrip("/"))
             expected_marker = expected_global_asset_marker(path, marker, asset_version)
-            status, content_type, body = request_url(asset_url, "GET", args.timeout)
+            status, content_type, body = request_with_retry(asset_url, "GET", args.timeout)
             valid_type = expected_type in content_type.lower()
             marker_present = expected_marker in body
             if status != 200 or not valid_type or not marker_present:
@@ -372,7 +395,7 @@ def main() -> int:
 
         ref_failures: list[tuple[str, int, str]] = []
         def check_ref(url: str):
-            return url, request_url(url, "HEAD", args.timeout)
+            return url, request_with_retry(url, "HEAD", args.timeout)
 
         with ThreadPoolExecutor(max_workers=args.workers) as pool:
             futures = [pool.submit(check_ref, url) for url in sorted(refs)]

@@ -111,6 +111,26 @@ class RunsOnAssertion(unittest.TestCase):
         self.assertEqual(proc.returncode, 1)
         self.assertIn("runs-on", proc.stdout)
 
+    def test_missing_runs_on_in_a_later_job_is_rejected(self):
+        d = tempfile.mkdtemp(prefix="omega-wc-")
+        self.addCleanup(shutil.rmtree, d, True)
+        os.makedirs(os.path.join(d, "scripts"))
+        shutil.copytree(WORKFLOWS, os.path.join(d, ".github", "workflows"))
+        shutil.copy(SCRIPT, os.path.join(d, "scripts", "workflow-contract.py"))
+        target = os.path.join(d, ".github", "workflows", "ci.yml")
+        with open(target, encoding="utf-8") as fh:
+            text = fh.read()
+        runners = list(re.finditer(r"^\\s*runs-on: .*$", text, re.M))
+        self.assertGreaterEqual(len(runners), 2, "fixture must cover a multi-job workflow")
+        second = runners[1]
+        text = text[:second.start()] + text[second.end():]
+        with open(target, "w", encoding="utf-8") as fh:
+            fh.write(text)
+        proc = subprocess.run([sys.executable, os.path.join(d, "scripts", "workflow-contract.py")],
+                              capture_output=True, text=True, timeout=60)
+        self.assertEqual(proc.returncode, 1)
+        self.assertIn("job browser-regressions: no runs-on declared", proc.stdout)
+
     def test_every_gate_is_checked_not_just_the_first(self):
         """All three gates carry the assertion independently."""
         for gate in GATES:

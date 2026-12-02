@@ -14,7 +14,6 @@ All 22 names below match both `supabase/config.toml` and `config/omega-edge-func
 **Deployment truth:** 22 functions were reported ACTIVE by the provider at the historical capture. Twenty have exact repository source parity. `omega-provider-worker` and `omega-knowledge-embedding-worker` are `PENDING_DEPLOY`; do not treat their historical ACTIVE state as proof that the current guarded source is deployed. Source parity does not prove runtime request behavior, secret availability, quotas, or end-to-end workflows.
 
 | Function | Provider version | `verify_jwt` | Auth mode | Source parity | Security boundary / purpose |
-
 |---|---:|---:|---|---|---|
 | `agent-execute` | 9 | true | `SUPABASE_JWT` | Exact entrypoint match | Requires a valid Supabase JWT; handler performs its own authorization. |
 | `concierge` | 16 | true | `SUPABASE_JWT` | Exact entrypoint match | Authenticated orchestration endpoint. |

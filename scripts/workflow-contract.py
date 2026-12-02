@@ -97,39 +97,39 @@ for name, required in REQUIRED.items():
     # signature, and the hosted lane reproduced that on plain `ubuntu-latest`
     # too, so the label was never the cause -- but there is no reason to bless a
     # label this repo has no evidence ever worked here.
-    jobs_match = re.search(r"^jobs:\\s*\\n", text, re.M)
+    jobs_match = re.search(r"^jobs:\s*\n", text, re.M)
     jobs_text = text[jobs_match.end():] if jobs_match else ""
-    job_starts = list(re.finditer(r"^  ([A-Za-z0-9_-]+):[ \\t]*$", jobs_text, re.M))
+    job_starts = list(re.finditer(r"^  ([A-Za-z0-9_-]+):[ \t]*$", jobs_text, re.M))
     if not job_starts:
-        ERRORS.append(f"{name}: no jobs declared")
+        ERRORS.append(f"${name}: no jobs declared")
     for job_index, job_start in enumerate(job_starts):
         job_end = job_starts[job_index + 1].start() if job_index + 1 < len(job_starts) else len(jobs_text)
         job_id = job_start.group(1)
         job_block = jobs_text[job_start.end():job_end]
-        runner = re.search(r"^    runs-on:\\s*(\\[[^\\]]*\\]|[^\\n#]+)", job_block, re.M)
+        runner = re.search(r"^    runs-on:\s*(\[[^\]]*\]|[^\n#]+)", job_block, re.M)
         if not runner:
-            ERRORS.append(f"{name}: job {job_id}: no runs-on declared")
+            ERRORS.append(f"${name}: job {job_id}: no runs-on declared")
             continue
 
         raw_label = runner.group(1).strip()
         if raw_label.startswith("[") and raw_label.endswith("]"):
-            labels = [part.strip().strip("\\'\\\"") for part in raw_label[1:-1].split(",") if part.strip()]
+            labels = [part.strip().strip("\'\"") for part in raw_label[1:-1].split(",") if part.strip()]
         else:
-            labels = [raw_label.strip("\\'\\\"")]
+            labels = [raw_label.strip("\'\"")]
 
         recognised = []
         for label in labels:
             if label == "self-hosted":
                 recognised.append(True)
                 continue
-            if re.match(r"(ubuntu|windows|macos)-(latest|\\d[\\w.]*)$", label):
+            if re.match(r"(ubuntu|windows|macos)-(latest|\d[\w.]*)$", label):
                 recognised.append(True)
                 continue
             recognised.append(False)
 
         if not any(recognised):
             ERRORS.append(
-                f"{name}: job {job_id}: runs-on {raw_label!r} is neither self-hosted nor a recognised "
+                f"${name}: job {job_id}: runs-on {raw_label!r} is neither self-hosted nor a recognised "
                 f"GitHub-hosted image (ubuntu-/windows-/macos-latest or a version)"
             )
     if not re.search(r"timeout-minutes:\s*\d+", text):

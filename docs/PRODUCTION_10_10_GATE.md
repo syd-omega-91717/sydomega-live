@@ -1,25 +1,25 @@
-## Current evidence snapshot — 2026-12-02 (post-PR #1702)
+## Current evidence snapshot — 2026-12-02 (post-PR #1708)
 
-**Evidence capture commit (before this documentation-only PR):** `9f6e29136390c23c21494e2f6ee52447d7d83aa9`  
+**Evidence capture commit:** `11b17e1cd2871acc7f3a81fbc977613b794048af`  
 **Canonical production host:** Cloudflare Pages  
-**Snapshot boundary:** this documentation-only PR will itself advance `main`; the post-merge SHA must pass its own Cloudflare release verifier before being called deployed.  
+**Snapshot boundary:** captured after PR #1708 merged; the current `main` SHA and both production release manifests match `11b17e1cd2871acc7f3a81fbc977613b794048af`, verified by Cloudflare run #428.  
 **Release decision:** **NOT 10/10 — RELEASE BLOCKED**. Exact production delivery is now verified for this SHA, but provider, identity, payments, storage, monitoring, governance and recovery gates remain open.
 
 ### Production release — VERIFIED
 
-Cloudflare Production Release Verification [run #46958868880](https://github.com/syd-omega-91717/sydomega-live/actions/runs/46958868880) passed for the exact evidence capture commit above.
+Cloudflare Production Release Verification [run #46968808901](https://github.com/syd-omega-91717/sydomega-live/actions/runs/46968808901) passed for the exact evidence capture commit above.
 
-- `sydomega.com` release manifest SHA and `www.sydomega.com` release manifest SHA both equal `9f6e29136390c23c21494e2f6ee52447d7d83aa9`.
+- `sydomega.com` release manifest SHA and `www.sydomega.com` release manifest SHA both equal `11b17e1cd2871acc7f3a81fbc977613b794048af`.
 - Apex and www root routes returned HTTP 200.
 - CSP and HSTS headers passed.
 - **240/240** registered page identity checks passed.
-- **422/422** same-origin references passed.
+- **419/419** same-origin references passed.
 - **6/6** required global assets passed.
 - No page, reference or required-global-asset failures were reported.
 
 ### Git LFS media — VERIFIED for one asset only
 
-PR #1702 introduced the production integrity gate; its merge commit is the evidence capture commit above. The live showreel at `/assets/large/agents/agents-showreel.mp4` was streamed and hashed from both canonical hosts:
+PR #1702 introduced the production integrity gate; the same exact-SHA gate passed again for the evidence capture commit above. The live showreel at `/assets/large/agents/agents-showreel.mp4` was streamed and hashed from both canonical hosts:
 
 | Check | Apex | WWW |
 |---|---|---|
@@ -32,9 +32,13 @@ This proves delivery of the real MP4, not a text LFS pointer. It does **not** cl
 
 ### CI state for the evidence capture commit
 
-The checks for the evidence capture commit have passed for production surface verification, production smoke, secret detection, Supabase migration security audit, Supabase Edge Runtime Reconciliation, Supabase Runtime Contract, Production Contract, Omega Release Readiness, Workflow Contract, Runtime Contract, Omega Object Contract, Repository Integrity, Omega Intelligence Fabric, Cloudflare exact-SHA release verification, CI, CodeQL, Capability Evidence, and Supply Chain/SBOM.
+The checks for the evidence capture commit have passed for production surface verification, production smoke, secret detection, Supabase migration security audit, Supabase Edge Runtime Reconciliation, Supabase Runtime Contract, Production Contract, Omega Release Readiness, Workflow Contract, Runtime Contract, Omega Object Contract, Repository Integrity, Omega Intelligence Fabric, Cloudflare exact-SHA release verification, CI, CodeQL, Capability Evidence, Supply Chain/SBOM and Scorecards supply-chain security.
 
 At the final refresh, **22 of 22** workflow runs for this evidence capture commit completed successfully. The 443-migration fresh replay passed from zero, the post-replay inventory and migration security audit passed, the Stripe refund-ledger contract suite passed, and the authenticated content-pipeline probe passed in its explicitly **local-only** test mode (auth, upload, registration, idempotency, path guard, JWT, owner download, expiry and audit). CI, CodeQL, Capability Evidence, Supply Chain/SBOM, production smoke/surface and Cloudflare exact-SHA/media verification also passed for this SHA. The local-only content pipeline probe is not evidence of a live member upload transaction.
+
+### Blueprint source governance — refreshed 2026-12-02
+
+PR #1708 is merged in the evidence capture commit. The deterministic source-to-disposition register now preserves 399 explicit `* N.` bullet occurrences (391 unique point numbers), all 8 duplicate point-number occurrences, and 14 appendix nodes: **413 governed rows**. The source has 608 numbers absent from its explicit 1–999 bullet inventory; these are not invented as requirements. Candidate `source_triage` is kept separate from the governed `ledger_status`. This register improves traceability and classification; it does not prove runtime implementation or provider readiness.
 
 ### Hosting
 
@@ -117,7 +121,7 @@ Client errors and platform events do not establish uptime or SLO compliance. Ind
 7. Implement malware scanning/quarantine, safe extraction, MIME/signature policy across every upload path, KYC validation, rights review and cross-user/delete/expiry tests.
 8. Review and evidence rights/provenance for all 532 media assets; the showreel proof is only one asset.
 9. Establish independent monitoring, alert acknowledgement, backup/PITR and a measured restore/rollback drill.
-10. Reconcile the final main CI run set and refresh this gate against the exact deployed SHA.
+10. Preserve exact-SHA production verification and keep this gate current after each release; do not let documentation snapshots substitute for provider-side closure.
 
 **Release rule:** do not claim 10/10 while any required provider or owner gate remains blocked/unverified. A successful Cloudflare release proves deployment identity and tested public surfaces; it does not prove provider readiness, legal approval, financial settlement, safe uploads, operational SLOs or disaster recovery.
 

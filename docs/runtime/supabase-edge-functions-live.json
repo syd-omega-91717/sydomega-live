@@ -136,26 +136,34 @@
       "provider_updated_at": "2026-10-16T19:35:12.806Z"
     },
     "omega-provider-worker": {
-      "state": "DEPLOYED",
+      "state": "PENDING_DEPLOY",
       "version": 481,
       "verify_jwt": false,
       "live_sha256": "4705a494446b4e5306a16e6e39a9d7356b7e906619ffc54e2171e9a440f5b19f",
-      "repository_blob_sha": "17e26b6c58435d0b9277b9b935434cd0131c9b0b",
+      "repository_blob_sha": "9f7d76626e1a55f9d4bd625c75fbd7bd6248f60c",
       "provider_status": "ACTIVE",
-      "source_parity": "EXACT_ENTRYPOINT_MATCH",
+      "source_parity": "PENDING_DEPLOY",
       "provider_observed_at": "2026-11-22T09:24:00.000Z",
-      "provider_updated_at": "2026-11-22T09:02:46.429Z"
+      "provider_updated_at": "2026-11-22T09:02:46.429Z",
+      "repository_files_blob_sha": {
+        "index.ts": "9f7d76626e1a55f9d4bd625c75fbd7bd6248f60c",
+        "../_shared/provider-egress.mjs": "c02a9c49b3e379c0b5ba91fadfde868fb6dfb790"
+      }
     },
     "omega-knowledge-embedding-worker": {
-      "state": "DEPLOYED",
+      "state": "PENDING_DEPLOY",
       "version": 570,
       "verify_jwt": false,
       "live_sha256": "fa30eeaa74f2793e6d5eede32bd79db8dbcfbc2e8245bc94b2cc22bd5668e2d4",
-      "repository_blob_sha": "5bdba681e3a755280d4b16f0d46322a2f3288181",
+      "repository_blob_sha": "8ac86be1260510b64f611eaa9a676c2b78eac173",
       "provider_status": "ACTIVE",
-      "source_parity": "EXACT_ENTRYPOINT_MATCH",
+      "source_parity": "PENDING_DEPLOY",
       "provider_observed_at": "2026-11-22T09:24:00.000Z",
-      "provider_updated_at": "2026-11-22T09:02:46.429Z"
+      "provider_updated_at": "2026-11-22T09:02:46.429Z",
+      "repository_files_blob_sha": {
+        "index.ts": "8ac86be1260510b64f611eaa9a676c2b78eac173",
+        "../_shared/provider-egress.mjs": "c02a9c49b3e379c0b5ba91fadfde868fb6dfb790"
+      }
     },
     "content-ingest": {
       "state": "DEPLOYED",

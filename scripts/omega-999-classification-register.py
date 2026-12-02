@@ -149,11 +149,39 @@ def main() -> int:
     rows, summary = build_rows()
     generated = render(rows)
     if args.check:
-        current = OUTPUT.read_text(encoding="utf-8") if OUTPUT.is_file() else None
-        matches = current == generated
+        current_text = OUTPUT.read_text(encoding="utf-8") if OUTPUT.is_file() else ""
+        try:
+            reader = csv.DictReader(io.StringIO(current_text, newline=""))
+            current_rows = list(reader)
+            current_fields = reader.fieldnames or []
+            expected_rows = [
+                {field: str(row.get(field, "") if row.get(field) is not None else "") for field in FIELDS}
+                for row in rows
+            ]
+            parsed_rows = [
+                {field: str(row.get(field, "") if row.get(field) is not None else "") for field in FIELDS}
+                for row in current_rows
+            ]
+            matches = current_fields == list(FIELDS) and parsed_rows == expected_rows
+        except (csv.Error, UnicodeError, ValueError):
+            current_rows = []
+            matches = False
         print("BLUEPRINT_CLASSIFICATION_REGISTER=" + ("PASS" if matches else "FAIL"))
         if not matches:
             print(f"expected_rows={summary['register_rows']}")
+            print(f"actual_rows={len(current_rows)}")
+            if current_fields != list(FIELDS):
+                print("mismatch=CSV header/schema")
+            else:
+                for index, (expected, actual) in enumerate(zip(expected_rows, parsed_rows), start=1):
+                    if expected != actual:
+                        differing = [field for field in FIELDS if expected[field] != actual[field]]
+                        print(f"first_mismatch_row={index}")
+                        print("differing_fields=" + ",".join(differing))
+                        break
+                else:
+                    if len(parsed_rows) != len(expected_rows):
+                        print("mismatch=CSV row count")
             print("action=run python3 scripts/omega-999-classification-register.py")
         return 0 if matches else 1
 

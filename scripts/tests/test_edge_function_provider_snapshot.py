@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import re
 import unittest
 from pathlib import Path
 
@@ -17,15 +18,18 @@ class EdgeFunctionProviderSnapshotTests(unittest.TestCase):
         snapshot = json.loads(SNAPSHOT.read_text(encoding="utf-8"))
         self.assertEqual(snapshot.get("provider_project_id"), "ydqhzvvoyufiiqvzcjns")
         self.assertEqual(snapshot.get("provider_function_count"), 22)
-        self.assertEqual(snapshot.get("source_tree_commit"), "04f87ca71168986d200cab7fefdce5e229a74a85")
+        source_tree_commit = snapshot.get("source_tree_commit")
+        self.assertIsInstance(source_tree_commit, str)
+        self.assertRegex(source_tree_commit, r"^[0-9a-f]{40}$")
         self.assertTrue(snapshot.get("captured_at"))
+
         rows = snapshot.get("functions", {})
         deployed = {slug: row for slug, row in rows.items() if row.get("state") == "DEPLOYED"}
         pending = {slug: row for slug, row in rows.items() if row.get("state") == "PENDING_DEPLOY"}
         local_only = {slug: row for slug, row in rows.items() if row.get("state") == "LOCAL_ONLY"}
-        self.assertEqual(len(rows), 27, "expected 20 deployed, two pending deploy, and five explicitly local-only functions")
-        self.assertEqual(len(deployed), 20)
-        self.assertEqual(set(pending), {"omega-provider-worker", "omega-knowledge-embedding-worker"})
+        self.assertEqual(len(rows), 27, "expected 22 deployed and five explicitly local-only functions")
+        self.assertEqual(len(deployed), 22)
+        self.assertEqual(pending, {}, "provider inventory must not leave any configured function pending")
         self.assertEqual(len(local_only), 5)
 
         for slug, row in sorted(deployed.items()):
@@ -33,7 +37,7 @@ class EdgeFunctionProviderSnapshotTests(unittest.TestCase):
                 self.assertEqual(row.get("provider_status"), "ACTIVE")
                 self.assertEqual(row.get("source_parity"), "EXACT_ENTRYPOINT_MATCH")
                 self.assertIsInstance(row.get("verify_jwt"), bool)
-                self.assertTrue(row.get("live_sha256"))
+                self.assertRegex(row.get("live_sha256", ""), r"^[0-9a-f]{64}$")
                 self.assertEqual(row.get("provider_observed_at"), snapshot.get("captured_at"))
 
                 entrypoint = FUNCTIONS / slug / "index.ts"
@@ -46,23 +50,18 @@ class EdgeFunctionProviderSnapshotTests(unittest.TestCase):
                     actual_blob_sha,
                     f"{slug}: provider parity snapshot points at a stale repository blob",
                 )
-
-        for slug, row in pending.items():
-            with self.subTest(function=slug):
-                self.assertEqual(row.get("provider_status"), "ACTIVE")
-                self.assertEqual(row.get("source_parity"), "PENDING_DEPLOY")
-                self.assertIsInstance(row.get("verify_jwt"), bool)
-                self.assertTrue(row.get("live_sha256"))
-                self.assertTrue(row.get("provider_observed_at"))
-                entrypoint = FUNCTIONS / slug / "index.ts"
-                content = entrypoint.read_bytes()
-                blob = b"blob " + str(len(content)).encode("ascii") + b"\0" + content
-                self.assertEqual(row.get("repository_blob_sha"), hashlib.sha1(blob).hexdigest())
                 for relative, expected in row.get("repository_files_blob_sha", {}).items():
                     dependency = (entrypoint.parent / relative).resolve()
+                    self.assertTrue(dependency.is_file(), f"{slug}: missing dependency {relative}")
                     dependency_content = dependency.read_bytes()
-                    dependency_blob = b"blob " + str(len(dependency_content)).encode("ascii") + b"\0" + dependency_content
-                    self.assertEqual(expected, hashlib.sha1(dependency_blob).hexdigest())
+                    dependency_blob = (
+                        b"blob " + str(len(dependency_content)).encode("ascii") + b"\0" + dependency_content
+                    )
+                    self.assertEqual(
+                        expected,
+                        hashlib.sha1(dependency_blob).hexdigest(),
+                        f"{slug}: provider parity snapshot points at a stale dependency blob ({relative})",
+                    )
 
         for slug, row in local_only.items():
             with self.subTest(function=slug):

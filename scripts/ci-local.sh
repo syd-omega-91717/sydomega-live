@@ -9,10 +9,11 @@ case "${1:-}" in
     cat <<'OMEGA_HELP'
 Run the complete deterministic production verification suite locally.
 
-Usage: scripts/ci-local.sh [--all] [--help]
+Usage: scripts/ci-local.sh [--all] [--browser] [--help]
 
   (no flags)  run every blocking repository contract
   --all       also run advisory checks
+  --browser   additionally run the fail-closed Chromium regression suite
   --help      show this text
 OMEGA_HELP
     exit 0
@@ -23,7 +24,14 @@ set -uo pipefail
 cd "$(dirname "$0")/.." || exit 1
 
 RUN_ALL=0
-[ "${1:-}" = "--all" ] && RUN_ALL=1
+RUN_BROWSER=0
+for arg in "$@"; do
+  case "$arg" in
+    --all) RUN_ALL=1 ;;
+    --browser) RUN_BROWSER=1 ;;
+    *) printf 'Unknown option: %s\\n' "$arg" >&2; exit 2 ;;
+  esac
+done
 
 pass=0; fail=0
 step() {
@@ -273,6 +281,13 @@ if [ "$RUN_ALL" -eq 1 ]; then
   done
   printf '\n\033[1m── runtime verification (advisory; needs playwright-core + Chrome)\033[0m\n'
   node scripts/verify-runtime.js || true
+fi
+
+# The full Chromium suite is deliberately opt-in for local use: it requires
+# the pinned Playwright packages and an installed Chromium browser. The
+# pull-request workflow runs this same fail-closed entrypoint on hosted Linux.
+if [ "$RUN_BROWSER" -eq 1 ]; then
+  step "12.  Fail-closed Chromium browser regressions" python3 scripts/run-browser-regressions.py
 fi
 
 printf '\n══════════════════════════════════════════════════════════\n'

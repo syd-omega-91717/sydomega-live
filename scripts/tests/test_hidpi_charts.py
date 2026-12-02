@@ -32,6 +32,15 @@ class Static(unittest.TestCase):
         self.assertIn("setTransform(cssW>0?canvas.width/cssW:d,0,0,cssH>0?canvas.height/cssH:d,0,0)", code)   # the real store/css ratio, d only when a side is 0
         self.assertIn("window.OmegaCanvas", HELPER)
 
+    def test_nexus_canvas_is_positioned_outside_intrinsic_layout(self):
+        """The canvas backing-store ratio must not resize the flex container that determines its CSS box."""
+        src = (ROOT / "nexus.html").read_text(encoding="utf-8")
+        self.assertIn(
+            "#nexus-canvas{position:absolute;inset:0;width:100%;height:100%;display:block}",
+            src,
+        )
+        self.assertRegex(src, r"\.nexus-inner\\{[^}]*position:relative")
+
     def test_each_page_loads_the_helper_once_before_its_inline_scripts(self):
         for page, n in PAGES.items():
             src = (ROOT / (page + ".html")).read_text(encoding="utf-8")

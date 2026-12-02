@@ -9,11 +9,11 @@ deploys to production, so "go live" is always a reviewed PR that also updates
 
 ## Provider inventory (22 ACTIVE historically; 20 source-matched, 2 pending deployment reconciliation; captured 2026-11-22)
 
-All 22 names below match both `supabase/config.toml` and `config/omega-edge-function-auth.json`. `verify_jwt` matches the provider. The live entrypoint source was compared byte-for-byte with main for every function; the two Studios functions also had their returned shared and generated data files compared. A deployed function is not automatically a proven working business flow: secret presence, invocation results and downstream delivery still require separate tests.
-
-| Function | Provider version | `verify_jwt` | Auth mode | Source parity | Security boundary / purpose |
+All 22 names below match both `supabase/config.toml` and `config/omega-edge-function-auth.json`, and `verify_jwt` matches the historical provider inventory. Exact repository source parity is confirmed for 20 functions; two changed worker sources remain `PENDING_DEPLOY`. A deployed function is not automatically a proven working business flow: secret presence, invocation results and downstream delivery still require separate tests.
 
 **Deployment truth:** 22 functions were reported ACTIVE by the provider at the historical capture. Twenty have exact repository source parity. `omega-provider-worker` and `omega-knowledge-embedding-worker` are `PENDING_DEPLOY`; do not treat their historical ACTIVE state as proof that the current guarded source is deployed. Source parity does not prove runtime request behavior, secret availability, quotas, or end-to-end workflows.
+
+| Function | Provider version | `verify_jwt` | Auth mode | Source parity | Security boundary / purpose |
 
 |---|---:|---:|---|---|---|
 | `agent-execute` | 9 | true | `SUPABASE_JWT` | Exact entrypoint match | Requires a valid Supabase JWT; handler performs its own authorization. |

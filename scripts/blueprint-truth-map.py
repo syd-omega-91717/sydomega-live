@@ -182,7 +182,7 @@ MAP.update({
     92: (P, 'CI and ci-local.sh block a release on any failing gate; public functions are not paused at runtime'),
     968: (P, 'contract suite + weekly idea routine re-audit every week'),
     245: (S, 'decisions.html EXPECTED VALUE framework: weight = benefit x probability per option, highest named (renderEVResult); verified in Chromium 2026-10-12'),
-    250: (S, 'flashcard.html implements SM-2 spaced repetition: reviews scheduled at the forgetting curve (flashcard.html:125, :202)'),
+    250: (P, 'Shared SM-2 scheduler in omega-srs.js; flashcard.html delegates via OmegaSRS.review; runtime tests verify interval, ease, grade and due semantics. No Digital Twin or biological forgetting prediction.'),
     256: (P, 'academy.html / credentials.html show certificates; private.omega_issue_certificate is callable (20261012091641) but no page calls it'),
     269: (P, 'the copilot keeps per-member memory (ai_memory, read by omega-life-surface.js); no "permanent context of why"'),
     285: (P, 'command.html TODAY joins 9 modules into one daily view (FEATURE_IDEAS 38)'),

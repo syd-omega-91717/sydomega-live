@@ -54,17 +54,27 @@ class BlueprintTruthMap(unittest.TestCase):
         self.assertEqual(sum(1 for i in ids if i and i.startswith("N")), 14)
         self.assertEqual(len(reg["entries"]), 391 + 8 + 14)
 
-    def test_all_entries_have_explicit_unstarted_normalization(self):
+    def test_all_entries_have_explicit_normalization_state(self):
         reg, unmapped = btm.build()
         self.assertEqual(unmapped, [])
         self.assertEqual(len(reg["entries"]), 413)
         self.assertEqual(btm.normalization_errors(reg["entries"]), [])
-        for entry in reg["entries"]:
-            normalization = entry["normalization"]
-            self.assertEqual(normalization["state"], "NOT_STARTED")
-            self.assertEqual(normalization["acceptance_criteria"], [])
-            self.assertEqual(normalization["canonical_refs"], [])
-            self.assertEqual(normalization["owner_decision"], "NOT_REVIEWED")
+        states = [entry["normalization"]["state"] for entry in reg["entries"]]
+        self.assertEqual(states.count("NOT_STARTED"), 412)
+        self.assertEqual(states.count("DRAFT"), 1)
+
+    def test_p250_is_partial_and_has_a_scoped_review_draft(self):
+        reg, _ = btm.build()
+        entry = next(e for e in reg["entries"] if e["point"] == 250 and "id" not in e)
+        normalization = entry["normalization"]
+        self.assertEqual(entry["ledger_status"], "PARTIAL")
+        self.assertIn("No Digital Twin", entry["evidence"])
+        self.assertEqual(normalization["state"], "DRAFT")
+        self.assertEqual(normalization["owner_decision"], "NOT_REVIEWED")
+        self.assertIn("shared SM-2 scheduler", normalization["normalized_requirement"])
+        self.assertTrue(normalization["acceptance_criteria"])
+        self.assertEqual(normalization["canonical_refs"], [{"type": "page", "id": "flashcard"}])
+        self.assertEqual(btm.normalization_errors([entry]), [])
 
     def test_approved_requires_acceptance_canonical_refs_and_verification(self):
         reg, _ = btm.build()

@@ -12,10 +12,10 @@ production serves it.
 |---|---|
 | NEEDS_DECISION | 16 |
 | PROPOSED | 16 |
-| PARTIAL | 60 |
+| PARTIAL | 61 |
 | OPEN_GAP | 38 |
 | DORMANT | 1 |
-| SHIPPED | 46 |
+| SHIPPED | 45 |
 | DECIDED | 42 |
 | CLOSED | 27 |
 | SUPERSEDED | 1 |
@@ -69,7 +69,7 @@ works this list top-down: it builds one LOW-RISK `PROPOSED` item per run and re-
 | I18 | IDEA_INTAKE.md | Review scheduling that predicts recall (FSRS) instead of a fixed ease factor | one scheduler decides every flashcard and word review: omega-srs.js:45-68 sets the next interval as interval × a per-item ease (starting 2.… |
 | I20 | IDEA_INTAKE.md | One member-controlled pause for every in-app nudge | omega-reminders.js (prefs omega_reminder_prefs, :44) and omega-microlesson.js (prefs omega_micro_prefs, :29) each keep their own on/off and… |
 
-### PARTIAL (60)
+### PARTIAL (61)
 
 | id | source | idea | evidence |
 |---|---|---|---|
@@ -112,6 +112,7 @@ works this list top-down: it builds one LOW-RISK `PROPOSED` item per run and re-
 | B235 | 999 blueprint [INTELLIGENCE] | The First Plane (Foundation): Points 235-238 focus on the X-axis: Mathematical Numeracy. Users must demonstra… | matrix.html axis A (Knowledge); numeracy curriculum not built |
 | B236 | 999 blueprint [INTELLIGENCE] | The Second Plane (Strategy): Points 239-241 focus on the Y-axis: Agentic Synergy. Users learn to delegate tas… | matrix.html axis B (Mastery); agent-delegation lessons not built |
 | B237 | 999 blueprint [INTELLIGENCE] | The Third Plane (Sovereignty): Points 242-244 focus on the Z-axis: Mental Frequency Alignment. This is where… | matrix.html axis C (Contribution); birth-sync harmonisation is lore |
+| B250 | 999 blueprint [PRODUCT] | Bayesian Belief Updating: The system tracks the user's "Rate of Forgetting" (Point 5.6) and creates a Digital… | Shared SM-2 scheduler in omega-srs.js; flashcard.html delegates via OmegaSRS.review; runtime tests verify int… |
 | B256 | 999 blueprint [INTELLIGENCE] | The Ω-ID Heritage Stamp: Certificates are not just digital files; they are NFT-Deeds on the Ω-Blockchain. The… | academy.html / credentials.html show certificates; private.omega_issue_certificate is callable (20261012091641) but no page calls it |
 | B260 | 999 blueprint [PRODUCT] | Logo Sticker Classification: * Stage 1-3 (Seeker): Bronze Signet. Focus: Foundation. | honors.html bronze/silver/gold tiers; mapping tiers to the 9 stages is PROPOSED (N238) |
 | B269 | 999 blueprint [INTELLIGENCE] | The Ω-Context Window: Nano-detail: The system maintains a "Permanent Context" of your entire history with the… | the copilot keeps per-member memory (ai_memory, read by omega-life-surface.js); no "permanent context of why" |
@@ -183,7 +184,7 @@ works this list top-down: it builds one LOW-RISK `PROPOSED` item per run and re-
 |---|---|---|---|
 | F37 | FEATURE_IDEAS.md | LMS courses — the first real slice of the dormant academy_* scaffold, shipped dormant | FEATURE_IDEAS.md title |
 
-### SHIPPED (46)
+### SHIPPED (45)
 
 | id | source | idea | evidence |
 |---|---|---|---|
@@ -221,7 +222,6 @@ works this list top-down: it builds one LOW-RISK `PROPOSED` item per run and re-
 | B013 | 999 blueprint [INTELLIGENCE] | Zero-Fee Life: The billing engine has a "Nest Exception." All subscription costs for the family are hard-code… | owner decision 2026-10-12, built: owner-granted adult family access with no fee and no public ranking. Migration 20261012150000 is applied live (schema_migrations row present, profiles.family_of exists, grant_family_access(p_uid, p_attested_adult) live, checked 2026-10-24); approvals.js:242 grants it; gate family-access-privacy in scripts/contract-suite.py keeps family off every member-visible ranking |
 | B031 | 999 blueprint [INTELLIGENCE] | Descriptive Asset Naming: Assets are never named "Image1." They are named OMEGA_DOJO_LVL2_CRASH_SIM_V1, creat… | scripts/asset-name-contract.py:49 blocks a NEW media file with a generic camera/messenger name (IMG_1234, WhatsApp Image ...); the 170 existing exports are frozen in config/asset-name-baseline.json for the owner to rename; gate asset-name in scripts/contract-suite.py:83 |
 | B245 | 999 blueprint [ECONOMIC_R&D] | The "Weight-Calculatism" Engine: Integration of the Weight = Benefit × Probability model. The Tutor Agent (Ag… | decisions.html EXPECTED VALUE framework: weight = benefit x probability per option, highest named (renderEVResult); verified in Chromium 2026-10-12 |
-| B250 | 999 blueprint [PRODUCT] | Bayesian Belief Updating: The system tracks the user's "Rate of Forgetting" (Point 5.6) and creates a Digital… | flashcard.html implements SM-2 spaced repetition: reviews scheduled at the forgetting curve (flashcard.html:125, :202) |
 | B455 | 999 blueprint [TRUST_INFRASTRUCTURE] | The "Nest" Immunity Shield (Legal): Points 455-457 hard-code absolute legal anonymity for your wife and child… | owner decision 2026-10-12, built: owner-granted adult family access with no fee and no public ranking. Migration 20261012150000 is applied live (schema_migrations row present, profiles.family_of exists, grant_family_access(p_uid, p_attested_adult) live, checked 2026-10-24); approvals.js:242 grants it; gate family-access-privacy in scripts/contract-suite.py keeps family off every member-visible ranking |
 | B828 | 999 blueprint [INTELLIGENCE] | Global "Boredom" Elimination: The system identifies "Dead-Time" (commutes, waiting periods) and automatically… | omega-microlesson.js: off unless the member turns it on (:42 prefs, toggle in Notifications > Reminders, notifications.html:50, loaded site-wide by bg.js:1255); after 90 s without input (:30 IDLE_MS) a small role=status card offers a review of what omega-review.js counts as due (:126 tick, count = OmegaReview.counts().total); never a notification, sound, focus change or navigation, never while typing or over a visible dialog or the guided tour, never 22:30-07:30, at most twice a day 3 h apart (:30 MAX_PER_DAY, GAP_MS), never when nothing is due. Exercised in Chromium with a fake clock, 11 scenarios (off, due, nothing due, typing, quiet hours, 60 s idle, tour on screen, REVIEW opens the queue, NOT NOW, 45 s auto-dismiss + cap, 2 already sent); scripts/tests/test_microlesson.py pins the restraints. English-only copy. Stored in localStorage as omega_micro_prefs / omega_micro_sent; omega-member-state.js mirrors omega_* keys by its PREFIX rule (read from its source, the mirror itself was not exercised here). |
 | N142 | 999 blueprint [APPENDIX_NODE] | Primary Beneficiary Hard-Code (family as Level-0 users) | owner decision 2026-10-12, built: owner-granted adult family access with no fee and no public ranking. Migration 20261012150000 is applied live (schema_migrations row present, profiles.family_of exists, grant_family_access(p_uid, p_attested_adult) live, checked 2026-10-24); approvals.js:242 grants it; gate family-access-privacy in scripts/contract-suite.py keeps family off every member-visible ranking |

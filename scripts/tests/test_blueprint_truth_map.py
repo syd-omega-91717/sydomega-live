@@ -90,7 +90,7 @@ class BlueprintTruthMap(unittest.TestCase):
             reg, _ = btm.build()
             reg["entries"][0]["normalization"]["state"] = "DRAFT"
             reg["entries"][0]["normalization"]["normalized_requirement"] = "Preserve this reviewed draft."
-            copy.write_text(json.dumps(reg, indent=2, ensure_ascii=False) + "\\n", encoding="utf-8")
+            copy.write_text(json.dumps(reg, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
             saved = btm.REGISTRY
             btm.REGISTRY = str(copy)
             try:

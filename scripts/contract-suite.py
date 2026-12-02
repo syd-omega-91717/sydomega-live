@@ -387,8 +387,11 @@ def _sha256(path):
 
 def run_gate(argv):
     """Run one gate. Returns (returncode, combined output)."""
+    # Python gates are declared as script paths; executable-backed gates
+    # (for example the Node VM scheduler test) must run under their own runtime.
+    command = [sys.executable] + argv if argv[0].endswith('.py') else argv
     proc = subprocess.run(
-        [sys.executable] + argv,
+        command,
         cwd=ROOT, capture_output=True, text=True,
         errors='replace',
     )

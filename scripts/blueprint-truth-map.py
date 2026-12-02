@@ -390,9 +390,14 @@ def main(argv):
     if normalization_issues:
         print('ERROR normalization contract:', normalization_issues)
     if '--check' in argv:
-        same = open(REGISTRY, encoding='utf-8').read() == text
+        try:
+            with open(REGISTRY, encoding='utf-8') as fh:
+                committed_registry = json.load(fh)
+            same = committed_registry == reg
+        except (OSError, ValueError):
+            same = False
         if not same:
-            print('ERROR docs/OMEGA_999_CONCEPT_REGISTRY.json differs: run python3 scripts/blueprint-truth-map.py')
+            print('ERROR docs/OMEGA_999_CONCEPT_REGISTRY.json differs semantically: run python3 scripts/blueprint-truth-map.py')
         valid = same and not unmapped and not normalization_issues
         print('BLUEPRINT TRUTH MAP: %s — %d entries' % ('PASS' if valid else 'FAIL', len(reg['entries'])))
         return 0 if valid else 1

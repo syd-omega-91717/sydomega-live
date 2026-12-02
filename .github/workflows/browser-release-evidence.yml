@@ -11,6 +11,9 @@ on:
   push:
     branches: [main]
     paths:
+      - ".github/workflows/browser-release-evidence.yml"
+      - ".github/workflows/ci.yml"
+      - "scripts/ci-local.sh"
       - ".claude/skills/verify-in-browser/harness/**"
       - "scripts/run-browser-regressions.py"
       - "scripts/tests/**"

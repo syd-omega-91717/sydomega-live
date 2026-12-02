@@ -286,9 +286,9 @@ if [ "$RUN_ALL" -eq 1 ]; then
   node scripts/verify-runtime.js || true
 fi
 
-# The full Chromium suite is deliberately opt-in for local use: it requires
-# the pinned Playwright packages and an installed Chromium browser. The
-# pull-request workflow runs this same fail-closed entrypoint on hosted Linux.
+# Browser checks are explicit local opt-ins. Core and HiDPI use the same
+# fail-closed runner as their separate pull-request jobs; HiDPI is isolated
+# because its canvas/pointer checks are deliberately long-running.
 if [ "$RUN_BROWSER" -eq 1 ]; then
   step "12.  Core Chromium browser regressions" python3 scripts/run-browser-regressions.py --suite core
 fi

@@ -1,12 +1,13 @@
 ## Current evidence snapshot — 2026-12-02 (post-PR #1702)
 
-**Current main:** `9f6e29136390c23c21494e2f6ee52447d7d83aa9`  
+**Evidence capture commit (before this documentation-only PR):** `9f6e29136390c23c21494e2f6ee52447d7d83aa9`  
 **Canonical production host:** Cloudflare Pages  
+**Snapshot boundary:** this documentation-only PR will itself advance `main`; the post-merge SHA must pass its own Cloudflare release verifier before being called deployed.  
 **Release decision:** **NOT 10/10 — RELEASE BLOCKED**. Exact production delivery is now verified for this SHA, but provider, identity, payments, storage, monitoring, governance and recovery gates remain open.
 
 ### Production release — VERIFIED
 
-Cloudflare Production Release Verification [run #46958868880](https://github.com/syd-omega-91717/sydomega-live/actions/runs/46958868880) passed for the exact main SHA above.
+Cloudflare Production Release Verification [run #46958868880](https://github.com/syd-omega-91717/sydomega-live/actions/runs/46958868880) passed for the exact evidence capture commit above.
 
 - `sydomega.com` release manifest SHA and `www.sydomega.com` release manifest SHA both equal `9f6e29136390c23c21494e2f6ee52447d7d83aa9`.
 - Apex and www root routes returned HTTP 200.
@@ -18,7 +19,7 @@ Cloudflare Production Release Verification [run #46958868880](https://github.com
 
 ### Git LFS media — VERIFIED for one asset only
 
-PR #1702 merged as the current main commit and added a production integrity gate. The live showreel at `/assets/large/agents/agents-showreel.mp4` was streamed and hashed from both canonical hosts:
+PR #1702 introduced the production integrity gate; its merge commit is the evidence capture commit above. The live showreel at `/assets/large/agents/agents-showreel.mp4` was streamed and hashed from both canonical hosts:
 
 | Check | Apex | WWW |
 |---|---|---|
@@ -29,11 +30,11 @@ PR #1702 merged as the current main commit and added a production integrity gate
 
 This proves delivery of the real MP4, not a text LFS pointer. It does **not** clear the separate human visual, source, licence, permission and territory review of the 532 repository media assets.
 
-### Main CI state at capture
+### CI state for the evidence capture commit
 
-The current-main checks have now passed for production surface verification, production smoke, secret detection, Supabase migration security audit, Supabase Edge Runtime Reconciliation, Supabase Runtime Contract, Production Contract, Omega Release Readiness, Workflow Contract, Runtime Contract, Omega Object Contract, Repository Integrity, Omega Intelligence Fabric, Cloudflare exact-SHA release verification, CI, CodeQL, Capability Evidence, and Supply Chain/SBOM.
+The checks for the evidence capture commit have passed for production surface verification, production smoke, secret detection, Supabase migration security audit, Supabase Edge Runtime Reconciliation, Supabase Runtime Contract, Production Contract, Omega Release Readiness, Workflow Contract, Runtime Contract, Omega Object Contract, Repository Integrity, Omega Intelligence Fabric, Cloudflare exact-SHA release verification, CI, CodeQL, Capability Evidence, and Supply Chain/SBOM.
 
-At the latest refresh, **21 of 22** main-branch workflow runs had completed successfully. The only remaining run was Supabase Full Migration Replay, which had started the isolated Supabase stack and was replaying the migration chain. No failure had been observed, but an in-progress replay is not a pass. Refresh the final count after that run completes.
+At the latest refresh, **21 of 22** workflow runs for this evidence capture commit had completed successfully. The only remaining run was Supabase Full Migration Replay, which had started the isolated Supabase stack and was replaying the migration chain. No failure had been observed, but an in-progress replay is not a pass. Refresh the final count after that run completes.
 
 ### Hosting
 

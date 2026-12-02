@@ -3,11 +3,11 @@
 **Evidence capture commit:** `11b17e1cd2871acc7f3a81fbc977613b794048af`  
 **Canonical production host:** Cloudflare Pages  
 **Snapshot boundary:** captured after PR #1708 merged; the current `main` SHA and both production release manifests match `11b17e1cd2871acc7f3a81fbc977613b794048af`, verified by Cloudflare run #428.  
-## Current evidence snapshot — 2026-12-03 (post-PR #1718)
+## Current evidence snapshot — 2026-12-03 (post-PR #1719)
 
-**Evidence capture commit (main after PR #1718):** `4c0922ba8492d7a48644ffac10ccc5ef6843f8ce`  
+**Evidence capture commit (main after PR #1719):** `d685d83bd493b39b737fa4684f938b720a72d1b7`  
 **Canonical production host:** Cloudflare Pages  
-**Snapshot boundary:** captured from main after PR #1718. Both production release manifests matched this exact SHA, and Cloudflare's exact-SHA release verifier passed after a first attempt returned a transient HTTP 500 for `/analytics.html`; rerunning the same verification job passed all page and reference checks. This gate-refresh PR is documentation-only and will advance main; its merge SHA must pass its own exact-SHA verifier.  
+**Snapshot boundary:** captured from main after PR #1719. The production smoke client now retries only transient HTTP statuses (408, 425, 429, 500, 502, 503, 504) for up to three attempts with 1s/2s backoff; persistent failures remain hard failures. Both production manifests matched this exact SHA, and Cloudflare's exact-SHA verifier passed. This gate-refresh PR is documentation-only and will advance main; its merge SHA must pass its own exact-SHA verifier.  
 **Release decision:** **NOT 10/10 — RELEASE BLOCKED**. Exact production delivery is now verified for this SHA, but provider, identity, payments, storage, monitoring, governance and recovery gates remain open.
 
 ### Production release — VERIFIED
@@ -19,9 +19,9 @@ Cloudflare Production Release Verification [run #46968808901](https://github.com
 - CSP and HSTS headers passed.
 - **240/240** registered page identity checks passed.
 - **419/419** same-origin references passed.
-Cloudflare Production Release Verification [run #46983778327](https://github.com/syd-omega-91717/sydomega-live/actions/runs/46983778327) passed for the exact evidence capture commit above (the same job was rerun after its initial transient 500).
+Cloudflare Production Release Verification [run #46984969483](https://github.com/syd-omega-91717/sydomega-live/actions/runs/46984969483) passed for the exact evidence capture commit above.
 
-- `sydomega.com` release manifest SHA and `www.sydomega.com` release manifest SHA both equal `4c0922ba8492d7a48644ffac10ccc5ef6843f8ce`.
+- `sydomega.com` release manifest SHA and `www.sydomega.com` release manifest SHA both equal `d685d83bd493b39b737fa4684f938b720a72d1b7`.
 - Apex and www root routes returned HTTP 200.
 - CSP and HSTS headers passed.
 - **240/240** registered page identity checks passed.
@@ -46,7 +46,7 @@ This proves delivery of the real MP4, not a text LFS pointer. It does **not** cl
 
 The checks for the evidence capture commit have passed for production surface verification, production smoke, secret detection, Supabase migration security audit, Supabase Edge Runtime Reconciliation, Supabase Runtime Contract, Production Contract, Omega Release Readiness, Workflow Contract, Runtime Contract, Omega Object Contract, Repository Integrity, Omega Intelligence Fabric, Cloudflare exact-SHA release verification, CI, CodeQL, Capability Evidence, Supply Chain/SBOM and Scorecards supply-chain security.
 
-At the final refresh, **22 of 22** main-branch workflow runs for this evidence capture commit completed successfully. The 443-migration fresh replay passed from zero, the post-replay inventory and migration security audit passed, the Stripe refund-ledger contract suite passed, and the authenticated content-pipeline probe passed in its explicitly **local-only** test mode (auth, upload, registration, idempotency, path guard, JWT, owner download, expiry and audit). CI, CodeQL, Capability Evidence, Supply Chain/SBOM, production smoke/surface and Cloudflare exact-SHA/media verification also passed for this SHA. The first exact-SHA smoke attempt recorded one HTTP 500 on `/analytics.html`; rerunning the same job succeeded with **240/240** pages and **407/407** same-origin references, with no failures. No gate was bypassed or weakened. The local-only content pipeline probe is not evidence of a live member upload transaction.
+At the final refresh, **22 of 22** main-branch workflow runs for this evidence capture commit completed successfully. The 443-migration fresh replay passed from zero; post-replay inventory and migration security audit passed; the Stripe refund lifecycle static contract and ledger probe passed; all 54 module runtime adapter probes and family-access authorization/privacy probes passed; and the authenticated content-pipeline probe passed in explicitly **local-only** mode (auth, upload, registration, idempotency, path guard, JWT, owner download, expiry and audit). CI, CodeQL, Capability Evidence, Supply Chain/SBOM, production smoke/surface and Cloudflare exact-SHA/media verification also passed for this SHA. PR #1719 added bounded retries for transient edge errors while preserving hard failure for persistent 5xx responses. The exact-SHA run passed **240/240** registered pages and **407/407** same-origin references with no page or reference failures. The local-only content-pipeline probe is not evidence of a live member upload transaction.
 
 ### Blueprint source governance — refreshed 2026-12-02
 

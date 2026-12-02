@@ -2,7 +2,7 @@ name: Browser Accessibility and Performance Evidence
 
 # The production browser job tests LIVE Cloudflare Pages after the pushed SHA
 # is deployed. The opt-in Python Chromium regression suite runs independently
-# against the checked-out source on PRs and main, so it never mistakes live
+# against the checked-out source on main, so it never mistakes live
 # production for a PR preview and never blocks the fast unit-test job.
 on:
   schedule:
@@ -46,7 +46,7 @@ permissions:
 
 concurrency:
   group: browser-release-${{ github.ref }}
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 jobs:
   browser-regressions:

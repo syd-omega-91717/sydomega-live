@@ -120,7 +120,7 @@ class RunsOnAssertion(unittest.TestCase):
         target = os.path.join(d, ".github", "workflows", "ci.yml")
         with open(target, encoding="utf-8") as fh:
             text = fh.read()
-        runners = list(re.finditer(r"^\\s*runs-on: .*$", text, re.M))
+        runners = list(re.finditer(r"^\s*runs-on: .*$", text, re.M))
         self.assertGreaterEqual(len(runners), 2, "fixture must cover a multi-job workflow")
         second = runners[1]
         text = text[:second.start()] + text[second.end():]

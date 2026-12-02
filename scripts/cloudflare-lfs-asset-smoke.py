@@ -49,7 +49,7 @@ def validate_base_url(value: str) -> str:
 def _same_origin(url: str, origin: tuple[str, int]) -> bool:
     try:
         parts = urlsplit(url)
-        port = parts.port or 443
+        port = parts.port if parts.port is not None else 443
     except ValueError:
         return False
     return (

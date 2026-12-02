@@ -17,6 +17,7 @@ GAP = (ROOT / "GAP_ANALYSIS.md").read_text()
 AUDIT = (ROOT / "docs/fixes/2026-11-10-edge-function-live-inventory.md").read_text()
 
 DEPLOYED = {name: item for name, item in SNAPSHOT["functions"].items() if item["state"] == "DEPLOYED"}
+PENDING = {name: item for name, item in SNAPSHOT["functions"].items() if item["state"] == "PENDING_DEPLOY"}
 LOCAL_ONLY = {name for name, item in SNAPSHOT["functions"].items() if item["state"] == "LOCAL_ONLY"}
 CONFIGURED = set(re.findall(r"^\[functions\.([a-z0-9-]+)\]\s*$", CONFIG, re.MULTILINE))
 EXPECTED_LOCAL_ONLY = {
@@ -31,6 +32,7 @@ EXPECTED_LOCAL_ONLY = {
 class SupabaseEdgeRuntimeSnapshotTests(unittest.TestCase):
     def test_provider_inventory_matches_config_and_auth_registry(self):
         self.assertEqual(len(DEPLOYED), 22)
+        self.assertEqual(PENDING, {})
         self.assertEqual(set(DEPLOYED), set(AUTH))
         self.assertEqual(set(DEPLOYED), CONFIGURED)
         self.assertEqual(SNAPSHOT["inventory_summary"]["provider_active_count"], 22)
@@ -49,6 +51,15 @@ class SupabaseEdgeRuntimeSnapshotTests(unittest.TestCase):
                 self.assertRegex(item["repository_blob_sha"], r"^[0-9a-f]{40}$")
                 self.assertEqual(item["source_parity"], "EXACT_ENTRYPOINT_MATCH")
                 self.assertEqual(item["provider_observed_at"], SNAPSHOT["captured_at"])
+
+    def test_outbound_egress_workers_have_current_source_parity(self):
+        for name in ("omega-provider-worker", "omega-knowledge-embedding-worker"):
+            with self.subTest(function=name):
+                item = DEPLOYED[name]
+                self.assertEqual(item["provider_status"], "ACTIVE")
+                self.assertEqual(item["source_parity"], "EXACT_ENTRYPOINT_MATCH")
+                self.assertIn("../_shared/provider-egress.mjs", item["repository_files_blob_sha"])
+                self.assertRegex(item["repository_files_blob_sha"]["../_shared/provider-egress.mjs"], r"^[0-9a-f]{40}$")
 
     def test_local_only_inventory_is_explicit_and_not_claimed_deployed(self):
         self.assertEqual(LOCAL_ONLY, EXPECTED_LOCAL_ONLY)
@@ -81,9 +92,31 @@ class SupabaseEdgeRuntimeSnapshotTests(unittest.TestCase):
         ]
         self.assertEqual(len(table_rows), 22)
         self.assertIn("22 ACTIVE", GO_LIVE)
+        self.assertNotIn("PENDING_DEPLOY", GO_LIVE)
         self.assertIn("22 ACTIVE Edge Functions", AUDIT)
         self.assertIn("notify-access` v2 is ACTIVE", GAP)
         self.assertNotIn("9 of 25 functions are", GAP)
+
+    def test_owner_go_live_versions_and_auth_contract_match_provider_snapshot(self):
+        rows = [
+            line for line in GO_LIVE.splitlines()
+            if line.startswith("| `") and "| Exact entrypoint match |" in line
+        ]
+        self.assertEqual(len(rows), 22)
+        pattern = re.compile(
+            r"^\| `([^\`]+)` \| (\d+) \| (true|false) \| `([A-Z_]+)` \| Exact entrypoint match \|"
+        )
+        for line in rows:
+            match = pattern.match(line)
+            self.assertIsNotNone(match, line)
+            name, version, verify_jwt, auth_mode = match.groups()
+            with self.subTest(function=name):
+                item = SNAPSHOT["functions"][name]
+                self.assertEqual(item["state"], "DEPLOYED")
+                self.assertEqual(int(version), item["version"])
+                self.assertEqual(verify_jwt == "true", item["verify_jwt"])
+                self.assertEqual(auth_mode, AUTH[name]["auth_mode"])
+                self.assertEqual(item["source_parity"], "EXACT_ENTRYPOINT_MATCH")
 
     def test_snapshot_does_not_claim_runtime_health_or_publish_project_ref(self):
         self.assertNotIn("project_ref", SNAPSHOT)

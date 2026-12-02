@@ -72,11 +72,17 @@ class ProductionSloEvidenceTests(unittest.TestCase):
         self.assertEqual(origin["status"], "OBSERVED")
         self.assertEqual(origin["samples"], 4)
         self.assertEqual(origin["sample_success_rate"], 1.0)
-        self.assertEqual(origin["root_latency_ms"]["p50"], 200.0)
+        self.assertIsNone(origin["root_latency_ms"]["p50"])
         self.assertIsNone(origin["root_latency_ms"]["p95"])
         self.assertEqual(origin["root_latency_ms"]["minimum_samples"], 20)
-        self.assertEqual(origin["routes"][ROUTE]["sample_success_rate"], 1.0)
+        self.assertEqual(origin["critical_routes"][ROUTE]["sample_success_rate"], 1.0)
         self.assertIn("not continuous uptime", result["interpretation"])
+
+    def test_percentiles_are_available_only_at_the_minimum_sample_count(self):
+        self.assertIsNone(EVALUATOR.percentile(list(range(1, 20)), 0.50, 20))
+        values = list(range(1, 21))
+        self.assertEqual(EVALUATOR.percentile(values, 0.50, 20), 10.0)
+        self.assertEqual(EVALUATOR.percentile(values, 0.95, 20), 19.0)
 
     def test_failed_route_is_counted_without_calling_origin_healthy(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -99,7 +105,7 @@ class ProductionSloEvidenceTests(unittest.TestCase):
         origin = result["origins"][ORIGIN]
         self.assertEqual(origin["failed_samples"], 1)
         self.assertEqual(origin["sample_success_rate"], 0.75)
-        self.assertEqual(origin["routes"][ROUTE]["successful_samples"], 3)
+        self.assertEqual(origin["critical_routes"][ROUTE]["successful_samples"], 3)
 
     def test_low_sample_coverage_is_insufficient_data(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -246,7 +252,7 @@ class ProductionSloEvidenceTests(unittest.TestCase):
                 [path], as_of=AS_OF, window_hours=24,
                 sample_interval_hours=6, max_age_hours=24, min_coverage=0.1,
             )
-        route = report["origins"][ORIGIN]["routes"][ROUTE]
+        route = report["origins"][ORIGIN]["critical_routes"][ROUTE]
         self.assertEqual(route["samples"], 1)
         self.assertEqual(route["successful_samples"], 0)
         self.assertIsNone(route["latency_ms"]["p95"])

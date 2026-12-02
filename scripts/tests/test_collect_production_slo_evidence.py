@@ -2,7 +2,7 @@ import importlib.util
 import json
 import tempfile
 import unittest
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from unittest.mock import patch
 
@@ -19,7 +19,7 @@ RUN_ID = 123456
 SHA = "a" * 40
 
 
-def probe_artifact(*, run_id=RUN_ID, commit_sha=SHA, observed_at="2026-11-30T11:00:00Z"):
+def probe_artifact(*, run_id=RUN_ID, commit_sha=SHA, attempt="1", observed_at="2026-11-30T11:00:00Z"):
     checks = [
         {"name": "root_http", "passed": True},
         {"name": "root_omega_identity", "passed": True},
@@ -30,9 +30,20 @@ def probe_artifact(*, run_id=RUN_ID, commit_sha=SHA, observed_at="2026-11-30T11:
         "probe": "SYD OMEGA 91717 independent production evidence",
         "read_only": True,
         "evidence": {
+            "schema_version": 1,
             "source": "github-actions",
             "source_workflow": ".github/workflows/production-http-evidence.yml",
+            "environment": "production",
+            "observed_at_utc": observed_at,
+            "fresh_until_utc": (
+                datetime.fromisoformat(observed_at.replace("Z", "+00:00"))
+                + timedelta(seconds=43_200)
+            ).isoformat(timespec="seconds").replace("+00:00", "Z"),
+            "freshness_ttl_seconds": 43_200,
+            "freshness_state_at_creation": "FRESH",
+            "correlation_id": f"github-actions:{run_id}:{attempt}",
             "workflow_run_id": str(run_id),
+            "workflow_run_attempt": str(attempt),
             "commit_sha": commit_sha,
         },
         "results": [{
@@ -53,6 +64,7 @@ class CollectProductionSloEvidenceTests(unittest.TestCase):
             "status": "completed",
             "conclusion": "success",
             "headSha": SHA,
+            "attempt": 1,
         }
 
     def fake_runner(self, payload=None):
@@ -96,6 +108,19 @@ class CollectProductionSloEvidenceTests(unittest.TestCase):
         self.assertFalse(report["collection"]["telemetry_written"])
         self.assertIn("no cryptographic artifact signature", report["collection"]["artifact_provenance"])
         self.assertEqual(report["origins"]["https://sydomega.com"]["status"], "OBSERVED")
+
+    def test_artifact_run_attempt_must_match_github_run(self):
+        payload = probe_artifact(attempt="2")
+        with patch.object(COLLECTOR.shutil, "which", return_value="/usr/bin/gh"):
+            with self.assertRaisesRegex(ValueError, "workflow run attempt does not match"):
+                COLLECTOR.collect(
+                    as_of=AS_OF,
+                    window_hours=6,
+                    sample_interval_hours=6,
+                    max_age_hours=6,
+                    min_coverage=1.0,
+                    runner=self.fake_runner(payload),
+                )
 
     def test_artifact_commit_must_match_github_run(self):
         payload = probe_artifact(commit_sha="b" * 40)

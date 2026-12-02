@@ -1,7 +1,6 @@
 #!/usr/bin/env python3
 """Regression tests for native command dispatch in the unified contract runner."""
 import importlib.util
-import os
 import tempfile
 import unittest
 from pathlib import Path

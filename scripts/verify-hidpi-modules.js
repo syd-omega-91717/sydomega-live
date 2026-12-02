@@ -43,7 +43,7 @@ const CASES = [
   /* Wave 7: attribute-sized or authored at 2x. city.html measures while hidden and falls back to 600 px (a pre-existing stretch, the same on main), so its expected store is 2 x 600 x max(1, dpr/2). */
   ['vault emblem (#vault-cv)', 'vault.html', '#vault-cv', null, null, null, true, (css, d) => Math.round(2 * css * Math.max(1, d / 2))],
   ['vault distribution ring (#dist-cv)', 'vault.html', '#dist-cv', null, null, null, true, (css, d) => Math.round(Math.max(120, css * d))],
-  ['city simulation (#city-canvas, 600px fallback)', 'city.html', '#city-canvas', null, null, null, true, (css, d) => Math.round(1200 * Math.max(1, d / 2))],
+  ['city simulation (#city-canvas, live CSS width)', 'city.html', '#city-canvas', null, null, null, true, (css, d) => Math.round(2 * css * Math.max(1, d / 2))],
   ['media franchise glyph (.fc-canvas)', 'media.html', '.fc-canvas', null, null, null, true, (css, d) => Math.round(2 * css * Math.max(1, d / 2))],
   ['cosmos agent wheel (#agent-wheel)', 'cosmos.html', '#agent-wheel', null, null, null, true, (css, d) => Math.round(2 * css * Math.max(1, d / 2))],
   ['nav.js (brand mark)', 'dashboard.html', '#on-bcv', null, null, null, true, (css, d) => Math.round(88 * Math.max(1, d / 2))]   /* authored 88 for a 44px box; the dock scales it by a transform, so the measured box is not the authored one */
@@ -73,7 +73,15 @@ const CASES = [
     await pg.waitForTimeout(2500);
     if (c[4]) { try { await pg.evaluate(c[4]); } catch (e) { errs.push('trigger: ' + String(e.message).slice(0, 100)); } await pg.waitForTimeout(1500); }
     /* the canvas can be on an inactive pane: give its ancestors a box */
-    await pg.evaluate((s) => { for (let e = document.querySelector(s); e; e = e.parentElement) { if (getComputedStyle(e).display === 'none') { e.classList.add('active'); e.style.display = 'block'; } } }, c[2]);
+    await pg.evaluate((s) => {
+      for (let e = document.querySelector(s); e; e = e.parentElement) {
+        if (e.hidden || e.hasAttribute('hidden')) e.removeAttribute('hidden');
+        if (getComputedStyle(e).display === 'none') {
+          e.classList.add('active');
+          e.style.display = 'block';
+        }
+      }
+    }, c[2]);
     await pg.waitForTimeout(600);
     const m = await pg.evaluate((s) => {
       const cv = document.querySelector(s); if (!cv) return null;

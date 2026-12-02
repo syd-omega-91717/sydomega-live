@@ -54,6 +54,57 @@ class BlueprintTruthMap(unittest.TestCase):
         self.assertEqual(sum(1 for i in ids if i and i.startswith("N")), 14)
         self.assertEqual(len(reg["entries"]), 391 + 8 + 14)
 
+    def test_all_entries_have_explicit_unstarted_normalization(self):
+        reg, unmapped = btm.build()
+        self.assertEqual(unmapped, [])
+        self.assertEqual(len(reg["entries"]), 413)
+        self.assertEqual(btm.normalization_errors(reg["entries"]), [])
+        for entry in reg["entries"]:
+            normalization = entry["normalization"]
+            self.assertEqual(normalization["state"], "NOT_STARTED")
+            self.assertEqual(normalization["acceptance_criteria"], [])
+            self.assertEqual(normalization["canonical_refs"], [])
+            self.assertEqual(normalization["owner_decision"], "NOT_REVIEWED")
+
+    def test_approved_requires_acceptance_canonical_refs_and_verification(self):
+        reg, _ = btm.build()
+        entry = dict(reg["entries"][0])
+        entry["normalization"] = {
+            "state": "APPROVED",
+            "normalized_requirement": "The approved requirement is testable.",
+            "acceptance_criteria": ["The contract test proves the expected state."],
+            "canonical_refs": [{"type": "page", "id": "dashboard.html"}],
+            "owner_decision": "APPROVED",
+            "verification_method": "Run the named contract test.",
+            "implementation_evidence": [],
+            "reviewed_at": "2026-12-02",
+        }
+        self.assertEqual(btm.normalization_errors([entry]), [])
+        entry["normalization"]["canonical_refs"] = []
+        self.assertTrue(any("typed canonical_refs" in error for error in btm.normalization_errors([entry])))
+
+    def test_regenerator_preserves_existing_normalization_work(self):
+        tmp = tempfile.TemporaryDirectory()
+        try:
+            copy = Path(tmp.name) / "registry.json"
+            reg, _ = btm.build()
+            reg["entries"][0]["normalization"]["state"] = "DRAFT"
+            reg["entries"][0]["normalization"]["normalized_requirement"] = "Preserve this reviewed draft."
+            copy.write_text(json.dumps(reg, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+            saved = btm.REGISTRY
+            btm.REGISTRY = str(copy)
+            try:
+                rebuilt, _ = btm.build()
+                self.assertEqual(rebuilt["entries"][0]["normalization"]["state"], "DRAFT")
+                self.assertEqual(
+                    rebuilt["entries"][0]["normalization"]["normalized_requirement"],
+                    "Preserve this reviewed draft.",
+                )
+            finally:
+                btm.REGISTRY = saved
+        finally:
+            tmp.cleanup()
+
     def test_classifying_a_point_twice_is_refused(self):
         once = btm._OnceMap()
         once.update({1: ("PARTIAL", "x")})

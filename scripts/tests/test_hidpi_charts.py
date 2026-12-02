@@ -39,7 +39,7 @@ class Static(unittest.TestCase):
             "#nexus-canvas{position:absolute;inset:0;width:100%;height:100%;display:block}",
             src,
         )
-        self.assertRegex(src, r"\.nexus-inner\\{[^}]*position:relative")
+        self.assertRegex(src, r"\.nexus-inner\{[^}]*position:relative")
 
     def test_each_page_loads_the_helper_once_before_its_inline_scripts(self):
         for page, n in PAGES.items():

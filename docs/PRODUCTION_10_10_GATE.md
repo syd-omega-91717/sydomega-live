@@ -3,6 +3,11 @@
 **Evidence capture commit:** `11b17e1cd2871acc7f3a81fbc977613b794048af`  
 **Canonical production host:** Cloudflare Pages  
 **Snapshot boundary:** captured after PR #1708 merged; the current `main` SHA and both production release manifests match `11b17e1cd2871acc7f3a81fbc977613b794048af`, verified by Cloudflare run #428.  
+## Current evidence snapshot — 2026-12-02 (post-PR #1710)
+
+**Evidence capture commit (main immediately before this gate-refresh PR):** `a9560e3c1ba40e43cad10f313fa49335de40f242`  
+**Canonical production host:** Cloudflare Pages  
+**Snapshot boundary:** captured from main after PR #1710. This gate-refresh PR is documentation-only and will advance main; its merge SHA must pass its own exact-SHA verifier. This snapshot records the verified application release immediately before that documentation change; it does not claim main remains at the capture SHA afterward.  
 **Release decision:** **NOT 10/10 — RELEASE BLOCKED**. Exact production delivery is now verified for this SHA, but provider, identity, payments, storage, monitoring, governance and recovery gates remain open.
 
 ### Production release — VERIFIED
@@ -14,6 +19,13 @@ Cloudflare Production Release Verification [run #46968808901](https://github.com
 - CSP and HSTS headers passed.
 - **240/240** registered page identity checks passed.
 - **419/419** same-origin references passed.
+Cloudflare Production Release Verification [run #46970117400](https://github.com/syd-omega-91717/sydomega-live/actions/runs/46970117400) passed for the exact evidence capture commit above.
+
+- `sydomega.com` release manifest SHA and `www.sydomega.com` release manifest SHA both equal `a9560e3c1ba40e43cad10f313fa49335de40f242`.
+- Apex and www root routes returned HTTP 200.
+- CSP and HSTS headers passed.
+- **240/240** registered page identity checks passed.
+- **425/425** same-origin references passed.
 - **6/6** required global assets passed.
 - No page, reference or required-global-asset failures were reported.
 
@@ -39,6 +51,7 @@ At the final refresh, **22 of 22** workflow runs for this evidence capture commi
 ### Blueprint source governance — refreshed 2026-12-02
 
 PR #1708 is merged in the evidence capture commit. The deterministic source-to-disposition register now preserves 399 explicit `* N.` bullet occurrences (391 unique point numbers), all 8 duplicate point-number occurrences, and 14 appendix nodes: **413 governed rows**. The source has 608 numbers absent from its explicit 1–999 bullet inventory; these are not invented as requirements. Candidate `source_triage` is kept separate from the governed `ledger_status`. This register improves traceability and classification; it does not prove runtime implementation or provider readiness.
+PR #1708 is merged in the preceding application commit; PR #1710 refreshed this gate with that evidence. The deterministic source-to-disposition register now preserves 399 explicit `* N.` bullet occurrences (391 unique point numbers), all 8 duplicate point-number occurrences, and 14 appendix nodes: **413 governed rows**. The source has 608 numbers absent from its explicit 1–999 bullet inventory; these are not invented as requirements. Candidate `source_triage` is kept separate from the governed `ledger_status`. This register improves traceability and classification; it does not prove runtime implementation or provider readiness.
 
 ### Hosting
 

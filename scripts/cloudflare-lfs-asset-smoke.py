@@ -38,6 +38,7 @@ def validate_base_url(value: str) -> str:
         or parts.username is not None
         or parts.password is not None
         or port not in (None, 443)
+        or parts.path not in ("", "/")
         or parts.query
         or parts.fragment
     ):

@@ -438,9 +438,12 @@ Use the repository's documentation and scripts for project-specific development 
 
 ### Browser regression verification
 
-Visual and interaction regressions are also checked in a real Chromium browser, not only through static inspection. The browser suite exercises responsive layouts, canvas rendering at different display densities, navigation and emblem presentation, and selected high-risk page interactions.
+Visual and interaction regressions are checked in real Chromium against a local test harness; they do not modify production data. The checks are split into two independently observable jobs:
 
-These checks run against a local test harness and do not modify production data. The dedicated suite is fail-closed: if its browser environment is unavailable, it reports a failure rather than treating a skipped browser check as a pass. Browser test results provide engineering evidence; they do not, by themselves, prove that external providers or production services are operational.
+- **Core browser regressions:** responsive layouts, navigation, emblems, selected page interactions, and non-HiDPI canvas contracts. This is the faster browser gate on pull requests and relevant main pushes.
+- **Dedicated HiDPI browser regressions:** the slow canvas backing-store, display-density, and pointer hit-testing checks. This runs separately so its longer render/layout timing cannot delay the core browser gate or the fast CI job.
+
+Both suites fail closed: missing Chromium or a browser regression failure produces a failed check, not a successful skip. Run locally with `python3 scripts/run-browser-regressions.py --suite core` or `--suite hidpi` after installing the pinned Playwright dependencies and Chromium. Browser test results provide engineering evidence; they do not, by themselves, prove that external providers or production services are operational.
 
 ### Never commit
 

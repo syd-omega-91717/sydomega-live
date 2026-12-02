@@ -122,10 +122,12 @@ class ProductionLfsAssetSmokeTests(unittest.TestCase):
         self.assertTrue(redirect.closed)
 
     def test_only_the_two_production_hosts_are_accepted(self):
-        result, session = self.run_with([], "https://evil.example")
-        self.assertFalse(result["ok"])
-        self.assertEqual(result["error"], "media base URL must be an approved HTTPS production hostname")
-        self.assertEqual(session.calls, [])
+        for unsafe in ("https://evil.example", "https://sydomega.com/untrusted-path"):
+            with self.subTest(url=unsafe):
+                result, session = self.run_with([], unsafe)
+                self.assertFalse(result["ok"])
+                self.assertEqual(result["error"], "media base URL must be an approved HTTPS production hostname")
+                self.assertEqual(session.calls, [])
 
     def test_workflow_runs_the_media_integrity_gate(self):
         workflow = (ROOT / ".github/workflows/cloudflare-production-verify.yml").read_text(encoding="utf-8")

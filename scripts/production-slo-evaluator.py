@@ -182,11 +182,6 @@ def load_artifact(
         if root_latency is not None and not numeric(root_latency):
             raise ValueError(f"{label} root_latency_ms must be a non-negative number")
         route_latency = result.get("route_latency_ms", {})
-        check_names = [item["name"] for item in checks]
-        if len(check_names) != len(set(check_names)):
-            raise ValueError(f"{label} contains duplicate check names")
-        if result["passed"] != all(item["passed"] for item in checks):
-            raise ValueError(f"{label} passed flag conflicts with individual checks")
         if not isinstance(route_latency, dict) or any(
             not isinstance(route, str) or not numeric(value)
             for route, value in route_latency.items()

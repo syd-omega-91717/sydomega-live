@@ -2,7 +2,8 @@
 """
 Classify every point of the owner's 999-point blueprint against this repo, and
 write the result into docs/OMEGA_999_CONCEPT_REGISTRY.json as `ledger_status` +
-`evidence` (read by scripts/idea-ledger.py).
+`evidence` (read by scripts/idea-ledger.py), and preserve a fail-closed
+`normalization` scaffold for point-specific acceptance criteria and canonical refs.
 
 WHY THIS EXISTS
 
@@ -44,6 +45,7 @@ if "--help" in _sys.argv[1:] or "-h" in _sys.argv[1:]:
 
 import json
 import os
+import re
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -251,9 +253,101 @@ def ev(why):
     return WHY.get(why, why)
 
 
+def new_normalization():
+    """An explicit blank state; never infer acceptance criteria from source text."""
+    return {
+        'state': 'NOT_STARTED',
+        'normalized_requirement': '',
+        'acceptance_criteria': [],
+        'canonical_refs': [],
+        'owner_decision': 'NOT_REVIEWED',
+        'verification_method': '',
+        'implementation_evidence': [],
+        'reviewed_at': '',
+    }
+
+
+NORMALIZATION_STATES = {
+    'NOT_STARTED', 'DRAFT', 'OWNER_REVIEW', 'APPROVED', 'EXCLUDED', 'NON_EXECUTABLE',
+}
+OWNER_DECISIONS = {'NOT_REVIEWED', 'APPROVED', 'REJECTED', 'DEFERRED', 'NOT_REQUIRED'}
+CANONICAL_REF_TYPES = {'module', 'page', 'capability', 'issue'}
+
+
+def normalization_errors(entries):
+    errors = []
+    for entry in entries:
+        label = entry.get('id') or 'P%03d' % int(entry['point'])
+        value = entry.get('normalization')
+        if not isinstance(value, dict):
+            errors.append('%s: missing normalization object' % label)
+            continue
+        state = value.get('state')
+        if state not in NORMALIZATION_STATES:
+            errors.append('%s: invalid normalization state %r' % (label, state))
+            continue
+        if value.get('owner_decision') not in OWNER_DECISIONS:
+            errors.append('%s: invalid owner_decision' % label)
+        if not isinstance(value.get('acceptance_criteria'), list):
+            errors.append('%s: acceptance_criteria must be an array' % label)
+        if not isinstance(value.get('canonical_refs'), list):
+            errors.append('%s: canonical_refs must be an array' % label)
+        if not isinstance(value.get('implementation_evidence'), list):
+            errors.append('%s: implementation_evidence must be an array' % label)
+
+        if state == 'NOT_STARTED':
+            blank = (
+                value.get('normalized_requirement') == ''
+                and value.get('acceptance_criteria') == []
+                and value.get('canonical_refs') == []
+                and value.get('owner_decision') == 'NOT_REVIEWED'
+                and value.get('verification_method') == ''
+                and value.get('implementation_evidence') == []
+                and value.get('reviewed_at') == ''
+            )
+            if not blank:
+                errors.append('%s: NOT_STARTED must remain an explicit empty scaffold' % label)
+        elif state in {'DRAFT', 'OWNER_REVIEW'}:
+            if not str(value.get('normalized_requirement') or '').strip():
+                errors.append('%s: draft/review state requires normalized_requirement' % label)
+        elif state == 'APPROVED':
+            if not str(value.get('normalized_requirement') or '').strip():
+                errors.append('%s: APPROVED requires normalized_requirement' % label)
+            criteria = value.get('acceptance_criteria')
+            if not criteria or not all(isinstance(x, str) and x.strip() for x in criteria):
+                errors.append('%s: APPROVED requires non-empty acceptance_criteria' % label)
+            refs = value.get('canonical_refs')
+            if not refs or not all(
+                isinstance(ref, dict)
+                and ref.get('type') in CANONICAL_REF_TYPES
+                and str(ref.get('id') or '').strip()
+                for ref in refs
+            ):
+                errors.append('%s: APPROVED requires typed canonical_refs' % label)
+            if value.get('owner_decision') not in {'APPROVED', 'NOT_REQUIRED'}:
+                errors.append('%s: APPROVED requires an explicit owner decision' % label)
+            if not str(value.get('verification_method') or '').strip():
+                errors.append('%s: APPROVED requires verification_method' % label)
+            if not re.fullmatch(r'\\d{4}-\\d{2}-\\d{2}', str(value.get('reviewed_at') or '')):
+                errors.append('%s: APPROVED requires reviewed_at (YYYY-MM-DD)' % label)
+        elif state == 'EXCLUDED':
+            if value.get('owner_decision') != 'REJECTED' or not str(entry.get('evidence') or '').strip():
+                errors.append('%s: EXCLUDED requires REJECTED decision and disposition evidence' % label)
+        elif state == 'NON_EXECUTABLE':
+            if value.get('owner_decision') not in {'DEFERRED', 'NOT_REQUIRED', 'REJECTED'}:
+                errors.append('%s: NON_EXECUTABLE requires a non-approval decision' % label)
+            if not str(entry.get('evidence') or '').strip():
+                errors.append('%s: NON_EXECUTABLE requires disposition evidence' % label)
+    return errors
+
+
 def build():
     reg = json.load(open(REGISTRY, encoding='utf-8'))
     src = json.load(open(REGISTER, encoding='utf-8'))
+    existing_normalization = {
+        (e.get('id') or 'P%03d' % int(e['point'])): e['normalization']
+        for e in reg['entries'] if isinstance(e.get('normalization'), dict)
+    }
     keep = {e['point']: e for e in reg['entries'] if 'id' not in e}
     for p, e in keep.items():
         # MAP is the only source: a status edited into the registry by hand is
@@ -277,6 +371,9 @@ def build():
         extra.append({'id': iid, 'point': n, 'source_text': title, 'class': 'APPENDIX_NODE',
                       'status': 'APPENDIX_NODE', 'ledger_status': status, 'evidence': ev(why)})
     entries = [keep[p] for p in sorted(keep)] + extra
+    for entry in entries:
+        key = entry.get('id') or 'P%03d' % int(entry['point'])
+        entry['normalization'] = existing_normalization.get(key, new_normalization())
     reg['entries'] = entries
     reg['missing_points_status'] = 'DECIDED'
     reg['missing_points_evidence'] = MISSING_EVIDENCE
@@ -289,13 +386,17 @@ def main(argv):
     text = json.dumps(reg, indent=2, ensure_ascii=False) + '\n'
     if unmapped:
         print('ERROR unmapped points:', unmapped)
+    normalization_issues = normalization_errors(reg['entries'])
+    if normalization_issues:
+        print('ERROR normalization contract:', normalization_issues)
     if '--check' in argv:
         same = open(REGISTRY, encoding='utf-8').read() == text
         if not same:
             print('ERROR docs/OMEGA_999_CONCEPT_REGISTRY.json differs: run python3 scripts/blueprint-truth-map.py')
-        print('BLUEPRINT TRUTH MAP: %s — %d entries' % ('PASS' if same and not unmapped else 'FAIL', len(reg['entries'])))
-        return 0 if same and not unmapped else 1
-    if unmapped:
+        valid = same and not unmapped and not normalization_issues
+        print('BLUEPRINT TRUTH MAP: %s — %d entries' % ('PASS' if valid else 'FAIL', len(reg['entries'])))
+        return 0 if valid else 1
+    if unmapped or normalization_issues:
         return 1
     with open(REGISTRY, 'w', encoding='utf-8') as fh:
         fh.write(text)

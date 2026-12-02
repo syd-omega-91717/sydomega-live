@@ -15,13 +15,13 @@ class ContractSuiteRunnerTests(unittest.TestCase):
     def test_python_gate_uses_current_python(self):
         with tempfile.TemporaryDirectory() as tmp:
             script = Path(tmp) / "gate.py"
-            script.write_text("print('PYTHON_GATE=PASS')\\n", encoding="utf-8")
+            script.write_text("print('PYTHON_GATE=PASS')\n", encoding="utf-8")
             code, output = SUITE.run_gate([str(script)])
         self.assertEqual(code, 0, output)
         self.assertIn("PYTHON_GATE=PASS", output)
 
     def test_node_gate_runs_with_native_executable(self):
-        code, output = SUITE.run_gate(["node", "-e", "process.stdout.write('NODE_GATE=PASS\\n')"])
+        code, output = SUITE.run_gate(["node", "-e", "process.stdout.write('NODE_GATE=PASS\n')"])
         self.assertEqual(code, 0, output)
         self.assertIn("NODE_GATE=PASS", output)
 

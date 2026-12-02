@@ -328,7 +328,7 @@ def normalization_errors(entries):
                 errors.append('%s: APPROVED requires an explicit owner decision' % label)
             if not str(value.get('verification_method') or '').strip():
                 errors.append('%s: APPROVED requires verification_method' % label)
-            if not re.fullmatch(r'\\d{4}-\\d{2}-\\d{2}', str(value.get('reviewed_at') or '')):
+            if not re.fullmatch(r'\d{4}-\d{2}-\d{2}', str(value.get('reviewed_at') or '')):
                 errors.append('%s: APPROVED requires reviewed_at (YYYY-MM-DD)' % label)
         elif state == 'EXCLUDED':
             if value.get('owner_decision') != 'REJECTED' or not str(entry.get('evidence') or '').strip():

@@ -14,6 +14,7 @@ on:
       - ".github/workflows/browser-release-evidence.yml"
       - ".github/workflows/ci.yml"
       - "scripts/ci-local.sh"
+      - "omega-notify.js"
       - ".claude/skills/verify-in-browser/harness/**"
       - "scripts/run-browser-regressions.py"
       - "scripts/tests/**"

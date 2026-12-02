@@ -30,6 +30,29 @@ class ProductionSmokeUrlSafety(unittest.TestCase):
         body = b'<html><body>generic HTML</body></html>'
         self.assertIn("expected_page_identity_missing", SMOKE.identity_mismatch(body, body, "/unknown") or "")
 
+    def test_transient_cloudflare_5xx_is_retried(self):
+        responses = [
+            (500, "text/html", ""),
+            (200, "text/html", "<html>ok</html>"),
+        ]
+        with patch.object(SMOKE, "request_url", side_effect=responses) as request:
+            with patch.object(SMOKE.time, "sleep") as sleep:
+                result = SMOKE.request_with_retry(
+                    "https://sydomega.com/analytics.html", "GET", 5
+                )
+        self.assertEqual(result, responses[-1])
+        self.assertEqual(request.call_count, 2)
+        sleep.assert_called_once_with(1)
+
+    def test_persistent_cloudflare_5xx_remains_a_hard_failure(self):
+        with patch.object(SMOKE, "request_url", return_value=(500, "text/html", "")) as request:
+            with patch.object(SMOKE.time, "sleep"):
+                result = SMOKE.request_with_retry(
+                    "https://sydomega.com/analytics.html", "GET", 5
+                )
+        self.assertEqual(result, (500, "text/html", ""))
+        self.assertEqual(request.call_count, 3)
+
     def test_request_url_records_same_origin_redirect_destination(self):
         class Response:
             def __init__(self, status, body="", headers=None):

@@ -183,7 +183,13 @@ function switchTab(id,btn){
        through would leave the account exactly as exposed as before. */
     btn.disabled=true; msg.className='msg info'; msg.textContent='Checking password...';
     var guard = window.OmegaPasswordGuard;
-    if(guard){
+    if(!guard){
+      btn.disabled=false;
+      msg.className='msg bad';
+      msg.textContent='Password security checks are unavailable. Reload and try again.';
+      return;
+    }
+    {
       var verdict = await guard.evaluate(pw, (document.getElementById('r-email')||{}).value || '');
       if(!verdict.allow){
         btn.disabled=false; msg.className='msg bad'; msg.textContent=verdict.reasons.join(' ');

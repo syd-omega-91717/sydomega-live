@@ -1,6 +1,131 @@
-## Current evidence snapshot — 2026-12-02
+## Current evidence snapshot — 2026-12-02 (post-PR #1702)
 
-**This section supersedes every older dated snapshot below. Historical entries remain for traceability and must not be treated as current production evidence.**
+**Evidence capture commit (before this documentation-only PR):** `9f6e29136390c23c21494e2f6ee52447d7d83aa9`  
+**Canonical production host:** Cloudflare Pages  
+**Snapshot boundary:** this documentation-only PR will itself advance `main`; the post-merge SHA must pass its own Cloudflare release verifier before being called deployed.  
+**Release decision:** **NOT 10/10 — RELEASE BLOCKED**. Exact production delivery is now verified for this SHA, but provider, identity, payments, storage, monitoring, governance and recovery gates remain open.
+
+### Production release — VERIFIED
+
+Cloudflare Production Release Verification [run #46958868880](https://github.com/syd-omega-91717/sydomega-live/actions/runs/46958868880) passed for the exact evidence capture commit above.
+
+- `sydomega.com` release manifest SHA and `www.sydomega.com` release manifest SHA both equal `9f6e29136390c23c21494e2f6ee52447d7d83aa9`.
+- Apex and www root routes returned HTTP 200.
+- CSP and HSTS headers passed.
+- **240/240** registered page identity checks passed.
+- **422/422** same-origin references passed.
+- **6/6** required global assets passed.
+- No page, reference or required-global-asset failures were reported.
+
+### Git LFS media — VERIFIED for one asset only
+
+PR #1702 introduced the production integrity gate; its merge commit is the evidence capture commit above. The live showreel at `/assets/large/agents/agents-showreel.mp4` was streamed and hashed from both canonical hosts:
+
+| Check | Apex | WWW |
+|---|---|---|
+| HTTP status | 200 | 200 |
+| Content-Type | `video/mp4` | `video/mp4` |
+| Bytes | 2,539,557 | 2,539,557 |
+| SHA-256 | `4c01abf07ebd9ca05a11ee0fd5a272dd0a3a8cca46d3ffe7b638249212700036` | Exact match |
+
+This proves delivery of the real MP4, not a text LFS pointer. It does **not** clear the separate human visual, source, licence, permission and territory review of the 532 repository media assets.
+
+### CI state for the evidence capture commit
+
+The checks for the evidence capture commit have passed for production surface verification, production smoke, secret detection, Supabase migration security audit, Supabase Edge Runtime Reconciliation, Supabase Runtime Contract, Production Contract, Omega Release Readiness, Workflow Contract, Runtime Contract, Omega Object Contract, Repository Integrity, Omega Intelligence Fabric, Cloudflare exact-SHA release verification, CI, CodeQL, Capability Evidence, and Supply Chain/SBOM.
+
+At the final refresh, **22 of 22** workflow runs for this evidence capture commit completed successfully. The 443-migration fresh replay passed from zero, the post-replay inventory and migration security audit passed, the Stripe refund-ledger contract suite passed, and the authenticated content-pipeline probe passed in its explicitly **local-only** test mode (auth, upload, registration, idempotency, path guard, JWT, owner download, expiry and audit). CI, CodeQL, Capability Evidence, Supply Chain/SBOM, production smoke/surface and Cloudflare exact-SHA/media verification also passed for this SHA. The local-only content pipeline probe is not evidence of a live member upload transaction.
+
+### Hosting
+
+- Cloudflare Pages is the verified canonical production host.
+- The Vercel workflow validates the static artifact and checks Cloudflare production, but its log explicitly records `VERCEL_PROMOTION_POSTPONED=true` because Vercel credits are not renewed and production is Cloudflare Pages. No Vercel production promotion is claimed.
+- Do not treat a successful Vercel validation job as evidence of a Vercel production deployment.
+
+### Supabase live state — refreshed 2026-12-02
+
+Project `ydqhzvvoyufiiqvzcjns` is `ACTIVE_HEALTHY`, PostgreSQL `17.6.1.164`.
+
+| Measure | Live value |
+|---|---:|
+| Public base tables | 288 |
+| Public base tables with RLS enabled | 288 |
+| Public RLS policies | 436 |
+| Public RLS-enabled tables without policies | 0 |
+| Public-schema functions | 202 |
+| Applied migration records | 443 |
+| Latest migration | `20261126202613` |
+| Active Edge Functions | 22 / 22 |
+
+Security Advisor recheck: **1 warning** (`auth_leaked_password_protection`) and **3 informational** RLS-enabled/no-policy findings on internal schemas. The internal findings remain deny-by-default; do not add broad policies merely to clear the advisor.
+
+### Identity and repository governance — BLOCKED
+
+- Fresh aggregate query of `auth.mfa_factors`: **0 enrolled factors**. Owner MFA, AAL2 step-up and recovery remain UNVERIFIED.
+- GitHub `main` branch metadata: `protected=false`; protection disabled; no required status checks. Green CI does not prevent direct pushes or unreviewed merges. The connected GitHub toolset has no branch-protection write action; owner/admin action is required.
+- Historical project source materials contain **30 credential-shaped occurrences across 22 distinct candidate values**. These are not confirmed active credentials. No provider credentials were rotated or revoked in this work; owner/provider-side containment and audit evidence remain mandatory.
+
+### AI and semantic memory — BLOCKED
+
+- `omega_provider_registry`: 13 rows, all `UNCONFIGURED`.
+- `ai_providers`: 6 metadata rows have `enabled=true`, but **0/6 have an endpoint configured**. The metadata flag is not proof of provider readiness.
+- `ai_memory`: 16 rows, all `embedding_status=pending`; 0 ready.
+- `omega_knowledge_documents`, `omega_knowledge_chunks`, and `omega_knowledge_embedding_jobs`: 0 rows.
+- `autonomous_agents_enabled=false`.
+- The shared model router remains fail-closed when no provider API key is resolved. No real model response, embedding or semantic-recall lifecycle is claimed.
+
+### Payments and commerce — DORMANT
+
+- `payments_enabled=false`.
+- `stripe-webhook`: ACTIVE, version 27.
+- `checkout`: present in repository source but absent from the live 22-function inventory; not deployed.
+- No Stripe test-mode checkout, signed event, settlement, reconciliation, refund or entitlement lifecycle was evidenced.
+- Keep real billing and financial side effects disabled pending checkout hardening, test-mode E2E, legal/finance review and explicit owner authorization.
+
+### Storage, upload and content safety — PARTIAL
+
+- `uploads`: private bucket, 50 MiB server-side limit, `allowed_mime_types=NULL`.
+- `avatars`: public bucket with no bucket-level size limit or MIME allowlist.
+- `content-ingest`: ACTIVE, version 14; verifies owner path, size, common byte signatures and SHA-256, but records scan `UNAVAILABLE`, review `PENDING_REVIEW`, and rights `UNVERIFIED`.
+- `content-delivery`: ACTIVE, version 12; owner-authenticated private signed downloads with 15-minute expiry. No provider-backed malware verdict is available.
+- Live counts: `storage_files=0`, `omega_creative_assets=0`, `omega_media_jobs=0`, `media_reservations=0`, `media_items` pending=36, `omega_knowledge_documents=0`, `omega_knowledge_chunks=0`.
+- No malware scanner, quarantine verdict, complete rights clearance or production member upload/download/delete lifecycle is evidenced. Keep unreviewed uploads private and out of AI retrieval/publication.
+
+### Monitoring and recovery — BLOCKED
+
+Fresh read-only counts:
+
+| Table | Rows |
+|---|---:|
+| `incidents` | 0 |
+| `slo_metrics` | 0 |
+| `system_health` | 0 |
+| `system_incidents` | 0 |
+| `client_errors` | 9,078 |
+| `platform_events` | 9,467 |
+
+Client errors and platform events do not establish uptime or SLO compliance. Independent synthetics, actionable alert delivery/acknowledgement, freshness-bounded SLI/SLO evidence, and a provider-level restore/rollback drill with measured RPO/RTO remain outstanding.
+
+### Owner/admin priorities before 10/10
+
+1. Rotate/revoke every confirmed or uncertain real credential from the historical project materials; audit provider use and record non-secret evidence.
+2. Enroll and verify owner MFA, AAL2 step-up and recovery before enforcing owner-only access.
+3. Run the protected Supabase Auth Security Configuration workflow, enable leaked-password protection, and re-read the Auth setting and Security Advisor.
+4. Enable a GitHub `main` ruleset: PR-only changes, independent approval, required blocking checks, up-to-date branch, no force-push/deletion, administrator enforcement and documented break-glass.
+5. Configure an owner-approved AI provider and embedding endpoint; test authentication, egress, groundedness, privacy, latency, cost and retrieval before marking inference LIVE.
+6. Complete Stripe checkout hardening and a full test-mode checkout → signed webhook → idempotent settlement → ledger → entitlement → refund/reconciliation lifecycle; keep production payments disabled until legal/finance/owner approval.
+7. Implement malware scanning/quarantine, safe extraction, MIME/signature policy across every upload path, KYC validation, rights review and cross-user/delete/expiry tests.
+8. Review and evidence rights/provenance for all 532 media assets; the showreel proof is only one asset.
+9. Establish independent monitoring, alert acknowledgement, backup/PITR and a measured restore/rollback drill.
+10. Reconcile the final main CI run set and refresh this gate against the exact deployed SHA.
+
+**Release rule:** do not claim 10/10 while any required provider or owner gate remains blocked/unverified. A successful Cloudflare release proves deployment identity and tested public surfaces; it does not prove provider readiness, legal approval, financial settlement, safe uploads, operational SLOs or disaster recovery.
+
+---
+
+## Historical snapshot — 2026-12-02 (pre-PR #1697)
+
+**Historical record only. Superseded by the current evidence snapshot above. Retained for traceability; do not treat these values as current.**
 
 - **Audited main baseline:** `55763167d8c5a58ed885bd5a4f229cae64d39c02` (base commit for the corrective CI/reconciliation work described in this 2026-12-02 update).
 - **Production parity:** the latest exact Cloudflare Pages release proof recorded in the prior gate is `058fbbcc5e57c4cdaaa02cfad215061ca63001bb` on both canonical domains. There is no evidence in this audit that the audited main baseline `55763167d8c5a58ed885bd5a4f229cae64d39c02` has been deployed and verified on both domains. Treat the production release as **NOT PARITY-VERIFIED** until a fresh exact-SHA manifest and independent HTTP smoke evidence are captured.

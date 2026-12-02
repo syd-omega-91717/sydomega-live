@@ -136,26 +136,34 @@
       "provider_updated_at": "2026-10-16T19:35:12.806Z"
     },
     "omega-provider-worker": {
-      "state": "DEPLOYED",
+      "state": "PENDING_DEPLOY",
       "version": 481,
       "verify_jwt": false,
       "live_sha256": "4705a494446b4e5306a16e6e39a9d7356b7e906619ffc54e2171e9a440f5b19f",
-      "repository_blob_sha": "17e26b6c58435d0b9277b9b935434cd0131c9b0b",
+      "repository_blob_sha": "9f7d76626e1a55f9d4bd625c75fbd7bd6248f60c",
       "provider_status": "ACTIVE",
-      "source_parity": "EXACT_ENTRYPOINT_MATCH",
+      "source_parity": "PENDING_DEPLOY",
       "provider_observed_at": "2026-11-22T09:24:00.000Z",
-      "provider_updated_at": "2026-11-22T09:02:46.429Z"
+      "provider_updated_at": "2026-11-22T09:02:46.429Z",
+      "repository_files_blob_sha": {
+        "index.ts": "9f7d76626e1a55f9d4bd625c75fbd7bd6248f60c",
+        "../_shared/provider-egress.mjs": "c02a9c49b3e379c0b5ba91fadfde868fb6dfb790"
+      }
     },
     "omega-knowledge-embedding-worker": {
-      "state": "DEPLOYED",
+      "state": "PENDING_DEPLOY",
       "version": 570,
       "verify_jwt": false,
       "live_sha256": "fa30eeaa74f2793e6d5eede32bd79db8dbcfbc2e8245bc94b2cc22bd5668e2d4",
-      "repository_blob_sha": "5bdba681e3a755280d4b16f0d46322a2f3288181",
+      "repository_blob_sha": "8ac86be1260510b64f611eaa9a676c2b78eac173",
       "provider_status": "ACTIVE",
-      "source_parity": "EXACT_ENTRYPOINT_MATCH",
+      "source_parity": "PENDING_DEPLOY",
       "provider_observed_at": "2026-11-22T09:24:00.000Z",
-      "provider_updated_at": "2026-11-22T09:02:46.429Z"
+      "provider_updated_at": "2026-11-22T09:02:46.429Z",
+      "repository_files_blob_sha": {
+        "index.ts": "8ac86be1260510b64f611eaa9a676c2b78eac173",
+        "../_shared/provider-egress.mjs": "c02a9c49b3e379c0b5ba91fadfde868fb6dfb790"
+      }
     },
     "content-ingest": {
       "state": "DEPLOYED",
@@ -283,7 +291,7 @@
       "provider_updated_at": "2026-11-03T21:59:59.448Z"
     }
   },
-  "verification_note": "Read-only provider inventory refreshed 2026-11-22T09:24:00.000Z. Supabase list_edge_functions reports 22 ACTIVE functions. All 22 names match supabase/config.toml and config/omega-edge-function-auth.json; verify_jwt agrees for every function. All 22 deployed entrypoints match current main source at commit 883c2c5e00105c0a462cb4d16394727ba0063e52: 18 entrypoints were compared byte-for-byte in this refresh, and the other 4 retain the same live SHA-256 and GitHub blob SHA as the prior exact-match capture. source_tree_commit retains the last full-source baseline 04f87ca71168986d200cab7fefdce5e229a74a85, which the provider-parity contract pins. Five repository functions remain LOCAL_ONLY and intentionally absent from provider inventory: checkout, event-ingest, graphify-ai-ingest, graphify-ai-query, weekly-digest. Source parity does not prove runtime request behavior, secret availability, provider quotas, or end-to-end workflows.",
+  "verification_note": "Historical read-only provider inventory captured 2026-11-22T09:24:00.000Z. Supabase list_edge_functions reported 22 ACTIVE functions at that time. Since that capture, omega-provider-worker and omega-knowledge-embedding-worker source changed to add shared outbound-egress guards; both are therefore classified PENDING_DEPLOY. Their provider ACTIVE state and live SHA values are historical observations only and do not prove that the modified repository source is deployed. The repository entrypoint and shared-helper blob SHAs are recorded for reconciliation. Do not mark either worker DEPLOYED or activate providers until an authorized deployment and a fresh provider-side inventory/runtime verification confirm exact source parity.",
   "inventory_summary": {
     "local_function_count": 27,
     "provider_active_count": 22,

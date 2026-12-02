@@ -73,7 +73,8 @@ class ProductionSloEvidenceTests(unittest.TestCase):
         self.assertEqual(origin["samples"], 4)
         self.assertEqual(origin["sample_success_rate"], 1.0)
         self.assertEqual(origin["root_latency_ms"]["p50"], 200.0)
-        self.assertEqual(origin["root_latency_ms"]["p95"], 400.0)
+        self.assertIsNone(origin["root_latency_ms"]["p95"])
+        self.assertEqual(origin["root_latency_ms"]["minimum_samples"], 20)
         self.assertEqual(origin["routes"][ROUTE]["sample_success_rate"], 1.0)
         self.assertIn("not continuous uptime", result["interpretation"])
 

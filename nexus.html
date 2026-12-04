@@ -291,18 +291,28 @@ var sb=window.__omegaSb||(window.__omegaSb=createClient('https://ydqhzvvoyufiiqv
 
   var zoom=1,panX=0,panY=0,dragging=false,dragStart={x:0,y:0},selected=-1,frameN=0;
   cv.addEventListener('wheel',function(e){e.preventDefault();zoom=Math.max(0.3,Math.min(4,zoom-e.deltaY*0.001));},{passive:false});
+  /* Prefer the browser's target-local CSS-pixel coordinates when the pointer
+     is over the canvas. This avoids fractional-DPR rounding drift between
+     clientX/clientY and the canvas box at ratios such as 2.625x. */
+  function canvasPoint(e){
+    if(e.target===cv&&Number.isFinite(e.offsetX)&&Number.isFinite(e.offsetY)){
+      return {x:e.offsetX,y:e.offsetY};
+    }
+    var rect=cv.getBoundingClientRect();
+    return {x:e.clientX-rect.left,y:e.clientY-rect.top};
+  }
   cv.addEventListener('mousedown',function(e){dragging=true;dragStart={x:e.clientX-panX,y:e.clientY-panY};});
   window.addEventListener('mouseup',function(){dragging=false;});
   window.addEventListener('mousemove',function(e){
     if(dragging){panX=e.clientX-dragStart.x;panY=e.clientY-dragStart.y;}
-    var rect=cv.getBoundingClientRect();
-    var mx=(e.clientX-rect.left-panX)/zoom,my=(e.clientY-rect.top-panY)/zoom;
+    var point=canvasPoint(e);
+    var mx=(point.x-panX)/zoom,my=(point.y-panY)/zoom;
     var hit=nodes.find(function(n){return Math.hypot(n.x-mx,n.y-my)<radius(n)+4;});
     var tip=document.getElementById('node-tip');
     if(hit){
       tip.style.display='block';
-      tip.style.left=(e.clientX-rect.left+12)+'px';
-      tip.style.top=(e.clientY-rect.top-10)+'px';
+      tip.style.left=(point.x+12)+'px';
+      tip.style.top=(point.y-10)+'px';
       var line1=document.createElement('div');line1.textContent=hit.name;line1.style.color='var(--gold)';
       var line2=document.createElement('div');line2.textContent='AUTH '+hit.auth.toFixed(4)+' · GATE '+hit.gate.num+' · '+hit.gate.name;
       var line3=document.createElement('div');line3.textContent=(ELEM_SIGILS[hit.elem]||'')+' '+hit.elem.toUpperCase();
@@ -312,8 +322,8 @@ var sb=window.__omegaSb||(window.__omegaSb=createClient('https://ydqhzvvoyufiiqv
     }
   });
   cv.addEventListener('click',function(e){
-    var rect=cv.getBoundingClientRect();
-    var mx=(e.clientX-rect.left-panX)/zoom,my=(e.clientY-rect.top-panY)/zoom;
+    var point=canvasPoint(e);
+    var mx=(point.x-panX)/zoom,my=(point.y-panY)/zoom;
     selected=nodes.findIndex(function(n){return Math.hypot(n.x-mx,n.y-my)<radius(n)+4;});
   });
 

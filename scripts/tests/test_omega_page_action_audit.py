@@ -140,6 +140,12 @@ class PageActionNavigationTests(unittest.TestCase):
         self.assertEqual(identity["data-tier-request"], "starter")
         self.assertEqual(identity["data-omega-action-id"], "atlas-delete-panel")
         self.assertEqual(identity["onclick"], "deleteSelected()")
+        self.assertEqual(
+            self.parse('<button data-tab-action="rules" data-filter-agent="sentinel" '
+                       'data-mins="25" data-lang="ar" data-tx="all">Rules</button>')["identity"],
+            {"data-tab-action": "rules", "data-filter-agent": "sentinel",
+             "data-mins": "25", "data-lang": "ar", "data-tx": "all", "text": "Rules"},
+        )
 
     def test_button_text_is_captured_as_stable_identity(self):
         action = self.parse('<button onclick="save()"><span>EXPORT</span> BACKUP</button>')

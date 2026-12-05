@@ -95,8 +95,11 @@ class ActionParser(HTMLParser):
             "id", "name", "aria-label", "type", "href", "data-action", "title",
             "value", "placeholder", "accept", "role", "aria-controls", "data-tab",
             "data-filter", "data-arg", "data-i18n", "data-go-tab", "data-tier-request",
-            "data-omega-task-id", "data-omega-capability-id", "data-omega-action-id",
-            "onclick", "form", "multiple", "download",
+            "data-tab-action", "data-src", "data-brief-tab", "data-brief-act", "data-brief-arg",
+            "data-mins", "data-name", "data-sort", "data-cat", "data-filter-agent", "data-t",
+            "data-lang", "data-tx", "data-tab-open", "data-function-call", "data-nav-action",
+            "data-uid", "data-passport-download", "data-omega-task-id", "data-omega-capability-id",
+            "data-omega-action-id", "onclick", "form", "multiple", "download",
         )
         identity = {
             key: str(a[key]).strip()

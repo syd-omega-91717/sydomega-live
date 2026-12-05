@@ -243,11 +243,9 @@ def main():
     data=audit_estate()
     validate(data)
     if args.check:
-        # Ratchet (#820 criterion 4: "CI detects new unmapped executable
-        # actions"). --check used to validate structure only, so a new
-        # unmapped button could never fail it. Lower this when actions are
-        # mapped; never raise it to admit a new one -- map that one instead.
-        n=data["counts"].get("UNMAPPED",0)
+        # Compare the current source inventory to the reviewed snapshot on
+        # every CI run. The absolute ceiling remains an independent safeguard.
+        n = data["counts"].get("UNMAPPED", 0)
         snapshot_path = ROOT / "config" / "omega-page-action-audit.json"
         try:
             snapshot = json.loads(snapshot_path.read_text(encoding="utf-8"))
@@ -277,33 +275,8 @@ def main():
                 "map each control with data-omega-task-id, a registered "
                 "data-omega-capability-id, or disabled + data-omega-unavailable-reason"
             )
-        if n>UNMAPPED_CEILING:
+        if n > UNMAPPED_CEILING:
             raise SystemExit(f"UNMAPPED actions total {n} exceeds ceiling {UNMAPPED_CEILING}")
-            if deltas:
-                print("UNMAPPED_ACTION_DIAGNOSTICS_BEGIN")
-                for row in deltas:
-                    print(
-                        f"PAGE={row['page']} baseline_unmapped={row['baseline_unmapped']} "
-                        f"current_unmapped={row['current_unmapped']} delta=+{row['delta']}"
-                    )
-                    for action in row["actions"]:
-                        evidence = action["evidence"]
-                        print(
-                            f"  CONTROL path={action['path']} action_id={action['action_id']} "
-                            f"kind={action['kind']} onclick={evidence.get('onclick', False)} "
-                            f"onsubmit={evidence.get('onsubmit', False)} "
-                            f"javascript_href={evidence.get('javascript_href', False)} "
-                            f"download={evidence.get('download', False)}"
-                        )
-                print("UNMAPPED_ACTION_DIAGNOSTICS_END")
-            else:
-                print("UNMAPPED_ACTION_DIAGNOSTICS: no per-page increase could be isolated "
-                      "against config/omega-page-action-audit.json")
-            raise SystemExit(f"UNMAPPED actions rose to {n} (ceiling {UNMAPPED_CEILING}): "
-                             "give each new control a data-omega-task-id, a registered "
-                             "data-omega-capability-id, or disabled + data-omega-unavailable-reason")
-        if n<UNMAPPED_CEILING:
-            print(f"note: UNMAPPED is {n}, below the ceiling {UNMAPPED_CEILING} -- lower UNMAPPED_CEILING to lock it in")
     if args.write:
         out=ROOT/"config"/"omega-page-action-audit.json"
         out.write_text(json.dumps(data,indent=2,ensure_ascii=False)+"\n",encoding="utf-8")

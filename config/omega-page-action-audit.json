@@ -398,6 +398,7 @@
       "explicit_unavailable_reason": null,
       "identity": {
         "data-tab": "board",
+        "data-tab-action": "board",
         "text": "◆ BOARD"
       },
       "evidence": {
@@ -423,6 +424,7 @@
       "explicit_unavailable_reason": null,
       "identity": {
         "data-tab": "create",
+        "data-tab-action": "create",
         "text": "◆ CREATE"
       },
       "evidence": {
@@ -448,6 +450,7 @@
       "explicit_unavailable_reason": null,
       "identity": {
         "data-tab": "log",
+        "data-tab-action": "log",
         "text": "◆ LOG"
       },
       "evidence": {
@@ -473,6 +476,7 @@
       "explicit_unavailable_reason": null,
       "identity": {
         "data-tab": "science",
+        "data-tab-action": "science",
         "text": "◆ SCIENCE"
       },
       "evidence": {
@@ -2759,6 +2763,7 @@
       "capability_id": null,
       "explicit_unavailable_reason": null,
       "identity": {
+        "data-tab-action": "rules",
         "text": "RULES"
       },
       "evidence": {
@@ -2783,6 +2788,7 @@
       "capability_id": null,
       "explicit_unavailable_reason": null,
       "identity": {
+        "data-tab-action": "builder",
         "text": "BUILDER"
       },
       "evidence": {
@@ -2807,6 +2813,7 @@
       "capability_id": null,
       "explicit_unavailable_reason": null,
       "identity": {
+        "data-tab-action": "log",
         "text": "LOG"
       },
       "evidence": {
@@ -2831,6 +2838,7 @@
       "capability_id": null,
       "explicit_unavailable_reason": null,
       "identity": {
+        "data-tab-action": "science",
         "text": "SCIENCE"
       },
       "evidence": {
@@ -5431,6 +5439,7 @@
       "capability_id": null,
       "explicit_unavailable_reason": null,
       "identity": {
+        "data-src": "wikipedia",
         "text": "WIKI"
       },
       "evidence": {
@@ -5455,6 +5464,7 @@
       "capability_id": null,
       "explicit_unavailable_reason": null,
       "identity": {
+        "data-src": "arxiv",
         "text": "ARXIV"
       },
       "evidence": {
@@ -5479,6 +5489,7 @@
       "capability_id": null,
       "explicit_unavailable_reason": null,
       "identity": {
+        "data-src": "openlibrary",
         "text": "BOOKS"
       },
       "evidence": {
@@ -7331,6 +7342,7 @@
         "role": "tab",
         "aria-controls": "l-today",
         "data-i18n": "tab_today",
+        "data-tab-action": "today",
         "text": "◆ TODAY"
       },
       "evidence": {
@@ -7358,6 +7370,7 @@
         "id": "tab-genesis",
         "role": "tab",
         "aria-controls": "l-genesis",
+        "data-tab-action": "genesis",
         "text": "Ω GENESIS"
       },
       "evidence": {
@@ -7386,6 +7399,7 @@
         "role": "tab",
         "aria-controls": "l-overview",
         "data-i18n": "tab_overview",
+        "data-tab-action": "overview",
         "text": "▲ OVERVIEW"
       },
       "evidence": {
@@ -7414,6 +7428,7 @@
         "role": "tab",
         "aria-controls": "l-personal",
         "data-i18n": "tab_personal",
+        "data-tab-action": "personal",
         "text": "◆ PERSONAL"
       },
       "evidence": {
@@ -7442,6 +7457,7 @@
         "role": "tab",
         "aria-controls": "l-platform",
         "data-i18n": "tab_platform",
+        "data-tab-action": "platform",
         "text": "▶ PLATFORM"
       },
       "evidence": {
@@ -7470,6 +7486,7 @@
         "role": "tab",
         "aria-controls": "l-science",
         "data-i18n": "tab_science",
+        "data-tab-action": "science",
         "text": "⌖ SCIENCE"
       },
       "evidence": {
@@ -7520,6 +7537,7 @@
       "capability_id": null,
       "explicit_unavailable_reason": null,
       "identity": {
+        "data-brief-tab": "priorities",
         "text": "◆ PRIORITIES"
       },
       "evidence": {
@@ -7544,6 +7562,7 @@
       "capability_id": null,
       "explicit_unavailable_reason": null,
       "identity": {
+        "data-brief-tab": "schedule",
         "text": "◆ SCHEDULE"
       },
       "evidence": {
@@ -7568,6 +7587,7 @@
       "capability_id": null,
       "explicit_unavailable_reason": null,
       "identity": {
+        "data-brief-tab": "review",
         "text": "◆ REVIEW"
       },
       "evidence": {
@@ -7592,6 +7612,7 @@
       "capability_id": null,
       "explicit_unavailable_reason": null,
       "identity": {
+        "data-brief-tab": "science",
         "text": "◆ SCIENCE"
       },
       "evidence": {
@@ -7617,7 +7638,9 @@
       "explicit_unavailable_reason": null,
       "identity": {
         "id": "c1",
-        "aria-label": "Toggle priority 1"
+        "aria-label": "Toggle priority 1",
+        "data-brief-act": "togglePri",
+        "data-brief-arg": "1"
       },
       "evidence": {
         "disabled": false,
@@ -7642,7 +7665,9 @@
       "explicit_unavailable_reason": null,
       "identity": {
         "id": "c2",
-        "aria-label": "Toggle priority 2"
+        "aria-label": "Toggle priority 2",
+        "data-brief-act": "togglePri",
+        "data-brief-arg": "2"
       },
       "evidence": {
         "disabled": false,
@@ -7667,7 +7692,9 @@
       "explicit_unavailable_reason": null,
       "identity": {
         "id": "c3",
-        "aria-label": "Toggle priority 3"
+        "aria-label": "Toggle priority 3",
+        "data-brief-act": "togglePri",
+        "data-brief-arg": "3"
       },
       "evidence": {
         "disabled": false,
@@ -7691,6 +7718,7 @@
       "capability_id": null,
       "explicit_unavailable_reason": null,
       "identity": {
+        "data-brief-act": "savePriorities",
         "text": "LOCK PRIORITIES"
       },
       "evidence": {
@@ -7715,6 +7743,7 @@
       "capability_id": null,
       "explicit_unavailable_reason": null,
       "identity": {
+        "data-brief-act": "clearPriorities",
         "text": "CLEAR"
       },
       "evidence": {
@@ -7739,6 +7768,7 @@
       "capability_id": null,
       "explicit_unavailable_reason": null,
       "identity": {
+        "data-brief-act": "addBlock",
         "text": "+ ADD BLOCK"
       },
       "evidence": {
@@ -7789,6 +7819,7 @@
       "capability_id": null,
       "explicit_unavailable_reason": null,
       "identity": {
+        "data-brief-act": "saveReview",
         "text": "SEAL THE DAY"
       },
       "evidence": {
@@ -7814,6 +7845,7 @@
       "explicit_unavailable_reason": null,
       "identity": {
         "data-i18n": "btn_ask",
+        "data-function-call": "askAI",
         "text": "ASK →"
       },
       "evidence": {
@@ -7839,6 +7871,7 @@
       "explicit_unavailable_reason": null,
       "identity": {
         "data-i18n": "dash_approve_access",
+        "data-nav-action": "/approvals.html",
         "text": "→ APPROVE ACCESS REQUESTS"
       },
       "evidence": {
@@ -7864,6 +7897,7 @@
       "explicit_unavailable_reason": null,
       "identity": {
         "data-i18n": "dash_sre_observatory",
+        "data-nav-action": "/observatory.html",
         "text": "→ SRE OBSERVATORY"
       },
       "evidence": {
@@ -7889,6 +7923,7 @@
       "explicit_unavailable_reason": null,
       "identity": {
         "data-i18n": "dash_enterprise_control",
+        "data-nav-action": "/enterprise.html",
         "text": "→ ENTERPRISE CONTROL"
       },
       "evidence": {
@@ -7914,6 +7949,7 @@
       "explicit_unavailable_reason": null,
       "identity": {
         "data-i18n": "dash_governance_board",
+        "data-nav-action": "/governance.html",
         "text": "→ GOVERNANCE BOARD"
       },
       "evidence": {
@@ -7939,6 +7975,7 @@
       "explicit_unavailable_reason": null,
       "identity": {
         "data-i18n": "dash_evolution_roadmap",
+        "data-nav-action": "/roadmap.html",
         "text": "→ EVOLUTION ROADMAP"
       },
       "evidence": {
@@ -7964,6 +8001,7 @@
       "explicit_unavailable_reason": null,
       "identity": {
         "data-i18n": "dash_privacy_centre",
+        "data-nav-action": "/privacy.html",
         "text": "→ PRIVACY CENTRE"
       },
       "evidence": {
@@ -10862,6 +10900,8 @@
       "capability_id": null,
       "explicit_unavailable_reason": null,
       "identity": {
+        "data-mins": "25",
+        "data-name": "DEEP WORK",
         "text": "DEEP WORK · 25"
       },
       "evidence": {
@@ -10886,6 +10926,8 @@
       "capability_id": null,
       "explicit_unavailable_reason": null,
       "identity": {
+        "data-mins": "52",
+        "data-name": "ULTRADIAN",
         "text": "ULTRADIAN · 52"
       },
       "evidence": {
@@ -10910,6 +10952,8 @@
       "capability_id": null,
       "explicit_unavailable_reason": null,
       "identity": {
+        "data-mins": "90",
+        "data-name": "FLOW STATE",
         "text": "FLOW STATE · 90"
       },
       "evidence": {
@@ -10934,6 +10978,8 @@
       "capability_id": null,
       "explicit_unavailable_reason": null,
       "identity": {
+        "data-mins": "5",
+        "data-name": "BREAK",
         "text": "BREAK · 5"
       },
       "evidence": {
@@ -10958,6 +11004,8 @@
       "capability_id": null,
       "explicit_unavailable_reason": null,
       "identity": {
+        "data-mins": "0",
+        "data-name": "CUSTOM",
         "text": "CUSTOM"
       },
       "evidence": {
@@ -16642,6 +16690,7 @@
       "explicit_unavailable_reason": null,
       "identity": {
         "data-i18n": "lead_tab_ranking",
+        "data-tab-action": "ranking",
         "text": "RANKING"
       },
       "evidence": {
@@ -16667,6 +16716,7 @@
       "explicit_unavailable_reason": null,
       "identity": {
         "data-i18n": "lead_tab_podium",
+        "data-tab-action": "podium",
         "text": "PODIUM"
       },
       "evidence": {
@@ -16692,6 +16742,7 @@
       "explicit_unavailable_reason": null,
       "identity": {
         "data-i18n": "lead_tab_myrank",
+        "data-tab-action": "myrank",
         "text": "MY RANK"
       },
       "evidence": {
@@ -16717,6 +16768,7 @@
       "explicit_unavailable_reason": null,
       "identity": {
         "data-i18n": "lead_tab_science",
+        "data-tab-action": "science",
         "text": "SCIENCE"
       },
       "evidence": {
@@ -20452,6 +20504,7 @@
       "capability_id": null,
       "explicit_unavailable_reason": null,
       "identity": {
+        "data-sort": "due",
         "text": "OVERDUE"
       },
       "evidence": {
@@ -20476,6 +20529,7 @@
       "capability_id": null,
       "explicit_unavailable_reason": null,
       "identity": {
+        "data-sort": "name",
         "text": "NAME"
       },
       "evidence": {
@@ -20500,6 +20554,7 @@
       "capability_id": null,
       "explicit_unavailable_reason": null,
       "identity": {
+        "data-sort": "strength",
         "text": "STRENGTH"
       },
       "evidence": {
@@ -20524,6 +20579,7 @@
       "capability_id": null,
       "explicit_unavailable_reason": null,
       "identity": {
+        "data-sort": "cat",
         "text": "CIRCLE"
       },
       "evidence": {
@@ -21684,6 +21740,7 @@
       "capability_id": null,
       "explicit_unavailable_reason": null,
       "identity": {
+        "data-cat": "SOVEREIGNTY",
         "text": "SOVEREIGNTY"
       },
       "evidence": {
@@ -21708,6 +21765,7 @@
       "capability_id": null,
       "explicit_unavailable_reason": null,
       "identity": {
+        "data-cat": "DISCIPLINE",
         "text": "DISCIPLINE"
       },
       "evidence": {
@@ -21732,6 +21790,7 @@
       "capability_id": null,
       "explicit_unavailable_reason": null,
       "identity": {
+        "data-cat": "EXCELLENCE",
         "text": "EXCELLENCE"
       },
       "evidence": {
@@ -21756,6 +21815,7 @@
       "capability_id": null,
       "explicit_unavailable_reason": null,
       "identity": {
+        "data-cat": "LOYALTY",
         "text": "LOYALTY"
       },
       "evidence": {
@@ -21780,6 +21840,7 @@
       "capability_id": null,
       "explicit_unavailable_reason": null,
       "identity": {
+        "data-cat": "HONOR",
         "text": "HONOR"
       },
       "evidence": {
@@ -21804,6 +21865,7 @@
       "capability_id": null,
       "explicit_unavailable_reason": null,
       "identity": {
+        "data-cat": "VISION",
         "text": "VISION"
       },
       "evidence": {
@@ -22230,6 +22292,7 @@
       "capability_id": null,
       "explicit_unavailable_reason": null,
       "identity": {
+        "data-filter-agent": "all",
         "text": "All Products"
       },
       "evidence": {
@@ -22254,6 +22317,7 @@
       "capability_id": null,
       "explicit_unavailable_reason": null,
       "identity": {
+        "data-filter-agent": "sentinel",
         "text": "⬢ Sentinel"
       },
       "evidence": {
@@ -22278,6 +22342,7 @@
       "capability_id": null,
       "explicit_unavailable_reason": null,
       "identity": {
+        "data-filter-agent": "merchant",
         "text": "◈ Merchant"
       },
       "evidence": {
@@ -22302,6 +22367,7 @@
       "capability_id": null,
       "explicit_unavailable_reason": null,
       "identity": {
+        "data-filter-agent": "scout",
         "text": "○ Scout"
       },
       "evidence": {
@@ -22326,6 +22392,7 @@
       "capability_id": null,
       "explicit_unavailable_reason": null,
       "identity": {
+        "data-filter-agent": "warden",
         "text": "◊ Warden"
       },
       "evidence": {
@@ -22350,6 +22417,7 @@
       "capability_id": null,
       "explicit_unavailable_reason": null,
       "identity": {
+        "data-filter-agent": "sovereign",
         "text": "Ω Sovereign"
       },
       "evidence": {
@@ -22374,6 +22442,7 @@
       "capability_id": null,
       "explicit_unavailable_reason": null,
       "identity": {
+        "data-filter-agent": "auditor",
         "text": "✓ Auditor"
       },
       "evidence": {
@@ -22398,6 +22467,7 @@
       "capability_id": null,
       "explicit_unavailable_reason": null,
       "identity": {
+        "data-filter-agent": "proxy",
         "text": "⚡︎ Proxy"
       },
       "evidence": {
@@ -22422,6 +22492,7 @@
       "capability_id": null,
       "explicit_unavailable_reason": null,
       "identity": {
+        "data-filter-agent": "oracle",
         "text": "◎ Oracle"
       },
       "evidence": {
@@ -22446,6 +22517,7 @@
       "capability_id": null,
       "explicit_unavailable_reason": null,
       "identity": {
+        "data-filter-agent": "beacon",
         "text": "★ Beacon"
       },
       "evidence": {
@@ -22470,6 +22542,7 @@
       "capability_id": null,
       "explicit_unavailable_reason": null,
       "identity": {
+        "data-filter-agent": "analyst",
         "text": "▲ Analyst"
       },
       "evidence": {
@@ -22494,6 +22567,7 @@
       "capability_id": null,
       "explicit_unavailable_reason": null,
       "identity": {
+        "data-filter-agent": "tutor",
         "text": "◈ Tutor"
       },
       "evidence": {
@@ -22518,6 +22592,7 @@
       "capability_id": null,
       "explicit_unavailable_reason": null,
       "identity": {
+        "data-filter-agent": "historian",
         "text": "◈ Historian"
       },
       "evidence": {
@@ -24607,6 +24682,7 @@
       "capability_id": null,
       "explicit_unavailable_reason": null,
       "identity": {
+        "data-lang": "en",
         "text": "English"
       },
       "evidence": {
@@ -24631,6 +24707,7 @@
       "capability_id": null,
       "explicit_unavailable_reason": null,
       "identity": {
+        "data-lang": "ar",
         "text": "العربية"
       },
       "evidence": {
@@ -24655,6 +24732,7 @@
       "capability_id": null,
       "explicit_unavailable_reason": null,
       "identity": {
+        "data-lang": "fr",
         "text": "Français"
       },
       "evidence": {
@@ -24679,6 +24757,7 @@
       "capability_id": null,
       "explicit_unavailable_reason": null,
       "identity": {
+        "data-lang": "es",
         "text": "Español"
       },
       "evidence": {
@@ -24703,6 +24782,7 @@
       "capability_id": null,
       "explicit_unavailable_reason": null,
       "identity": {
+        "data-lang": "nl",
         "text": "Nederlands"
       },
       "evidence": {
@@ -24727,6 +24807,7 @@
       "capability_id": null,
       "explicit_unavailable_reason": null,
       "identity": {
+        "data-lang": "zh",
         "text": "中文"
       },
       "evidence": {
@@ -24751,6 +24832,7 @@
       "capability_id": null,
       "explicit_unavailable_reason": null,
       "identity": {
+        "data-lang": "hi",
         "text": "हिन्दी"
       },
       "evidence": {
@@ -28990,6 +29072,7 @@
       "capability_id": null,
       "explicit_unavailable_reason": null,
       "identity": {
+        "data-t": "flying",
         "text": "FLYING"
       },
       "evidence": {
@@ -29014,6 +29097,7 @@
       "capability_id": null,
       "explicit_unavailable_reason": null,
       "identity": {
+        "data-t": "falling",
         "text": "FALLING"
       },
       "evidence": {
@@ -29038,6 +29122,7 @@
       "capability_id": null,
       "explicit_unavailable_reason": null,
       "identity": {
+        "data-t": "chase",
         "text": "CHASE"
       },
       "evidence": {
@@ -29062,6 +29147,7 @@
       "capability_id": null,
       "explicit_unavailable_reason": null,
       "identity": {
+        "data-t": "water",
         "text": "WATER"
       },
       "evidence": {
@@ -29086,6 +29172,7 @@
       "capability_id": null,
       "explicit_unavailable_reason": null,
       "identity": {
+        "data-t": "transformation",
         "text": "TRANSFORMATION"
       },
       "evidence": {
@@ -29110,6 +29197,7 @@
       "capability_id": null,
       "explicit_unavailable_reason": null,
       "identity": {
+        "data-t": "people",
         "text": "PEOPLE"
       },
       "evidence": {
@@ -29134,6 +29222,7 @@
       "capability_id": null,
       "explicit_unavailable_reason": null,
       "identity": {
+        "data-t": "conflict",
         "text": "CONFLICT"
       },
       "evidence": {
@@ -29158,6 +29247,7 @@
       "capability_id": null,
       "explicit_unavailable_reason": null,
       "identity": {
+        "data-t": "discovery",
         "text": "DISCOVERY"
       },
       "evidence": {
@@ -29182,6 +29272,7 @@
       "capability_id": null,
       "explicit_unavailable_reason": null,
       "identity": {
+        "data-t": "lucid",
         "text": "LUCID"
       },
       "evidence": {
@@ -30159,6 +30250,7 @@
       "capability_id": null,
       "explicit_unavailable_reason": null,
       "identity": {
+        "data-tab-open": "methods",
         "text": "METHODS"
       },
       "evidence": {
@@ -30208,6 +30300,7 @@
       "capability_id": null,
       "explicit_unavailable_reason": null,
       "identity": {
+        "data-tx": "all",
         "text": "ALL"
       },
       "evidence": {
@@ -30232,6 +30325,7 @@
       "capability_id": null,
       "explicit_unavailable_reason": null,
       "identity": {
+        "data-tx": "subscriptions",
         "text": "SUBSCRIPTIONS"
       },
       "evidence": {
@@ -30256,6 +30350,7 @@
       "capability_id": null,
       "explicit_unavailable_reason": null,
       "identity": {
+        "data-tx": "consultancy",
         "text": "CONSULTANCY"
       },
       "evidence": {
@@ -30280,6 +30375,7 @@
       "capability_id": null,
       "explicit_unavailable_reason": null,
       "identity": {
+        "data-tx": "marketplace",
         "text": "MARKETPLACE"
       },
       "evidence": {

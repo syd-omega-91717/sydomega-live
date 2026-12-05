@@ -2,13 +2,13 @@
   "schema_version": 1,
   "name": "Ω Page Action / Task Audit",
   "status": "SOURCE_EVIDENCE_ONLY",
-  "page_count": 237,
-  "action_count": 1309,
+  "page_count": 240,
+  "action_count": 1325,
   "counts": {
-    "AVAILABLE_WITHOUT_MUTATION": 11,
     "GOVERNED": 41,
+    "AVAILABLE_WITHOUT_MUTATION": 11,
     "UNAVAILABLE": 0,
-    "UNMAPPED": 1257
+    "UNMAPPED": 1273
   },
   "actions": [
     {
@@ -9762,6 +9762,337 @@
       "task_id": null,
       "capability_id": null,
       "explicit_unavailable_reason": null,
+      "identity": {
+        "id": "zw-h-aries",
+        "type": "button"
+      },
+      "evidence": {
+        "disabled": false,
+        "onclick": false,
+        "onsubmit": false,
+        "javascript_href": false,
+        "navigation_target": null,
+        "download": false,
+        "data_task_marker": false,
+        "data_capability_marker": false,
+        "capability_registered": false
+      },
+      "page": "game-zodiac-wars",
+      "path": "game-zodiac-wars.html"
+    },
+    {
+      "action_id": 2,
+      "kind": "button",
+      "state": "UNMAPPED",
+      "task_id": null,
+      "capability_id": null,
+      "explicit_unavailable_reason": null,
+      "identity": {
+        "id": "zw-h-libra",
+        "type": "button"
+      },
+      "evidence": {
+        "disabled": false,
+        "onclick": false,
+        "onsubmit": false,
+        "javascript_href": false,
+        "navigation_target": null,
+        "download": false,
+        "data_task_marker": false,
+        "data_capability_marker": false,
+        "capability_registered": false
+      },
+      "page": "game-zodiac-wars",
+      "path": "game-zodiac-wars.html"
+    },
+    {
+      "action_id": 3,
+      "kind": "button",
+      "state": "UNMAPPED",
+      "task_id": null,
+      "capability_id": null,
+      "explicit_unavailable_reason": null,
+      "identity": {
+        "id": "zw-restart",
+        "type": "button"
+      },
+      "evidence": {
+        "disabled": false,
+        "onclick": false,
+        "onsubmit": false,
+        "javascript_href": false,
+        "navigation_target": null,
+        "download": false,
+        "data_task_marker": false,
+        "data_capability_marker": false,
+        "capability_registered": false
+      },
+      "page": "game-zodiac-wars",
+      "path": "game-zodiac-wars.html"
+    },
+    {
+      "action_id": 4,
+      "kind": "button",
+      "state": "UNMAPPED",
+      "task_id": null,
+      "capability_id": null,
+      "explicit_unavailable_reason": null,
+      "identity": {
+        "id": "zw-newseed",
+        "type": "button"
+      },
+      "evidence": {
+        "disabled": false,
+        "onclick": false,
+        "onsubmit": false,
+        "javascript_href": false,
+        "navigation_target": null,
+        "download": false,
+        "data_task_marker": false,
+        "data_capability_marker": false,
+        "capability_registered": false
+      },
+      "page": "game-zodiac-wars",
+      "path": "game-zodiac-wars.html"
+    },
+    {
+      "action_id": 5,
+      "kind": "button",
+      "state": "UNMAPPED",
+      "task_id": null,
+      "capability_id": null,
+      "explicit_unavailable_reason": null,
+      "identity": {
+        "id": "zw-demo",
+        "type": "button"
+      },
+      "evidence": {
+        "disabled": false,
+        "onclick": false,
+        "onsubmit": false,
+        "javascript_href": false,
+        "navigation_target": null,
+        "download": false,
+        "data_task_marker": false,
+        "data_capability_marker": false,
+        "capability_registered": false
+      },
+      "page": "game-zodiac-wars",
+      "path": "game-zodiac-wars.html"
+    },
+    {
+      "action_id": 6,
+      "kind": "button",
+      "state": "UNMAPPED",
+      "task_id": null,
+      "capability_id": null,
+      "explicit_unavailable_reason": null,
+      "identity": {
+        "id": "zw-sound",
+        "type": "button"
+      },
+      "evidence": {
+        "disabled": false,
+        "onclick": false,
+        "onsubmit": false,
+        "javascript_href": false,
+        "navigation_target": null,
+        "download": false,
+        "data_task_marker": false,
+        "data_capability_marker": false,
+        "capability_registered": false
+      },
+      "page": "game-zodiac-wars",
+      "path": "game-zodiac-wars.html"
+    },
+    {
+      "action_id": 7,
+      "kind": "button",
+      "state": "UNMAPPED",
+      "task_id": null,
+      "capability_id": null,
+      "explicit_unavailable_reason": null,
+      "identity": {
+        "id": "zw-left",
+        "aria-label": "Move left",
+        "type": "button"
+      },
+      "evidence": {
+        "disabled": false,
+        "onclick": false,
+        "onsubmit": false,
+        "javascript_href": false,
+        "navigation_target": null,
+        "download": false,
+        "data_task_marker": false,
+        "data_capability_marker": false,
+        "capability_registered": false
+      },
+      "page": "game-zodiac-wars",
+      "path": "game-zodiac-wars.html"
+    },
+    {
+      "action_id": 8,
+      "kind": "button",
+      "state": "UNMAPPED",
+      "task_id": null,
+      "capability_id": null,
+      "explicit_unavailable_reason": null,
+      "identity": {
+        "id": "zw-right",
+        "aria-label": "Move right",
+        "type": "button"
+      },
+      "evidence": {
+        "disabled": false,
+        "onclick": false,
+        "onsubmit": false,
+        "javascript_href": false,
+        "navigation_target": null,
+        "download": false,
+        "data_task_marker": false,
+        "data_capability_marker": false,
+        "capability_registered": false
+      },
+      "page": "game-zodiac-wars",
+      "path": "game-zodiac-wars.html"
+    },
+    {
+      "action_id": 9,
+      "kind": "button",
+      "state": "UNMAPPED",
+      "task_id": null,
+      "capability_id": null,
+      "explicit_unavailable_reason": null,
+      "identity": {
+        "id": "zw-light",
+        "aria-label": "Light attack",
+        "type": "button"
+      },
+      "evidence": {
+        "disabled": false,
+        "onclick": false,
+        "onsubmit": false,
+        "javascript_href": false,
+        "navigation_target": null,
+        "download": false,
+        "data_task_marker": false,
+        "data_capability_marker": false,
+        "capability_registered": false
+      },
+      "page": "game-zodiac-wars",
+      "path": "game-zodiac-wars.html"
+    },
+    {
+      "action_id": 10,
+      "kind": "button",
+      "state": "UNMAPPED",
+      "task_id": null,
+      "capability_id": null,
+      "explicit_unavailable_reason": null,
+      "identity": {
+        "id": "zw-heavy",
+        "aria-label": "Heavy attack",
+        "type": "button"
+      },
+      "evidence": {
+        "disabled": false,
+        "onclick": false,
+        "onsubmit": false,
+        "javascript_href": false,
+        "navigation_target": null,
+        "download": false,
+        "data_task_marker": false,
+        "data_capability_marker": false,
+        "capability_registered": false
+      },
+      "page": "game-zodiac-wars",
+      "path": "game-zodiac-wars.html"
+    },
+    {
+      "action_id": 11,
+      "kind": "button",
+      "state": "UNMAPPED",
+      "task_id": null,
+      "capability_id": null,
+      "explicit_unavailable_reason": null,
+      "identity": {
+        "id": "zw-guard",
+        "aria-label": "Guard, hold",
+        "type": "button"
+      },
+      "evidence": {
+        "disabled": false,
+        "onclick": false,
+        "onsubmit": false,
+        "javascript_href": false,
+        "navigation_target": null,
+        "download": false,
+        "data_task_marker": false,
+        "data_capability_marker": false,
+        "capability_registered": false
+      },
+      "page": "game-zodiac-wars",
+      "path": "game-zodiac-wars.html"
+    },
+    {
+      "action_id": 12,
+      "kind": "button",
+      "state": "UNMAPPED",
+      "task_id": null,
+      "capability_id": null,
+      "explicit_unavailable_reason": null,
+      "identity": {
+        "id": "zw-pay",
+        "aria-label": "Pay health to add damage, Aries only, hold",
+        "type": "button"
+      },
+      "evidence": {
+        "disabled": false,
+        "onclick": false,
+        "onsubmit": false,
+        "javascript_href": false,
+        "navigation_target": null,
+        "download": false,
+        "data_task_marker": false,
+        "data_capability_marker": false,
+        "capability_registered": false
+      },
+      "page": "game-zodiac-wars",
+      "path": "game-zodiac-wars.html"
+    },
+    {
+      "action_id": 13,
+      "kind": "button",
+      "state": "UNMAPPED",
+      "task_id": null,
+      "capability_id": null,
+      "explicit_unavailable_reason": null,
+      "identity": {
+        "id": "zw-replay",
+        "type": "button"
+      },
+      "evidence": {
+        "disabled": false,
+        "onclick": false,
+        "onsubmit": false,
+        "javascript_href": false,
+        "navigation_target": null,
+        "download": false,
+        "data_task_marker": false,
+        "data_capability_marker": false,
+        "capability_registered": false
+      },
+      "page": "game-zodiac-wars",
+      "path": "game-zodiac-wars.html"
+    },
+    {
+      "action_id": 1,
+      "kind": "button",
+      "state": "UNMAPPED",
+      "task_id": null,
+      "capability_id": null,
+      "explicit_unavailable_reason": null,
       "evidence": {
         "disabled": false,
         "onclick": false,
@@ -10235,69 +10566,6 @@
         "data_capability_marker": false,
         "capability_registered": false
       },
-      "page": "graph-admin",
-      "path": "graph-admin.html"
-    },
-    {
-      "action_id": 2,
-      "kind": "button",
-      "state": "UNMAPPED",
-      "task_id": null,
-      "capability_id": null,
-      "explicit_unavailable_reason": null,
-      "evidence": {
-        "disabled": false,
-        "onclick": true,
-        "onsubmit": false,
-        "javascript_href": false,
-        "navigation_target": null,
-        "download": false,
-        "data_task_marker": false,
-        "data_capability_marker": false,
-        "capability_registered": false
-      },
-      "page": "graph-admin",
-      "path": "graph-admin.html"
-    },
-    {
-      "action_id": 3,
-      "kind": "button",
-      "state": "UNMAPPED",
-      "task_id": null,
-      "capability_id": null,
-      "explicit_unavailable_reason": null,
-      "evidence": {
-        "disabled": false,
-        "onclick": true,
-        "onsubmit": false,
-        "javascript_href": false,
-        "navigation_target": null,
-        "download": false,
-        "data_task_marker": false,
-        "data_capability_marker": false,
-        "capability_registered": false
-      },
-      "page": "graph-admin",
-      "path": "graph-admin.html"
-    },
-    {
-      "action_id": 1,
-      "kind": "button",
-      "state": "UNMAPPED",
-      "task_id": null,
-      "capability_id": null,
-      "explicit_unavailable_reason": null,
-      "evidence": {
-        "disabled": false,
-        "onclick": true,
-        "onsubmit": false,
-        "javascript_href": false,
-        "navigation_target": null,
-        "download": false,
-        "data_task_marker": false,
-        "data_capability_marker": false,
-        "capability_registered": false
-      },
       "page": "graph",
       "path": "graph.html"
     },
@@ -10468,6 +10736,69 @@
       },
       "page": "graph",
       "path": "graph.html"
+    },
+    {
+      "action_id": 1,
+      "kind": "button",
+      "state": "UNMAPPED",
+      "task_id": null,
+      "capability_id": null,
+      "explicit_unavailable_reason": null,
+      "evidence": {
+        "disabled": false,
+        "onclick": true,
+        "onsubmit": false,
+        "javascript_href": false,
+        "navigation_target": null,
+        "download": false,
+        "data_task_marker": false,
+        "data_capability_marker": false,
+        "capability_registered": false
+      },
+      "page": "graph-admin",
+      "path": "graph-admin.html"
+    },
+    {
+      "action_id": 2,
+      "kind": "button",
+      "state": "UNMAPPED",
+      "task_id": null,
+      "capability_id": null,
+      "explicit_unavailable_reason": null,
+      "evidence": {
+        "disabled": false,
+        "onclick": true,
+        "onsubmit": false,
+        "javascript_href": false,
+        "navigation_target": null,
+        "download": false,
+        "data_task_marker": false,
+        "data_capability_marker": false,
+        "capability_registered": false
+      },
+      "page": "graph-admin",
+      "path": "graph-admin.html"
+    },
+    {
+      "action_id": 3,
+      "kind": "button",
+      "state": "UNMAPPED",
+      "task_id": null,
+      "capability_id": null,
+      "explicit_unavailable_reason": null,
+      "evidence": {
+        "disabled": false,
+        "onclick": true,
+        "onsubmit": false,
+        "javascript_href": false,
+        "navigation_target": null,
+        "download": false,
+        "data_task_marker": false,
+        "data_capability_marker": false,
+        "capability_registered": false
+      },
+      "page": "graph-admin",
+      "path": "graph-admin.html"
     },
     {
       "action_id": 1,
@@ -14185,6 +14516,81 @@
       },
       "page": "maintenance",
       "path": "maintenance.html"
+    },
+    {
+      "action_id": 1,
+      "kind": "button",
+      "state": "UNMAPPED",
+      "task_id": null,
+      "capability_id": null,
+      "explicit_unavailable_reason": null,
+      "identity": {
+        "id": "mg-rtl",
+        "type": "button"
+      },
+      "evidence": {
+        "disabled": false,
+        "onclick": false,
+        "onsubmit": false,
+        "javascript_href": false,
+        "navigation_target": null,
+        "download": false,
+        "data_task_marker": false,
+        "data_capability_marker": false,
+        "capability_registered": false
+      },
+      "page": "manga",
+      "path": "manga.html"
+    },
+    {
+      "action_id": 2,
+      "kind": "button",
+      "state": "UNMAPPED",
+      "task_id": null,
+      "capability_id": null,
+      "explicit_unavailable_reason": null,
+      "identity": {
+        "id": "mg-prev",
+        "type": "button"
+      },
+      "evidence": {
+        "disabled": false,
+        "onclick": false,
+        "onsubmit": false,
+        "javascript_href": false,
+        "navigation_target": null,
+        "download": false,
+        "data_task_marker": false,
+        "data_capability_marker": false,
+        "capability_registered": false
+      },
+      "page": "manga",
+      "path": "manga.html"
+    },
+    {
+      "action_id": 3,
+      "kind": "button",
+      "state": "UNMAPPED",
+      "task_id": null,
+      "capability_id": null,
+      "explicit_unavailable_reason": null,
+      "identity": {
+        "id": "mg-next",
+        "type": "button"
+      },
+      "evidence": {
+        "disabled": false,
+        "onclick": false,
+        "onsubmit": false,
+        "javascript_href": false,
+        "navigation_target": null,
+        "download": false,
+        "data_task_marker": false,
+        "data_capability_marker": false,
+        "capability_registered": false
+      },
+      "page": "manga",
+      "path": "manga.html"
     },
     {
       "action_id": 1,

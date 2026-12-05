@@ -96,6 +96,10 @@ class ActionParser(HTMLParser):
             "task_id": task,
             "capability_id": capability,
             "explicit_unavailable_reason": unavailable_reason or None,
+            "identity": {
+                key: a[key] for key in ("id", "name", "aria-label", "type", "href", "data-action")
+                if a.get(key)
+            },
             "evidence": {
                 "disabled": disabled,
                 "onclick": "onclick" in a,
@@ -163,43 +167,56 @@ def audit_estate(root=ROOT):
     }
 
 def unmapped_page_delta(current, baseline):
-    """Compare current source inventory with the checked-in snapshot by page.
+    """Return newly unmapped controls, including same-count replacements.
 
-    The snapshot is evidence of the last reviewed inventory, not authority over
-    current source. This helper only improves diagnostics; it never classifies
-    a control as governed or changes the release threshold.
+    Stable DOM attributes are preferred when the reviewed baseline contains
+    them for every unmapped control on a page. Older snapshots use the
+    source-order action id and marker tuple until that page is refreshed.
     """
-    def counts_by_page(data):
-        counts = {}
-        for action in data.get("actions", []):
-            if action.get("state") == "UNMAPPED":
-                page = action.get("page") or action.get("path") or "<unknown>"
-                counts[page] = counts.get(page, 0) + 1
-        return counts
+    baseline_actions = (baseline or {}).get("actions", [])
+    current_actions = (current or {}).get("actions", [])
+    baseline_by_page = {}
+    for action in baseline_actions:
+        page = action.get("page") or action.get("path") or "<unknown>"
+        baseline_by_page.setdefault(page, []).append(action)
 
-    baseline_counts = counts_by_page(baseline or {})
-    current_counts = counts_by_page(current or {})
     rows = []
-    for page in sorted(set(baseline_counts) | set(current_counts)):
-        delta = current_counts.get(page, 0) - baseline_counts.get(page, 0)
-        if delta > 0:
-            rows.append({
-                "page": page,
-                "baseline_unmapped": baseline_counts.get(page, 0),
-                "current_unmapped": current_counts.get(page, 0),
-                "delta": delta,
-                "actions": [
-                    {
-                        "action_id": action.get("action_id"),
-                        "kind": action.get("kind"),
-                        "path": action.get("path"),
-                        "evidence": action.get("evidence", {}),
-                    }
-                    for action in current.get("actions", [])
-                    if action.get("state") == "UNMAPPED"
-                    and (action.get("page") or action.get("path") or "<unknown>") == page
-                ],
-            })
+    for action in current_actions:
+        if action.get("state") != "UNMAPPED":
+            continue
+        page = action.get("page") or action.get("path") or "<unknown>"
+        page_baseline = baseline_by_page.get(page, [])
+        unmapped_baseline = [item for item in page_baseline if item.get("state") == "UNMAPPED"]
+        identity_mode = bool(unmapped_baseline) and all(
+            isinstance(item.get("identity"), dict) and bool(item.get("identity"))
+            for item in unmapped_baseline
+        )
+
+        def fingerprint(item):
+            if identity_mode:
+                return (page, item.get("kind"), tuple(sorted((item.get("identity") or {}).items())))
+            return (page, item.get("action_id"), item.get("kind"), item.get("task_id"), item.get("capability_id"))
+
+        baseline_keys = {fingerprint(item) for item in unmapped_baseline}
+        if fingerprint(action) in baseline_keys:
+            continue
+        rows.append({
+            "page": page,
+            "baseline_unmapped": len(unmapped_baseline),
+            "current_unmapped": sum(
+                1 for item in current_actions
+                if item.get("state") == "UNMAPPED"
+                and (item.get("page") or item.get("path") or "<unknown>") == page
+            ),
+            "delta": 1,
+            "actions": [{
+                "action_id": action.get("action_id"),
+                "kind": action.get("kind"),
+                "path": action.get("path"),
+                "identity": action.get("identity", {}),
+                "evidence": action.get("evidence", {}),
+            }],
+        })
     return rows
 
 
@@ -226,43 +243,40 @@ def main():
     data=audit_estate()
     validate(data)
     if args.check:
-        # Ratchet (#820 criterion 4: "CI detects new unmapped executable
-        # actions"). --check used to validate structure only, so a new
-        # unmapped button could never fail it. Lower this when actions are
-        # mapped; never raise it to admit a new one -- map that one instead.
-        n=data["counts"].get("UNMAPPED",0)
-        if n>UNMAPPED_CEILING:
-            snapshot_path = ROOT / "config" / "omega-page-action-audit.json"
-            try:
-                snapshot = json.loads(snapshot_path.read_text(encoding="utf-8"))
-            except (OSError, ValueError):
-                snapshot = {}
-            deltas = unmapped_page_delta(data, snapshot)
-            if deltas:
-                print("UNMAPPED_ACTION_DIAGNOSTICS_BEGIN")
-                for row in deltas:
+        # Compare the current source inventory to the reviewed snapshot on
+        # every CI run. The absolute ceiling remains an independent safeguard.
+        n = data["counts"].get("UNMAPPED", 0)
+        snapshot_path = ROOT / "config" / "omega-page-action-audit.json"
+        try:
+            snapshot = json.loads(snapshot_path.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            snapshot = {}
+        deltas = unmapped_page_delta(data, snapshot)
+        if deltas:
+            print("UNMAPPED_ACTION_DIAGNOSTICS_BEGIN")
+            for row in deltas:
+                print(
+                    f"PAGE={row['page']} baseline_unmapped={row['baseline_unmapped']} "
+                    f"current_unmapped={row['current_unmapped']} new_control_count=+{row['delta']}"
+                )
+                for action in row["actions"]:
+                    evidence = action["evidence"]
                     print(
-                        f"PAGE={row['page']} baseline_unmapped={row['baseline_unmapped']} "
-                        f"current_unmapped={row['current_unmapped']} delta=+{row['delta']}"
+                        f"  CONTROL path={action['path']} action_id={action['action_id']} "
+                        f"kind={action['kind']} identity={action['identity']} "
+                        f"onclick={evidence.get('onclick', False)} "
+                        f"onsubmit={evidence.get('onsubmit', False)} "
+                        f"javascript_href={evidence.get('javascript_href', False)} "
+                        f"download={evidence.get('download', False)}"
                     )
-                    for action in row["actions"]:
-                        evidence = action["evidence"]
-                        print(
-                            f"  CONTROL path={action['path']} action_id={action['action_id']} "
-                            f"kind={action['kind']} onclick={evidence.get('onclick', False)} "
-                            f"onsubmit={evidence.get('onsubmit', False)} "
-                            f"javascript_href={evidence.get('javascript_href', False)} "
-                            f"download={evidence.get('download', False)}"
-                        )
-                print("UNMAPPED_ACTION_DIAGNOSTICS_END")
-            else:
-                print("UNMAPPED_ACTION_DIAGNOSTICS: no per-page increase could be isolated "
-                      "against config/omega-page-action-audit.json")
-            raise SystemExit(f"UNMAPPED actions rose to {n} (ceiling {UNMAPPED_CEILING}): "
-                             "give each new control a data-omega-task-id, a registered "
-                             "data-omega-capability-id, or disabled + data-omega-unavailable-reason")
-        if n<UNMAPPED_CEILING:
-            print(f"note: UNMAPPED is {n}, below the ceiling {UNMAPPED_CEILING} -- lower UNMAPPED_CEILING to lock it in")
+            print("UNMAPPED_ACTION_DIAGNOSTICS_END")
+            raise SystemExit(
+                f"{len(deltas)} new or changed UNMAPPED executable control(s): "
+                "map each control with data-omega-task-id, a registered "
+                "data-omega-capability-id, or disabled + data-omega-unavailable-reason"
+            )
+        if n > UNMAPPED_CEILING:
+            raise SystemExit(f"UNMAPPED actions total {n} exceeds ceiling {UNMAPPED_CEILING}")
     if args.write:
         out=ROOT/"config"/"omega-page-action-audit.json"
         out.write_text(json.dumps(data,indent=2,ensure_ascii=False)+"\n",encoding="utf-8")

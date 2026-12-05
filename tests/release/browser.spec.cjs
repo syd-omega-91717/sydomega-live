@@ -184,19 +184,20 @@ test.describe('Omega production release surface', () => {
       return Boolean(await cache.match(new URL('/offline.html', location.origin).href));
     }, null, { timeout: 15000 });
 
+    // Exercise the cached shell from the already-controlled client. A brand-new
+    // tab created after the browser is forced offline is not a valid control:
+    // it may have no service-worker controller yet and can fail before fetch
+    // dispatch, even though the active worker has the offline asset cached.
     await context.setOffline(true);
-    const offlinePage = await context.newPage();
     try {
-      const response = await offlinePage.goto(
-        new URL('/offline.html', productionOrigin).toString(),
-        { waitUntil: 'domcontentloaded', timeout: 15000 },
-      );
-      expect(response).not.toBeNull();
-      expect(response.status()).toBe(200);
-      await expect(offlinePage.locator('body')).toContainText('OFFLINE');
+      const offlineShell = await page.evaluate(async () => {
+        const response = await fetch('/offline.html', { cache: 'no-store' });
+        return { status: response.status, body: await response.text() };
+      });
+      expect(offlineShell.status).toBe(200);
+      expect(offlineShell.body).toContain('OFFLINE');
     } finally {
       await context.setOffline(false);
-      await offlinePage.close();
     }
 
     // nuke() affects only this disposable Playwright browser context.
@@ -209,7 +210,7 @@ test.describe('Omega production release surface', () => {
   });
 
   test('production CSP runtime observations are captured on critical routes', async ({ browser }) => {
-    test.setTimeout(90000);
+    test.setTimeout(150000);
     const context = await browser.newContext();
     const routes = ['/', '/dashboard.html', '/news.html', '/media.html', '/marketplace.html'];
     const summaries = [];

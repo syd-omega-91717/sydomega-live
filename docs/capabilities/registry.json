@@ -317,6 +317,83 @@
         "static_evidence": "scripts/tests/test_financial_truth_contract.py; scripts/contract-suite.py finance-truth-scenario-lab gate; supabase/migrations/20261122100837_financial_truth_and_scenario_lab.sql; supabase/migrations/20261122100946_financial_scenario_numeric_bounds.sql.; supabase/migrations/20261122101614_finance_rpc_private_wrappers_and_index.sql",
         "live_verification": "LIVE-VERIFIED 2026-11-22: both tables have RLS; scenario policies are per-user; simulation runs expose authenticated SELECT only; public RPCs are SECURITY INVOKER wrappers and private implementations have empty search_path with authenticated-only EXECUTE. Owner/AAL2 read-only RPC returns zero settlement/refund transactions, zero payment events, zero unmatched reconciliation and all payment/Stripe/token/KYC flags false. Security Advisor now reports only the pre-existing leaked-password protection warning; public SECURITY DEFINER warnings introduced during the first implementation were eliminated. Performance Advisor no longer reports an unindexed financial simulation foreign key. A temporary two-period scenario runtime test matched the expected 4,600 gross / 3,526 net operating cash estimate; temporary test rows were deleted and zero remained. Full browser/production UI and Stripe test-mode lifecycle are not claimed."
       }
+    },
+    {
+      "id": "elemental-canon-navigation",
+      "name": "Elemental Canon Navigation",
+      "status": "BUILT",
+      "confidence": 88,
+      "entrypoints": [
+        "elements.html"
+      ],
+      "verified": false,
+      "contract": {
+        "entrypoint": "elements.html exposes four native tab controls that switch the Elements, Gates, Kings and Science panels through the page's setTab handler.",
+        "data_contract": "Panel content is static page markup and active-tab state is held only in DOM classes; this navigation writes no member or server data.",
+        "authorization": "The elements page remains behind the shared bg.js approval guard; tab changes are local presentation state and do not invoke privileged server operations.",
+        "failure_path": "setTab changes the selected tab and target panel only when the referenced panel exists; a missing panel leaves no server mutation and is exposed by the page-action source audit.",
+        "static_evidence": "scripts/tests/test_omega_page_action_audit.py checks all four stable tab identities against this registered capability and scripts/omega-page-action-audit.py --check blocks unregistered controls.",
+        "live_verification": "BLOCKED - authenticated production interaction of all four elemental tabs was not executed during this source-only audit."
+      }
+    },
+    {
+      "id": "elemental-resonance-composer",
+      "name": "Elemental Resonance Composer",
+      "status": "BUILT",
+      "confidence": 90,
+      "entrypoints": [
+        "elements.html",
+        "elemental-resonance.js"
+      ],
+      "verified": false,
+      "contract": {
+        "entrypoint": "elements.html mounts elemental-resonance.js to compose a user-created SVG constellation from the canonical nine-element registry.",
+        "data_contract": "No server or persistent data is written; canonical inputs are fetched from omega-elements.json and a composition exists only in the current browser session.",
+        "authorization": "The elements page remains behind the shared bg.js approval guard; composer actions mutate local DOM and create a client-side SVG download without changing progression.",
+        "failure_path": "If the canonical registry or shared palette is unavailable, initialization leaves the composer controls disabled and publishes an explicit unavailable status in the live status region.",
+        "static_evidence": "scripts/tests/test_elemental_resonance_composer.py verifies canonical inputs, unique selections, no persistence, XML escaping, SVG export, safe DOM rendering and reduced-motion styling; page-action tests verify registered markers.",
+        "live_verification": "BLOCKED - authenticated production selection, composition and SVG download were not executed during this source-only audit."
+      }
+    },
+    {
+      "id": "media-catalog-navigation",
+      "name": "Media Catalog Navigation",
+      "status": "BUILT",
+      "confidence": 86,
+      "entrypoints": [
+        "media.html",
+        "trailers.html",
+        "omega-reels.js"
+      ],
+      "verified": false,
+      "contract": {
+        "entrypoint": "media.html provides catalog, universe, saga and science tabs plus local catalog filters; trailers.html provides trailer, agent-reel and science tabs.",
+        "data_contract": "Filtering and tab selection operate on static DOM content and session-local presentation state; they do not write Supabase rows or claim a media release.",
+        "authorization": "Both pages remain behind the shared bg.js approval guard; these controls only change visible panels or card visibility and perform no privileged mutation.",
+        "failure_path": "Filter handlers update local card visibility and pressed state; tab handlers target explicit panel IDs and skip absent panels, so a missing target cannot be mistaken for a persisted action.",
+        "static_evidence": "scripts/tests/test_omega_page_action_audit.py verifies stable identities and registered capability markers for all catalog and trailer tabs and filters; scripts/omega-page-action-audit.py --check enforces the marker.",
+        "live_verification": "BLOCKED - authenticated production interaction of all catalog filters and trailer/reel tabs was not executed during this source-only audit."
+      }
+    },
+    {
+      "id": "world-route-scan",
+      "name": "World Route Scan",
+      "status": "BUILT",
+      "confidence": 90,
+      "entrypoints": [
+        "world.html",
+        "world-realm-scan.js",
+        "omega-world-engine.js"
+      ],
+      "verified": false,
+      "contract": {
+        "entrypoint": "world.html mounts world-realm-scan.js and omega-world-engine.js to verify the registered 18 module routes through same-origin HEAD requests.",
+        "data_contract": "The route registry is static source data; HTTP status and verification timestamps are held in in-memory module objects and are not written to Supabase.",
+        "authorization": "The World page remains behind the shared bg.js approval guard; route verification uses same-origin HEAD requests and does not mutate member or business records.",
+        "failure_path": "A failed route request sets that module to UNAVAILABLE with HTTP status zero and a verification timestamp; scan exceptions surface an explicit scan-failed state.",
+        "static_evidence": "scripts/tests/test_omega_page_action_audit.py checks the stable rescan control marker and scripts/omega-page-action-audit.py --check rejects a new unregistered executable control.",
+        "live_verification": "BLOCKED - the route scan was not re-executed against production as part of this source-only code change."
+      }
     }
   ]
 }

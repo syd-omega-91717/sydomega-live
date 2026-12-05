@@ -294,25 +294,25 @@ body[data-omega-page="media"] .native-boundary{margin-inline:clamp(14px,3vw,36px
 
   <!-- ===== TOP-LEVEL MEDIA HUB TABS (merged: Catalog / Universe / Saga Films) ===== -->
   <div class="mtab-row" role="tablist" aria-label="Media collections" style="display:flex;gap:0;border-bottom:1px solid var(--border);margin:0 0 1.5rem;overflow-x:auto">
-    <button type="button" class="mtab-btn active" id="media-tab-catalog" role="tab" aria-selected="true" aria-controls="mtab-catalog" tabindex="0" data-mtab="catalog" style="padding:.7rem 1.2rem;cursor:pointer;border-bottom:2px solid var(--gold);color:var(--gold);font-family:monospace;font-size:12px;letter-spacing:2px;white-space:nowrap;appearance:none;background:transparent;border-left:0;border-right:0;border-top:0">&#9670; CATALOG</button>
-    <button type="button" class="mtab-btn" id="media-tab-universe" role="tab" aria-selected="false" aria-controls="mtab-universe" tabindex="-1" data-mtab="universe" style="padding:.7rem 1.2rem;cursor:pointer;border-bottom:2px solid transparent;color:var(--muted);font-family:monospace;font-size:12px;letter-spacing:2px;white-space:nowrap;appearance:none;background:transparent;border-left:0;border-right:0;border-top:0">&#9670; UNIVERSE</button>
-    <button type="button" class="mtab-btn" id="media-tab-saga" role="tab" aria-selected="false" aria-controls="mtab-saga" tabindex="-1" data-mtab="saga" style="padding:.7rem 1.2rem;cursor:pointer;border-bottom:2px solid transparent;color:var(--muted);font-family:monospace;font-size:12px;letter-spacing:2px;white-space:nowrap;appearance:none;background:transparent;border-left:0;border-right:0;border-top:0">&#9670; SAGA FILMS</button>
-    <button type="button" class="mtab-btn" id="media-tab-science" role="tab" aria-selected="false" aria-controls="mtab-science" tabindex="-1" data-mtab="science" style="padding:.7rem 1.2rem;cursor:pointer;border-bottom:2px solid transparent;color:var(--muted);font-family:monospace;font-size:12px;letter-spacing:2px;white-space:nowrap;appearance:none;background:transparent;border-left:0;border-right:0;border-top:0">&#9670; SCIENCE</button>
+    <button type="button" class="mtab-btn active" id="media-tab-catalog" role="tab" aria-selected="true" aria-controls="mtab-catalog" tabindex="0" data-mtab="catalog" data-omega-capability-id="media-catalog-navigation" style="padding:.7rem 1.2rem;cursor:pointer;border-bottom:2px solid var(--gold);color:var(--gold);font-family:monospace;font-size:12px;letter-spacing:2px;white-space:nowrap;appearance:none;background:transparent;border-left:0;border-right:0;border-top:0">&#9670; CATALOG</button>
+    <button type="button" class="mtab-btn" id="media-tab-universe" role="tab" aria-selected="false" aria-controls="mtab-universe" tabindex="-1" data-mtab="universe" data-omega-capability-id="media-catalog-navigation" style="padding:.7rem 1.2rem;cursor:pointer;border-bottom:2px solid transparent;color:var(--muted);font-family:monospace;font-size:12px;letter-spacing:2px;white-space:nowrap;appearance:none;background:transparent;border-left:0;border-right:0;border-top:0">&#9670; UNIVERSE</button>
+    <button type="button" class="mtab-btn" id="media-tab-saga" role="tab" aria-selected="false" aria-controls="mtab-saga" tabindex="-1" data-mtab="saga" data-omega-capability-id="media-catalog-navigation" style="padding:.7rem 1.2rem;cursor:pointer;border-bottom:2px solid transparent;color:var(--muted);font-family:monospace;font-size:12px;letter-spacing:2px;white-space:nowrap;appearance:none;background:transparent;border-left:0;border-right:0;border-top:0">&#9670; SAGA FILMS</button>
+    <button type="button" class="mtab-btn" id="media-tab-science" role="tab" aria-selected="false" aria-controls="mtab-science" tabindex="-1" data-mtab="science" data-omega-capability-id="media-catalog-navigation" style="padding:.7rem 1.2rem;cursor:pointer;border-bottom:2px solid transparent;color:var(--muted);font-family:monospace;font-size:12px;letter-spacing:2px;white-space:nowrap;appearance:none;background:transparent;border-left:0;border-right:0;border-top:0">&#9670; SCIENCE</button>
   </div>
 
   <div class="mtab-panel active" id="mtab-catalog" role="tabpanel" aria-labelledby="media-tab-catalog" tabindex="0">
       <!-- FILTERS -->
   <div class="filter-row">
-    <button type="button" class="filter-btn active" aria-pressed="true" onclick="filterMedia('all',this)">All</button>
-    <button type="button" class="filter-btn" aria-pressed="false" onclick="filterMedia('film',this)">Films</button>
-    <button type="button" class="filter-btn" aria-pressed="false" onclick="filterMedia('series',this)">Series</button>
+    <button type="button" id="media-filter-all" data-omega-capability-id="media-catalog-navigation" class="filter-btn active" aria-pressed="true" onclick="filterMedia('all',this)">All</button>
+    <button type="button" id="media-filter-film" data-omega-capability-id="media-catalog-navigation" class="filter-btn" aria-pressed="false" onclick="filterMedia('film',this)">Films</button>
+    <button type="button" id="media-filter-series" data-omega-capability-id="media-catalog-navigation" class="filter-btn" aria-pressed="false" onclick="filterMedia('series',this)">Series</button>
     <div class="filter-divider"></div>
-    <button type="button" class="filter-btn" aria-pressed="false" onclick="filterMedia('fire',this)">Fire</button>
-    <button type="button" class="filter-btn" aria-pressed="false" onclick="filterMedia('water',this)">Water</button>
-    <button type="button" class="filter-btn" aria-pressed="false" onclick="filterMedia('sky',this)">Sky</button>
-    <button type="button" class="filter-btn" aria-pressed="false" onclick="filterMedia('earth',this)">Earth</button>
-    <button type="button" class="filter-btn" aria-pressed="false" onclick="filterMedia('wind',this)">Wind</button>
-    <button type="button" class="filter-btn" aria-pressed="false" onclick="filterMedia('metal',this)">Metal</button>
+    <button type="button" id="media-filter-fire" data-omega-capability-id="media-catalog-navigation" class="filter-btn" aria-pressed="false" onclick="filterMedia('fire',this)">Fire</button>
+    <button type="button" id="media-filter-water" data-omega-capability-id="media-catalog-navigation" class="filter-btn" aria-pressed="false" onclick="filterMedia('water',this)">Water</button>
+    <button type="button" id="media-filter-sky" data-omega-capability-id="media-catalog-navigation" class="filter-btn" aria-pressed="false" onclick="filterMedia('sky',this)">Sky</button>
+    <button type="button" id="media-filter-earth" data-omega-capability-id="media-catalog-navigation" class="filter-btn" aria-pressed="false" onclick="filterMedia('earth',this)">Earth</button>
+    <button type="button" id="media-filter-wind" data-omega-capability-id="media-catalog-navigation" class="filter-btn" aria-pressed="false" onclick="filterMedia('wind',this)">Wind</button>
+    <button type="button" id="media-filter-metal" data-omega-capability-id="media-catalog-navigation" class="filter-btn" aria-pressed="false" onclick="filterMedia('metal',this)">Metal</button>
   </div>
 
   <!-- FRANCHISE FILMS -->

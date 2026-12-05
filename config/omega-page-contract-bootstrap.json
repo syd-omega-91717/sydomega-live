@@ -4287,7 +4287,7 @@
         "capability_candidates": [],
         "domain_candidates": [],
         "interactive_counts": {
-          "buttons": 3,
+          "buttons": 1,
           "forms": 0,
           "inputs": 0,
           "links": 0
@@ -4356,7 +4356,7 @@
         "capability_candidates": [],
         "domain_candidates": [],
         "interactive_counts": {
-          "buttons": 7,
+          "buttons": 4,
           "forms": 0,
           "inputs": 0,
           "links": 1

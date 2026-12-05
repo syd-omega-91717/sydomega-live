@@ -3,7 +3,7 @@
   "name": "Ω Page JavaScript Binding Audit",
   "status": "STATIC_SOURCE_CORRELATION_ONLY",
   "page_count": 240,
-  "control_count": 2355,
+  "control_count": 2350,
   "direct_binding_count": 268,
   "delegated_binding_count": 863,
   "missing_local_script_count": 0,
@@ -10152,12 +10152,10 @@
     },
     {
       "page": "design-showcase.html",
-      "control_count": 3,
+      "control_count": 1,
       "controls_with_static_direct_bindings": 0,
       "unmatched_controls": [
-        1,
-        2,
-        3
+        1
       ],
       "controls": [
         {
@@ -10168,32 +10166,10 @@
             "btn",
             "btn-gold"
           ],
-          "attributes": {},
-          "type": null,
-          "name": null
-        },
-        {
-          "control_id": 2,
-          "tag": "button",
-          "id": null,
-          "classes": [
-            "btn",
-            "btn-cyan"
-          ],
-          "attributes": {},
-          "type": null,
-          "name": null
-        },
-        {
-          "control_id": 3,
-          "tag": "button",
-          "id": null,
-          "classes": [
-            "btn",
-            "btn-gold"
-          ],
-          "attributes": {},
-          "type": null,
+          "attributes": {
+            "data-omega-action-id": "design-showcase-disabled-state"
+          },
+          "type": "button",
           "name": null
         }
       ],
@@ -10227,17 +10203,14 @@
     },
     {
       "page": "design-system.html",
-      "control_count": 8,
+      "control_count": 5,
       "controls_with_static_direct_bindings": 0,
       "unmatched_controls": [
         1,
         2,
         3,
         4,
-        5,
-        6,
-        7,
-        8
+        5
       ],
       "controls": [
         {
@@ -10301,42 +10274,6 @@
           "attributes": {
             "data-tab": "science"
           },
-          "type": null,
-          "name": null
-        },
-        {
-          "control_id": 6,
-          "tag": "button",
-          "id": null,
-          "classes": [
-            "btn",
-            "btn-gold"
-          ],
-          "attributes": {},
-          "type": null,
-          "name": null
-        },
-        {
-          "control_id": 7,
-          "tag": "button",
-          "id": null,
-          "classes": [
-            "btn",
-            "btn-cyan"
-          ],
-          "attributes": {},
-          "type": null,
-          "name": null
-        },
-        {
-          "control_id": 8,
-          "tag": "button",
-          "id": null,
-          "classes": [
-            "btn",
-            "btn-crim"
-          ],
-          "attributes": {},
           "type": null,
           "name": null
         }

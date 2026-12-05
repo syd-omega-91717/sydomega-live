@@ -3,12 +3,12 @@
   "name": "Ω Page Action / Task Audit",
   "status": "SOURCE_EVIDENCE_ONLY",
   "page_count": 240,
-  "action_count": 1334,
+  "action_count": 1329,
   "counts": {
     "AVAILABLE_WITHOUT_MUTATION": 11,
     "GOVERNED": 65,
     "UNAVAILABLE": 0,
-    "UNMAPPED": 1258
+    "UNMAPPED": 1253
   },
   "actions": [
     {
@@ -8301,58 +8301,12 @@
       "capability_id": null,
       "explicit_unavailable_reason": null,
       "identity": {
-        "text": "PRIMARY ACTION"
-      },
-      "evidence": {
-        "disabled": false,
-        "onclick": false,
-        "onsubmit": false,
-        "javascript_href": false,
-        "navigation_target": null,
-        "download": false,
-        "data_task_marker": false,
-        "data_capability_marker": false,
-        "capability_registered": false
-      },
-      "page": "design-showcase",
-      "path": "design-showcase.html"
-    },
-    {
-      "action_id": 2,
-      "kind": "button",
-      "state": "UNMAPPED",
-      "task_id": null,
-      "capability_id": null,
-      "explicit_unavailable_reason": null,
-      "identity": {
-        "text": "SECONDARY ACTION"
-      },
-      "evidence": {
-        "disabled": false,
-        "onclick": false,
-        "onsubmit": false,
-        "javascript_href": false,
-        "navigation_target": null,
-        "download": false,
-        "data_task_marker": false,
-        "data_capability_marker": false,
-        "capability_registered": false
-      },
-      "page": "design-showcase",
-      "path": "design-showcase.html"
-    },
-    {
-      "action_id": 3,
-      "kind": "button",
-      "state": "UNMAPPED",
-      "task_id": null,
-      "capability_id": null,
-      "explicit_unavailable_reason": null,
-      "identity": {
+        "type": "button",
+        "data-omega-action-id": "design-showcase-disabled-state",
         "text": "DISABLED STATE"
       },
       "evidence": {
-        "disabled": false,
+        "disabled": true,
         "onclick": false,
         "onsubmit": false,
         "javascript_href": false,
@@ -8454,78 +8408,6 @@
         "role": "tab",
         "data-tab": "science",
         "text": "SCIENCE"
-      },
-      "evidence": {
-        "disabled": false,
-        "onclick": false,
-        "onsubmit": false,
-        "javascript_href": false,
-        "navigation_target": null,
-        "download": false,
-        "data_task_marker": false,
-        "data_capability_marker": false,
-        "capability_registered": false
-      },
-      "page": "design-system",
-      "path": "design-system.html"
-    },
-    {
-      "action_id": 5,
-      "kind": "button",
-      "state": "UNMAPPED",
-      "task_id": null,
-      "capability_id": null,
-      "explicit_unavailable_reason": null,
-      "identity": {
-        "text": "GOLD"
-      },
-      "evidence": {
-        "disabled": false,
-        "onclick": false,
-        "onsubmit": false,
-        "javascript_href": false,
-        "navigation_target": null,
-        "download": false,
-        "data_task_marker": false,
-        "data_capability_marker": false,
-        "capability_registered": false
-      },
-      "page": "design-system",
-      "path": "design-system.html"
-    },
-    {
-      "action_id": 6,
-      "kind": "button",
-      "state": "UNMAPPED",
-      "task_id": null,
-      "capability_id": null,
-      "explicit_unavailable_reason": null,
-      "identity": {
-        "text": "CYAN"
-      },
-      "evidence": {
-        "disabled": false,
-        "onclick": false,
-        "onsubmit": false,
-        "javascript_href": false,
-        "navigation_target": null,
-        "download": false,
-        "data_task_marker": false,
-        "data_capability_marker": false,
-        "capability_registered": false
-      },
-      "page": "design-system",
-      "path": "design-system.html"
-    },
-    {
-      "action_id": 7,
-      "kind": "button",
-      "state": "UNMAPPED",
-      "task_id": null,
-      "capability_id": null,
-      "explicit_unavailable_reason": null,
-      "identity": {
-        "text": "DANGER"
       },
       "evidence": {
         "disabled": false,

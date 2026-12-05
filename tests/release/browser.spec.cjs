@@ -89,6 +89,11 @@ test.describe('Omega production release surface', () => {
       }
     });
     await visit(page, BASE_URL);
+    await page.waitForFunction(
+      () => Boolean(window.OmegaPageWorld && window.OmegaPageWorld.getManifest()),
+      null,
+      { timeout: 10000 },
+    );
     await page.waitForTimeout(900);
     expect(membraneErrors).toEqual([]);
   });
@@ -306,6 +311,9 @@ test.describe('Omega production release surface', () => {
               violations: counts,
             };
           }));
+          const blockedCloudflareBeacon = Object.keys(summary.violations)
+            .filter((key) => key.includes('https://static.cloudflareinsights.com'));
+          expect(blockedCloudflareBeacon).toEqual([]);
           summaries.push({ requestedRoute: route, ...summary });
           console.log('CSP_RUNTIME_OBSERVATION ' + JSON.stringify(summaries[summaries.length - 1]));
         } finally {

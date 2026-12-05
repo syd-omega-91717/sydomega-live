@@ -338,9 +338,14 @@ def validate(data):
             unmapped_by_page[page].append(action)
     for page, actions in unmapped_by_page.items():
         for action in actions:
-            if not action.get("identity"):
+            identity = action.get("identity")
+            if not identity:
                 raise SystemExit(
                     f"{page}: UNMAPPED control {action.get('action_id')} lacks stable DOM identity"
+                )
+            if not any(key != "text" for key in identity):
+                raise SystemExit(
+                    f"{page}: UNMAPPED control {action.get('action_id')} has text-only identity; add a stable DOM attribute"
                 )
             if not _identity_is_unique(actions, action):
                 raise SystemExit(

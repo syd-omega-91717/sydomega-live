@@ -99,6 +99,16 @@ class PageActionNavigationTests(unittest.TestCase):
         with self.assertRaises(SystemExit):
             module.validate(data)
 
+    def test_validate_rejects_text_only_unmapped_identity(self):
+        data = {
+            "schema_version": 1, "name": "test", "status": "SOURCE_EVIDENCE_ONLY",
+            "page_count": 1, "action_count": 1, "counts": {"UNMAPPED": 1},
+            "actions": [{"page": "wallet", "state": "UNMAPPED", "action_id": 1,
+                         "kind": "button", "identity": {"text": "Save"}}],
+        }
+        with self.assertRaises(SystemExit):
+            module.validate(data)
+
     def test_validate_rejects_ambiguous_unmapped_identities(self):
         data = {
             "schema_version": 1, "name": "test", "status": "SOURCE_EVIDENCE_ONLY",

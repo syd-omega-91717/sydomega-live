@@ -194,11 +194,13 @@ def audit_estate(root=ROOT):
     }
 
 def _identity_compatible(left, right):
-    """Compare only attributes both snapshots actually recorded.
+    """Compare shared stable DOM identity without collapsing sibling controls.
 
-    Explicit identifiers take precedence over descriptive attributes, so a
-    refreshed scanner may add button text without invalidating an older
-    reviewed baseline that already had a stable id.
+    A shared DOM id or explicit omega action id is authoritative. Otherwise,
+    compare every shared source attribute, including text, so controls with
+    the same handler/type but different arguments or labels remain distinct.
+    Text-only matches are ambiguous when both controls also expose different
+    semantic attributes.
     """
     left_identity = left.get("identity")
     right_identity = right.get("identity")
@@ -206,13 +208,19 @@ def _identity_compatible(left, right):
         return False
     if not left_identity or not right_identity:
         return False
-    primary = {
-        "id", "name", "data-action", "data-omega-task-id",
-        "data-omega-capability-id",
-    }
-    shared_primary = primary.intersection(left_identity).intersection(right_identity)
-    shared = shared_primary or set(left_identity).intersection(right_identity)
-    return bool(shared) and all(
+    for key in ("id", "data-omega-action-id"):
+        if key in left_identity and key in right_identity:
+            return str(left_identity[key]) == str(right_identity[key])
+    shared = set(left_identity).intersection(right_identity)
+    if not shared:
+        return False
+    if (
+        shared == {"text"}
+        and any(key != "text" for key in left_identity)
+        and any(key != "text" for key in right_identity)
+    ):
+        return False
+    return all(
         str(left_identity[key]) == str(right_identity[key]) for key in shared
     )
 
@@ -320,6 +328,21 @@ def validate(data):
         raise SystemExit("state counts mismatch")
     if any(a["state"] not in VALID for a in data["actions"]):
         raise SystemExit("invalid action state")
+    unmapped_by_page = defaultdict(list)
+    for action in data["actions"]:
+        if action.get("state") == "UNMAPPED":
+            page = action.get("page") or action.get("path") or "<unknown>"
+            unmapped_by_page[page].append(action)
+    for page, actions in unmapped_by_page.items():
+        for action in actions:
+            if not action.get("identity"):
+                raise SystemExit(
+                    f"{page}: UNMAPPED control {action.get('action_id')} lacks stable DOM identity"
+                )
+            if not _identity_is_unique(actions, action):
+                raise SystemExit(
+                    f"{page}: UNMAPPED control {action.get('action_id')} has ambiguous DOM identity"
+                )
     return 0
 
 def main():

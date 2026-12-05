@@ -167,10 +167,14 @@ def promote(rows: list[dict]) -> None:
             data_evidence = "none — compatibility redirect only"
         elif observed_tables or observed_rpcs:
             old_sources = old_sources if isinstance(old_sources, dict) else {}
+            old_tables = old_sources.get("supabase_tables", [])
+            old_rpcs = old_sources.get("supabase_rpcs", [])
+            old_tables = old_tables if isinstance(old_tables, list) else []
+            old_rpcs = old_rpcs if isinstance(old_rpcs, list) else []
             data = {
                 **old_sources,
-                "supabase_tables": sorted(set(old_sources.get("supabase_tables", [])) | set(observed_tables)),
-                "supabase_rpcs": sorted(set(old_sources.get("supabase_rpcs", [])) | set(observed_rpcs)),
+                "supabase_tables": sorted(set(old_tables) | set(observed_tables)),
+                "supabase_rpcs": sorted(set(old_rpcs) | set(observed_rpcs)),
             }
             data_evidence = data
         else:
@@ -201,7 +205,7 @@ def promote(rows: list[dict]) -> None:
             purpose = old_purpose or "UNVERIFIED"
 
         task_id = f"PAGE::{page_id}::REVIEW"
-        contract_tasks = old.get("tasks") or {"state": "OPEN_TASK", "ids": [task_id]}
+        contract_tasks = old.get("tasks") if isinstance(old.get("tasks"), dict) else {"state": "OPEN_TASK", "ids": [task_id]}
         traceability = {
             **old_trace,
             "page_source": row["path"],
@@ -248,6 +252,7 @@ def promote(rows: list[dict]) -> None:
         contracts.append(contract)
 
         old_task = existing_tasks.get(task_id, {})
+        old_task = old_task if isinstance(old_task, dict) else {}
         tasks.append({
             **old_task,
             "task_id": task_id,

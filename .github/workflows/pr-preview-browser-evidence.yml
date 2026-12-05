@@ -44,6 +44,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           ref: ${{ github.event.pull_request.head.sha }}
+          lfs: true
 
       - name: Setup Node
         uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020
@@ -104,8 +105,45 @@ jobs:
           echo "PREVIEW_BROWSER_BASE=$preview"
           echo "PREVIEW_RELEASE_SHA=$served_sha"
 
-      - name: Install isolated browser test dependencies
-        run: npm install --no-save --ignore-scripts @playwright/test@1.63.0 @axe-core/playwright@4.13.0
+      - name: Setup Python for the production artifact build
+        uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: "3.12"
+
+      - name: Build the exact Pages artifact and generate host headers
+        env:
+          CF_PAGES_BRANCH: ${{ github.event.pull_request.head.ref }}
+          CF_PAGES_COMMIT_SHA: ${{ github.event.pull_request.head.sha }}
+        run: bash scripts/vercel-build.sh
+
+      - name: Install isolated browser and Pages runtime dependencies
+        run: npm install --no-save --ignore-scripts @playwright/test@1.63.0 @axe-core/playwright@4.13.0 wrangler@4.151.1
+
+      - name: Start Wrangler Pages runtime and verify generated CSP
+        shell: bash
+        run: |
+          set -euo pipefail
+          npx --no-install wrangler pages dev public --ip 127.0.0.1 --port 8788 > /tmp/omega-wrangler-pages.log 2>&1 &
+          for attempt in $(seq 1 30); do
+            if curl --fail --silent --show-error --max-time 3 --head http://127.0.0.1:8788/ >/tmp/omega-pages-headers.txt; then
+              break
+            fi
+            sleep 2
+          done
+          headers="$(curl --fail --silent --show-error --max-time 10 --head http://127.0.0.1:8788/)"
+          csp="$(printf '%s\\n' "$headers" | sed -n 's/^[Cc]ontent-Security-Policy:[[:space:]]*//p' | tr -d '\\r' | tail -n 1)"
+          [ -n "$csp" ] || {
+            cat /tmp/omega-wrangler-pages.log
+            echo "::error::Generated Cloudflare Pages artifact has no Content-Security-Policy header"
+            exit 1
+          }
+          printf '%s' "$csp" | grep -Fq 'https://static.cloudflareinsights.com' || {
+            echo "::error::Generated CSP does not narrowly permit Cloudflare Web Analytics"
+            echo "$csp"
+            exit 1
+          }
+          echo "GENERATED_PAGES_CSP=$csp"
+          echo "OMEGA_CSP_BASE_URL=http://127.0.0.1:8788" >> "$GITHUB_ENV"
 
       - name: Install Chromium and system dependencies
         run: npx --no-install playwright install --with-deps chromium

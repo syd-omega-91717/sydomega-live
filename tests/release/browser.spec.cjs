@@ -2,6 +2,10 @@ const { test, expect } = require('@playwright/test');
 const { AxeBuilder } = require('@axe-core/playwright');
 
 const BASE_URL = process.env.OMEGA_BASE_URL || 'https://sydomega.com';
+// PR previews can carry provider-level headers distinct from the published
+// artifact. Verify the exact generated Pages artifact locally with Wrangler;
+// production runs leave this unset and verify the live production response.
+const CSP_BASE_URL = process.env.OMEGA_CSP_BASE_URL || BASE_URL;
 
 // A signed-out visitor is sent on by a client-side redirect (bg.js's approval
 // guard, e.g. dashboard.html -> account.html) shortly after DOMContentLoaded.
@@ -125,7 +129,7 @@ test.describe('Omega production release surface', () => {
   });
 
   test('Cloudflare Web Analytics CSP is narrowly permitted', async ({ request }) => {
-    const response = await request.get(BASE_URL);
+    const response = await request.get(CSP_BASE_URL);
     expect(response.status()).toBeLessThan(400);
     const policy = response.headers()['content-security-policy'] || '';
     const directives = Object.fromEntries(policy.split(';').map((part) => {
@@ -293,7 +297,7 @@ test.describe('Omega production release surface', () => {
         });
 
         try {
-          await visit(page, new URL(route, BASE_URL).toString());
+          await visit(page, new URL(route, CSP_BASE_URL).toString());
           const response = await page.request.get(page.url());
           expect(response.status()).toBeLessThan(400);
           expect(response.headers()['content-security-policy']).toBeTruthy();

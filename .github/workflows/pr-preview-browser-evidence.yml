@@ -94,6 +94,11 @@ jobs:
             exit 1
           }
 
+          headers="$(curl --fail --silent --show-error --location --max-time 30 --dump-header - --output /dev/null "$preview/")"
+          echo "PREVIEW_RESPONSE_HEADERS_BEGIN"
+          printf '%s\\n' "$headers" | grep -iE '^(HTTP/|content-security-policy:|strict-transport-security:|x-content-type-options:|referrer-policy:|permissions-policy:)' || true
+          echo "PREVIEW_RESPONSE_HEADERS_END"
+
           echo "OMEGA_BASE_URL=$preview" >> "$GITHUB_ENV"
           echo "OMEGA_EXPECTED_SHA=$HEAD_SHA" >> "$GITHUB_ENV"
           echo "PREVIEW_BROWSER_BASE=$preview"

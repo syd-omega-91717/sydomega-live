@@ -100,17 +100,29 @@ const results = []; const check = (n, ok, d) => results.push({ name: n, ok: !!ok
     await pg.waitForFunction(() => document.querySelectorAll('[data-omega-sculpture="council"] nav.omega-sculpt-links a').length >= 12, null, { timeout: 15000 }).catch(() => { });
     const doors = await pg.evaluate(() => [...document.querySelectorAll('[data-omega-sculpture="council"] nav.omega-sculpt-links a')].map(a => ({ h: a.getAttribute('href'), t: a.textContent })));
     check('chamber: twelve real <a> doors, each the executor\'s own destination from omega-agents.json, in order', doors.length === 12 && doors.every((d, i) => d.h === AGENTS[i].href && d.t === AGENTS[i].name), { doors: doors.slice(0, 12), want: AGENTS.map(x => [x.name, x.href]) });
-    /* clicking a coin travels to one of those pages */
+    /* Click only after the scene's own raycaster confirms an executor coin.
+       Broad coordinate sweeps can hit unrelated fixed page navigation and
+       cause false positives or an aborted second navigation. */
     const box = await pg.evaluate((sel) => { const r = document.querySelector(sel).getBoundingClientRect(); return { x: r.left, y: r.top, w: r.width, h: r.height }; }, SEL);
-    let went = null;
-    outer: for (let fy = 0.42; fy <= 0.82; fy += 0.04) for (let fx = 0.2; fx <= 0.8; fx += 0.04) {
+    let went = null, hovered = null;
+    outer: for (let fy = 0.30; fy <= 0.88; fy += 0.025) for (let fx = 0.12; fx <= 0.88; fx += 0.025) {
       const x = box.x + box.w * fx, y = box.y + box.h * fy;
-      await pg.mouse.move(x, y); await pg.waitForTimeout(40);
+      await pg.mouse.move(x, y);
+      await pg.waitForTimeout(65);
+      hovered = await pg.evaluate(() => {
+        const m = window.OmegaSculpture && window.OmegaSculpture.status().find(x => x.kind === 'council');
+        return m && m.hover;
+      });
+      if (!AGENTS.some(a => a.name === hovered)) continue;
       const before = pg.url();
-      await Promise.all([pg.waitForURL(u => u.toString() !== before, { timeout: 700 }).catch(() => null), pg.mouse.click(x, y)]);
-      if (pg.url() !== before) { went = new URL(pg.url()); break outer; }
+      await pg.mouse.click(x, y);
+      await pg.waitForURL(u => u.toString() !== before, { timeout: 3000 }).catch(() => null);
+      if (pg.url() !== before) went = new URL(pg.url());
+      break outer;
     }
-    check('chamber: clicking a coin travels to one of the twelve executors\' pages', went && AGENTS.some(a => (new URL(a.href, ORIGIN)).pathname === went.pathname), { went: went && went.pathname });
+    check('chamber: clicking a raycast-confirmed executor coin travels to that executor page',
+      !!went && AGENTS.some(a => a.name === hovered && (new URL(a.href, ORIGIN)).pathname === went.pathname),
+      { hovered, went: went && went.pathname });
     check('chamber: no page errors', errs.length === 0, errs);
     await ctx.close();
   }

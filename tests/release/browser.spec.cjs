@@ -81,6 +81,19 @@ test.describe('Omega production release surface', () => {
     }
   });
 
+  test('Cloudflare Web Analytics CSP is narrowly permitted', async ({ request }) => {
+    const response = await request.get(BASE_URL);
+    expect(response.status()).toBeLessThan(400);
+    const policy = response.headers()['content-security-policy'] || '';
+    const directives = Object.fromEntries(policy.split(';').map((part) => {
+      const tokens = part.trim().split(/\\s+/);
+      return tokens.length ? [tokens[0], tokens.slice(1)] : [];
+    }).filter((entry) => entry.length));
+    expect(directives['script-src'] || []).toContain('https://static.cloudflareinsights.com');
+    expect(directives['connect-src'] || []).toContain("'self'");
+    expect(directives['default-src'] || []).toContain("'self'");
+  });
+
   test('payment boundary is reachable without initiating a charge', async ({ page }) => {
     for (const route of ['/subscriptions.html']) {
       const url = new URL(route, BASE_URL).toString();

@@ -69,6 +69,59 @@ class PageActionNavigationTests(unittest.TestCase):
         }]}
         self.assertEqual(len(module.unmapped_page_delta(current, baseline)), 1)
 
+    def test_button_text_is_captured_as_stable_identity(self):
+        action = self.parse('<button onclick="save()"><span>EXPORT</span> BACKUP</button>')
+        self.assertEqual(action["identity"]["text"], "EXPORT BACKUP")
+
+    def test_unique_identity_replacement_is_detected_per_control(self):
+        baseline = {"actions": [
+            {"page": "wallet", "state": "UNMAPPED", "action_id": 1,
+             "kind": "button", "identity": {"id": "save"}},
+            {"page": "wallet", "state": "UNMAPPED", "action_id": 2,
+             "kind": "button", "task_id": None, "capability_id": None,
+             "identity": {}},
+        ]}
+        current = {"actions": [
+            {"page": "wallet", "state": "UNMAPPED", "action_id": 1,
+             "kind": "button", "identity": {"id": "delete"}},
+            {"page": "wallet", "state": "UNMAPPED", "action_id": 2,
+             "kind": "button", "task_id": None, "capability_id": None,
+             "identity": {}},
+        ]}
+        delta = module.unmapped_page_delta(current, baseline)
+        self.assertEqual(len(delta), 1)
+        self.assertEqual(delta[0]["actions"][0]["identity"], {"id": "delete"})
+
+    def test_unique_identity_survives_source_order_change(self):
+        baseline = {"actions": [
+            {"page": "wallet", "state": "UNMAPPED", "action_id": 1,
+             "kind": "button", "identity": {"id": "save"}},
+            {"page": "wallet", "state": "UNMAPPED", "action_id": 2,
+             "kind": "button", "identity": {"id": "delete"}},
+        ]}
+        current = {"actions": [
+            {"page": "wallet", "state": "UNMAPPED", "action_id": 1,
+             "kind": "button", "identity": {"id": "delete"}},
+            {"page": "wallet", "state": "UNMAPPED", "action_id": 2,
+             "kind": "button", "identity": {"id": "save"}},
+        ]}
+        self.assertEqual(module.unmapped_page_delta(current, baseline), [])
+
+    def test_duplicate_identity_uses_legacy_fallback(self):
+        baseline = {"actions": [
+            {"page": "wallet", "state": "UNMAPPED", "action_id": 1,
+             "kind": "button", "identity": {"text": "Open"}},
+            {"page": "wallet", "state": "UNMAPPED", "action_id": 2,
+             "kind": "button", "identity": {"text": "Open"}},
+        ]}
+        current = {"actions": [
+            {"page": "wallet", "state": "UNMAPPED", "action_id": 1,
+             "kind": "button", "identity": {"text": "Open"}},
+            {"page": "wallet", "state": "UNMAPPED", "action_id": 2,
+             "kind": "button", "identity": {"text": "Open"}},
+        ]}
+        self.assertEqual(module.unmapped_page_delta(current, baseline), [])
+
     def test_unmapped_delta_identifies_page_and_control(self):
         baseline = {"actions": [
             {"page": "wallet", "state": "UNMAPPED", "action_id": 1,

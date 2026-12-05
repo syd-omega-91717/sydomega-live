@@ -94,8 +94,9 @@ class ActionParser(HTMLParser):
         identity_keys = (
             "id", "name", "aria-label", "type", "href", "data-action", "title",
             "value", "placeholder", "accept", "role", "aria-controls", "data-tab",
-            "data-filter", "data-omega-task-id", "data-omega-capability-id", "form",
-            "multiple", "download",
+            "data-filter", "data-arg", "data-i18n", "data-go-tab", "data-tier-request",
+            "data-omega-task-id", "data-omega-capability-id", "data-omega-action-id",
+            "onclick", "form", "multiple", "download",
         )
         identity = {
             key: str(a[key]).strip()

@@ -69,6 +69,21 @@ class PageActionNavigationTests(unittest.TestCase):
         }]}
         self.assertEqual(len(module.unmapped_page_delta(current, baseline)), 1)
 
+    def test_semantic_and_explicit_action_attributes_are_captured(self):
+        action = self.parse(
+            '<button data-arg="members" data-i18n="tab_members" '
+            'data-go-tab="status" data-tier-request="starter" '
+            'data-omega-action-id="atlas-delete-panel" '
+            'onclick="deleteSelected()">Open</button>'
+        )
+        identity = action["identity"]
+        self.assertEqual(identity["data-arg"], "members")
+        self.assertEqual(identity["data-i18n"], "tab_members")
+        self.assertEqual(identity["data-go-tab"], "status")
+        self.assertEqual(identity["data-tier-request"], "starter")
+        self.assertEqual(identity["data-omega-action-id"], "atlas-delete-panel")
+        self.assertEqual(identity["onclick"], "deleteSelected()")
+
     def test_button_text_is_captured_as_stable_identity(self):
         action = self.parse('<button onclick="save()"><span>EXPORT</span> BACKUP</button>')
         self.assertEqual(action["identity"]["text"], "EXPORT BACKUP")

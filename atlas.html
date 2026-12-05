@@ -71,7 +71,7 @@
     <div class="atlas-toolbar">
       <button class="at-btn" onclick="openAddModal()">+ NODE</button>
       <button class="at-btn" id="link-btn" onclick="toggleLinkMode()">LINK NODES</button>
-      <button class="at-btn" onclick="deleteSelected()">DELETE</button>
+      <button class="at-btn" data-omega-action-id="atlas-delete-canvas-selection" onclick="deleteSelected()">DELETE</button>
       <div class="at-sep"></div>
       <button class="at-btn" onclick="zoom(1.2)">ZOOM IN</button>
       <button class="at-btn" onclick="zoom(0.8)">ZOOM OUT</button>
@@ -95,7 +95,7 @@
         <div class="np-actions">
           <button class="np-btn" onclick="editSelected()">EDIT</button>
           <button class="np-btn" onclick="connectFromPanel()">LINK</button>
-          <button class="np-btn" onclick="deleteSelected()" style="color:rgba(200,60,60,.6)">DELETE</button>
+          <button class="np-btn" data-omega-action-id="atlas-delete-node-from-panel" onclick="deleteSelected()" style="color:rgba(200,60,60,.6)">DELETE</button>
         </div>
       </div>
     </div>

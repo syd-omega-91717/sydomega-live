@@ -74,10 +74,10 @@
 </header>
 
 <div class="tab-bar">
-  <button class="tab-btn active" onclick="setTab('elements')">9 ELEMENTS</button>
-  <button class="tab-btn" onclick="setTab('gates')">12 GATES</button>
-  <button class="tab-btn" onclick="setTab('kings')">28 KINGS</button>
-  <button class="tab-btn" onclick="setTab('science')">SCIENCE</button>
+  <button class="tab-btn active" id="elements-tab-elements" data-omega-capability-id="elemental-canon-navigation" onclick="setTab('elements')">9 ELEMENTS</button>
+  <button class="tab-btn" id="elements-tab-gates" data-omega-capability-id="elemental-canon-navigation" onclick="setTab('gates')">12 GATES</button>
+  <button class="tab-btn" id="elements-tab-kings" data-omega-capability-id="elemental-canon-navigation" onclick="setTab('kings')">28 KINGS</button>
+  <button class="tab-btn" id="elements-tab-science" data-omega-capability-id="elemental-canon-navigation" onclick="setTab('science')">SCIENCE</button>
 </div>
 
 <!-- ELEMENTS TAB -->
@@ -124,9 +124,9 @@
       <div class="er-field"><label for="er-element-2">ELEMENT 02</label><select id="er-element-2" disabled><option value="">OPTIONAL</option></select></div>
       <div class="er-field"><label for="er-element-3">ELEMENT 03</label><select id="er-element-3" disabled><option value="">OPTIONAL</option></select></div>
       <div class="er-actions">
-        <button type="button" id="er-compose" disabled>COMPOSE CONSTELLATION</button>
-        <button type="button" id="er-clear" disabled>RESET</button>
-        <button type="button" id="er-export" disabled>EXPORT SVG</button>
+        <button type="button" id="er-compose" data-omega-capability-id="elemental-resonance-composer" disabled>COMPOSE CONSTELLATION</button>
+        <button type="button" id="er-clear" data-omega-capability-id="elemental-resonance-composer" disabled>RESET</button>
+        <button type="button" id="er-export" data-omega-capability-id="elemental-resonance-composer" disabled>EXPORT SVG</button>
       </div>
     </div>
     <div class="er-status" id="er-status" role="status" aria-live="polite">LOADING CANONICAL ELEMENT REGISTRY…</div>

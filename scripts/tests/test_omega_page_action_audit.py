@@ -100,5 +100,47 @@ class PageActionNavigationTests(unittest.TestCase):
         self.assertLessEqual(data["counts"].get("UNMAPPED", 0), module.UNMAPPED_CEILING)
 
 
+
+    def test_audited_page_controls_have_registered_capabilities(self):
+        expected = {
+            ("elements", "elements-tab-elements"): "elemental-canon-navigation",
+            ("elements", "elements-tab-gates"): "elemental-canon-navigation",
+            ("elements", "elements-tab-kings"): "elemental-canon-navigation",
+            ("elements", "elements-tab-science"): "elemental-canon-navigation",
+            ("elements", "er-compose"): "elemental-resonance-composer",
+            ("elements", "er-clear"): "elemental-resonance-composer",
+            ("elements", "er-export"): "elemental-resonance-composer",
+            ("media", "media-tab-catalog"): "media-catalog-navigation",
+            ("media", "media-tab-universe"): "media-catalog-navigation",
+            ("media", "media-tab-saga"): "media-catalog-navigation",
+            ("media", "media-tab-science"): "media-catalog-navigation",
+            ("media", "media-filter-all"): "media-catalog-navigation",
+            ("media", "media-filter-film"): "media-catalog-navigation",
+            ("media", "media-filter-series"): "media-catalog-navigation",
+            ("media", "media-filter-fire"): "media-catalog-navigation",
+            ("media", "media-filter-water"): "media-catalog-navigation",
+            ("media", "media-filter-sky"): "media-catalog-navigation",
+            ("media", "media-filter-earth"): "media-catalog-navigation",
+            ("media", "media-filter-wind"): "media-catalog-navigation",
+            ("media", "media-filter-metal"): "media-catalog-navigation",
+            ("trailers", "trailers-tab-trailers"): "media-catalog-navigation",
+            ("trailers", "trailers-tab-reels"): "media-catalog-navigation",
+            ("trailers", "trailers-tab-science"): "media-catalog-navigation",
+            ("world", "ow-realm-rescan"): "world-route-scan",
+        }
+        data = module.audit_estate()
+        found = {}
+        for action in data["actions"]:
+            identity = action.get("identity") or {}
+            key = (action.get("page"), identity.get("id"))
+            if key in expected:
+                found[key] = action
+        self.assertEqual(set(found), set(expected))
+        for key, capability_id in expected.items():
+            action = found[key]
+            self.assertEqual(action["state"], "GOVERNED", key)
+            self.assertEqual(action["capability_id"], capability_id, key)
+            self.assertIn(capability_id, module.KNOWN_CAPABILITIES)
+
 if __name__ == "__main__":
     unittest.main()

@@ -3,12 +3,12 @@
   "name": "Ω Page Action / Task Audit",
   "status": "SOURCE_EVIDENCE_ONLY",
   "page_count": 240,
-  "action_count": 1325,
+  "action_count": 1334,
   "counts": {
-    "GOVERNED": 41,
+    "UNMAPPED": 1258,
     "AVAILABLE_WITHOUT_MUTATION": 11,
-    "UNAVAILABLE": 0,
-    "UNMAPPED": 1273
+    "GOVERNED": 65,
+    "UNAVAILABLE": 0
   },
   "actions": [
     {
@@ -7217,9 +7217,9 @@
     {
       "action_id": 1,
       "kind": "button",
-      "state": "UNMAPPED",
+      "state": "GOVERNED",
       "task_id": null,
-      "capability_id": null,
+      "capability_id": "elemental-canon-navigation",
       "explicit_unavailable_reason": null,
       "evidence": {
         "disabled": false,
@@ -7229,18 +7229,22 @@
         "navigation_target": null,
         "download": false,
         "data_task_marker": false,
-        "data_capability_marker": false,
-        "capability_registered": false
+        "data_capability_marker": true,
+        "capability_registered": true
       },
       "page": "elements",
-      "path": "elements.html"
+      "path": "elements.html",
+      "identity": {
+        "id": "elements-tab-elements",
+        "type": "button"
+      }
     },
     {
       "action_id": 2,
       "kind": "button",
-      "state": "UNMAPPED",
+      "state": "GOVERNED",
       "task_id": null,
-      "capability_id": null,
+      "capability_id": "elemental-canon-navigation",
       "explicit_unavailable_reason": null,
       "evidence": {
         "disabled": false,
@@ -7250,18 +7254,22 @@
         "navigation_target": null,
         "download": false,
         "data_task_marker": false,
-        "data_capability_marker": false,
-        "capability_registered": false
+        "data_capability_marker": true,
+        "capability_registered": true
       },
       "page": "elements",
-      "path": "elements.html"
+      "path": "elements.html",
+      "identity": {
+        "id": "elements-tab-gates",
+        "type": "button"
+      }
     },
     {
       "action_id": 3,
       "kind": "button",
-      "state": "UNMAPPED",
+      "state": "GOVERNED",
       "task_id": null,
-      "capability_id": null,
+      "capability_id": "elemental-canon-navigation",
       "explicit_unavailable_reason": null,
       "evidence": {
         "disabled": false,
@@ -7271,18 +7279,22 @@
         "navigation_target": null,
         "download": false,
         "data_task_marker": false,
-        "data_capability_marker": false,
-        "capability_registered": false
+        "data_capability_marker": true,
+        "capability_registered": true
       },
       "page": "elements",
-      "path": "elements.html"
+      "path": "elements.html",
+      "identity": {
+        "id": "elements-tab-kings",
+        "type": "button"
+      }
     },
     {
       "action_id": 4,
       "kind": "button",
-      "state": "UNMAPPED",
+      "state": "GOVERNED",
       "task_id": null,
-      "capability_id": null,
+      "capability_id": "elemental-canon-navigation",
       "explicit_unavailable_reason": null,
       "evidence": {
         "disabled": false,
@@ -7292,11 +7304,15 @@
         "navigation_target": null,
         "download": false,
         "data_task_marker": false,
-        "data_capability_marker": false,
-        "capability_registered": false
+        "data_capability_marker": true,
+        "capability_registered": true
       },
       "page": "elements",
-      "path": "elements.html"
+      "path": "elements.html",
+      "identity": {
+        "id": "elements-tab-science",
+        "type": "button"
+      }
     },
     {
       "action_id": 1,
@@ -15036,93 +15052,109 @@
     {
       "action_id": 1,
       "kind": "button",
-      "state": "UNMAPPED",
+      "state": "GOVERNED",
       "task_id": null,
-      "capability_id": null,
+      "capability_id": "media-catalog-navigation",
       "explicit_unavailable_reason": null,
       "evidence": {
         "disabled": false,
-        "onclick": true,
+        "onclick": false,
         "onsubmit": false,
         "javascript_href": false,
         "navigation_target": null,
         "download": false,
         "data_task_marker": false,
-        "data_capability_marker": false,
-        "capability_registered": false
+        "data_capability_marker": true,
+        "capability_registered": true
       },
       "page": "media",
-      "path": "media.html"
+      "path": "media.html",
+      "identity": {
+        "id": "media-tab-catalog",
+        "type": "button"
+      }
     },
     {
       "action_id": 2,
       "kind": "button",
-      "state": "UNMAPPED",
+      "state": "GOVERNED",
       "task_id": null,
-      "capability_id": null,
+      "capability_id": "media-catalog-navigation",
       "explicit_unavailable_reason": null,
       "evidence": {
         "disabled": false,
-        "onclick": true,
+        "onclick": false,
         "onsubmit": false,
         "javascript_href": false,
         "navigation_target": null,
         "download": false,
         "data_task_marker": false,
-        "data_capability_marker": false,
-        "capability_registered": false
+        "data_capability_marker": true,
+        "capability_registered": true
       },
       "page": "media",
-      "path": "media.html"
+      "path": "media.html",
+      "identity": {
+        "id": "media-tab-universe",
+        "type": "button"
+      }
     },
     {
       "action_id": 3,
       "kind": "button",
-      "state": "UNMAPPED",
+      "state": "GOVERNED",
       "task_id": null,
-      "capability_id": null,
+      "capability_id": "media-catalog-navigation",
       "explicit_unavailable_reason": null,
       "evidence": {
         "disabled": false,
-        "onclick": true,
+        "onclick": false,
         "onsubmit": false,
         "javascript_href": false,
         "navigation_target": null,
         "download": false,
         "data_task_marker": false,
-        "data_capability_marker": false,
-        "capability_registered": false
+        "data_capability_marker": true,
+        "capability_registered": true
       },
       "page": "media",
-      "path": "media.html"
+      "path": "media.html",
+      "identity": {
+        "id": "media-tab-saga",
+        "type": "button"
+      }
     },
     {
       "action_id": 4,
       "kind": "button",
-      "state": "UNMAPPED",
+      "state": "GOVERNED",
       "task_id": null,
-      "capability_id": null,
+      "capability_id": "media-catalog-navigation",
       "explicit_unavailable_reason": null,
       "evidence": {
         "disabled": false,
-        "onclick": true,
+        "onclick": false,
         "onsubmit": false,
         "javascript_href": false,
         "navigation_target": null,
         "download": false,
         "data_task_marker": false,
-        "data_capability_marker": false,
-        "capability_registered": false
+        "data_capability_marker": true,
+        "capability_registered": true
       },
       "page": "media",
-      "path": "media.html"
+      "path": "media.html",
+      "identity": {
+        "id": "media-tab-science",
+        "type": "button"
+      }
     },
     {
       "action_id": 5,
       "kind": "button",
-      "state": "UNMAPPED",
+      "state": "GOVERNED",
       "task_id": null,
-      "capability_id": null,
+      "capability_id": "media-catalog-navigation",
       "explicit_unavailable_reason": null,
       "evidence": {
         "disabled": false,
@@ -15132,18 +15164,22 @@
         "navigation_target": null,
         "download": false,
         "data_task_marker": false,
-        "data_capability_marker": false,
-        "capability_registered": false
+        "data_capability_marker": true,
+        "capability_registered": true
       },
       "page": "media",
-      "path": "media.html"
+      "path": "media.html",
+      "identity": {
+        "id": "media-filter-all",
+        "type": "button"
+      }
     },
     {
       "action_id": 6,
       "kind": "button",
-      "state": "UNMAPPED",
+      "state": "GOVERNED",
       "task_id": null,
-      "capability_id": null,
+      "capability_id": "media-catalog-navigation",
       "explicit_unavailable_reason": null,
       "evidence": {
         "disabled": false,
@@ -15153,18 +15189,22 @@
         "navigation_target": null,
         "download": false,
         "data_task_marker": false,
-        "data_capability_marker": false,
-        "capability_registered": false
+        "data_capability_marker": true,
+        "capability_registered": true
       },
       "page": "media",
-      "path": "media.html"
+      "path": "media.html",
+      "identity": {
+        "id": "media-filter-film",
+        "type": "button"
+      }
     },
     {
       "action_id": 7,
       "kind": "button",
-      "state": "UNMAPPED",
+      "state": "GOVERNED",
       "task_id": null,
-      "capability_id": null,
+      "capability_id": "media-catalog-navigation",
       "explicit_unavailable_reason": null,
       "evidence": {
         "disabled": false,
@@ -15174,18 +15214,22 @@
         "navigation_target": null,
         "download": false,
         "data_task_marker": false,
-        "data_capability_marker": false,
-        "capability_registered": false
+        "data_capability_marker": true,
+        "capability_registered": true
       },
       "page": "media",
-      "path": "media.html"
+      "path": "media.html",
+      "identity": {
+        "id": "media-filter-series",
+        "type": "button"
+      }
     },
     {
       "action_id": 8,
       "kind": "button",
-      "state": "UNMAPPED",
+      "state": "GOVERNED",
       "task_id": null,
-      "capability_id": null,
+      "capability_id": "media-catalog-navigation",
       "explicit_unavailable_reason": null,
       "evidence": {
         "disabled": false,
@@ -15195,18 +15239,22 @@
         "navigation_target": null,
         "download": false,
         "data_task_marker": false,
-        "data_capability_marker": false,
-        "capability_registered": false
+        "data_capability_marker": true,
+        "capability_registered": true
       },
       "page": "media",
-      "path": "media.html"
+      "path": "media.html",
+      "identity": {
+        "id": "media-filter-fire",
+        "type": "button"
+      }
     },
     {
       "action_id": 9,
       "kind": "button",
-      "state": "UNMAPPED",
+      "state": "GOVERNED",
       "task_id": null,
-      "capability_id": null,
+      "capability_id": "media-catalog-navigation",
       "explicit_unavailable_reason": null,
       "evidence": {
         "disabled": false,
@@ -15216,11 +15264,15 @@
         "navigation_target": null,
         "download": false,
         "data_task_marker": false,
-        "data_capability_marker": false,
-        "capability_registered": false
+        "data_capability_marker": true,
+        "capability_registered": true
       },
       "page": "media",
-      "path": "media.html"
+      "path": "media.html",
+      "identity": {
+        "id": "media-filter-water",
+        "type": "button"
+      }
     },
     {
       "action_id": 1,
@@ -25515,9 +25567,9 @@
     {
       "action_id": 1,
       "kind": "button",
-      "state": "UNMAPPED",
+      "state": "GOVERNED",
       "task_id": null,
-      "capability_id": null,
+      "capability_id": "media-catalog-navigation",
       "explicit_unavailable_reason": null,
       "evidence": {
         "disabled": false,
@@ -25527,32 +25579,40 @@
         "navigation_target": null,
         "download": false,
         "data_task_marker": false,
-        "data_capability_marker": false,
-        "capability_registered": false
+        "data_capability_marker": true,
+        "capability_registered": true
       },
       "page": "trailers",
-      "path": "trailers.html"
+      "path": "trailers.html",
+      "identity": {
+        "id": "trailers-tab-trailers",
+        "type": "button"
+      }
     },
     {
       "action_id": 2,
       "kind": "button",
-      "state": "UNMAPPED",
+      "state": "GOVERNED",
       "task_id": null,
-      "capability_id": null,
+      "capability_id": "media-catalog-navigation",
       "explicit_unavailable_reason": null,
       "evidence": {
         "disabled": false,
-        "onclick": true,
+        "onclick": false,
         "onsubmit": false,
         "javascript_href": false,
         "navigation_target": null,
         "download": false,
         "data_task_marker": false,
-        "data_capability_marker": false,
-        "capability_registered": false
+        "data_capability_marker": true,
+        "capability_registered": true
       },
       "page": "trailers",
-      "path": "trailers.html"
+      "path": "trailers.html",
+      "identity": {
+        "id": "trailers-tab-reels",
+        "type": "button"
+      }
     },
     {
       "action_id": 1,
@@ -27905,6 +27965,231 @@
       },
       "page": "world-atlas",
       "path": "world-atlas.html"
+    },
+    {
+      "action_id": 5,
+      "kind": "button",
+      "state": "GOVERNED",
+      "task_id": null,
+      "capability_id": "elemental-resonance-composer",
+      "explicit_unavailable_reason": null,
+      "identity": {
+        "id": "er-compose",
+        "type": "button"
+      },
+      "evidence": {
+        "disabled": true,
+        "onclick": false,
+        "onsubmit": false,
+        "javascript_href": false,
+        "navigation_target": null,
+        "download": false,
+        "data_task_marker": false,
+        "data_capability_marker": true,
+        "capability_registered": true
+      },
+      "page": "elements",
+      "path": "elements.html"
+    },
+    {
+      "action_id": 6,
+      "kind": "button",
+      "state": "GOVERNED",
+      "task_id": null,
+      "capability_id": "elemental-resonance-composer",
+      "explicit_unavailable_reason": null,
+      "identity": {
+        "id": "er-clear",
+        "type": "button"
+      },
+      "evidence": {
+        "disabled": true,
+        "onclick": false,
+        "onsubmit": false,
+        "javascript_href": false,
+        "navigation_target": null,
+        "download": false,
+        "data_task_marker": false,
+        "data_capability_marker": true,
+        "capability_registered": true
+      },
+      "page": "elements",
+      "path": "elements.html"
+    },
+    {
+      "action_id": 7,
+      "kind": "button",
+      "state": "GOVERNED",
+      "task_id": null,
+      "capability_id": "elemental-resonance-composer",
+      "explicit_unavailable_reason": null,
+      "identity": {
+        "id": "er-export",
+        "type": "button"
+      },
+      "evidence": {
+        "disabled": true,
+        "onclick": false,
+        "onsubmit": false,
+        "javascript_href": false,
+        "navigation_target": null,
+        "download": false,
+        "data_task_marker": false,
+        "data_capability_marker": true,
+        "capability_registered": true
+      },
+      "page": "elements",
+      "path": "elements.html"
+    },
+    {
+      "action_id": 10,
+      "kind": "button",
+      "state": "GOVERNED",
+      "task_id": null,
+      "capability_id": "media-catalog-navigation",
+      "explicit_unavailable_reason": null,
+      "identity": {
+        "id": "media-filter-sky",
+        "type": "button"
+      },
+      "evidence": {
+        "disabled": false,
+        "onclick": true,
+        "onsubmit": false,
+        "javascript_href": false,
+        "navigation_target": null,
+        "download": false,
+        "data_task_marker": false,
+        "data_capability_marker": true,
+        "capability_registered": true
+      },
+      "page": "media",
+      "path": "media.html"
+    },
+    {
+      "action_id": 11,
+      "kind": "button",
+      "state": "GOVERNED",
+      "task_id": null,
+      "capability_id": "media-catalog-navigation",
+      "explicit_unavailable_reason": null,
+      "identity": {
+        "id": "media-filter-earth",
+        "type": "button"
+      },
+      "evidence": {
+        "disabled": false,
+        "onclick": true,
+        "onsubmit": false,
+        "javascript_href": false,
+        "navigation_target": null,
+        "download": false,
+        "data_task_marker": false,
+        "data_capability_marker": true,
+        "capability_registered": true
+      },
+      "page": "media",
+      "path": "media.html"
+    },
+    {
+      "action_id": 12,
+      "kind": "button",
+      "state": "GOVERNED",
+      "task_id": null,
+      "capability_id": "media-catalog-navigation",
+      "explicit_unavailable_reason": null,
+      "identity": {
+        "id": "media-filter-wind",
+        "type": "button"
+      },
+      "evidence": {
+        "disabled": false,
+        "onclick": true,
+        "onsubmit": false,
+        "javascript_href": false,
+        "navigation_target": null,
+        "download": false,
+        "data_task_marker": false,
+        "data_capability_marker": true,
+        "capability_registered": true
+      },
+      "page": "media",
+      "path": "media.html"
+    },
+    {
+      "action_id": 13,
+      "kind": "button",
+      "state": "GOVERNED",
+      "task_id": null,
+      "capability_id": "media-catalog-navigation",
+      "explicit_unavailable_reason": null,
+      "identity": {
+        "id": "media-filter-metal",
+        "type": "button"
+      },
+      "evidence": {
+        "disabled": false,
+        "onclick": true,
+        "onsubmit": false,
+        "javascript_href": false,
+        "navigation_target": null,
+        "download": false,
+        "data_task_marker": false,
+        "data_capability_marker": true,
+        "capability_registered": true
+      },
+      "page": "media",
+      "path": "media.html"
+    },
+    {
+      "action_id": 3,
+      "kind": "button",
+      "state": "GOVERNED",
+      "task_id": null,
+      "capability_id": "media-catalog-navigation",
+      "explicit_unavailable_reason": null,
+      "identity": {
+        "id": "trailers-tab-science",
+        "type": "button"
+      },
+      "evidence": {
+        "disabled": false,
+        "onclick": true,
+        "onsubmit": false,
+        "javascript_href": false,
+        "navigation_target": null,
+        "download": false,
+        "data_task_marker": false,
+        "data_capability_marker": true,
+        "capability_registered": true
+      },
+      "page": "trailers",
+      "path": "trailers.html"
+    },
+    {
+      "action_id": 1,
+      "kind": "button",
+      "state": "GOVERNED",
+      "task_id": null,
+      "capability_id": "world-route-scan",
+      "explicit_unavailable_reason": null,
+      "identity": {
+        "id": "ow-realm-rescan",
+        "type": "button"
+      },
+      "evidence": {
+        "disabled": false,
+        "onclick": false,
+        "onsubmit": false,
+        "javascript_href": false,
+        "navigation_target": null,
+        "download": false,
+        "data_task_marker": false,
+        "data_capability_marker": true,
+        "capability_registered": true
+      },
+      "page": "world",
+      "path": "world.html"
     }
   ],
   "truth_boundary": "DOM presence does not prove functionality, authorization, truth, production deployment or successful execution.",

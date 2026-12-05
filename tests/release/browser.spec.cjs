@@ -96,7 +96,7 @@ test.describe('Omega production release surface', () => {
   test('signed-out navigation does not write member interest signals', async ({ page }) => {
     const writes = [];
     page.on('request', (request) => {
-      if (/\\/rest\\/v1\\/rpc\\/record_interest_signal(?:\\?|$)/.test(request.url())) {
+      if (request.url().includes('/rest/v1/rpc/record_interest_signal')) {
         writes.push(request.url());
       }
     });

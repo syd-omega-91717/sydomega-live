@@ -81,6 +81,31 @@ test.describe('Omega production release surface', () => {
     }
   });
 
+  test('page-world manifest navigation aborts do not become runtime errors', async ({ page }) => {
+    const membraneErrors = [];
+    page.on('console', (message) => {
+      if (message.text().includes('[Omega] page world membrane unavailable')) {
+        membraneErrors.push(message.text());
+      }
+    });
+    await visit(page, BASE_URL);
+    await page.waitForTimeout(900);
+    expect(membraneErrors).toEqual([]);
+  });
+
+  test('signed-out navigation does not write member interest signals', async ({ page }) => {
+    const writes = [];
+    page.on('request', (request) => {
+      if (/\\/rest\\/v1\\/rpc\\/record_interest_signal(?:\\?|$)/.test(request.url())) {
+        writes.push(request.url());
+      }
+    });
+    await visit(page, BASE_URL);
+    await page.goto('about:blank');
+    await page.waitForTimeout(250);
+    expect(writes).toEqual([]);
+  });
+
   test('Cloudflare runtime does not request disabled Vercel telemetry', async ({ page }) => {
     const providerRequests = [];
     page.on('request', (request) => {

@@ -207,22 +207,32 @@
 
   async function boot(){
     suppressMembrane=!!(document.body&&document.body.dataset&&document.body.dataset.noWorldMembrane==='true');
+    var controller = typeof AbortController === 'function' ? new AbortController() : null;
+    var fetchOptions = {cache:'no-store'};
+    if(controller){
+      fetchOptions.signal = controller.signal;
+      window.addEventListener('pagehide',function(){controller.abort();},{once:true});
+    }
     try{
-      var r=await fetch('/config/page-character-manifest.json',{cache:'no-store'});
+      var r=await fetch('/config/page-character-manifest.json',fetchOptions);
       if(!r.ok)throw new Error('page manifest '+r.status);
       manifest=await r.json();
       try{
-        var pr=await fetch('/config/page-world-actions.json',{cache:'no-store'});
+        var pr=await fetch('/config/page-world-actions.json',fetchOptions);
         if(pr.ok)pageWorld=await pr.json();
       }catch(_pageWorld){}
       try{
-        var wr=await fetch('/config/omega-world-manifest.json',{cache:'no-store'});
+        var wr=await fetch('/config/omega-world-manifest.json',fetchOptions);
         if(wr.ok)world=await wr.json();
-        var or=await fetch('/config/page-world-overrides.json',{cache:'no-store'});
+        var or=await fetch('/config/page-world-overrides.json',fetchOptions);
         if(or.ok)overrides=await or.json();
       }catch(_){}
+      if(controller&&controller.signal.aborted)return;
       inject();
-    }catch(e){console.warn('[Omega] page world membrane unavailable',e);}
+    }catch(e){
+      if((controller&&controller.signal.aborted)||(e&&e.name==='AbortError'))return;
+      console.warn('[Omega] page world membrane unavailable',e);
+    }
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot,{once:true});else boot();
   window.OmegaPageWorld={boot:boot,getArchetype:function(){return archetype;},getDistrict:function(){return district;},getPage:function(){return pageWorld;},getManifest:function(){return manifest;},getOverrides:function(){return overrides;}};

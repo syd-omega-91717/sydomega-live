@@ -1,0 +1,120 @@
+name: Pull Request Preview Browser Evidence
+
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened, ready_for_review]
+    paths:
+      - ".github/workflows/pr-preview-browser-evidence.yml"
+      - "tests/release/**"
+      - "playwright.config.cjs"
+      - "sw.js"
+      - "omega-sw-register.js"
+      - "offline.html"
+      - "elements.html"
+      - "elemental-resonance.js"
+      - "media.html"
+      - "trailers.html"
+      - "world.html"
+      - "world-realm-scan.js"
+      - "omega-world-engine.js"
+
+permissions:
+  contents: read
+  checks: read
+  issues: read
+  pull-requests: read
+
+concurrency:
+  group: pr-preview-browser-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  browser-preview:
+    name: Chromium browser evidence on exact Cloudflare PR preview
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    env:
+      npm_config_package_lock: 'false'
+      GH_TOKEN: ${{ github.token }}
+      PR_NUMBER: ${{ github.event.pull_request.number }}
+      HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+    steps:
+      - name: Checkout tested pull request
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+
+      - name: Setup Node
+        uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020
+        with:
+          node-version: "22"
+
+      - name: Wait for Cloudflare preview and verify exact release SHA
+        shell: bash
+        run: |
+          set -euo pipefail
+          short_sha="$(printf '%.7s' "$HEAD_SHA")"
+          state=""
+          for attempt in $(seq 1 60); do
+            state="$(gh api "repos/$GITHUB_REPOSITORY/commits/$HEAD_SHA/check-runs?per_page=100" --jq '.check_runs[] | select(.name == "Cloudflare Pages") | [.status, (.conclusion // "")] | @tsv' 2>/dev/null | tail -n 1 || true)"
+            if [ "$state" = "$(printf 'completed\tsuccess')" ]; then
+              break
+            fi
+            if [ "$state" = "$(printf 'completed\tfailure')" ]; then
+              echo "::error::Cloudflare Pages preview deployment failed for $HEAD_SHA"
+              exit 1
+            fi
+            sleep 10
+          done
+          [ "$state" = "$(printf 'completed\tsuccess')" ] || {
+            echo "::error::Timed out waiting for the Cloudflare Pages preview check"
+            exit 1
+          }
+
+          preview=""
+          for attempt in $(seq 1 30); do
+            comments="$(gh api "repos/$GITHUB_REPOSITORY/issues/$PR_NUMBER/comments?per_page=100" 2>/dev/null || echo '[]')"
+            preview="$(printf '%s' "$comments" | jq -r --arg bot "cloudflare-workers-and-pages[bot]" --arg sha "$short_sha" '[.[] | select(.user.login == $bot and (.body | contains($sha))) | .body] | last // ""' | grep -oE 'https://[A-Za-z0-9-]+\.sydomega\.pages\.dev' | head -n 1 || true)"
+            [ -n "$preview" ] && break
+            sleep 5
+          done
+          [ -n "$preview" ] || {
+            echo "::error::Cloudflare did not publish an exact-commit preview URL in the PR comments"
+            exit 1
+          }
+
+          manifest="$(curl --fail --silent --show-error --connect-timeout 10 --max-time 20 "$preview/.well-known/omega-release.json")"
+          served_sha="$(printf '%s' "$manifest" | jq -r '.commit_sha // ""')"
+          [ "$served_sha" = "$HEAD_SHA" ] || {
+            echo "::error::Preview SHA mismatch: expected $HEAD_SHA, received $served_sha"
+            exit 1
+          }
+
+          echo "OMEGA_BASE_URL=$preview" >> "$GITHUB_ENV"
+          echo "OMEGA_EXPECTED_SHA=$HEAD_SHA" >> "$GITHUB_ENV"
+          echo "PREVIEW_BROWSER_BASE=$preview"
+          echo "PREVIEW_RELEASE_SHA=$served_sha"
+
+      - name: Install isolated browser test dependencies
+        run: npm install --no-save --ignore-scripts @playwright/test@1.63.0 @axe-core/playwright@4.13.0
+
+      - name: Install Chromium and system dependencies
+        run: npx --no-install playwright install --with-deps chromium
+
+      - name: Run release browser suite against exact PR preview
+        shell: bash
+        run: |
+          set -euo pipefail
+          npx --no-install playwright test
+
+      - name: Upload preview browser evidence
+        if: always()
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+        with:
+          name: omega-pr-preview-browser-evidence
+          path: |
+            playwright-report
+            test-results
+          if-no-files-found: warn
+          retention-days: 30

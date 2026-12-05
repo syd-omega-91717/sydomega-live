@@ -170,8 +170,9 @@ test.describe('Omega production release surface', () => {
       const script = new URL(scriptURL);
       expect(script.origin).toBe(productionOrigin);
       expect(script.pathname).toBe('/sw.js');
-      if (process.env.GITHUB_SHA) {
-        expect(script.searchParams.get('v')).toBe(process.env.GITHUB_SHA.slice(0, 12));
+      const expectedSha = process.env.OMEGA_EXPECTED_SHA || process.env.GITHUB_SHA;
+      if (expectedSha) {
+        expect(script.searchParams.get('v')).toBe(expectedSha.slice(0, 12));
       }
     }
     expect(registration.omegaApiReady).toBe(true);

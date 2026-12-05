@@ -81,6 +81,19 @@ test.describe('Omega production release surface', () => {
     }
   });
 
+  test('Cloudflare runtime does not request disabled Vercel telemetry', async ({ page }) => {
+    const providerRequests = [];
+    page.on('request', (request) => {
+      const url = new URL(request.url());
+      if (
+        url.pathname.startsWith('/_vercel/insights/')
+        || url.pathname.startsWith('/_vercel/speed-insights/')
+      ) providerRequests.push(url.pathname);
+    });
+    await visit(page, BASE_URL);
+    expect(providerRequests).toEqual([]);
+  });
+
   test('Cloudflare Web Analytics CSP is narrowly permitted', async ({ request }) => {
     const response = await request.get(BASE_URL);
     expect(response.status()).toBeLessThan(400);
@@ -250,15 +263,12 @@ test.describe('Omega production release surface', () => {
         });
 
         try {
-          const response = await page.goto(
-            new URL(route, BASE_URL).toString(),
-            { waitUntil: 'domcontentloaded', timeout: 20000 },
-          );
-          expect(response).not.toBeNull();
+          await visit(page, new URL(route, BASE_URL).toString());
+          const response = await page.request.get(page.url());
           expect(response.status()).toBeLessThan(400);
           expect(response.headers()['content-security-policy']).toBeTruthy();
           await page.waitForTimeout(750);
-          const summary = await page.evaluate(() => {
+          const summary = await onSettled(page, () => page.evaluate(() => {
             const entries = window.__omegaCspViolations || [];
             const counts = {};
             for (const entry of entries) {
@@ -270,7 +280,7 @@ test.describe('Omega production release surface', () => {
               violationCount: entries.length,
               violations: counts,
             };
-          });
+          }));
           summaries.push({ requestedRoute: route, ...summary });
           console.log('CSP_RUNTIME_OBSERVATION ' + JSON.stringify(summaries[summaries.length - 1]));
         } finally {

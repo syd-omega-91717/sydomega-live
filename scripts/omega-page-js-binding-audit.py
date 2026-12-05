@@ -298,7 +298,7 @@ def main():
     data = audit_page(args.page) if args.page else audit_estate()
     output = ROOT / "config" / "omega-page-js-binding-audit.json"
     if args.write:
-        output.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\\n", encoding="utf-8")
+        output.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
         print(f"WROTE {output}")
     elif args.check:
         if not output.is_file():
@@ -325,4 +325,4 @@ def main():
     return 0
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())

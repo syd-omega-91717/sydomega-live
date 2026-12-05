@@ -40,6 +40,8 @@ jobs:
   materialize:
     if: github.actor != 'github-actions[bot]'
     runs-on: ubuntu-latest
+    outputs:
+      changed: ${{ steps.changed.outputs.changed }}
     steps:
       - name: Checkout exact event commit
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -77,7 +79,7 @@ jobs:
       - name: Upload refreshed evidence when changed
         id: changed
         run: |
-          if git diff --quiet -- config/omega-page-contracts.json config/omega-page-review-tasks.json config/omega-page-action-audit.json config/omega-page-contract-bootstrap.json; then
+          if git diff --quiet -- config/omega-page-contracts.json config/omega-page-review-tasks.json config/omega-page-action-audit.json config/omega-page-contract-bootstrap.json config/omega-page-js-binding-audit.json; then
             echo "No page evidence changes."
             echo "changed=false" >> "$GITHUB_OUTPUT"
           else
@@ -135,3 +137,53 @@ jobs:
             echo "- Semantic/authorization/production claims remain UNVERIFIED unless independently evidenced."
             echo "- Page contracts and action audit are uploaded as the page-evidence artifact when they change; nothing is pushed."
           } >> "$GITHUB_STEP_SUMMARY"
+  commit-pr-evidence:
+    needs: materialize
+    if: >-
+      ${{ github.event_name == 'pull_request'
+          && needs.materialize.outputs.changed == 'true'
+          && github.event.pull_request.head.repo.full_name == github.repository }}
+    runs-on: ubuntu-latest
+    permissions:
+      actions: read
+      contents: write
+    steps:
+      - name: Checkout PR source branch
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: ${{ github.repository }}
+          ref: ${{ github.event.pull_request.head.ref }}
+          token: ${{ github.token }}
+          fetch-depth: 0
+
+      - name: Download refreshed page evidence
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: page-evidence-${{ github.sha }}
+          path: /tmp/omega-page-evidence
+
+      - name: Download page-to-JavaScript inventory
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: page-js-binding-audit-${{ github.sha }}
+          path: /tmp/omega-page-js-binding-audit
+
+      - name: Commit validated generated evidence to PR branch
+        env:
+          GITHUB_HEAD_REF: ${{ github.event.pull_request.head.ref }}
+        run: |
+          set -euo pipefail
+          cp /tmp/omega-page-evidence/omega-page-contracts.json config/
+          cp /tmp/omega-page-evidence/omega-page-review-tasks.json config/
+          cp /tmp/omega-page-evidence/omega-page-action-audit.json config/
+          cp /tmp/omega-page-evidence/omega-page-contract-bootstrap.json config/
+          cp /tmp/omega-page-js-binding-audit/omega-page-js-binding-audit.json config/
+          if git diff --quiet -- config/omega-page-contracts.json config/omega-page-review-tasks.json config/omega-page-action-audit.json config/omega-page-contract-bootstrap.json config/omega-page-js-binding-audit.json; then
+            echo "Generated page evidence already matches the PR branch."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add config/omega-page-contracts.json config/omega-page-review-tasks.json config/omega-page-action-audit.json config/omega-page-contract-bootstrap.json config/omega-page-js-binding-audit.json
+          git commit -m "chore: refresh generated page evidence"
+          git push origin "HEAD:${GITHUB_HEAD_REF}"

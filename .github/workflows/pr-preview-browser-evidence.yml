@@ -97,7 +97,7 @@ jobs:
 
           headers="$(curl --fail --silent --show-error --location --max-time 30 --dump-header - --output /dev/null "$preview/")"
           echo "PREVIEW_RESPONSE_HEADERS_BEGIN"
-          printf '%s\\n' "$headers" | grep -iE '^(HTTP/|content-security-policy:|strict-transport-security:|x-content-type-options:|referrer-policy:|permissions-policy:)' || true
+          printf '%s\n' "$headers" | grep -iE '^(HTTP/|content-security-policy:|strict-transport-security:|x-content-type-options:|referrer-policy:|permissions-policy:)' || true
           echo "PREVIEW_RESPONSE_HEADERS_END"
 
           echo "OMEGA_BASE_URL=$preview" >> "$GITHUB_ENV"
@@ -131,7 +131,7 @@ jobs:
             sleep 2
           done
           headers="$(curl --fail --silent --show-error --max-time 10 --head http://127.0.0.1:8788/)"
-          csp="$(printf '%s\\n' "$headers" | sed -n 's/^[Cc]ontent-Security-Policy:[[:space:]]*//p' | tr -d '\\r' | tail -n 1)"
+          csp="$(printf '%s\\n' "$headers" | sed -n 's/^[Cc]ontent-Security-Policy:[[:space:]]*//p' | tr -d '\r' | tail -n 1)"
           [ -n "$csp" ] || {
             cat /tmp/omega-wrangler-pages.log
             echo "::error::Generated Cloudflare Pages artifact has no Content-Security-Policy header"

@@ -309,11 +309,10 @@ test.describe('Omega production release surface', () => {
               finalPath: location.pathname,
               violationCount: entries.length,
               violations: counts,
+              blockedOrigins: [...new Set(entries.map((entry) => entry.blockedOrigin))],
             };
           }));
-          const blockedCloudflareBeacon = Object.keys(summary.violations)
-            .filter((key) => key.includes('https://static.cloudflareinsights.com'));
-          expect(blockedCloudflareBeacon).toEqual([]);
+          expect(summary.blockedOrigins).not.toContain('https://static.cloudflareinsights.com');
           summaries.push({ requestedRoute: route, ...summary });
           console.log('CSP_RUNTIME_OBSERVATION ' + JSON.stringify(summaries[summaries.length - 1]));
         } finally {

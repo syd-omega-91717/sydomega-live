@@ -45,7 +45,6 @@
         "script_evidence": [
           "/bg.js",
           "/omega-analytics-init.js",
-          "/omega-canvas-hidpi.js",
           "/omega-morph.js",
           "/omega-speed-insights-init.js"
         ],
@@ -138,7 +137,7 @@
           "buttons": 4,
           "forms": 0,
           "inputs": 0,
-          "links": 2
+          "links": 1
         },
         "media_evidence": {
           "images": 0,
@@ -189,7 +188,6 @@
         "script_evidence": [
           "/bg.js",
           "/omega-analytics-init.js",
-          "/omega-canvas-hidpi.js",
           "/omega-demo-video.js",
           "/omega-morph.js",
           "/omega-password-guard.js",
@@ -498,8 +496,8 @@
         "interactive_evidence": {
           "buttons": 8,
           "forms": 0,
-          "inputs": 7,
-          "links": 1
+          "inputs": 8,
+          "links": 0
         },
         "media_evidence": {
           "images": 0,
@@ -604,9 +602,7 @@
         "source_content_audited": true,
         "script_evidence": [
           "/bg.js",
-          "/omega-agent-embed.js",
           "/omega-analytics-init.js",
-          "/omega-canvas-hidpi.js",
           "/omega-morph.js",
           "/omega-speed-insights-init.js"
         ],
@@ -666,7 +662,6 @@
         "source_content_audited": true,
         "script_evidence": [
           "/bg.js",
-          "/omega-agent-embed.js",
           "/omega-agent-operations.js",
           "/omega-morph.js"
         ],
@@ -759,7 +754,7 @@
           "images": 0,
           "video": 0,
           "audio": 0,
-          "iframes": 3
+          "iframes": 0
         }
       }
     },
@@ -806,7 +801,6 @@
         "script_evidence": [
           "/bg.js",
           "/omega-analytics-init.js",
-          "/omega-canvas-hidpi.js",
           "/omega-morph.js",
           "/omega-speed-insights-init.js"
         ],
@@ -880,8 +874,6 @@
           "/approvals.js",
           "/bg.js",
           "/omega-analytics-init.js",
-          "/omega-canvas-hidpi.js",
-          "/omega-certificate-console.js",
           "/omega-morph.js",
           "/omega-speed-insights-init.js"
         ],
@@ -900,7 +892,7 @@
           "buttons": 16,
           "forms": 0,
           "inputs": 3,
-          "links": 2
+          "links": 1
         },
         "media_evidence": {
           "images": 0,
@@ -944,7 +936,6 @@
         "script_evidence": [
           "/bg.js",
           "/omega-analytics-init.js",
-          "/omega-canvas-hidpi.js",
           "/omega-morph.js",
           "/omega-speed-insights-init.js"
         ],
@@ -1248,7 +1239,6 @@
         "script_evidence": [
           "/bg.js",
           "/omega-analytics-init.js",
-          "/omega-canvas-hidpi.js",
           "/omega-esc.js",
           "/omega-morph.js",
           "/omega-speed-insights-init.js"
@@ -1315,7 +1305,6 @@
         "script_evidence": [
           "/bg.js",
           "/omega-analytics-init.js",
-          "/omega-canvas-hidpi.js",
           "/omega-morph.js",
           "/omega-speed-insights-init.js",
           "omega-ui.js"
@@ -1384,7 +1373,6 @@
         "script_evidence": [
           "/bg.js",
           "/omega-analytics-init.js",
-          "/omega-canvas-hidpi.js",
           "/omega-morph.js",
           "/omega-speed-insights-init.js"
         ],
@@ -1600,7 +1588,6 @@
         "script_evidence": [
           "/bg.js",
           "/omega-analytics-init.js",
-          "/omega-canvas-hidpi.js",
           "/omega-esc.js",
           "/omega-morph.js",
           "/omega-speed-insights-init.js"
@@ -1675,7 +1662,6 @@
         "script_evidence": [
           "/bg.js",
           "/omega-analytics-init.js",
-          "/omega-finance-notice.js",
           "/omega-morph.js",
           "/omega-speed-insights-init.js"
         ],
@@ -1819,7 +1805,6 @@
         "script_evidence": [
           "/bg.js",
           "/omega-analytics-init.js",
-          "/omega-canvas-hidpi.js",
           "/omega-morph.js",
           "/omega-speed-insights-init.js",
           "omega-ui.js"
@@ -1881,8 +1866,6 @@
         "script_evidence": [
           "/bg.js",
           "/omega-analytics-init.js",
-          "/omega-canvas-hidpi.js",
-          "/omega-esc.js",
           "/omega-morph.js",
           "/omega-speed-insights-init.js",
           "omega-ui.js"
@@ -2012,7 +1995,6 @@
           "/bg.js",
           "/omega-analytics-init.js",
           "/omega-morph.js",
-          "/omega-relearn-sigil-mana.js",
           "/omega-speed-insights-init.js"
         ],
         "data_evidence": {
@@ -2108,8 +2090,8 @@
           "links": 7
         },
         "media_evidence": {
-          "images": 1,
-          "video": 1,
+          "images": 0,
+          "video": 0,
           "audio": 0,
           "iframes": 0
         }
@@ -2355,7 +2337,6 @@
         "script_evidence": [
           "/bg.js",
           "/omega-analytics-init.js",
-          "/omega-canvas-hidpi.js",
           "/omega-morph.js",
           "/omega-speed-insights-init.js"
         ],
@@ -2426,7 +2407,6 @@
         "script_evidence": [
           "/bg.js",
           "/omega-analytics-init.js",
-          "/omega-canvas-hidpi.js",
           "/omega-living-city.js",
           "/omega-morph.js",
           "/omega-speed-insights-init.js"
@@ -2493,7 +2473,6 @@
         "script_evidence": [
           "/bg.js",
           "/omega-analytics-init.js",
-          "/omega-canvas-hidpi.js",
           "/omega-morph.js",
           "/omega-sparkline.js",
           "/omega-speed-insights-init.js"
@@ -2595,64 +2574,6 @@
       }
     },
     {
-      "page_id": "command-center",
-      "path": "command-center.html",
-      "contract_state": "EVIDENCE_CONTRACT",
-      "authority": "REPOSITORY_SOURCE_EVIDENCE_ONLY",
-      "workspace": "UNVERIFIED",
-      "domain": "UNVERIFIED",
-      "primary_role": "UNVERIFIED",
-      "purpose": "&#937; SYD OMEGA 91717 &mdash; Command Center",
-      "data_sources": "UNVERIFIED",
-      "capabilities": [
-        "UNVERIFIED"
-      ],
-      "tasks": {
-        "state": "OPEN_TASK",
-        "ids": [
-          "PAGE::command-center::REVIEW"
-        ]
-      },
-      "authorization": "UNVERIFIED",
-      "truth_states": [
-        "UNVERIFIED"
-      ],
-      "asset_requirements": "UNVERIFIED",
-      "events": "UNVERIFIED",
-      "failure_paths": "UNVERIFIED",
-      "accessibility": "UNVERIFIED",
-      "responsive": "UNVERIFIED",
-      "traceability": {
-        "page_source": "command-center.html",
-        "source_content_audited": true,
-        "script_evidence": [
-          "/bg.js",
-          "/omega-morph.js"
-        ],
-        "data_evidence": "UNVERIFIED",
-        "capability_registry_matches": [],
-        "domain_candidates": []
-      },
-      "evidence": {
-        "filesystem_present": true,
-        "source_content_audited": true,
-        "source_audited_at": "CI_RUNTIME",
-        "method": "direct HTML source inspection",
-        "interactive_evidence": {
-          "buttons": 0,
-          "forms": 0,
-          "inputs": 0,
-          "links": 1
-        },
-        "media_evidence": {
-          "images": 0,
-          "video": 0,
-          "audio": 0,
-          "iframes": 0
-        }
-      }
-    },
-    {
       "page_id": "command",
       "path": "command.html",
       "contract_state": "EVIDENCE_CONTRACT",
@@ -2682,6 +2603,64 @@
       "responsive": "UNVERIFIED",
       "traceability": {
         "page_source": "command.html",
+        "source_content_audited": true,
+        "script_evidence": [
+          "/bg.js",
+          "/omega-morph.js"
+        ],
+        "data_evidence": "UNVERIFIED",
+        "capability_registry_matches": [],
+        "domain_candidates": []
+      },
+      "evidence": {
+        "filesystem_present": true,
+        "source_content_audited": true,
+        "source_audited_at": "CI_RUNTIME",
+        "method": "direct HTML source inspection",
+        "interactive_evidence": {
+          "buttons": 0,
+          "forms": 0,
+          "inputs": 0,
+          "links": 1
+        },
+        "media_evidence": {
+          "images": 0,
+          "video": 0,
+          "audio": 0,
+          "iframes": 0
+        }
+      }
+    },
+    {
+      "page_id": "command-center",
+      "path": "command-center.html",
+      "contract_state": "EVIDENCE_CONTRACT",
+      "authority": "REPOSITORY_SOURCE_EVIDENCE_ONLY",
+      "workspace": "UNVERIFIED",
+      "domain": "UNVERIFIED",
+      "primary_role": "UNVERIFIED",
+      "purpose": "&#937; SYD OMEGA 91717 &mdash; Command Center",
+      "data_sources": "UNVERIFIED",
+      "capabilities": [
+        "UNVERIFIED"
+      ],
+      "tasks": {
+        "state": "OPEN_TASK",
+        "ids": [
+          "PAGE::command-center::REVIEW"
+        ]
+      },
+      "authorization": "UNVERIFIED",
+      "truth_states": [
+        "UNVERIFIED"
+      ],
+      "asset_requirements": "UNVERIFIED",
+      "events": "UNVERIFIED",
+      "failure_paths": "UNVERIFIED",
+      "accessibility": "UNVERIFIED",
+      "responsive": "UNVERIFIED",
+      "traceability": {
+        "page_source": "command-center.html",
         "source_content_audited": true,
         "script_evidence": [
           "/bg.js",
@@ -2891,7 +2870,6 @@
         "script_evidence": [
           "/bg.js",
           "/omega-analytics-init.js",
-          "/omega-canvas-hidpi.js",
           "/omega-esc.js",
           "/omega-morph.js",
           "/omega-sparkline.js",
@@ -3345,7 +3323,6 @@
           "/bg.js",
           "/nav.js",
           "/omega-analytics-init.js",
-          "/omega-canvas-hidpi.js",
           "/omega-cosmos-native.js",
           "/omega-demo-video.js",
           "/omega-esc.js",
@@ -3799,12 +3776,14 @@
       "workspace": "GENESIS / COMMAND",
       "domain": "PLATFORM_ORCHESTRATION",
       "primary_role": "AUTHENTICATED_MEMBER",
-      "purpose": "&#937; SYD OMEGA 91717 &mdash; Command Bridge",
+      "purpose": "Canonical Genesis / Command entry point for daily member work, the 18-module command index, source-backed command wall, and governed navigation to World, Global State, Evidence, Replay & Recovery, and Module Access.",
       "data_sources": {
         "supabase_tables": [
           "activity_feed",
           "ai_memory",
           "enterprise_accounts",
+          "member_presence",
+          "platform_events",
           "profiles",
           "risk_register",
           "task_completions",
@@ -3815,7 +3794,6 @@
         ],
         "supabase_rpcs": [
           "get_analytics_summary",
-          "omega_dashboard_public_metrics",
           "owner_security_status"
         ]
       },
@@ -3833,32 +3811,32 @@
       "tasks": {
         "state": "OPEN_TASK",
         "ids": [
+          "PAGE::dashboard::GENESIS_COMMAND_BROWSER_REGRESSION",
+          "PAGE::dashboard::GENESIS_I18N_REVIEW",
           "PAGE::dashboard::REVIEW"
         ]
       },
-      "authorization": "UNVERIFIED",
+      "authorization": "AUTHENTICATED_DASHBOARD_SESSION; MEMBER_DATA_READS_REMAIN_SUBJECT_TO_SUPABASE_RLS; EXISTING_OWNER_ONLY_RPC_BOUNDARIES_PRESERVED; ROUTE_NAVIGATION_GRANTS_NO_PRIVILEGES",
       "truth_states": [
+        "LIVE",
+        "CALCULATED",
+        "UNAVAILABLE",
         "UNVERIFIED"
       ],
-      "asset_requirements": "UNVERIFIED",
-      "events": "UNVERIFIED",
-      "failure_paths": "UNVERIFIED",
-      "accessibility": "UNVERIFIED",
-      "responsive": "UNVERIFIED",
+      "asset_requirements": "Same-origin Genesis command JavaScript and CSS; same-origin .well-known/omega-release.json read; existing dashboard assets and provider integrations remain page-owned.",
+      "events": "Existing dashboard telemetry and action instrumentation remain unchanged; Genesis route directory and release identity read are read-only and emit no domain mutation.",
+      "failure_paths": "Release manifest read failure displays DEPLOYED BUILD UNAVAILABLE; route directory is rendered from a fixed same-origin allowlist; no metric or provider state is fabricated; specialist pages retain their own failure and authorization handling.",
+      "accessibility": "Semantic section headings; keyboard-operable route anchors; labelled tablist and tabpanel; ArrowLeft/ArrowRight/Home/End tab navigation; visible focus indicators; reduced-motion support. Manual screen-reader and device verification remains pending.",
+      "responsive": "Responsive route cards use three columns, two columns, then one column at mobile breakpoints; mobile cards retain large readable text and touch targets; reduced-motion preference is respected. Manual browser/device verification remains pending.",
       "traceability": {
         "page_source": "dashboard.html",
         "source_content_audited": true,
         "script_evidence": [
           "/bg.js",
           "/omega-analytics-init.js",
-          "/omega-canvas-hidpi.js",
-          "/omega-character-card.js",
-          "/omega-collapse.js",
           "/omega-command-dock.js",
-          "/omega-command-wall.js",
           "/omega-constellation.js",
           "/omega-daily.js",
-          "/omega-ecosystem-home.js",
           "/omega-esc.js",
           "/omega-genesis-command.js",
           "/omega-morph.js",
@@ -3871,6 +3849,8 @@
             "activity_feed",
             "ai_memory",
             "enterprise_accounts",
+            "member_presence",
+            "platform_events",
             "profiles",
             "risk_register",
             "task_completions",
@@ -3881,23 +3861,31 @@
           ],
           "supabase_rpcs": [
             "get_analytics_summary",
-            "omega_dashboard_public_metrics",
             "owner_security_status"
           ]
         },
         "capability_registry_matches": [],
-        "domain_candidates": []
+        "domain_candidates": [
+          "GENESIS / COMMAND"
+        ],
+        "style_evidence": [
+          "/omega-genesis-command.css"
+        ],
+        "static_data_sources": [
+          "/config/omega-sovereign-hubs.json (source-of-truth mirror enforced by contract test)",
+          "/.well-known/omega-release.json (same-origin deployed release identity)"
+        ]
       },
       "evidence": {
         "filesystem_present": true,
         "source_content_audited": true,
-        "source_audited_at": "CI_RUNTIME",
+        "source_audited_at": "2026-11-22",
         "method": "direct HTML source inspection",
         "interactive_evidence": {
           "buttons": 27,
           "forms": 0,
           "inputs": 14,
-          "links": 20
+          "links": 12
         },
         "media_evidence": {
           "images": 0,
@@ -4082,7 +4070,7 @@
           "links": 0
         },
         "media_evidence": {
-          "images": 2,
+          "images": 1,
           "video": 0,
           "audio": 0,
           "iframes": 0
@@ -4404,7 +4392,6 @@
         "script_evidence": [
           "/bg.js",
           "/omega-analytics-init.js",
-          "/omega-canvas-hidpi.js",
           "/omega-morph.js",
           "/omega-speed-insights-init.js"
         ],
@@ -4452,8 +4439,7 @@
         "supabase_rpcs": []
       },
       "capabilities": [
-        "elemental-canon-navigation",
-        "elemental-resonance-composer"
+        "UNVERIFIED"
       ],
       "tasks": {
         "state": "OPEN_TASK",
@@ -4475,7 +4461,6 @@
         "source_content_audited": true,
         "script_evidence": [
           "/bg.js",
-          "/elemental-resonance.js",
           "/omega-analytics-init.js",
           "/omega-morph.js",
           "/omega-speed-insights-init.js"
@@ -4486,10 +4471,7 @@
           ],
           "supabase_rpcs": []
         },
-        "capability_registry_matches": [
-          "elemental-canon-navigation",
-          "elemental-resonance-composer"
-        ],
+        "capability_registry_matches": [],
         "domain_candidates": []
       },
       "evidence": {
@@ -4498,9 +4480,9 @@
         "source_audited_at": "CI_RUNTIME",
         "method": "direct HTML source inspection",
         "interactive_evidence": {
-          "buttons": 7,
+          "buttons": 4,
           "forms": 0,
-          "inputs": 3,
+          "inputs": 0,
           "links": 0
         },
         "media_evidence": {
@@ -4545,7 +4527,6 @@
         "script_evidence": [
           "/bg.js",
           "/omega-analytics-init.js",
-          "/omega-canvas-hidpi.js",
           "/omega-morph.js",
           "/omega-speed-insights-init.js"
         ],
@@ -5025,10 +5006,7 @@
         "script_evidence": [
           "/bg.js",
           "/omega-analytics-init.js",
-          "/omega-canvas-hidpi.js",
-          "/omega-empty-guide.js",
           "/omega-esc.js",
-          "/omega-finance-notice.js",
           "/omega-local-backup.js",
           "/omega-morph.js",
           "/omega-sparkline.js",
@@ -5044,7 +5022,7 @@
         "source_audited_at": "CI_RUNTIME",
         "method": "direct HTML source inspection",
         "interactive_evidence": {
-          "buttons": 17,
+          "buttons": 14,
           "forms": 0,
           "inputs": 9,
           "links": 0
@@ -5171,7 +5149,6 @@
           "/family-tree.js",
           "/nav.js",
           "/omega-analytics-init.js",
-          "/omega-canvas-hidpi.js",
           "/omega-demo-video.js",
           "/omega-esc.js",
           "/omega-morph.js",
@@ -5202,7 +5179,7 @@
         "source_audited_at": "CI_RUNTIME",
         "method": "direct HTML source inspection",
         "interactive_evidence": {
-          "buttons": 5,
+          "buttons": 7,
           "forms": 0,
           "inputs": 12,
           "links": 0
@@ -5249,7 +5226,6 @@
         "script_evidence": [
           "/bg.js",
           "/omega-analytics-init.js",
-          "/omega-canvas-hidpi.js",
           "/omega-morph.js",
           "/omega-sparkline.js",
           "/omega-speed-insights-init.js"
@@ -5457,7 +5433,6 @@
         "script_evidence": [
           "/bg.js",
           "/omega-analytics-init.js",
-          "/omega-canvas-hidpi.js",
           "/omega-esc.js",
           "/omega-morph.js",
           "/omega-speed-insights-init.js",
@@ -5682,66 +5657,6 @@
       }
     },
     {
-      "page_id": "game-origins-bridge",
-      "path": "game-origins-bridge.html",
-      "contract_state": "EVIDENCE_CONTRACT",
-      "authority": "REPOSITORY_SOURCE_EVIDENCE_ONLY",
-      "workspace": "UNVERIFIED",
-      "domain": "UNVERIFIED",
-      "primary_role": "UNVERIFIED",
-      "purpose": "&#937; SYD OMEGA 91717 &mdash; TWO-HAND BRIDGE",
-      "data_sources": "UNVERIFIED",
-      "capabilities": [
-        "UNVERIFIED"
-      ],
-      "tasks": {
-        "state": "OPEN_TASK",
-        "ids": [
-          "PAGE::game-origins-bridge::REVIEW"
-        ]
-      },
-      "authorization": "UNVERIFIED",
-      "truth_states": [
-        "UNVERIFIED"
-      ],
-      "asset_requirements": "UNVERIFIED",
-      "events": "UNVERIFIED",
-      "failure_paths": "UNVERIFIED",
-      "accessibility": "UNVERIFIED",
-      "responsive": "UNVERIFIED",
-      "traceability": {
-        "page_source": "game-origins-bridge.html",
-        "source_content_audited": true,
-        "script_evidence": [
-          "/bg.js",
-          "/omega-bridge-game.js",
-          "/omega-bridge-logic.js",
-          "/omega-morph.js"
-        ],
-        "data_evidence": "UNVERIFIED",
-        "capability_registry_matches": [],
-        "domain_candidates": []
-      },
-      "evidence": {
-        "filesystem_present": true,
-        "source_content_audited": true,
-        "source_audited_at": "CI_RUNTIME",
-        "method": "direct HTML source inspection",
-        "interactive_evidence": {
-          "buttons": 8,
-          "forms": 0,
-          "inputs": 0,
-          "links": 1
-        },
-        "media_evidence": {
-          "images": 0,
-          "video": 0,
-          "audio": 0,
-          "iframes": 0
-        }
-      }
-    },
-    {
       "page_id": "game-origins",
       "path": "game-origins.html",
       "contract_state": "EVIDENCE_CONTRACT",
@@ -5795,6 +5710,66 @@
           "forms": 0,
           "inputs": 0,
           "links": 0
+        },
+        "media_evidence": {
+          "images": 0,
+          "video": 0,
+          "audio": 0,
+          "iframes": 0
+        }
+      }
+    },
+    {
+      "page_id": "game-origins-bridge",
+      "path": "game-origins-bridge.html",
+      "contract_state": "EVIDENCE_CONTRACT",
+      "authority": "REPOSITORY_SOURCE_EVIDENCE_ONLY",
+      "workspace": "UNVERIFIED",
+      "domain": "UNVERIFIED",
+      "primary_role": "UNVERIFIED",
+      "purpose": "&#937; SYD OMEGA 91717 &mdash; TWO-HAND BRIDGE",
+      "data_sources": "UNVERIFIED",
+      "capabilities": [
+        "UNVERIFIED"
+      ],
+      "tasks": {
+        "state": "OPEN_TASK",
+        "ids": [
+          "PAGE::game-origins-bridge::REVIEW"
+        ]
+      },
+      "authorization": "UNVERIFIED",
+      "truth_states": [
+        "UNVERIFIED"
+      ],
+      "asset_requirements": "UNVERIFIED",
+      "events": "UNVERIFIED",
+      "failure_paths": "UNVERIFIED",
+      "accessibility": "UNVERIFIED",
+      "responsive": "UNVERIFIED",
+      "traceability": {
+        "page_source": "game-origins-bridge.html",
+        "source_content_audited": true,
+        "script_evidence": [
+          "/bg.js",
+          "/omega-bridge-game.js",
+          "/omega-bridge-logic.js",
+          "/omega-morph.js"
+        ],
+        "data_evidence": "UNVERIFIED",
+        "capability_registry_matches": [],
+        "domain_candidates": []
+      },
+      "evidence": {
+        "filesystem_present": true,
+        "source_content_audited": true,
+        "source_audited_at": "CI_RUNTIME",
+        "method": "direct HTML source inspection",
+        "interactive_evidence": {
+          "buttons": 8,
+          "forms": 0,
+          "inputs": 0,
+          "links": 1
         },
         "media_evidence": {
           "images": 0,
@@ -5931,10 +5906,10 @@
         "source_audited_at": "CI_RUNTIME",
         "method": "direct HTML source inspection",
         "interactive_evidence": {
-          "buttons": 4,
+          "buttons": 5,
           "forms": 0,
           "inputs": 0,
-          "links": 3
+          "links": 0
         },
         "media_evidence": {
           "images": 0,
@@ -6218,6 +6193,76 @@
       }
     },
     {
+      "page_id": "graph",
+      "path": "graph.html",
+      "contract_state": "EVIDENCE_CONTRACT",
+      "authority": "REPOSITORY_SOURCE_EVIDENCE_ONLY",
+      "workspace": "UNVERIFIED",
+      "domain": "UNVERIFIED",
+      "primary_role": "UNVERIFIED",
+      "purpose": "&#937; SYD OMEGA 91717 &mdash; CONSTELLATION GRAPH",
+      "data_sources": {
+        "supabase_tables": [
+          "profiles"
+        ],
+        "supabase_rpcs": []
+      },
+      "capabilities": [
+        "UNVERIFIED"
+      ],
+      "tasks": {
+        "state": "OPEN_TASK",
+        "ids": [
+          "PAGE::graph::REVIEW"
+        ]
+      },
+      "authorization": "UNVERIFIED",
+      "truth_states": [
+        "UNVERIFIED"
+      ],
+      "asset_requirements": "UNVERIFIED",
+      "events": "UNVERIFIED",
+      "failure_paths": "UNVERIFIED",
+      "accessibility": "UNVERIFIED",
+      "responsive": "UNVERIFIED",
+      "traceability": {
+        "page_source": "graph.html",
+        "source_content_audited": true,
+        "script_evidence": [
+          "/bg.js",
+          "/omega-analytics-init.js",
+          "/omega-morph.js",
+          "/omega-speed-insights-init.js"
+        ],
+        "data_evidence": {
+          "supabase_tables": [
+            "profiles"
+          ],
+          "supabase_rpcs": []
+        },
+        "capability_registry_matches": [],
+        "domain_candidates": []
+      },
+      "evidence": {
+        "filesystem_present": true,
+        "source_content_audited": true,
+        "source_audited_at": "CI_RUNTIME",
+        "method": "direct HTML source inspection",
+        "interactive_evidence": {
+          "buttons": 9,
+          "forms": 0,
+          "inputs": 0,
+          "links": 0
+        },
+        "media_evidence": {
+          "images": 0,
+          "video": 0,
+          "audio": 0,
+          "iframes": 0
+        }
+      }
+    },
+    {
       "page_id": "graph-admin",
       "path": "graph-admin.html",
       "contract_state": "EVIDENCE_CONTRACT",
@@ -6302,8 +6347,11 @@
       "workspace": "UNVERIFIED",
       "domain": "UNVERIFIED",
       "primary_role": "UNVERIFIED",
-      "purpose": "Ω SYD OMEGA 91717 — Graph Anomalies Route",
-      "data_sources": "UNVERIFIED",
+      "purpose": "Legacy compatibility route redirects to /insight.html?lens=anomaly; canonical graph experience lives in INSIGHT.",
+      "data_sources": {
+        "supabase_tables": [],
+        "supabase_rpcs": []
+      },
       "capabilities": [
         "UNVERIFIED"
       ],
@@ -6326,11 +6374,11 @@
         "page_source": "graph-anomalies.html",
         "source_content_audited": true,
         "script_evidence": [
+          "/omega-morph.js",
           "/bg.js",
-          "/nav.js",
-          "/omega-morph.js"
+          "/nav.js"
         ],
-        "data_evidence": "UNVERIFIED",
+        "data_evidence": "none — compatibility redirect only",
         "capability_registry_matches": [],
         "domain_candidates": []
       },
@@ -6361,8 +6409,11 @@
       "workspace": "UNVERIFIED",
       "domain": "UNVERIFIED",
       "primary_role": "UNVERIFIED",
-      "purpose": "Ω SYD OMEGA 91717 — Entity Centrality Route",
-      "data_sources": "UNVERIFIED",
+      "purpose": "Legacy compatibility route redirects to /insight.html?lens=central; canonical graph experience lives in INSIGHT.",
+      "data_sources": {
+        "supabase_tables": [],
+        "supabase_rpcs": []
+      },
       "capabilities": [
         "UNVERIFIED"
       ],
@@ -6385,11 +6436,11 @@
         "page_source": "graph-centrality.html",
         "source_content_audited": true,
         "script_evidence": [
+          "/omega-morph.js",
           "/bg.js",
-          "/nav.js",
-          "/omega-morph.js"
+          "/nav.js"
         ],
-        "data_evidence": "UNVERIFIED",
+        "data_evidence": "none — compatibility redirect only",
         "capability_registry_matches": [],
         "domain_candidates": []
       },
@@ -6420,8 +6471,11 @@
       "workspace": "UNVERIFIED",
       "domain": "UNVERIFIED",
       "primary_role": "UNVERIFIED",
-      "purpose": "Ω SYD OMEGA 91717 — Graph Evidence Route",
-      "data_sources": "UNVERIFIED",
+      "purpose": "Legacy compatibility route redirects to /insight.html?lens=evidence; canonical graph experience lives in INSIGHT.",
+      "data_sources": {
+        "supabase_tables": [],
+        "supabase_rpcs": []
+      },
       "capabilities": [
         "UNVERIFIED"
       ],
@@ -6444,11 +6498,11 @@
         "page_source": "graph-evidence.html",
         "source_content_audited": true,
         "script_evidence": [
+          "/omega-morph.js",
           "/bg.js",
-          "/nav.js",
-          "/omega-morph.js"
+          "/nav.js"
         ],
-        "data_evidence": "UNVERIFIED",
+        "data_evidence": "none — compatibility redirect only",
         "capability_registry_matches": [],
         "domain_candidates": []
       },
@@ -6479,8 +6533,11 @@
       "workspace": "UNVERIFIED",
       "domain": "UNVERIFIED",
       "primary_role": "UNVERIFIED",
-      "purpose": "Ω SYD OMEGA 91717 — Graph Explorer Route",
-      "data_sources": "UNVERIFIED",
+      "purpose": "Legacy compatibility route redirects to /insight.html?lens=graph; canonical graph experience lives in INSIGHT.",
+      "data_sources": {
+        "supabase_tables": [],
+        "supabase_rpcs": []
+      },
       "capabilities": [
         "UNVERIFIED"
       ],
@@ -6503,11 +6560,11 @@
         "page_source": "graph-explorer.html",
         "source_content_audited": true,
         "script_evidence": [
+          "/omega-morph.js",
           "/bg.js",
-          "/nav.js",
-          "/omega-morph.js"
+          "/nav.js"
         ],
-        "data_evidence": "UNVERIFIED",
+        "data_evidence": "none — compatibility redirect only",
         "capability_registry_matches": [],
         "domain_candidates": []
       },
@@ -6538,8 +6595,11 @@
       "workspace": "UNVERIFIED",
       "domain": "UNVERIFIED",
       "primary_role": "UNVERIFIED",
-      "purpose": "Ω SYD OMEGA 91717 — Graph Timeline Route",
-      "data_sources": "UNVERIFIED",
+      "purpose": "Legacy compatibility route redirects to /insight.html?lens=time; canonical graph experience lives in INSIGHT.",
+      "data_sources": {
+        "supabase_tables": [],
+        "supabase_rpcs": []
+      },
       "capabilities": [
         "UNVERIFIED"
       ],
@@ -6562,11 +6622,11 @@
         "page_source": "graph-timeline.html",
         "source_content_audited": true,
         "script_evidence": [
+          "/omega-morph.js",
           "/bg.js",
-          "/nav.js",
-          "/omega-morph.js"
+          "/nav.js"
         ],
-        "data_evidence": "UNVERIFIED",
+        "data_evidence": "none — compatibility redirect only",
         "capability_registry_matches": [],
         "domain_candidates": []
       },
@@ -6590,76 +6650,6 @@
       }
     },
     {
-      "page_id": "graph",
-      "path": "graph.html",
-      "contract_state": "EVIDENCE_CONTRACT",
-      "authority": "REPOSITORY_SOURCE_EVIDENCE_ONLY",
-      "workspace": "UNVERIFIED",
-      "domain": "UNVERIFIED",
-      "primary_role": "UNVERIFIED",
-      "purpose": "&#937; SYD OMEGA 91717 &mdash; CONSTELLATION GRAPH",
-      "data_sources": {
-        "supabase_tables": [
-          "profiles"
-        ],
-        "supabase_rpcs": []
-      },
-      "capabilities": [
-        "UNVERIFIED"
-      ],
-      "tasks": {
-        "state": "OPEN_TASK",
-        "ids": [
-          "PAGE::graph::REVIEW"
-        ]
-      },
-      "authorization": "UNVERIFIED",
-      "truth_states": [
-        "UNVERIFIED"
-      ],
-      "asset_requirements": "UNVERIFIED",
-      "events": "UNVERIFIED",
-      "failure_paths": "UNVERIFIED",
-      "accessibility": "UNVERIFIED",
-      "responsive": "UNVERIFIED",
-      "traceability": {
-        "page_source": "graph.html",
-        "source_content_audited": true,
-        "script_evidence": [
-          "/bg.js",
-          "/omega-analytics-init.js",
-          "/omega-morph.js",
-          "/omega-speed-insights-init.js"
-        ],
-        "data_evidence": {
-          "supabase_tables": [
-            "profiles"
-          ],
-          "supabase_rpcs": []
-        },
-        "capability_registry_matches": [],
-        "domain_candidates": []
-      },
-      "evidence": {
-        "filesystem_present": true,
-        "source_content_audited": true,
-        "source_audited_at": "CI_RUNTIME",
-        "method": "direct HTML source inspection",
-        "interactive_evidence": {
-          "buttons": 9,
-          "forms": 0,
-          "inputs": 0,
-          "links": 0
-        },
-        "media_evidence": {
-          "images": 0,
-          "video": 0,
-          "audio": 0,
-          "iframes": 0
-        }
-      }
-    },
-    {
       "page_id": "graphify",
       "path": "graphify.html",
       "contract_state": "EVIDENCE_CONTRACT",
@@ -6667,8 +6657,11 @@
       "workspace": "UNVERIFIED",
       "domain": "UNVERIFIED",
       "primary_role": "UNVERIFIED",
-      "purpose": "Ω SYD OMEGA 91717 — Graphify Route",
-      "data_sources": "UNVERIFIED",
+      "purpose": "Legacy compatibility route redirects to /insight.html?lens=graph&tools=1; canonical graph experience lives in INSIGHT.",
+      "data_sources": {
+        "supabase_tables": [],
+        "supabase_rpcs": []
+      },
       "capabilities": [
         "UNVERIFIED"
       ],
@@ -6691,11 +6684,11 @@
         "page_source": "graphify.html",
         "source_content_audited": true,
         "script_evidence": [
+          "/omega-morph.js",
           "/bg.js",
-          "/nav.js",
-          "/omega-morph.js"
+          "/nav.js"
         ],
-        "data_evidence": "UNVERIFIED",
+        "data_evidence": "none — compatibility redirect only",
         "capability_registry_matches": [],
         "domain_candidates": []
       },
@@ -6708,7 +6701,7 @@
           "buttons": 0,
           "forms": 0,
           "inputs": 0,
-          "links": 2
+          "links": 1
         },
         "media_evidence": {
           "images": 0,
@@ -7304,9 +7297,7 @@
           "/bg.js",
           "/nav.js",
           "/omega-analytics-init.js",
-          "/omega-canvas-hidpi.js",
           "/omega-demo-video.js",
-          "/omega-honors-vault.js",
           "/omega-morph.js",
           "/omega-speed-insights-init.js"
         ],
@@ -7328,10 +7319,10 @@
         "source_audited_at": "CI_RUNTIME",
         "method": "direct HTML source inspection",
         "interactive_evidence": {
-          "buttons": 8,
+          "buttons": 7,
           "forms": 0,
           "inputs": 0,
-          "links": 1
+          "links": 0
         },
         "media_evidence": {
           "images": 0,
@@ -7455,7 +7446,6 @@
         "script_evidence": [
           "/bg.js",
           "/omega-analytics-init.js",
-          "/omega-canvas-hidpi.js",
           "/omega-morph.js",
           "/omega-speed-insights-init.js"
         ],
@@ -7526,7 +7516,6 @@
         "script_evidence": [
           "/bg.js",
           "/omega-analytics-init.js",
-          "/omega-canvas-hidpi.js",
           "/omega-morph.js",
           "/omega-speed-insights-init.js"
         ],
@@ -7571,12 +7560,18 @@
       "workspace": "OWNER_FINANCE_COMMAND",
       "domain": "FINANCIAL_OPERATIONS",
       "primary_role": "PLATFORM_OWNER",
-      "purpose": "Ω SYD OMEGA 91717 — Finance Command",
+      "purpose": "Owner Finance Command: AAL2-gated Stripe settlement actuals, user-owned financial scenarios, immutable simulation history and billing governance.",
       "data_sources": {
         "supabase_tables": [
+          "profiles",
+          "platform_settings",
+          "omega_ledger_accounts",
+          "omega_ledger_transactions",
+          "omega_ledger_entries",
+          "omega_payment_events",
+          "omega_payment_reconciliation",
           "omega_financial_scenarios",
-          "omega_financial_simulation_runs",
-          "profiles"
+          "omega_financial_simulation_runs"
         ],
         "supabase_rpcs": [
           "omega_owner_finance_summary",
@@ -7584,38 +7579,50 @@
         ]
       },
       "capabilities": [
-        "finance-command"
+        "finance-command",
+        "verified-stripe-settlement-actuals",
+        "persisted-financial-scenario-lab",
+        "immutable-simulation-evidence"
       ],
       "tasks": {
-        "state": "OPEN_TASK",
+        "state": "VERIFYING",
         "ids": [
-          "PAGE::income::REVIEW"
+          "PAGE::income::BROWSER_RUNTIME_VERIFICATION"
         ]
       },
-      "authorization": "UNVERIFIED",
+      "authorization": "Platform owner only. Actual settlement aggregate additionally checks public.is_platform_owner() and JWT AAL2. Scenario rows are scoped by RLS to auth.uid(); run RPC verifies scenario ownership and writes immutable evidence.",
       "truth_states": [
+        "LIVE",
+        "SIMULATED",
+        "UNAVAILABLE",
         "UNVERIFIED"
       ],
-      "asset_requirements": "UNVERIFIED",
-      "events": "UNVERIFIED",
-      "failure_paths": "UNVERIFIED",
-      "accessibility": "UNVERIFIED",
-      "responsive": "UNVERIFIED",
+      "asset_requirements": "Finance archetype: dark void, gold and emerald data hierarchy, readable tables, currency-separated values, explicit truth labels; no invented balance or revenue.",
+      "events": "Each simulation run is persisted with formula version, scenario version, assumptions snapshot and result snapshot. No payment or token event is emitted.",
+      "failure_paths": "Missing session redirects to account; non-owner is denied; AAL1 displays step-up required; summary failure displays unavailable without stale financial amounts; scenario writes are RLS-scoped; run RPC rejects scenarios not owned by caller.",
+      "accessibility": "Explicit labels, keyboard-operable tab buttons, aria-selected state, aria-live status messages, responsive data tables and reduced-motion handling.",
+      "responsive": "Three-column scenario inputs, two-column tablet layout, one-column mobile layout; monthly results table scrolls horizontally on narrow screens.",
       "traceability": {
         "page_source": "income.html",
         "source_content_audited": true,
         "script_evidence": [
           "/bg.js",
+          "/vendor/supabase-js.js",
           "/omega-analytics-init.js",
-          "/omega-finance-notice.js",
           "/omega-morph.js",
           "/omega-speed-insights-init.js"
         ],
         "data_evidence": {
           "supabase_tables": [
+            "profiles",
+            "platform_settings",
+            "omega_ledger_accounts",
+            "omega_ledger_transactions",
+            "omega_ledger_entries",
+            "omega_payment_events",
+            "omega_payment_reconciliation",
             "omega_financial_scenarios",
-            "omega_financial_simulation_runs",
-            "profiles"
+            "omega_financial_simulation_runs"
           ],
           "supabase_rpcs": [
             "omega_owner_finance_summary",
@@ -7625,17 +7632,19 @@
         "capability_registry_matches": [
           "finance-command"
         ],
-        "domain_candidates": []
+        "domain_candidates": [
+          "FINANCIAL_OPERATIONS"
+        ]
       },
       "evidence": {
         "filesystem_present": true,
         "source_content_audited": true,
-        "source_audited_at": "CI_RUNTIME",
+        "source_audited_at": "2026-11-22",
         "method": "direct HTML source inspection",
         "interactive_evidence": {
           "buttons": 9,
           "forms": 0,
-          "inputs": 13,
+          "inputs": 11,
           "links": 0
         },
         "media_evidence": {
@@ -7698,7 +7707,7 @@
           "buttons": 0,
           "forms": 0,
           "inputs": 0,
-          "links": 62
+          "links": 56
         },
         "media_evidence": {
           "images": 0,
@@ -7716,8 +7725,16 @@
       "workspace": "intel",
       "domain": "Intelligence",
       "primary_role": "Member knowledge graph exploration and evidence analysis",
-      "purpose": "&#937; SYD OMEGA 91717 &mdash; INSIGHT",
-      "data_sources": "UNVERIFIED",
+      "purpose": "Canonical member graph workspace with graph, event timeline, centrality, anomaly, and evidence lenses; bounded-depth exploration and user-initiated exports. AI query/ingestion are held pending privacy and per-member cost gates.",
+      "data_sources": {
+        "supabase_tables": [
+          "graph_entities",
+          "graph_relationships",
+          "graph_events",
+          "graph_evidence"
+        ],
+        "supabase_rpcs": []
+      },
       "capabilities": [
         "UNVERIFIED"
       ],
@@ -7746,7 +7763,15 @@
           "/omega-morph.js",
           "/omega-speed-insights-init.js"
         ],
-        "data_evidence": "UNVERIFIED",
+        "data_evidence": {
+          "supabase_tables": [
+            "graph_entities",
+            "graph_relationships",
+            "graph_events",
+            "graph_evidence"
+          ],
+          "supabase_rpcs": []
+        },
         "capability_registry_matches": [],
         "domain_candidates": []
       },
@@ -7759,7 +7784,7 @@
           "buttons": 2,
           "forms": 0,
           "inputs": 2,
-          "links": 2
+          "links": 1
         },
         "media_evidence": {
           "images": 0,
@@ -7951,7 +7976,6 @@
           "/bg.js",
           "/nav.js",
           "/omega-analytics-init.js",
-          "/omega-canvas-hidpi.js",
           "/omega-demo-video.js",
           "/omega-morph.js",
           "/omega-speed-insights-init.js"
@@ -8021,7 +8045,6 @@
         "script_evidence": [
           "/bg.js",
           "/omega-esc.js",
-          "/omega-finance-notice.js",
           "/omega-invest-boot.js",
           "/omega-invest-native.js",
           "/omega-invest-shell-boot.js",
@@ -8046,7 +8069,7 @@
           "buttons": 0,
           "forms": 0,
           "inputs": 0,
-          "links": 16
+          "links": 14
         },
         "media_evidence": {
           "images": 0,
@@ -8090,10 +8113,8 @@
         "script_evidence": [
           "/bg.js",
           "/omega-analytics-init.js",
-          "/omega-canvas-hidpi.js",
           "/omega-empty-guide.js",
           "/omega-esc.js",
-          "/omega-finance-notice.js",
           "/omega-local-backup.js",
           "/omega-morph.js",
           "/omega-speed-insights-init.js"
@@ -8160,7 +8181,6 @@
         "script_evidence": [
           "/bg.js",
           "/omega-analytics-init.js",
-          "/omega-canvas-hidpi.js",
           "/omega-esc.js",
           "/omega-morph.js",
           "/omega-speed-insights-init.js",
@@ -8261,6 +8281,81 @@
       }
     },
     {
+      "page_id": "knowledge",
+      "path": "knowledge.html",
+      "contract_state": "EVIDENCE_CONTRACT",
+      "authority": "REPOSITORY_SOURCE_EVIDENCE_ONLY",
+      "workspace": "UNVERIFIED",
+      "domain": "Knowledge",
+      "primary_role": "Evidence graph",
+      "purpose": "&#937; SYD OMEGA 91717 &mdash; Knowledge Graph",
+      "data_sources": {
+        "supabase_tables": [
+          "profiles"
+        ],
+        "supabase_rpcs": []
+      },
+      "capabilities": [
+        "UNVERIFIED"
+      ],
+      "tasks": {
+        "state": "OPEN_TASK",
+        "ids": [
+          "PAGE::knowledge::REVIEW"
+        ]
+      },
+      "authorization": "UNVERIFIED",
+      "truth_states": [
+        "UNVERIFIED"
+      ],
+      "asset_requirements": "UNVERIFIED",
+      "events": "UNVERIFIED",
+      "failure_paths": "UNVERIFIED",
+      "accessibility": "UNVERIFIED",
+      "responsive": "UNVERIFIED",
+      "traceability": {
+        "page_source": "knowledge.html",
+        "source_content_audited": true,
+        "script_evidence": [
+          "/bg.js",
+          "/omega-analytics-init.js",
+          "/omega-morph.js",
+          "/omega-speed-insights-init.js"
+        ],
+        "data_evidence": {
+          "supabase_tables": [
+            "profiles"
+          ],
+          "supabase_rpcs": []
+        },
+        "capability_registry_matches": [],
+        "domain_candidates": [
+          {
+            "domain": "Knowledge",
+            "primary_role": "Evidence graph"
+          }
+        ]
+      },
+      "evidence": {
+        "filesystem_present": true,
+        "source_content_audited": true,
+        "source_audited_at": "CI_RUNTIME",
+        "method": "direct HTML source inspection",
+        "interactive_evidence": {
+          "buttons": 4,
+          "forms": 0,
+          "inputs": 0,
+          "links": 0
+        },
+        "media_evidence": {
+          "images": 0,
+          "video": 0,
+          "audio": 0,
+          "iframes": 0
+        }
+      }
+    },
+    {
       "page_id": "knowledge-loom",
       "path": "knowledge-loom.html",
       "contract_state": "EVIDENCE_CONTRACT",
@@ -8315,82 +8410,6 @@
           "buttons": 0,
           "forms": 0,
           "inputs": 2,
-          "links": 0
-        },
-        "media_evidence": {
-          "images": 0,
-          "video": 0,
-          "audio": 0,
-          "iframes": 0
-        }
-      }
-    },
-    {
-      "page_id": "knowledge",
-      "path": "knowledge.html",
-      "contract_state": "EVIDENCE_CONTRACT",
-      "authority": "REPOSITORY_SOURCE_EVIDENCE_ONLY",
-      "workspace": "UNVERIFIED",
-      "domain": "Knowledge",
-      "primary_role": "Evidence graph",
-      "purpose": "&#937; SYD OMEGA 91717 &mdash; Knowledge Graph",
-      "data_sources": {
-        "supabase_tables": [
-          "profiles"
-        ],
-        "supabase_rpcs": []
-      },
-      "capabilities": [
-        "UNVERIFIED"
-      ],
-      "tasks": {
-        "state": "OPEN_TASK",
-        "ids": [
-          "PAGE::knowledge::REVIEW"
-        ]
-      },
-      "authorization": "UNVERIFIED",
-      "truth_states": [
-        "UNVERIFIED"
-      ],
-      "asset_requirements": "UNVERIFIED",
-      "events": "UNVERIFIED",
-      "failure_paths": "UNVERIFIED",
-      "accessibility": "UNVERIFIED",
-      "responsive": "UNVERIFIED",
-      "traceability": {
-        "page_source": "knowledge.html",
-        "source_content_audited": true,
-        "script_evidence": [
-          "/bg.js",
-          "/omega-analytics-init.js",
-          "/omega-canvas-hidpi.js",
-          "/omega-morph.js",
-          "/omega-speed-insights-init.js"
-        ],
-        "data_evidence": {
-          "supabase_tables": [
-            "profiles"
-          ],
-          "supabase_rpcs": []
-        },
-        "capability_registry_matches": [],
-        "domain_candidates": [
-          {
-            "domain": "Knowledge",
-            "primary_role": "Evidence graph"
-          }
-        ]
-      },
-      "evidence": {
-        "filesystem_present": true,
-        "source_content_audited": true,
-        "source_audited_at": "CI_RUNTIME",
-        "method": "direct HTML source inspection",
-        "interactive_evidence": {
-          "buttons": 4,
-          "forms": 0,
-          "inputs": 0,
           "links": 0
         },
         "media_evidence": {
@@ -8505,7 +8524,6 @@
         "script_evidence": [
           "/bg.js",
           "/omega-analytics-init.js",
-          "/omega-canvas-hidpi.js",
           "/omega-esc.js",
           "/omega-morph.js",
           "/omega-speed-insights-init.js"
@@ -8665,7 +8683,12 @@
       "domain": "UNVERIFIED",
       "primary_role": "UNVERIFIED",
       "purpose": "&#937; SYD OMEGA 91717 &mdash; Asset Ledger",
-      "data_sources": "UNVERIFIED",
+      "data_sources": {
+        "supabase_tables": [
+          "profiles"
+        ],
+        "supabase_rpcs": []
+      },
       "capabilities": [
         "UNVERIFIED"
       ],
@@ -8690,11 +8713,15 @@
         "script_evidence": [
           "/bg.js",
           "/omega-analytics-init.js",
-          "/omega-ledger-native.js",
           "/omega-morph.js",
           "/omega-speed-insights-init.js"
         ],
-        "data_evidence": "UNVERIFIED",
+        "data_evidence": {
+          "supabase_tables": [
+            "profiles"
+          ],
+          "supabase_rpcs": []
+        },
         "capability_registry_matches": [],
         "domain_candidates": []
       },
@@ -8707,7 +8734,7 @@
           "buttons": 4,
           "forms": 0,
           "inputs": 1,
-          "links": 1
+          "links": 0
         },
         "media_evidence": {
           "images": 0,
@@ -8725,7 +8752,7 @@
       "workspace": "UNVERIFIED",
       "domain": "UNVERIFIED",
       "primary_role": "UNVERIFIED",
-      "purpose": "&#937; SYD OMEGA 91717 &mdash; LEVELS, GRID &amp; GATES",
+      "purpose": "&#937; SYD OMEGA 91717 &mdash; LEVELS",
       "data_sources": {
         "supabase_tables": [
           "profiles"
@@ -8756,8 +8783,6 @@
         "script_evidence": [
           "/bg.js",
           "/omega-analytics-init.js",
-          "/omega-esc.js",
-          "/omega-ladder.js",
           "/omega-morph.js",
           "/omega-speed-insights-init.js"
         ],
@@ -8776,9 +8801,9 @@
         "source_audited_at": "CI_RUNTIME",
         "method": "direct HTML source inspection",
         "interactive_evidence": {
-          "buttons": 10,
+          "buttons": 4,
           "forms": 0,
-          "inputs": 2,
+          "inputs": 0,
           "links": 2
         },
         "media_evidence": {
@@ -8889,7 +8914,6 @@
           "/omega-life-surface.js",
           "/omega-life.js",
           "/omega-morph.js",
-          "/omega-panels.js",
           "/omega-personal-context.js",
           "/omega-product-reality.js",
           "/omega-relearn-sigil-mana.js",
@@ -8994,65 +9018,6 @@
       }
     },
     {
-      "page_id": "manga",
-      "path": "manga.html",
-      "contract_state": "EVIDENCE_CONTRACT",
-      "authority": "REPOSITORY_SOURCE_EVIDENCE_ONLY",
-      "workspace": "UNVERIFIED",
-      "domain": "UNVERIFIED",
-      "primary_role": "UNVERIFIED",
-      "purpose": "&#937; SYD OMEGA 91717 &mdash; The Twelve Gates, Manga",
-      "data_sources": "UNVERIFIED",
-      "capabilities": [
-        "UNVERIFIED"
-      ],
-      "tasks": {
-        "state": "OPEN_TASK",
-        "ids": [
-          "PAGE::manga::REVIEW"
-        ]
-      },
-      "authorization": "UNVERIFIED",
-      "truth_states": [
-        "UNVERIFIED"
-      ],
-      "asset_requirements": "UNVERIFIED",
-      "events": "UNVERIFIED",
-      "failure_paths": "UNVERIFIED",
-      "accessibility": "UNVERIFIED",
-      "responsive": "UNVERIFIED",
-      "traceability": {
-        "page_source": "manga.html",
-        "source_content_audited": true,
-        "script_evidence": [
-          "/bg.js",
-          "/omega-manga.js",
-          "/omega-morph.js"
-        ],
-        "data_evidence": "UNVERIFIED",
-        "capability_registry_matches": [],
-        "domain_candidates": []
-      },
-      "evidence": {
-        "filesystem_present": true,
-        "source_content_audited": true,
-        "source_audited_at": "CI_RUNTIME",
-        "method": "direct HTML source inspection",
-        "interactive_evidence": {
-          "buttons": 3,
-          "forms": 0,
-          "inputs": 0,
-          "links": 1
-        },
-        "media_evidence": {
-          "images": 0,
-          "video": 0,
-          "audio": 0,
-          "iframes": 0
-        }
-      }
-    },
-    {
       "page_id": "map",
       "path": "map.html",
       "contract_state": "EVIDENCE_CONTRACT",
@@ -9136,9 +9101,7 @@
           "media_reservations",
           "profiles"
         ],
-        "supabase_rpcs": [
-          "set_reservation_status"
-        ]
+        "supabase_rpcs": []
       },
       "capabilities": [
         "UNVERIFIED"
@@ -9164,7 +9127,6 @@
         "script_evidence": [
           "/bg.js",
           "/omega-analytics-init.js",
-          "/omega-content-tasks.js",
           "/omega-esc.js",
           "/omega-morph.js",
           "/omega-speed-insights-init.js",
@@ -9175,9 +9137,7 @@
             "media_reservations",
             "profiles"
           ],
-          "supabase_rpcs": [
-            "set_reservation_status"
-          ]
+          "supabase_rpcs": []
         },
         "capability_registry_matches": [],
         "domain_candidates": []
@@ -9242,12 +9202,9 @@
         "script_evidence": [
           "/bg.js",
           "/omega-analytics-init.js",
-          "/omega-content-tasks.js",
           "/omega-esc.js",
-          "/omega-finance-notice.js",
           "/omega-morph.js",
-          "/omega-speed-insights-init.js",
-          "/upload.js"
+          "/omega-speed-insights-init.js"
         ],
         "data_evidence": {
           "supabase_tables": [
@@ -9373,7 +9330,7 @@
       "purpose": "&#937; SYD OMEGA 91717 &mdash; Creative Universe",
       "data_sources": "UNVERIFIED",
       "capabilities": [
-        "media-catalog-navigation"
+        "UNVERIFIED"
       ],
       "tasks": {
         "state": "OPEN_TASK",
@@ -9397,7 +9354,6 @@
           "/bg.js",
           "/nav.js",
           "/omega-analytics-init.js",
-          "/omega-canvas-hidpi.js",
           "/omega-content-fabric.js",
           "/omega-demo-video.js",
           "/omega-esc.js",
@@ -9408,9 +9364,7 @@
           "/omega-speed-insights-init.js"
         ],
         "data_evidence": "UNVERIFIED",
-        "capability_registry_matches": [
-          "media-catalog-navigation"
-        ],
+        "capability_registry_matches": [],
         "domain_candidates": [
           {
             "domain": "Media",
@@ -9424,10 +9378,10 @@
         "source_audited_at": "CI_RUNTIME",
         "method": "direct HTML source inspection",
         "interactive_evidence": {
-          "buttons": 13,
+          "buttons": 9,
           "forms": 0,
           "inputs": 0,
-          "links": 5
+          "links": 4
         },
         "media_evidence": {
           "images": 0,
@@ -9601,7 +9555,6 @@
         "script_evidence": [
           "/bg.js",
           "/omega-analytics-init.js",
-          "/omega-canvas-hidpi.js",
           "/omega-morph.js",
           "/omega-speed-insights-init.js"
         ],
@@ -9852,7 +9805,6 @@
         "script_evidence": [
           "/bg.js",
           "/omega-analytics-init.js",
-          "/omega-canvas-hidpi.js",
           "/omega-morph.js",
           "/omega-speed-insights-init.js",
           "omega-ui.js"
@@ -9922,8 +9874,7 @@
           "/omega-cinematic-audio.js",
           "/omega-morph.js",
           "/omega-spatial-realms.js",
-          "/omega-speed-insights-init.js",
-          "/omega-watch-extras.js"
+          "/omega-speed-insights-init.js"
         ],
         "data_evidence": {
           "supabase_tables": [
@@ -9943,7 +9894,7 @@
           "buttons": 16,
           "forms": 0,
           "inputs": 0,
-          "links": 2
+          "links": 0
         },
         "media_evidence": {
           "images": 12,
@@ -10048,7 +9999,6 @@
         "script_evidence": [
           "/bg.js",
           "/omega-analytics-init.js",
-          "/omega-canvas-hidpi.js",
           "/omega-esc.js",
           "/omega-morph.js",
           "/omega-speed-insights-init.js",
@@ -10200,7 +10150,6 @@
         "script_evidence": [
           "/bg.js",
           "/omega-analytics-init.js",
-          "/omega-canvas-hidpi.js",
           "/omega-esc.js",
           "/omega-morph.js",
           "/omega-speed-insights-init.js"
@@ -10420,7 +10369,6 @@
         "script_evidence": [
           "/bg.js",
           "/omega-analytics-init.js",
-          "/omega-canvas-hidpi.js",
           "/omega-esc.js",
           "/omega-morph.js",
           "/omega-speed-insights-init.js",
@@ -10567,7 +10515,6 @@
           "/bg.js",
           "/omega-analytics-init.js",
           "/omega-morph.js",
-          "/omega-observatory-evidence.js",
           "/omega-speed-insights-init.js"
         ],
         "data_evidence": {
@@ -10758,7 +10705,6 @@
         "script_evidence": [
           "/bg.js",
           "/omega-analytics-init.js",
-          "/omega-canvas-hidpi.js",
           "/omega-morph.js",
           "/omega-speed-insights-init.js"
         ],
@@ -11015,7 +10961,6 @@
         "source_content_audited": true,
         "script_evidence": [
           "/bg.js",
-          "/omega-agent-embed.js",
           "/omega-analytics-init.js",
           "/omega-morph.js",
           "/omega-speed-insights-init.js"
@@ -11148,7 +11093,6 @@
         "script_evidence": [
           "/bg.js",
           "/omega-analytics-init.js",
-          "/omega-canvas-hidpi.js",
           "/omega-demo-video.js",
           "/omega-morph.js",
           "/omega-speed-insights-init.js"
@@ -11349,7 +11293,6 @@
         "script_evidence": [
           "/bg.js",
           "/omega-analytics-init.js",
-          "/omega-canvas-hidpi.js",
           "/omega-esc.js",
           "/omega-morph.js",
           "/omega-speed-insights-init.js"
@@ -11478,7 +11421,6 @@
         "script_evidence": [
           "/bg.js",
           "/omega-analytics-init.js",
-          "/omega-canvas-hidpi.js",
           "/omega-morph.js",
           "/omega-speed-insights-init.js"
         ],
@@ -11551,7 +11493,6 @@
         "script_evidence": [
           "/bg.js",
           "/omega-analytics-init.js",
-          "/omega-finance-notice.js",
           "/omega-morph.js",
           "/omega-speed-insights-init.js"
         ],
@@ -11573,8 +11514,8 @@
         "interactive_evidence": {
           "buttons": 4,
           "forms": 0,
-          "inputs": 0,
-          "links": 1
+          "inputs": 1,
+          "links": 0
         },
         "media_evidence": {
           "images": 0,
@@ -11784,7 +11725,7 @@
           "buttons": 8,
           "forms": 0,
           "inputs": 5,
-          "links": 2
+          "links": 1
         },
         "media_evidence": {
           "images": 0,
@@ -11808,7 +11749,6 @@
           "certificates",
           "character_records",
           "evolution_events",
-          "leaderboard_snapshots",
           "profiles"
         ],
         "supabase_rpcs": [
@@ -11848,7 +11788,6 @@
           "/bg.js",
           "/nav.js",
           "/omega-analytics-init.js",
-          "/omega-canvas-hidpi.js",
           "/omega-demo-video.js",
           "/omega-esc.js",
           "/omega-identity-core.js",
@@ -11863,7 +11802,6 @@
             "certificates",
             "character_records",
             "evolution_events",
-            "leaderboard_snapshots",
             "profiles"
           ],
           "supabase_rpcs": [
@@ -11892,7 +11830,7 @@
           "buttons": 30,
           "forms": 0,
           "inputs": 10,
-          "links": 14
+          "links": 13
         },
         "media_evidence": {
           "images": 2,
@@ -12156,10 +12094,8 @@
         "script_evidence": [
           "/bg.js",
           "/omega-analytics-init.js",
-          "/omega-content-tasks.js",
           "/omega-morph.js",
-          "/omega-speed-insights-init.js",
-          "/upload.js"
+          "/omega-speed-insights-init.js"
         ],
         "data_evidence": {
           "supabase_tables": [
@@ -12179,7 +12115,7 @@
         "source_audited_at": "CI_RUNTIME",
         "method": "direct HTML source inspection",
         "interactive_evidence": {
-          "buttons": 5,
+          "buttons": 6,
           "forms": 0,
           "inputs": 4,
           "links": 0
@@ -12364,7 +12300,6 @@
         "script_evidence": [
           "/bg.js",
           "/omega-analytics-init.js",
-          "/omega-canvas-hidpi.js",
           "/omega-morph.js",
           "/omega-speed-insights-init.js"
         ],
@@ -12492,7 +12427,6 @@
         "script_evidence": [
           "/bg.js",
           "/omega-analytics-init.js",
-          "/omega-canvas-hidpi.js",
           "/omega-morph.js",
           "/omega-speed-insights-init.js",
           "omega-ui.js"
@@ -12945,10 +12879,8 @@
         "script_evidence": [
           "/bg.js",
           "/omega-analytics-init.js",
-          "/omega-canvas-hidpi.js",
           "/omega-empty-guide.js",
           "/omega-esc.js",
-          "/omega-finance-notice.js",
           "/omega-local-backup.js",
           "/omega-morph.js",
           "/omega-speed-insights-init.js"
@@ -13275,9 +13207,7 @@
         "source_content_audited": true,
         "script_evidence": [
           "/bg.js",
-          "/omega-morph.js",
-          "/omega-node-map.js",
-          "/omega-world-engine.js"
+          "/omega-morph.js"
         ],
         "data_evidence": "UNVERIFIED",
         "capability_registry_matches": [],
@@ -13524,7 +13454,7 @@
       "workspace": "UNVERIFIED",
       "domain": "UNVERIFIED",
       "primary_role": "UNVERIFIED",
-      "purpose": "&#937; SYD OMEGA 91717 &mdash; THE TWELVE HOUSES",
+      "purpose": "&#937; SYD OMEGA 91717 &mdash; SOVEREIGN SERIES",
       "data_sources": {
         "supabase_tables": [
           "profiles"
@@ -13576,7 +13506,7 @@
           "buttons": 8,
           "forms": 0,
           "inputs": 0,
-          "links": 3
+          "links": 1
         },
         "media_evidence": {
           "images": 0,
@@ -13757,7 +13687,6 @@
         "script_evidence": [
           "/bg.js",
           "/omega-analytics-init.js",
-          "/omega-canvas-hidpi.js",
           "/omega-morph.js",
           "/omega-speed-insights-init.js"
         ],
@@ -13970,7 +13899,6 @@
         "script_evidence": [
           "/bg.js",
           "/omega-analytics-init.js",
-          "/omega-canvas-hidpi.js",
           "/omega-esc.js",
           "/omega-morph.js",
           "/omega-speed-insights-init.js",
@@ -14033,7 +13961,6 @@
         "script_evidence": [
           "/bg.js",
           "/omega-analytics-init.js",
-          "/omega-canvas-hidpi.js",
           "/omega-morph.js",
           "/omega-speed-insights-init.js",
           "omega-ui.js"
@@ -14102,7 +14029,6 @@
         "script_evidence": [
           "/bg.js",
           "/omega-analytics-init.js",
-          "/omega-canvas-hidpi.js",
           "/omega-morph.js",
           "/omega-sparkline.js",
           "/omega-speed-insights-init.js"
@@ -14227,7 +14153,7 @@
       "workspace": "UNVERIFIED",
       "domain": "UNVERIFIED",
       "primary_role": "UNVERIFIED",
-      "purpose": "Ω SYD OMEGA 91717 — Sovereign Command Core",
+      "purpose": "Sovereign Command Core: a governed entry point to the platform's domains, Omega World, agent roster and operating principles.",
       "data_sources": "UNVERIFIED",
       "capabilities": [
         "UNVERIFIED"
@@ -14235,12 +14161,16 @@
       "tasks": {
         "state": "OPEN_TASK",
         "ids": [
-          "PAGE::sovereign-core::REVIEW"
+          "PAGE::sovereign-core::REVIEW",
+          "PAGE::sovereign-core::AUTHORIZATION",
+          "PAGE::sovereign-core::INTERACTION",
+          "PAGE::sovereign-core::RESPONSIVE"
         ]
       },
       "authorization": "UNVERIFIED",
       "truth_states": [
-        "UNVERIFIED"
+        "UNVERIFIED",
+        "UNAVAILABLE"
       ],
       "asset_requirements": "UNVERIFIED",
       "events": "UNVERIFIED",
@@ -14253,7 +14183,6 @@
         "script_evidence": [
           "/bg.js",
           "/omega-morph.js",
-          "/omega-one-shell.js",
           "/omega-sovereign-core-clock.js"
         ],
         "data_evidence": "UNVERIFIED",
@@ -14269,7 +14198,7 @@
           "buttons": 0,
           "forms": 0,
           "inputs": 0,
-          "links": 26
+          "links": 22
         },
         "media_evidence": {
           "images": 0,
@@ -14339,7 +14268,7 @@
           "buttons": 4,
           "forms": 0,
           "inputs": 0,
-          "links": 1
+          "links": 0
         },
         "media_evidence": {
           "images": 0,
@@ -14511,7 +14440,6 @@
         "script_evidence": [
           "/bg.js",
           "/omega-analytics-init.js",
-          "/omega-canvas-hidpi.js",
           "/omega-morph.js",
           "/omega-speed-insights-init.js",
           "omega-ui.js"
@@ -14530,66 +14458,6 @@
           "forms": 0,
           "inputs": 11,
           "links": 0
-        },
-        "media_evidence": {
-          "images": 0,
-          "video": 0,
-          "audio": 0,
-          "iframes": 0
-        }
-      }
-    },
-    {
-      "page_id": "studio-library",
-      "path": "studio-library.html",
-      "contract_state": "EVIDENCE_CONTRACT",
-      "authority": "REPOSITORY_SOURCE_EVIDENCE_ONLY",
-      "workspace": "UNVERIFIED",
-      "domain": "UNVERIFIED",
-      "primary_role": "UNVERIFIED",
-      "purpose": "&#937; SYD OMEGA 91717 &mdash; STUDIO LIBRARY",
-      "data_sources": "UNVERIFIED",
-      "capabilities": [
-        "UNVERIFIED"
-      ],
-      "tasks": {
-        "state": "OPEN_TASK",
-        "ids": [
-          "PAGE::studio-library::REVIEW"
-        ]
-      },
-      "authorization": "UNVERIFIED",
-      "truth_states": [
-        "UNVERIFIED"
-      ],
-      "asset_requirements": "UNVERIFIED",
-      "events": "UNVERIFIED",
-      "failure_paths": "UNVERIFIED",
-      "accessibility": "UNVERIFIED",
-      "responsive": "UNVERIFIED",
-      "traceability": {
-        "page_source": "studio-library.html",
-        "source_content_audited": true,
-        "script_evidence": [
-          "/bg.js",
-          "/omega-animatic.js",
-          "/omega-morph.js",
-          "/omega-studio-library.js"
-        ],
-        "data_evidence": "UNVERIFIED",
-        "capability_registry_matches": [],
-        "domain_candidates": []
-      },
-      "evidence": {
-        "filesystem_present": true,
-        "source_content_audited": true,
-        "source_audited_at": "CI_RUNTIME",
-        "method": "direct HTML source inspection",
-        "interactive_evidence": {
-          "buttons": 0,
-          "forms": 0,
-          "inputs": 0,
-          "links": 1
         },
         "media_evidence": {
           "images": 0,
@@ -14672,6 +14540,66 @@
       }
     },
     {
+      "page_id": "studio-library",
+      "path": "studio-library.html",
+      "contract_state": "EVIDENCE_CONTRACT",
+      "authority": "REPOSITORY_SOURCE_EVIDENCE_ONLY",
+      "workspace": "UNVERIFIED",
+      "domain": "UNVERIFIED",
+      "primary_role": "UNVERIFIED",
+      "purpose": "&#937; SYD OMEGA 91717 &mdash; STUDIO LIBRARY",
+      "data_sources": "UNVERIFIED",
+      "capabilities": [
+        "UNVERIFIED"
+      ],
+      "tasks": {
+        "state": "OPEN_TASK",
+        "ids": [
+          "PAGE::studio-library::REVIEW"
+        ]
+      },
+      "authorization": "UNVERIFIED",
+      "truth_states": [
+        "UNVERIFIED"
+      ],
+      "asset_requirements": "UNVERIFIED",
+      "events": "UNVERIFIED",
+      "failure_paths": "UNVERIFIED",
+      "accessibility": "UNVERIFIED",
+      "responsive": "UNVERIFIED",
+      "traceability": {
+        "page_source": "studio-library.html",
+        "source_content_audited": true,
+        "script_evidence": [
+          "/bg.js",
+          "/omega-animatic.js",
+          "/omega-morph.js",
+          "/omega-studio-library.js"
+        ],
+        "data_evidence": "UNVERIFIED",
+        "capability_registry_matches": [],
+        "domain_candidates": []
+      },
+      "evidence": {
+        "filesystem_present": true,
+        "source_content_audited": true,
+        "source_audited_at": "CI_RUNTIME",
+        "method": "direct HTML source inspection",
+        "interactive_evidence": {
+          "buttons": 0,
+          "forms": 0,
+          "inputs": 0,
+          "links": 1
+        },
+        "media_evidence": {
+          "images": 0,
+          "video": 0,
+          "audio": 0,
+          "iframes": 0
+        }
+      }
+    },
+    {
       "page_id": "subscriptions",
       "path": "subscriptions.html",
       "contract_state": "EVIDENCE_CONTRACT",
@@ -14710,11 +14638,8 @@
         "script_evidence": [
           "/bg.js",
           "/omega-analytics-init.js",
-          "/omega-canvas-hidpi.js",
           "/omega-esc.js",
-          "/omega-finance-notice.js",
           "/omega-morph.js",
-          "/omega-payments-ledger.js",
           "/omega-speed-insights-init.js"
         ],
         "data_evidence": {
@@ -14737,7 +14662,7 @@
         "source_audited_at": "CI_RUNTIME",
         "method": "direct HTML source inspection",
         "interactive_evidence": {
-          "buttons": 9,
+          "buttons": 4,
           "forms": 0,
           "inputs": 0,
           "links": 0
@@ -14929,7 +14854,6 @@
         "script_evidence": [
           "/bg.js",
           "/omega-analytics-init.js",
-          "/omega-canvas-hidpi.js",
           "/omega-morph.js",
           "/omega-speed-insights-init.js",
           "omega-ui.js"
@@ -14973,7 +14897,7 @@
         "supabase_rpcs": []
       },
       "capabilities": [
-        "media-catalog-navigation"
+        "UNVERIFIED"
       ],
       "tasks": {
         "state": "OPEN_TASK",
@@ -14997,7 +14921,6 @@
           "/bg.js",
           "/omega-analytics-init.js",
           "/omega-morph.js",
-          "/omega-reels.js",
           "/omega-speed-insights-init.js"
         ],
         "data_evidence": {
@@ -15006,9 +14929,7 @@
           ],
           "supabase_rpcs": []
         },
-        "capability_registry_matches": [
-          "media-catalog-navigation"
-        ],
+        "capability_registry_matches": [],
         "domain_candidates": [
           {
             "domain": "AI",
@@ -15022,7 +14943,7 @@
         "source_audited_at": "CI_RUNTIME",
         "method": "direct HTML source inspection",
         "interactive_evidence": {
-          "buttons": 3,
+          "buttons": 2,
           "forms": 0,
           "inputs": 0,
           "links": 2
@@ -15146,10 +15067,8 @@
         "script_evidence": [
           "/bg.js",
           "/omega-analytics-init.js",
-          "/omega-canvas-hidpi.js",
           "/omega-empty-guide.js",
           "/omega-esc.js",
-          "/omega-finance-notice.js",
           "/omega-local-backup.js",
           "/omega-morph.js",
           "/omega-speed-insights-init.js"
@@ -15221,7 +15140,6 @@
         "script_evidence": [
           "/bg.js",
           "/omega-analytics-init.js",
-          "/omega-canvas-hidpi.js",
           "/omega-morph.js",
           "/omega-speed-insights-init.js"
         ],
@@ -15437,7 +15355,6 @@
         "script_evidence": [
           "/bg.js",
           "/omega-analytics-init.js",
-          "/omega-canvas-hidpi.js",
           "/omega-morph.js",
           "/omega-speed-insights-init.js",
           "/omega-vault-native.js"
@@ -15466,7 +15383,7 @@
           "buttons": 5,
           "forms": 0,
           "inputs": 0,
-          "links": 3
+          "links": 0
         },
         "media_evidence": {
           "images": 0,
@@ -15630,7 +15547,6 @@
         "script_evidence": [
           "/bg.js",
           "/omega-analytics-init.js",
-          "/omega-canvas-hidpi.js",
           "/omega-esc.js",
           "/omega-morph.js",
           "/omega-speed-insights-init.js",
@@ -15815,10 +15731,8 @@
         "script_evidence": [
           "/bg.js",
           "/omega-analytics-init.js",
-          "/omega-canvas-hidpi.js",
           "/omega-empty-guide.js",
           "/omega-esc.js",
-          "/omega-finance-notice.js",
           "/omega-local-backup.js",
           "/omega-morph.js",
           "/omega-speed-insights-init.js"
@@ -15880,7 +15794,6 @@
         "script_evidence": [
           "/bg.js",
           "/omega-analytics-init.js",
-          "/omega-canvas-hidpi.js",
           "/omega-morph.js",
           "/omega-sparkline.js",
           "/omega-speed-insights-init.js",
@@ -15943,10 +15856,8 @@
         "script_evidence": [
           "/bg.js",
           "/omega-analytics-init.js",
-          "/omega-canvas-hidpi.js",
           "/omega-empty-guide.js",
           "/omega-esc.js",
-          "/omega-finance-notice.js",
           "/omega-morph.js",
           "/omega-sparkline.js",
           "/omega-speed-insights-init.js",
@@ -16010,7 +15921,6 @@
         "script_evidence": [
           "/bg.js",
           "/omega-analytics-init.js",
-          "/omega-canvas-hidpi.js",
           "/omega-morph.js",
           "/omega-speed-insights-init.js",
           "/omega-today.js",
@@ -16073,7 +15983,6 @@
         "script_evidence": [
           "/bg.js",
           "/omega-analytics-init.js",
-          "/omega-canvas-hidpi.js",
           "/omega-morph.js",
           "/omega-speed-insights-init.js",
           "omega-ui.js"
@@ -16092,6 +16001,70 @@
           "forms": 0,
           "inputs": 10,
           "links": 0
+        },
+        "media_evidence": {
+          "images": 0,
+          "video": 0,
+          "audio": 0,
+          "iframes": 0
+        }
+      }
+    },
+    {
+      "page_id": "world",
+      "path": "world.html",
+      "contract_state": "EVIDENCE_CONTRACT",
+      "authority": "REPOSITORY_SOURCE_EVIDENCE_ONLY",
+      "workspace": "UNVERIFIED",
+      "domain": "UNVERIFIED",
+      "primary_role": "UNVERIFIED",
+      "purpose": "Ω SYD OMEGA 91717 — World",
+      "data_sources": "UNVERIFIED",
+      "capabilities": [
+        "UNVERIFIED"
+      ],
+      "tasks": {
+        "state": "OPEN_TASK",
+        "ids": [
+          "PAGE::world::REVIEW"
+        ]
+      },
+      "authorization": "UNVERIFIED",
+      "truth_states": [
+        "UNVERIFIED"
+      ],
+      "asset_requirements": "UNVERIFIED",
+      "events": "UNVERIFIED",
+      "failure_paths": "UNVERIFIED",
+      "accessibility": "UNVERIFIED",
+      "responsive": "UNVERIFIED",
+      "traceability": {
+        "page_source": "world.html",
+        "source_content_audited": true,
+        "script_evidence": [
+          "/bg.js",
+          "/omega-achievement-evidence-chain.js",
+          "/omega-capability-provenance.js",
+          "/omega-legacy-constellation.js",
+          "/omega-morph.js",
+          "/omega-world-engine.js",
+          "/omega-world-progression.js",
+          "/omega-world-realtime.js"
+        ],
+        "data_evidence": "UNVERIFIED",
+        "capability_registry_matches": [],
+        "domain_candidates": []
+      },
+      "evidence": {
+        "filesystem_present": true,
+        "source_content_audited": true,
+        "source_audited_at": "CI_RUNTIME",
+        "method": "direct HTML source inspection",
+        "interactive_evidence": {
+          "buttons": 0,
+          "forms": 0,
+          "inputs": 0,
+          "links": 6
         },
         "media_evidence": {
           "images": 0,
@@ -16220,73 +16193,6 @@
       }
     },
     {
-      "page_id": "world",
-      "path": "world.html",
-      "contract_state": "EVIDENCE_CONTRACT",
-      "authority": "REPOSITORY_SOURCE_EVIDENCE_ONLY",
-      "workspace": "UNVERIFIED",
-      "domain": "UNVERIFIED",
-      "primary_role": "UNVERIFIED",
-      "purpose": "Ω SYD OMEGA 91717 — World",
-      "data_sources": "UNVERIFIED",
-      "capabilities": [
-        "world-route-scan"
-      ],
-      "tasks": {
-        "state": "OPEN_TASK",
-        "ids": [
-          "PAGE::world::REVIEW"
-        ]
-      },
-      "authorization": "UNVERIFIED",
-      "truth_states": [
-        "UNVERIFIED"
-      ],
-      "asset_requirements": "UNVERIFIED",
-      "events": "UNVERIFIED",
-      "failure_paths": "UNVERIFIED",
-      "accessibility": "UNVERIFIED",
-      "responsive": "UNVERIFIED",
-      "traceability": {
-        "page_source": "world.html",
-        "source_content_audited": true,
-        "script_evidence": [
-          "/bg.js",
-          "/omega-achievement-evidence-chain.js",
-          "/omega-capability-provenance.js",
-          "/omega-legacy-constellation.js",
-          "/omega-morph.js",
-          "/omega-world-engine.js",
-          "/omega-world-progression.js",
-          "/omega-world-realtime.js",
-          "/world-realm-scan.js"
-        ],
-        "data_evidence": "UNVERIFIED",
-        "capability_registry_matches": [
-          "world-route-scan"
-        ],
-        "domain_candidates": []
-      },
-      "evidence": {
-        "filesystem_present": true,
-        "source_content_audited": true,
-        "source_audited_at": "CI_RUNTIME",
-        "method": "direct HTML source inspection",
-        "interactive_evidence": {
-          "buttons": 1,
-          "forms": 0,
-          "inputs": 1,
-          "links": 7
-        },
-        "media_evidence": {
-          "images": 0,
-          "video": 0,
-          "audio": 0,
-          "iframes": 0
-        }
-      }
-    },
-    {
       "page_id": "worlds",
       "path": "worlds.html",
       "contract_state": "EVIDENCE_CONTRACT",
@@ -16333,6 +16239,63 @@
         "method": "direct HTML source inspection",
         "interactive_evidence": {
           "buttons": 0,
+          "forms": 0,
+          "inputs": 0,
+          "links": 1
+        },
+        "media_evidence": {
+          "images": 0,
+          "video": 0,
+          "audio": 0,
+          "iframes": 0
+        }
+      }
+    },
+    {
+      "page_id": "manga",
+      "path": "manga.html",
+      "contract_state": "EVIDENCE_CONTRACT",
+      "authority": "REPOSITORY_SOURCE_EVIDENCE_ONLY",
+      "workspace": "UNVERIFIED",
+      "domain": "UNVERIFIED",
+      "primary_role": "UNVERIFIED",
+      "purpose": "&#937; SYD OMEGA 91717 &mdash; The Twelve Gates, Manga",
+      "data_sources": "UNVERIFIED",
+      "capabilities": [
+        "UNVERIFIED"
+      ],
+      "tasks": {
+        "state": "OPEN_TASK",
+        "ids": [
+          "PAGE::manga::REVIEW"
+        ]
+      },
+      "authorization": "UNVERIFIED",
+      "truth_states": [
+        "UNVERIFIED"
+      ],
+      "asset_requirements": "UNVERIFIED",
+      "events": "UNVERIFIED",
+      "failure_paths": "UNVERIFIED",
+      "accessibility": "UNVERIFIED",
+      "responsive": "UNVERIFIED",
+      "traceability": {
+        "page_source": "manga.html",
+        "source_content_audited": true,
+        "script_evidence": [
+          "/bg.js"
+        ],
+        "data_evidence": "UNVERIFIED",
+        "capability_registry_matches": [],
+        "domain_candidates": []
+      },
+      "evidence": {
+        "filesystem_present": true,
+        "source_content_audited": true,
+        "source_audited_at": "CI_RUNTIME",
+        "method": "direct HTML source inspection",
+        "interactive_evidence": {
+          "buttons": 3,
           "forms": 0,
           "inputs": 0,
           "links": 1

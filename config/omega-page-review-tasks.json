@@ -703,10 +703,10 @@
       "next_action": "Review direct source evidence and populate only independently proven contract fields."
     },
     {
-      "task_id": "PAGE::command-center::REVIEW",
+      "task_id": "PAGE::command::REVIEW",
       "task_type": "AUDIT",
-      "page": "command-center",
-      "path": "command-center.html",
+      "page": "command",
+      "path": "command.html",
       "state": "OPEN",
       "role": "UNVERIFIED",
       "capability": [
@@ -721,10 +721,10 @@
       "next_action": "Review direct source evidence and populate only independently proven contract fields."
     },
     {
-      "task_id": "PAGE::command::REVIEW",
+      "task_id": "PAGE::command-center::REVIEW",
       "task_type": "AUDIT",
-      "page": "command",
-      "path": "command.html",
+      "page": "command-center",
+      "path": "command-center.html",
       "state": "OPEN",
       "role": "UNVERIFIED",
       "capability": [
@@ -1032,17 +1032,9 @@
       "page": "dashboard",
       "path": "dashboard.html",
       "state": "OPEN",
-      "role": "AUTHENTICATED_MEMBER",
+      "role": "UNVERIFIED",
       "capability": [
-        "GENESIS_COMMAND_ROUTE_DIRECTORY",
-        "GENESIS_CANONICAL_DASHBOARD_ENTRY",
-        "WORLD_AND_ATLAS_NAVIGATION",
-        "SOURCE_BACKED_GLOBAL_STATE_OBSERVATORY_NAVIGATION",
-        "MEMBER_SCOPED_EVIDENCE_GRAPH_NAVIGATION",
-        "READ_ONLY_TEMPORAL_REPLAY_NAVIGATION",
-        "CONTINUITY_CHECKPOINT_NAVIGATION",
-        "CAPABILITY_GATEWAY_AND_PLATFORM_GUIDE_NAVIGATION",
-        "SAME_ORIGIN_PRODUCTION_RELEASE_IDENTITY_READ"
+        "UNVERIFIED"
       ],
       "authorization": "UNVERIFIED",
       "truth_state": "UNVERIFIED",
@@ -1204,8 +1196,7 @@
       "state": "OPEN",
       "role": "UNVERIFIED",
       "capability": [
-        "elemental-canon-navigation",
-        "elemental-resonance-composer"
+        "UNVERIFIED"
       ],
       "authorization": "UNVERIFIED",
       "truth_state": "UNVERIFIED",
@@ -1522,10 +1513,10 @@
       "next_action": "Review direct source evidence and populate only independently proven contract fields."
     },
     {
-      "task_id": "PAGE::game-origins-bridge::REVIEW",
+      "task_id": "PAGE::game-origins::REVIEW",
       "task_type": "AUDIT",
-      "page": "game-origins-bridge",
-      "path": "game-origins-bridge.html",
+      "page": "game-origins",
+      "path": "game-origins.html",
       "state": "OPEN",
       "role": "UNVERIFIED",
       "capability": [
@@ -1540,10 +1531,10 @@
       "next_action": "Review direct source evidence and populate only independently proven contract fields."
     },
     {
-      "task_id": "PAGE::game-origins::REVIEW",
+      "task_id": "PAGE::game-origins-bridge::REVIEW",
       "task_type": "AUDIT",
-      "page": "game-origins",
-      "path": "game-origins.html",
+      "page": "game-origins-bridge",
+      "path": "game-origins-bridge.html",
       "state": "OPEN",
       "role": "UNVERIFIED",
       "capability": [
@@ -1666,6 +1657,24 @@
       "next_action": "Review direct source evidence and populate only independently proven contract fields."
     },
     {
+      "task_id": "PAGE::graph::REVIEW",
+      "task_type": "AUDIT",
+      "page": "graph",
+      "path": "graph.html",
+      "state": "OPEN",
+      "role": "UNVERIFIED",
+      "capability": [
+        "UNVERIFIED"
+      ],
+      "authorization": "UNVERIFIED",
+      "truth_state": "UNVERIFIED",
+      "evidence_required": true,
+      "evidence_status": "PENDING_SEMANTIC_AUTHORIZATION_TRUTH_AUDIT",
+      "owner": "UNASSIGNED",
+      "blocker": "Source evidence exists, but semantic role, authorization, production truth, assets, events, failure paths and accessibility remain unverified.",
+      "next_action": "Review direct source evidence and populate only independently proven contract fields."
+    },
+    {
       "task_id": "PAGE::graph-admin::REVIEW",
       "task_type": "AUDIT",
       "page": "graph-admin",
@@ -1760,24 +1769,6 @@
       "task_type": "AUDIT",
       "page": "graph-timeline",
       "path": "graph-timeline.html",
-      "state": "OPEN",
-      "role": "UNVERIFIED",
-      "capability": [
-        "UNVERIFIED"
-      ],
-      "authorization": "UNVERIFIED",
-      "truth_state": "UNVERIFIED",
-      "evidence_required": true,
-      "evidence_status": "PENDING_SEMANTIC_AUTHORIZATION_TRUTH_AUDIT",
-      "owner": "UNASSIGNED",
-      "blocker": "Source evidence exists, but semantic role, authorization, production truth, assets, events, failure paths and accessibility remain unverified.",
-      "next_action": "Review direct source evidence and populate only independently proven contract fields."
-    },
-    {
-      "task_id": "PAGE::graph::REVIEW",
-      "task_type": "AUDIT",
-      "page": "graph",
-      "path": "graph.html",
       "state": "OPEN",
       "role": "UNVERIFIED",
       "capability": [
@@ -2031,9 +2022,9 @@
       "page": "income",
       "path": "income.html",
       "state": "OPEN",
-      "role": "PLATFORM_OWNER",
+      "role": "UNVERIFIED",
       "capability": [
-        "finance-command"
+        "UNVERIFIED"
       ],
       "authorization": "UNVERIFIED",
       "truth_state": "UNVERIFIED",
@@ -2067,7 +2058,7 @@
       "page": "insight",
       "path": "insight.html",
       "state": "OPEN",
-      "role": "Member knowledge graph exploration and evidence analysis",
+      "role": "UNVERIFIED",
       "capability": [
         "UNVERIFIED"
       ],
@@ -2206,10 +2197,10 @@
       "next_action": "Review direct source evidence and populate only independently proven contract fields."
     },
     {
-      "task_id": "PAGE::knowledge-loom::REVIEW",
+      "task_id": "PAGE::knowledge::REVIEW",
       "task_type": "AUDIT",
-      "page": "knowledge-loom",
-      "path": "knowledge-loom.html",
+      "page": "knowledge",
+      "path": "knowledge.html",
       "state": "OPEN",
       "role": "Evidence graph",
       "capability": [
@@ -2224,10 +2215,10 @@
       "next_action": "Review direct source evidence and populate only independently proven contract fields."
     },
     {
-      "task_id": "PAGE::knowledge::REVIEW",
+      "task_id": "PAGE::knowledge-loom::REVIEW",
       "task_type": "AUDIT",
-      "page": "knowledge",
-      "path": "knowledge.html",
+      "page": "knowledge-loom",
+      "path": "knowledge-loom.html",
       "state": "OPEN",
       "role": "Evidence graph",
       "capability": [
@@ -2404,24 +2395,6 @@
       "next_action": "Review direct source evidence and populate only independently proven contract fields."
     },
     {
-      "task_id": "PAGE::manga::REVIEW",
-      "task_type": "AUDIT",
-      "page": "manga",
-      "path": "manga.html",
-      "state": "OPEN",
-      "role": "UNVERIFIED",
-      "capability": [
-        "UNVERIFIED"
-      ],
-      "authorization": "UNVERIFIED",
-      "truth_state": "UNVERIFIED",
-      "evidence_required": true,
-      "evidence_status": "PENDING_SEMANTIC_AUTHORIZATION_TRUTH_AUDIT",
-      "owner": "UNASSIGNED",
-      "blocker": "Source evidence exists, but semantic role, authorization, production truth, assets, events, failure paths and accessibility remain unverified.",
-      "next_action": "Review direct source evidence and populate only independently proven contract fields."
-    },
-    {
       "task_id": "PAGE::map::REVIEW",
       "task_type": "AUDIT",
       "page": "map",
@@ -2501,7 +2474,7 @@
       "state": "OPEN",
       "role": "Streaming/content operations",
       "capability": [
-        "media-catalog-navigation"
+        "UNVERIFIED"
       ],
       "authorization": "UNVERIFIED",
       "truth_state": "UNVERIFIED",
@@ -3865,10 +3838,10 @@
       "next_action": "Review direct source evidence and populate only independently proven contract fields."
     },
     {
-      "task_id": "PAGE::studio-library::REVIEW",
+      "task_id": "PAGE::studio::REVIEW",
       "task_type": "AUDIT",
-      "page": "studio-library",
-      "path": "studio-library.html",
+      "page": "studio",
+      "path": "studio.html",
       "state": "OPEN",
       "role": "UNVERIFIED",
       "capability": [
@@ -3883,10 +3856,10 @@
       "next_action": "Review direct source evidence and populate only independently proven contract fields."
     },
     {
-      "task_id": "PAGE::studio::REVIEW",
+      "task_id": "PAGE::studio-library::REVIEW",
       "task_type": "AUDIT",
-      "page": "studio",
-      "path": "studio.html",
+      "page": "studio-library",
+      "path": "studio-library.html",
       "state": "OPEN",
       "role": "UNVERIFIED",
       "capability": [
@@ -3980,7 +3953,7 @@
       "state": "OPEN",
       "role": "Agent intelligence",
       "capability": [
-        "media-catalog-navigation"
+        "UNVERIFIED"
       ],
       "authorization": "UNVERIFIED",
       "truth_state": "UNVERIFIED",
@@ -4279,6 +4252,24 @@
       "next_action": "Review direct source evidence and populate only independently proven contract fields."
     },
     {
+      "task_id": "PAGE::world::REVIEW",
+      "task_type": "AUDIT",
+      "page": "world",
+      "path": "world.html",
+      "state": "OPEN",
+      "role": "UNVERIFIED",
+      "capability": [
+        "UNVERIFIED"
+      ],
+      "authorization": "UNVERIFIED",
+      "truth_state": "UNVERIFIED",
+      "evidence_required": true,
+      "evidence_status": "PENDING_SEMANTIC_AUTHORIZATION_TRUTH_AUDIT",
+      "owner": "UNASSIGNED",
+      "blocker": "Source evidence exists, but semantic role, authorization, production truth, assets, events, failure paths and accessibility remain unverified.",
+      "next_action": "Review direct source evidence and populate only independently proven contract fields."
+    },
+    {
       "task_id": "PAGE::world-atlas::REVIEW",
       "task_type": "AUDIT",
       "page": "world-atlas",
@@ -4315,14 +4306,14 @@
       "next_action": "Review direct source evidence and populate only independently proven contract fields."
     },
     {
-      "task_id": "PAGE::world::REVIEW",
+      "task_id": "PAGE::worlds::REVIEW",
       "task_type": "AUDIT",
-      "page": "world",
-      "path": "world.html",
+      "page": "worlds",
+      "path": "worlds.html",
       "state": "OPEN",
       "role": "UNVERIFIED",
       "capability": [
-        "world-route-scan"
+        "UNVERIFIED"
       ],
       "authorization": "UNVERIFIED",
       "truth_state": "UNVERIFIED",
@@ -4333,10 +4324,10 @@
       "next_action": "Review direct source evidence and populate only independently proven contract fields."
     },
     {
-      "task_id": "PAGE::worlds::REVIEW",
+      "task_id": "PAGE::manga::REVIEW",
       "task_type": "AUDIT",
-      "page": "worlds",
-      "path": "worlds.html",
+      "page": "manga",
+      "path": "manga.html",
       "state": "OPEN",
       "role": "UNVERIFIED",
       "capability": [

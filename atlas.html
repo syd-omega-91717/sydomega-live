@@ -375,14 +375,42 @@ function updateStats(){
   document.getElementById('stat-clusters').textContent=clusters;
 }
 
-/* ── Animation loop ── */
+/* ── Animation loop ──
+   Advance the force simulation on a fixed 60 Hz clock, not once per paint.
+   requestAnimationFrame can run at 60/120/144 Hz or slow down when a
+   high-DPI canvas is expensive to draw; tying physics to paint frequency
+   made node positions differ between otherwise identical DPR sessions. */
 let animating=true;
-function loop(){if(animating){simulate();draw();}requestAnimationFrame(loop);}
+const SIM_STEP_MS=1000/60;
+let simLastTime=0,simAccumulator=0;
+function loop(now){
+  if(animating){
+    if(!simLastTime) simLastTime=now;
+    const elapsed=Math.min(100,Math.max(0,now-simLastTime));
+    simLastTime=now;
+    simAccumulator+=elapsed;
+    let steps=0;
+    while(simAccumulator>=SIM_STEP_MS&&steps<6){
+      simulate();
+      simAccumulator-=SIM_STEP_MS;
+      steps++;
+    }
+    /* Drop excessive backlog after a suspended or severely throttled tab. */
+    if(steps===6&&simAccumulator>=SIM_STEP_MS) simAccumulator=0;
+    draw();
+  } else {
+    simLastTime=0;
+    simAccumulator=0;
+  }
+  requestAnimationFrame(loop);
+}
 
 /* ── Interaction ── */
 function getNodeAt(sx,sy){
   const w=screenToWorld(sx,sy);
-  return nodes.find(n=>{const dx=n.x-w.x,dy=n.y-w.y,r=(CAT_RADIUS[n.cat]||24)/scale;return dx*dx+dy*dy<r*r;});
+  /* screenToWorld already removes the view scale, so the hit radius remains
+     the node's world-space radius at every zoom level. */
+  return nodes.find(n=>{const dx=n.x-w.x,dy=n.y-w.y,r=(CAT_RADIUS[n.cat]||24);return dx*dx+dy*dy<r*r;});
 }
 
 canvas.addEventListener('mousedown',e=>{

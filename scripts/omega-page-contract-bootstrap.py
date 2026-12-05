@@ -185,14 +185,14 @@ def promote(rows: list[dict]) -> None:
 
         candidate_caps = row["candidate_capabilities"]
         old_caps = old.get("capabilities")
-        if candidate_caps:
-            caps = sorted(set((old_caps if isinstance(old_caps, list) else []) + candidate_caps) - {"UNVERIFIED"})
-        else:
-            caps = old_caps or ["UNVERIFIED"]
+        # Registry entrypoint/path matches are candidates, not proof that the
+        # page currently executes or is authorized for the capability.
+        caps = old_caps or ["UNVERIFIED"]
 
         domains = row["candidate_domains"]
-        domain = old.get("domain") or (domains[0]["domain"] if domains else "UNVERIFIED")
-        role = old.get("primary_role") or (domains[0]["primary_role"] if domains else "UNVERIFIED")
+        # Filename/domain matches remain evidence candidates until reviewed.
+        domain = old.get("domain") or "UNVERIFIED"
+        role = old.get("primary_role") or "UNVERIFIED"
 
         old_purpose = old.get("purpose")
         if redirect_target:

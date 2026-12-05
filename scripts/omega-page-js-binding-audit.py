@@ -289,18 +289,40 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--page", help="audit one HTML page")
     parser.add_argument("--write", action="store_true", help="write config/omega-page-js-binding-audit.json")
+    parser.add_argument("--check", action="store_true", help="verify the committed estate inventory is current")
     args = parser.parse_args()
+    if args.write and args.check:
+        parser.error("--write and --check are mutually exclusive")
+    if args.check and args.page:
+        parser.error("--check audits the complete page estate")
     data = audit_page(args.page) if args.page else audit_estate()
+    output = ROOT / "config" / "omega-page-js-binding-audit.json"
     if args.write:
-        output = ROOT / "config" / "omega-page-js-binding-audit.json"
-        output.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+        output.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\\n", encoding="utf-8")
         print(f"WROTE {output}")
+    elif args.check:
+        if not output.is_file():
+            print(f"MISSING: {output}")
+            return 1
+        try:
+            committed = json.loads(output.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError) as exc:
+            print(f"INVALID: {output}: {exc}")
+            return 1
+        if committed != data:
+            print(f"STALE: {output}; run python scripts/omega-page-js-binding-audit.py --write")
+            return 1
+        print(
+            "PAGE-TO-JAVASCRIPT BINDING AUDIT: PASS "
+            f"({data['page_count']} pages, {data['control_count']} controls, "
+            f"{data['missing_local_script_count']} missing local script references)"
+        )
+        return 0
+    elif args.page:
+        print(json.dumps({k: data[k] for k in ("page", "control_count", "controls_with_static_direct_bindings", "scripts", "missing_local_scripts", "direct_bindings", "delegated_bindings")}, ensure_ascii=False, indent=2))
     else:
-        if args.page:
-            print(json.dumps({k: data[k] for k in ("page", "control_count", "controls_with_static_direct_bindings", "scripts", "missing_local_scripts", "direct_bindings", "delegated_bindings")}, ensure_ascii=False, indent=2))
-        else:
-            print(json.dumps({k: data[k] for k in ("page_count", "control_count", "direct_binding_count", "delegated_binding_count", "missing_local_script_count")}, ensure_ascii=False, indent=2))
-
+        print(json.dumps({k: data[k] for k in ("page_count", "control_count", "direct_binding_count", "delegated_binding_count", "missing_local_script_count")}, ensure_ascii=False, indent=2))
+    return 0
 
 if __name__ == "__main__":
     main()

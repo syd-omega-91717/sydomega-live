@@ -69,6 +69,7 @@ jobs:
           python scripts/omega-page-contract-audit.py
           python scripts/omega-page-contract-bootstrap.py
           python scripts/omega-page-action-audit.py --check
+          python scripts/omega-page-js-binding-audit.py --check
           python -m unittest scripts/tests/test_omega_unified_platform_fabric.py scripts/tests/test_omega_page_contract_bootstrap.py
 
       # Generated evidence is uploaded for review. A separate least-privilege

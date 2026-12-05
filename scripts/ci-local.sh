@@ -90,6 +90,7 @@ workflow_gates() {
     "omega-module-runtime-contract.py" \
     "omega-notification-worker-contract.py" \
     "omega-page-action-audit.py --check" \
+    "omega-page-js-binding-audit.py --check" \
     "omega-page-contract-bootstrap.py" \
     "omega-platform-contract.py" \
     "omega-product-catalog-contract.py" \

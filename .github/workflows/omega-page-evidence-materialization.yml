@@ -71,11 +71,9 @@ jobs:
           python scripts/omega-page-action-audit.py --check
           python -m unittest scripts/tests/test_omega_unified_platform_fabric.py scripts/tests/test_omega_page_contract_bootstrap.py
 
-      # The refreshed files are uploaded, not pushed. The repository setting
-      # "Allow GitHub Actions to create and approve pull requests" is off, so
-      # `gh pr create` failed on every main push and each run left a stray
-      # automation/page-evidence-* branch behind (run 38288717671). A
-      # maintainer reviews the artifact and commits it by hand.
+      # Generated evidence is uploaded for review. A separate least-privilege
+      # job commits validated changes only to an existing same-repository PR
+      # branch; main pushes remain artifact-only and no branch or PR is created.
       - name: Upload refreshed evidence when changed
         id: changed
         run: |
@@ -135,7 +133,7 @@ jobs:
             echo ""
             echo "- Generated from direct repository HTML source."
             echo "- Semantic/authorization/production claims remain UNVERIFIED unless independently evidenced."
-            echo "- Page contracts and action audit are uploaded as the page-evidence artifact when they change; nothing is pushed."
+            echo "- Generated evidence is uploaded for review; validated changes are committed only to an existing same-repository PR branch."
           } >> "$GITHUB_STEP_SUMMARY"
   commit-pr-evidence:
     needs: materialize

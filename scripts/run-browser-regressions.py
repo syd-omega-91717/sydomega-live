@@ -1,15 +1,18 @@
 #!/usr/bin/env python3
-"""Run the repository's opt-in Chromium regression tests as a fail-closed suite.
+"""Run fail-closed Chromium regressions, with the long HiDPI suite isolated.
 
-The fast Python suite intentionally skips these real-render checks unless their
-individual OMEGA_*_BROWSER switches are enabled. This runner enables every
-currently documented opt-in browser module, verifies Node, Playwright,
-Chromium, and the shared Supabase test harness are available, then runs the complete Python test suite with unittest discovery.
+The core suite enables every documented browser module except the deliberately
+slow HiDPI canvas/pointer checks. The HiDPI suite runs only those browser tests
+in a separate job so long render/layout checks cannot hold up the core suite.
 
-Run after installing the repository's pinned browser test dependencies:
+Install dependencies before running:
     npm install --no-save --ignore-scripts @playwright/test@1.63.0 @axe-core/playwright@4.13.0
     npx --no-install playwright install --with-deps chromium
-    python3 scripts/run-browser-regressions.py
+
+Examples:
+    python3 scripts/run-browser-regressions.py --suite core
+    python3 scripts/run-browser-regressions.py --suite hidpi
+    python3 scripts/run-browser-regressions.py --suite all
 """
 
 from __future__ import annotations
@@ -19,8 +22,8 @@ import os
 import shutil
 import subprocess
 import sys
+import unittest
 from pathlib import Path
-from typing import Sequence
 
 ROOT = Path(__file__).resolve().parents[1]
 BROWSER_FLAGS = (
@@ -35,16 +38,62 @@ BROWSER_FLAGS = (
 )
 
 
-def browser_environment(base: dict[str, str] | None = None) -> dict[str, str]:
-    """Return an environment that explicitly enables every browser regression."""
+def browser_environment(
+    base: dict[str, str] | None = None,
+    suite: str = "all",
+) -> dict[str, str]:
+    """Enable the browser flags required by the selected isolated suite."""
+    if suite not in {"all", "core", "hidpi"}:
+        raise ValueError(f"unknown browser suite: {suite}")
     env = dict(os.environ if base is None else base)
     env["OMEGA_REQUIRE_BROWSER"] = "1"
     for flag in BROWSER_FLAGS:
-        env[flag] = "1"
+        enabled = (
+            suite == "all"
+            or (suite == "core" and flag != "OMEGA_HIDPI_BROWSER")
+            or (suite == "hidpi" and flag == "OMEGA_HIDPI_BROWSER")
+        )
+        env[flag] = "1" if enabled else "0"
     return env
 
 
-def preflight(root: Path = ROOT) -> tuple[bool, str]:
+def is_hidpi_browser_case(test: unittest.case.TestCase) -> bool:
+    """Identify only the slow real-browser HiDPI cases, not static contracts."""
+    module = test.__class__.__module__.rsplit(".", 1)[-1]
+    return module == "test_hidpi_charts" and test.__class__.__name__ == "Browser"
+
+
+def iter_test_cases(suite: unittest.TestSuite):
+    for item in suite:
+        if isinstance(item, unittest.TestSuite):
+            yield from iter_test_cases(item)
+        else:
+            yield item
+
+
+def unittest_suite(
+    root: Path = ROOT,
+    suite_name: str = "all",
+) -> unittest.TestSuite:
+    """Discover all script tests and partition slow HiDPI browser cases."""
+    if suite_name not in {"all", "core", "hidpi"}:
+        raise ValueError(f"unknown browser suite: {suite_name}")
+    loader = unittest.TestLoader()
+    discovered = loader.discover(str(root / "scripts" / "tests"), pattern="test_*.py")
+    cases = list(iter_test_cases(discovered))
+    if suite_name == "core":
+        cases = [case for case in cases if not is_hidpi_browser_case(case)]
+    elif suite_name == "hidpi":
+        cases = [case for case in cases if is_hidpi_browser_case(case)]
+    if not cases:
+        raise RuntimeError(f"no tests discovered for browser suite: {suite_name}")
+    return unittest.TestSuite(cases)
+
+
+def preflight(
+    root: Path = ROOT,
+    suite: str = "all",
+) -> tuple[bool, str]:
     """Fail before unittest if the real browser prerequisites are unavailable."""
     node = shutil.which("node")
     if not node:
@@ -62,7 +111,7 @@ def preflight(root: Path = ROOT) -> tuple[bool, str]:
         result = subprocess.run(
             [node, "-e", probe],
             cwd=root,
-            env=browser_environment(),
+            env=browser_environment(suite=suite),
             capture_output=True,
             text=True,
             timeout=90,
@@ -76,19 +125,7 @@ def preflight(root: Path = ROOT) -> tuple[bool, str]:
     return True, "Node.js, Playwright Chromium, and the shared harness are available."
 
 
-def unittest_command(python_executable: str = sys.executable) -> list[str]:
-    """Return the complete repository unittest discovery command."""
-    return [
-        python_executable,
-        "-m",
-        "unittest",
-        "discover",
-        "-s",
-        "scripts/tests",
-        "-v",
-    ]
-
-def main(argv: Sequence[str] | None = None) -> int:
+def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
         description=__doc__,
         formatter_class=argparse.RawDescriptionHelpFormatter,
@@ -99,30 +136,39 @@ def main(argv: Sequence[str] | None = None) -> int:
         default=ROOT,
         help="repository root (defaults to the parent of scripts/)",
     )
+    parser.add_argument(
+        "--suite",
+        choices=("all", "core", "hidpi"),
+        default="all",
+        help="run all tests, core browser tests, or the isolated HiDPI browser tests",
+    )
     args = parser.parse_args(argv)
     root = args.root.resolve()
 
     print("SYD OMEGA — opt-in browser regression suite")
     print(f"Repository root: {root}")
-    print("Test discovery: all scripts/tests/test_*.py")
+    print(f"Suite: {args.suite}")
     print("Skip policy: fail closed (OMEGA_REQUIRE_BROWSER=1)")
 
-    ready, detail = preflight(root)
+    ready, detail = preflight(root, args.suite)
     print(("PASS " if ready else "FAIL ") + detail)
     if not ready:
         return 2
 
-    command = unittest_command()
-    result = subprocess.run(
-        command,
-        cwd=root,
-        env=browser_environment(),
-        check=False,
-    )
-    if result.returncode:
-        print(f"FAILED: browser regression unittest exit code {result.returncode}")
-        return result.returncode
-    print("PASSED: full scripts/tests discovery completed with browser checks enabled.")
+    try:
+        env = browser_environment(suite=args.suite)
+        os.environ.update(env)
+        suite = unittest_suite(root, args.suite)
+    except (OSError, RuntimeError, ValueError) as error:
+        print(f"FAIL: unable to construct {args.suite} browser suite: {error}")
+        return 2
+
+    print(f"Discovered tests: {suite.countTestCases()}")
+    result = unittest.TextTestRunner(verbosity=2).run(suite)
+    if not result.wasSuccessful():
+        print(f"FAILED: {args.suite} browser regression suite")
+        return 1
+    print(f"PASSED: {args.suite} browser regression suite ({result.testsRun} tests).")
     return 0
 
 

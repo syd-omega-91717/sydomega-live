@@ -15,7 +15,7 @@ class Static(unittest.TestCase):
         m = re.search(r"gs\.textContent='([^']+)'", SRC)
         self.assertIsNotNone(m)
         css = m.group(1)
-        self.assertIn("html[data-omega-notif] .omega-workspace{margin-right:68px}", css)
+        self.assertIn("html[data-omega-notif] .omega-workspace{margin-right:68px;min-width:0;width:calc(100% - 68px);max-width:calc(100% - 68px);box-sizing:border-box}", css)
         self.assertNotIn("@media", css, "the row pins to the top at any width; a width cap left 761-820 px covered")
 
     def test_the_margin_clears_the_badge(self):
@@ -26,8 +26,8 @@ class Static(unittest.TestCase):
 
 class Browser(unittest.TestCase):
     def test_the_top_row_ends_left_of_the_badge(self):
-        if not os.environ.get("OMEGA_HIDPI_BROWSER"):
-            self.skipTest("run with OMEGA_HIDPI_BROWSER=1; the static contracts above always run")
+        if os.environ.get("OMEGA_REQUIRE_BROWSER") != "1":
+            self.skipTest("run with the fail-closed Chromium regression suite; the static contracts above always run")
         node = shutil.which("node")
         if not node:
             self.skipTest("node not available")

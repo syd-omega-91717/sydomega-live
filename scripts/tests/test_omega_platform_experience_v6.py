@@ -114,10 +114,22 @@ class OmegaPlatformExperienceV6Contract(unittest.TestCase):
             "scripts/movies/episode.html",
             "scripts/movies/scene.html",
         }
+        generated_or_dependency_dirs = {
+            ".git",
+            "node_modules",
+            "test-results",
+            "playwright-report",
+            "coverage",
+            ".venv",
+            "venv",
+            "dist",
+            "build",
+        }
         nested = {
             path.relative_to(ROOT).as_posix()
             for path in ROOT.rglob("*.html")
             if path.parent != ROOT
+            and not generated_or_dependency_dirs.intersection(path.relative_to(ROOT).parts)
         }
         self.assertEqual(len(list(ROOT.glob("*.html"))), self.contracts["page_count"])
         self.assertEqual(len(nested), 10)

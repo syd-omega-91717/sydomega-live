@@ -9,10 +9,12 @@ case "${1:-}" in
     cat <<'OMEGA_HELP'
 Run the complete deterministic production verification suite locally.
 
-Usage: scripts/ci-local.sh [--all] [--help]
+Usage: scripts/ci-local.sh [--all] [--browser] [--hidpi] [--help]
 
   (no flags)  run every blocking repository contract
   --all       also run advisory checks
+  --browser   run core Chromium regressions (HiDPI isolated)
+  --hidpi     run the separate long HiDPI Chromium regression suite
   --help      show this text
 OMEGA_HELP
     exit 0
@@ -23,7 +25,16 @@ set -uo pipefail
 cd "$(dirname "$0")/.." || exit 1
 
 RUN_ALL=0
-[ "${1:-}" = "--all" ] && RUN_ALL=1
+RUN_BROWSER=0
+RUN_HIDPI=0
+for arg in "$@"; do
+  case "$arg" in
+    --all) RUN_ALL=1 ;;
+    --browser) RUN_BROWSER=1 ;;
+    --hidpi) RUN_HIDPI=1 ;;
+    *) printf 'Unknown option: %s\n' "$arg" >&2; exit 2 ;;
+  esac
+done
 
 pass=0; fail=0
 step() {
@@ -273,6 +284,16 @@ if [ "$RUN_ALL" -eq 1 ]; then
   done
   printf '\n\033[1m── runtime verification (advisory; needs playwright-core + Chrome)\033[0m\n'
   node scripts/verify-runtime.js || true
+fi
+
+# Browser checks are explicit local opt-ins. Core and HiDPI use the same
+# fail-closed runner as their separate pull-request jobs; HiDPI is isolated
+# because its canvas/pointer checks are deliberately long-running.
+if [ "$RUN_BROWSER" -eq 1 ]; then
+  step "12.  Core Chromium browser regressions" python3 scripts/run-browser-regressions.py --suite core
+fi
+if [ "$RUN_HIDPI" -eq 1 ]; then
+  step "13.  Isolated HiDPI Chromium regressions" python3 scripts/run-browser-regressions.py --suite hidpi
 fi
 
 printf '\n══════════════════════════════════════════════════════════\n'

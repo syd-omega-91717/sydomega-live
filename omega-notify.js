@@ -47,7 +47,7 @@
     if(n>0)document.documentElement.setAttribute('data-omega-notif','1');else document.documentElement.removeAttribute('data-omega-notif');
     if(!document.getElementById('omega-notif-gutter')){
       var gs=document.createElement('style');gs.id='omega-notif-gutter';
-      gs.textContent='html[data-omega-notif] .omega-workspace{margin-right:68px}';
+      gs.textContent='html[data-omega-notif] .omega-workspace{margin-right:68px;min-width:0;width:calc(100% - 68px);max-width:calc(100% - 68px);box-sizing:border-box}';
       (document.head||document.documentElement).appendChild(gs);
     }
   }

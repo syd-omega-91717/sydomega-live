@@ -32,13 +32,28 @@ const base = process.argv[1];
   try {
     const context = await browser.newContext();
     const page = await context.newPage();
+    let mainFrameNavigations = 0;
+    let controllerReloadResolve;
+    const controllerReload = new Promise(resolve => { controllerReloadResolve = resolve; });
+    page.on('framenavigated', frame => {
+      if (frame === page.mainFrame()) {
+        mainFrameNavigations += 1;
+        if (mainFrameNavigations >= 2) controllerReloadResolve();
+      }
+    });
     await page.goto(base, { waitUntil: 'domcontentloaded' });
-
+    await Promise.race([
+      controllerReload,
+      new Promise((_, reject) => setTimeout(() => reject(new Error('service-worker controllerchange reload did not complete')), 20000))
+    ]);
+    await page.waitForLoadState('load');
     await page.waitForFunction(async () => {
       const registrations = await navigator.serviceWorker.getRegistrations();
-      return registrations.length === 1 && !!registrations[0].active;
+      return registrations.length === 1
+        && !!registrations[0].active
+        && !!navigator.serviceWorker.controller
+        && !!(window.OmegaSW && window.OmegaSW.reg);
     }, null, { timeout: 20000 });
-    await page.waitForFunction(() => !!navigator.serviceWorker.controller, null, { timeout: 20000 });
 
     const registration = await page.evaluate(async () => {
       const all = await navigator.serviceWorker.getRegistrations();
@@ -87,6 +102,12 @@ const base = process.argv[1];
     assert.ok(offlineResponse && offlineResponse.status() === 200, 'cached navigation must work offline');
     assert.equal(await page.locator('h1').textContent(), 'Service worker browser fixture');
     await context.setOffline(false);
+    await page.waitForLoadState('load');
+    await page.waitForFunction(
+      () => !!(window.OmegaSW && window.OmegaSW.reg),
+      null,
+      { timeout: 20000 }
+    );
 
     await page.evaluate(async () => window.OmegaSW.nuke());
     await page.waitForFunction(async () => {

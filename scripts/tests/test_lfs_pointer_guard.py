@@ -160,7 +160,7 @@ class WorkflowPolicy(unittest.TestCase):
             steps = re.split(r"(?m)^\s+- name:\s*", text)[1:]
             checkout_steps = [
                 step for step in steps
-                if re.search(r"(?m)^\s+uses:\s*actions/checkout@[0-9a-f]{40}\s*$", step)
+                if re.search(r"(?m)^\s+uses:\s*actions/checkout@[0-9a-f]{40}(?:\s+#.*)?\s*$", step)
             ]
             self.assertTrue(checkout_steps, name + " must declare a pinned checkout action")
             self.assertTrue(

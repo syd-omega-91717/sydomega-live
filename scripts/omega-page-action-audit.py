@@ -119,7 +119,10 @@ def _mask_js_non_code(source):
     return "".join(chars)
 
 
-def _classic_inline_script_bodies(source):
+def _inline_script_bodies(source, include_modules=False):
+    allowed_types = {"text/javascript", "application/javascript"}
+    if include_modules:
+        allowed_types.add("module")
     for attrs, body in INLINE_SCRIPT_RE.findall(source or ""):
         if re.search(r"\bsrc\s*=", attrs, re.I):
             continue
@@ -130,9 +133,13 @@ def _classic_inline_script_bodies(source):
         )
         if type_match:
             script_type = next(value for value in type_match.groups() if value is not None).strip().lower()
-            if script_type not in {"text/javascript", "application/javascript"}:
+            if script_type not in allowed_types:
                 continue
         yield body
+
+
+def _classic_inline_script_bodies(source):
+    return _inline_script_bodies(source, include_modules=False)
 
 
 def _top_level_function_body(script, name):
@@ -302,7 +309,7 @@ def proven_delegated_click_handler(tag, attrs, source):
         r"function\s*\([^)]*\)\s*\{",
         re.I,
     )
-    for script in _classic_inline_script_bodies(source):
+    for script in _inline_script_bodies(source, include_modules=True):
         masked = _mask_js_non_code(script)
         for match in pattern.finditer(masked):
             selector, item = match.group(1), match.group(2)

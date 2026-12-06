@@ -14,6 +14,23 @@ test.describe('Media catalog and prototype discovery', () => {
 
     const posterCount = await page.locator('#media-grid .media-poster-art').count();
     expect(posterCount).toBe(12);
+
+    const reels = page.locator('#media-grid .media-concept-reel');
+    await expect(reels).toHaveCount(12);
+    const reelContracts = await reels.evaluateAll((videos) => videos.map((video) => ({
+      preload: video.getAttribute('preload'),
+      autoplay: video.hasAttribute('autoplay'),
+      rights: video.getAttribute('data-rights-status'),
+      source: video.querySelector('source')?.getAttribute('src') || '',
+      poster: video.getAttribute('poster') || '',
+    })));
+    expect(reelContracts.every((item) =>
+      item.preload === 'none' &&
+      !item.autoplay &&
+      item.rights === 'UNREVIEWED' &&
+      /^\\/assets\\/movies\\/franchise-\\d{2}\\.mp4$/.test(item.source) &&
+      /^\\/assets\\/movies\\/franchise-\\d{2}-640\\.webp$/.test(item.poster)
+    )).toBe(true);
     const imageStates = await page.locator('#media-grid .media-poster-art').evaluateAll(async (images) => {
       return Promise.all(images.map(async (image) => {
         image.loading = 'eager';

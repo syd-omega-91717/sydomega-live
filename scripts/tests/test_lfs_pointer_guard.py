@@ -157,14 +157,14 @@ class WorkflowPolicy(unittest.TestCase):
     def test_strict_build_workflows_fetch_the_real_files(self):
         for name in STRICT_BUILDING:
             text = read(".github/workflows/" + name)
-            steps = re.split(r"(?m)^\\s+- name:\\s*", text)[1:]
+            steps = re.split(r"(?m)^\s+- name:\s*", text)[1:]
             checkout_steps = [
                 step for step in steps
-                if re.search(r"(?m)^\\s+uses:\\s*actions/checkout@[0-9a-f]{40}\\s*$", step)
+                if re.search(r"(?m)^\s+uses:\s*actions/checkout@[0-9a-f]{40}\s*$", step)
             ]
             self.assertTrue(checkout_steps, name + " must declare a pinned checkout action")
             self.assertTrue(
-                any(re.search(r"(?m)^\\s+lfs:\\s*true\\s*$", step) for step in checkout_steps),
+                any(re.search(r"(?m)^\s+lfs:\s*true\s*$", step) for step in checkout_steps),
                 name + " performs a strict build, so its checkout must fetch LFS objects",
             )
 

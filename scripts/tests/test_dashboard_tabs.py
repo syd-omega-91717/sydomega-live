@@ -15,6 +15,7 @@ import json
 import pathlib
 import re
 import unittest
+from html.parser import HTMLParser
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 
@@ -75,8 +76,18 @@ class DashboardOpensOnToday(unittest.TestCase):
 
 
     def test_dashboard_ids_are_unique_after_workspace_tabs_are_mounted(self):
-        ids = re.findall(r'id="([^"]+)"', self.HTML)
-        self.assertEqual(len(ids), len(set(ids)), "dashboard contains duplicate HTML ids")
+        class IdCollector(HTMLParser):
+            def __init__(self):
+                super().__init__(convert_charrefs=True)
+                self.ids = []
+
+            def handle_starttag(self, tag, attrs):
+                self.ids.extend(value for name, value in attrs if name.lower() == "id" and value)
+
+        parser = IdCollector()
+        parser.feed(self.HTML)
+        parser.close()
+        self.assertEqual(len(parser.ids), len(set(parser.ids)), "dashboard contains duplicate HTML ids")
 
     def test_genesis_tab_has_an_accessible_tabpanel_relationship(self):
         self.assertIn('id="tab-genesis"', self.HTML)

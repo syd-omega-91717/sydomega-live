@@ -34,6 +34,7 @@ CSP_REQUIRED = (
     "connect-src 'self'",
     "form-action 'self'",
 )
+CLOUDFLARE_ANALYTICS_SCRIPT_ORIGIN = "https://static.cloudflareinsights.com"
 # Third-party code CDNs. Nothing loads from them since /vendor/ took over, so
 # allowing them only widens what an injected <script src> could pull in.
 FORBIDDEN_CODE_HOSTS = ("esm.sh", "unpkg.com", "cdn.jsdelivr.net")
@@ -106,10 +107,34 @@ def main() -> int:
     for directive in CSP_REQUIRED:
         if directive not in csp:
             errors.append(f"CSP missing {directive}")
+    script_sources = {}
+    connect_sources = {}
+    for part in csp.split(";"):
+        tokens = part.split()
+        if tokens and tokens[0] == "script-src":
+            script_sources = set(tokens[1:])
+        elif tokens and tokens[0] == "connect-src":
+            connect_sources = set(tokens[1:])
+    if CLOUDFLARE_ANALYTICS_SCRIPT_ORIGIN not in script_sources:
+        errors.append("CSP script-src must allow the Cloudflare Web Analytics beacon origin")
+    if "'self'" not in connect_sources:
+        errors.append("CSP connect-src must retain 'self' for proxied Cloudflare Web Analytics RUM")
     errors += csp_host_errors(csp, "vercel.json")
     for page in sorted(ROOT.glob("*.html")):
         for _q, meta in META_CSP_RE.findall(page.read_text(encoding="utf-8", errors="ignore")):
             errors += csp_host_errors(meta, page.name)
+            meta_directives = {}
+            for part in meta.split(";"):
+                tokens = part.split()
+                if tokens:
+                    meta_directives[tokens[0]] = set(tokens[1:])
+            if (
+                "script-src" in meta_directives
+                and CLOUDFLARE_ANALYTICS_SCRIPT_ORIGIN not in meta_directives["script-src"]
+            ):
+                errors.append(f"{page.name}: meta CSP script-src blocks Cloudflare Web Analytics")
+            if "connect-src" in meta_directives and "'self'" not in meta_directives["connect-src"]:
+                errors.append(f"{page.name}: meta CSP connect-src blocks proxied Cloudflare Web Analytics RUM")
     if errors:
         print("SECURITY HEADERS CONTRACT FAILED")
         for error in errors:

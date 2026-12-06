@@ -23,6 +23,7 @@ DOMAIN_DOC = ROOT / "docs" / "OMEGA_DOMAIN_REGISTRY.md"
 OUT = ROOT / "config" / "omega-page-contract-bootstrap.json"
 CONTRACTS_OUT = ROOT / "config" / "omega-page-contracts.json"
 TASKS_OUT = ROOT / "config" / "omega-page-review-tasks.json"
+PAGE_CORES = ROOT / "config" / "page-cores.json"
 REQUIRED = [
     "page_id", "path", "workspace", "domain", "primary_role", "purpose",
     "data_sources", "capabilities", "tasks", "authorization", "truth_states",
@@ -120,83 +121,160 @@ def scan_page(path: Path, capabilities: list[dict], domains: list[dict]) -> dict
     }
 
 
+def load_redirects() -> dict[str, str]:
+    if not PAGE_CORES.is_file():
+        return {}
+    try:
+        return json.loads(PAGE_CORES.read_text(encoding="utf-8")).get("redirects", {})
+    except (OSError, json.JSONDecodeError):
+        return {}
+
+
 def promote(rows: list[dict]) -> None:
-    """Materialize only directly observed page evidence; never invent semantics."""
+    """Materialize observed evidence without erasing reviewed contract decisions."""
     existing = {}
     if CONTRACTS_OUT.is_file():
         try:
-            old = json.loads(CONTRACTS_OUT.read_text(encoding="utf-8"))
-            existing = {c.get("page_id"): c for c in old.get("contracts", [])}
-        except Exception:
+            old_report = json.loads(CONTRACTS_OUT.read_text(encoding="utf-8"))
+            existing = {c.get("page_id"): c for c in old_report.get("contracts", [])}
+        except (OSError, json.JSONDecodeError):
             existing = {}
 
+    existing_tasks = {}
+    if TASKS_OUT.is_file():
+        try:
+            old_task_report = json.loads(TASKS_OUT.read_text(encoding="utf-8"))
+            existing_tasks = {t.get("task_id"): t for t in old_task_report.get("tasks", [])}
+        except (OSError, json.JSONDecodeError):
+            existing_tasks = {}
+
+    redirects = load_redirects()
     contracts = []
     tasks = []
     for row in rows:
         ev = row["evidence"]
-        old = existing.get(row["page_id"], {})
-        caps = row["candidate_capabilities"] or old.get("capabilities") or ["UNVERIFIED"]
-        domains = row["candidate_domains"]
-        domain = domains[0]["domain"] if domains else old.get("domain", "UNVERIFIED")
-        role = domains[0]["primary_role"] if domains else old.get("primary_role", "UNVERIFIED")
-        data = {
-            "supabase_tables": ev["supabase_tables"],
-            "supabase_rpcs": ev["supabase_rpcs"],
-        } if ev["supabase_tables"] or ev["supabase_rpcs"] else "UNVERIFIED"
         page_id = row["page_id"]
+        old = existing.get(page_id, {})
+        old_trace = old.get("traceability") if isinstance(old.get("traceability"), dict) else {}
+        old_evidence = old.get("evidence") if isinstance(old.get("evidence"), dict) else {}
+        redirect_target = redirects.get(page_id)
+
+        observed_tables = ev["supabase_tables"]
+        observed_rpcs = ev["supabase_rpcs"]
+        old_sources = old.get("data_sources")
+        if redirect_target:
+            data = {"supabase_tables": [], "supabase_rpcs": []}
+            data_evidence = "none — compatibility redirect only"
+        elif observed_tables or observed_rpcs:
+            old_sources = old_sources if isinstance(old_sources, dict) else {}
+            old_tables = old_sources.get("supabase_tables", [])
+            old_rpcs = old_sources.get("supabase_rpcs", [])
+            old_tables = old_tables if isinstance(old_tables, list) else []
+            old_rpcs = old_rpcs if isinstance(old_rpcs, list) else []
+            data = {
+                **old_sources,
+                "supabase_tables": sorted(set(old_tables) | set(observed_tables)),
+                "supabase_rpcs": sorted(set(old_rpcs) | set(observed_rpcs)),
+            }
+            data_evidence = data
+        else:
+            # No direct HTML query is not evidence that a reviewed contract has
+            # no data source; preserve the prior value rather than erase it.
+            data = old_sources if old_sources is not None else "UNVERIFIED"
+            data_evidence = old_trace.get("data_evidence", data)
+
+        candidate_caps = row["candidate_capabilities"]
+        old_caps = old.get("capabilities")
+        # Registry entrypoint/path matches are candidates, not proof that the
+        # page currently executes or is authorized for the capability.
+        caps = old_caps or ["UNVERIFIED"]
+
+        domains = row["candidate_domains"]
+        # Filename/domain matches remain evidence candidates until reviewed.
+        domain = old.get("domain") or "UNVERIFIED"
+        role = old.get("primary_role") or "UNVERIFIED"
+
+        old_purpose = old.get("purpose")
+        if redirect_target:
+            if old_purpose and old_purpose != "UNVERIFIED":
+                purpose = old_purpose if redirect_target in old_purpose else f"{old_purpose} Compatibility redirect to {redirect_target}."
+            else:
+                purpose = f"Compatibility redirect to {redirect_target}"
+        else:
+            # A page title is presentation evidence, not a proven product purpose.
+            purpose = old_purpose or "UNVERIFIED"
+
         task_id = f"PAGE::{page_id}::REVIEW"
+        contract_tasks = old.get("tasks") if isinstance(old.get("tasks"), dict) else {"state": "OPEN_TASK", "ids": [task_id]}
+        traceability = {
+            **old_trace,
+            "page_source": row["path"],
+            "source_content_audited": True,
+            "script_evidence": ev["scripts"],
+            "data_evidence": data_evidence,
+            "capability_registry_matches": candidate_caps,
+            "domain_candidates": domains,
+        }
+        if redirect_target:
+            traceability["redirect_to"] = redirect_target
+
         contract = {
+            **old,
             "page_id": page_id,
             "path": row["path"],
-            "contract_state": "EVIDENCE_CONTRACT",
-            "authority": "REPOSITORY_SOURCE_EVIDENCE_ONLY",
+            "contract_state": old.get("contract_state", "EVIDENCE_CONTRACT"),
+            "authority": old.get("authority", "REPOSITORY_SOURCE_EVIDENCE_ONLY"),
             "workspace": old.get("workspace", "UNVERIFIED"),
             "domain": domain,
             "primary_role": role,
-            "purpose": ev["title"] or (ev["h1"][0] if ev["h1"] else "UNVERIFIED"),
+            "purpose": purpose,
             "data_sources": data,
             "capabilities": caps,
-            "tasks": {"state": "OPEN_TASK", "ids": [task_id]},
-            "authorization": "UNVERIFIED",
-            "truth_states": ["UNVERIFIED"],
-            "asset_requirements": "UNVERIFIED",
-            "events": "UNVERIFIED",
-            "failure_paths": "UNVERIFIED",
-            "accessibility": "UNVERIFIED",
-            "responsive": "UNVERIFIED",
-            "traceability": {
-                "page_source": row["path"],
-                "source_content_audited": True,
-                "script_evidence": ev["scripts"],
-                "data_evidence": data,
-                "capability_registry_matches": row["candidate_capabilities"],
-                "domain_candidates": domains,
-            },
+            "tasks": contract_tasks,
+            "authorization": old.get("authorization", "UNVERIFIED"),
+            "truth_states": old.get("truth_states", ["UNVERIFIED"]),
+            "asset_requirements": old.get("asset_requirements", "UNVERIFIED"),
+            "events": old.get("events", "UNVERIFIED"),
+            "failure_paths": old.get("failure_paths", "UNVERIFIED"),
+            "accessibility": old.get("accessibility", "UNVERIFIED"),
+            "responsive": old.get("responsive", "UNVERIFIED"),
+            "traceability": traceability,
             "evidence": {
+                **old_evidence,
                 "filesystem_present": True,
                 "source_content_audited": True,
                 "source_audited_at": "CI_RUNTIME",
-                "method": "direct HTML source inspection",
+                "method": old_evidence.get("method", "direct HTML source inspection"),
                 "interactive_evidence": ev["interactive_counts"],
                 "media_evidence": ev["media_counts"],
             },
         }
         contracts.append(contract)
+
+        old_task = existing_tasks.get(task_id, {})
+        old_task = old_task if isinstance(old_task, dict) else {}
         tasks.append({
+            **old_task,
             "task_id": task_id,
-            "task_type": "AUDIT",
+            "task_type": old_task.get("task_type", "AUDIT"),
             "page": page_id,
             "path": row["path"],
-            "state": "OPEN",
-            "role": role,
-            "capability": caps,
-            "authorization": "UNVERIFIED",
-            "truth_state": "UNVERIFIED",
-            "evidence_required": True,
-            "evidence_status": "PENDING_SEMANTIC_AUTHORIZATION_TRUTH_AUDIT",
-            "owner": "UNASSIGNED",
-            "blocker": "Source evidence exists, but semantic role, authorization, production truth, assets, events, failure paths and accessibility remain unverified.",
-            "next_action": "Review direct source evidence and populate only independently proven contract fields."
+            "state": old_task.get("state", "OPEN"),
+            "role": old_task.get("role", role),
+            "capability": old_task.get("capability", caps),
+            "authorization": old_task.get("authorization", old.get("authorization", "UNVERIFIED")),
+            "truth_state": old_task.get("truth_state", old.get("truth_states", ["UNVERIFIED"])),
+            "evidence_required": old_task.get("evidence_required", True),
+            "evidence_status": old_task.get("evidence_status", "PENDING_SEMANTIC_AUTHORIZATION_TRUTH_AUDIT"),
+            "owner": old_task.get("owner", "UNASSIGNED"),
+            "blocker": old_task.get(
+                "blocker",
+                "Source evidence exists, but semantic role, authorization, production truth, assets, events, failure paths and accessibility remain unverified.",
+            ),
+            "next_action": old_task.get(
+                "next_action",
+                "Review direct source evidence and populate only independently proven contract fields.",
+            ),
         })
 
     report = {

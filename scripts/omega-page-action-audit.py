@@ -16,6 +16,7 @@ Use --check to validate the generated/current audit structure.
 import argparse
 import json
 import re
+from collections import defaultdict
 from html.parser import HTMLParser
 from pathlib import Path
 
@@ -60,6 +61,7 @@ class ActionParser(HTMLParser):
         self.actions=[]
         self._form_depth=0
         self._index=0
+        self._text_targets=[]
 
     def _record(self, kind, attrs, reason=None):
         a=dict(attrs)
@@ -89,17 +91,29 @@ class ActionParser(HTMLParser):
             state="AVAILABLE_WITHOUT_MUTATION"
         else:
             state="UNMAPPED"
-        self.actions.append({
+        identity_keys = (
+            "id", "name", "aria-label", "type", "href", "data-action", "title",
+            "value", "placeholder", "accept", "role", "aria-controls", "data-tab",
+            "data-filter", "data-arg", "data-i18n", "data-go-tab", "data-tier-request",
+            "data-tab-action", "data-src", "data-brief-tab", "data-brief-act", "data-brief-arg",
+            "data-mins", "data-name", "data-sort", "data-cat", "data-filter-agent", "data-t",
+            "data-lang", "data-tx", "data-tab-open", "data-function-call", "data-nav-action",
+            "data-uid", "data-passport-download", "data-omega-task-id", "data-omega-capability-id",
+            "data-omega-action-id", "onclick", "form", "multiple", "download",
+        )
+        identity = {
+            key: str(a[key]).strip()
+            for key in identity_keys
+            if key in a and a[key] is not None and str(a[key]).strip() != ""
+        }
+        action = {
             "action_id": self._index,
             "kind": kind,
             "state": state,
             "task_id": task,
             "capability_id": capability,
             "explicit_unavailable_reason": unavailable_reason or None,
-            "identity": {
-                key: a[key] for key in ("id", "name", "aria-label", "type", "href", "data-action")
-                if a.get(key)
-            },
+            "identity": identity,
             "evidence": {
                 "disabled": disabled,
                 "onclick": "onclick" in a,
@@ -111,7 +125,10 @@ class ActionParser(HTMLParser):
                 "data_capability_marker": bool(capability),
                 "capability_registered": bool(capability) and capability in KNOWN_CAPABILITIES,
             },
-        })
+        }
+        self.actions.append(action)
+        if kind in {"button", "a"}:
+            self._text_targets.append({"tag": kind, "action": action, "parts": []})
 
     def handle_starttag(self, tag, attrs):
         t=tag.lower()
@@ -132,8 +149,21 @@ class ActionParser(HTMLParser):
     def handle_startendtag(self, tag, attrs):
         self.handle_starttag(tag, attrs)
 
+    def handle_data(self, data):
+        if self._text_targets and data:
+            self._text_targets[-1]["parts"].append(data)
+
     def handle_endtag(self, tag):
-        if tag.lower()=="form" and self._form_depth:
+        t = tag.lower()
+        for index in range(len(self._text_targets) - 1, -1, -1):
+            target = self._text_targets[index]
+            if target["tag"] == t:
+                self._text_targets.pop(index)
+                label = " ".join(" ".join(target["parts"]).split())[:160]
+                if label:
+                    target["action"]["identity"].setdefault("text", label)
+                break
+        if t=="form" and self._form_depth:
             self._form_depth -= 1
 
 def audit_html(page_id, path, text):
@@ -166,59 +196,127 @@ def audit_estate(root=ROOT):
         "navigation_rule":"Pure local HTML navigation proven directly by onclick/onsubmit source is AVAILABLE_WITHOUT_MUTATION; opaque or mutating handlers remain UNMAPPED.",
     }
 
+def _identity_compatible(left, right):
+    """Compare shared stable DOM identity without collapsing sibling controls.
+
+    A shared DOM id or explicit omega action id is authoritative. Otherwise,
+    compare every shared source attribute, including text, so controls with
+    the same handler/type but different arguments or labels remain distinct.
+    Text-only matches are ambiguous when both controls also expose different
+    semantic attributes.
+    """
+    left_identity = left.get("identity")
+    right_identity = right.get("identity")
+    if not isinstance(left_identity, dict) or not isinstance(right_identity, dict):
+        return False
+    if not left_identity or not right_identity:
+        return False
+    for key in ("id", "data-omega-action-id"):
+        if key in left_identity and key in right_identity:
+            return str(left_identity[key]) == str(right_identity[key])
+    shared = set(left_identity).intersection(right_identity)
+    if not shared:
+        return False
+    if (
+        shared == {"text"}
+        and any(key != "text" for key in left_identity)
+        and any(key != "text" for key in right_identity)
+    ):
+        return False
+    return all(
+        str(left_identity[key]) == str(right_identity[key]) for key in shared
+    )
+
+
+def _identity_is_unique(items, target):
+    if not isinstance(target.get("identity"), dict) or not target["identity"]:
+        return False
+    return sum(1 for item in items if _identity_compatible(target, item)) == 1
+
+
+def _legacy_action_key(page, item):
+    return (
+        page,
+        item.get("action_id"),
+        item.get("kind"),
+        item.get("task_id"),
+        item.get("capability_id"),
+    )
+
 def unmapped_page_delta(current, baseline):
     """Return newly unmapped controls, including same-count replacements.
 
-    Stable DOM attributes are preferred when the reviewed baseline contains
-    them for every unmapped control on a page. Older snapshots use the
-    source-order action id and marker tuple until that page is refreshed.
+    Identity matching is per control, not all-or-nothing per page. Unique
+    identities detect replacements and survive source-order changes. Matching
+    compares attributes shared by the reviewed baseline and current source, so
+    richer newly captured text does not invalidate an older id-only baseline.
+    Ambiguous or absent identities fall back to the legacy source-order key.
     """
     baseline_actions = (baseline or {}).get("actions", [])
     current_actions = (current or {}).get("actions", [])
-    baseline_by_page = {}
-    for action in baseline_actions:
-        page = action.get("page") or action.get("path") or "<unknown>"
-        baseline_by_page.setdefault(page, []).append(action)
+    baseline_by_page = defaultdict(list)
+    current_by_page = defaultdict(list)
+    for item in baseline_actions:
+        if item.get("state") == "UNMAPPED":
+            page = item.get("page") or item.get("path") or "<unknown>"
+            baseline_by_page[page].append(item)
+    for item in current_actions:
+        if item.get("state") == "UNMAPPED":
+            page = item.get("page") or item.get("path") or "<unknown>"
+            current_by_page[page].append(item)
 
     rows = []
-    for action in current_actions:
-        if action.get("state") != "UNMAPPED":
-            continue
-        page = action.get("page") or action.get("path") or "<unknown>"
-        page_baseline = baseline_by_page.get(page, [])
-        unmapped_baseline = [item for item in page_baseline if item.get("state") == "UNMAPPED"]
-        identity_mode = bool(unmapped_baseline) and all(
-            isinstance(item.get("identity"), dict) and bool(item.get("identity"))
-            for item in unmapped_baseline
-        )
+    for page, current_unmapped in current_by_page.items():
+        baseline_unmapped = baseline_by_page.get(page, [])
+        baseline_by_legacy = defaultdict(list)
+        for item in baseline_unmapped:
+            baseline_by_legacy[_legacy_action_key(page, item)].append(item)
 
-        def fingerprint(item):
-            if identity_mode:
-                return (page, item.get("kind"), tuple(sorted((item.get("identity") or {}).items())))
-            return (page, item.get("action_id"), item.get("kind"), item.get("task_id"), item.get("capability_id"))
+        for action in current_unmapped:
+            matching_baselines = [
+                item for item in baseline_unmapped
+                if _identity_compatible(item, action)
+            ]
+            if (
+                len(matching_baselines) == 1
+                and _identity_is_unique(current_unmapped, action)
+            ):
+                # Unique stable identity; source-order movement is harmless.
+                continue
 
-        baseline_keys = {fingerprint(item) for item in unmapped_baseline}
-        if fingerprint(action) in baseline_keys:
-            continue
-        rows.append({
-            "page": page,
-            "baseline_unmapped": len(unmapped_baseline),
-            "current_unmapped": sum(
-                1 for item in current_actions
-                if item.get("state") == "UNMAPPED"
-                and (item.get("page") or item.get("path") or "<unknown>") == page
-            ),
-            "delta": 1,
-            "actions": [{
-                "action_id": action.get("action_id"),
-                "kind": action.get("kind"),
-                "path": action.get("path"),
-                "identity": action.get("identity", {}),
-                "evidence": action.get("evidence", {}),
-            }],
-        })
+            legacy_matches = baseline_by_legacy.get(_legacy_action_key(page, action), [])
+            if len(legacy_matches) == 1:
+                baseline_action = legacy_matches[0]
+                baseline_identity_is_unique = _identity_is_unique(
+                    baseline_unmapped, baseline_action
+                )
+                current_identity_is_unique = _identity_is_unique(
+                    current_unmapped, action
+                )
+                if baseline_identity_is_unique and current_identity_is_unique:
+                    if not _identity_compatible(baseline_action, action):
+                        # Same source slot, two unique but different identities.
+                        pass
+                    else:
+                        continue
+                else:
+                    # Legacy or ambiguous baseline: preserve positional matching.
+                    continue
+
+            rows.append({
+                "page": page,
+                "baseline_unmapped": len(baseline_unmapped),
+                "current_unmapped": len(current_unmapped),
+                "delta": 1,
+                "actions": [{
+                    "action_id": action.get("action_id"),
+                    "kind": action.get("kind"),
+                    "path": action.get("path"),
+                    "identity": action.get("identity", {}),
+                    "evidence": action.get("evidence", {}),
+                }],
+            })
     return rows
-
 
 def validate(data):
     required={"schema_version","name","status","page_count","action_count","counts","actions"}
@@ -233,6 +331,26 @@ def validate(data):
         raise SystemExit("state counts mismatch")
     if any(a["state"] not in VALID for a in data["actions"]):
         raise SystemExit("invalid action state")
+    unmapped_by_page = defaultdict(list)
+    for action in data["actions"]:
+        if action.get("state") == "UNMAPPED":
+            page = action.get("page") or action.get("path") or "<unknown>"
+            unmapped_by_page[page].append(action)
+    for page, actions in unmapped_by_page.items():
+        for action in actions:
+            identity = action.get("identity")
+            if not identity:
+                raise SystemExit(
+                    f"{page}: UNMAPPED control {action.get('action_id')} lacks stable DOM identity"
+                )
+            if not any(key != "text" for key in identity):
+                raise SystemExit(
+                    f"{page}: UNMAPPED control {action.get('action_id')} has text-only identity; add a stable DOM attribute"
+                )
+            if not _identity_is_unique(actions, action):
+                raise SystemExit(
+                    f"{page}: UNMAPPED control {action.get('action_id')} has ambiguous DOM identity"
+                )
     return 0
 
 def main():

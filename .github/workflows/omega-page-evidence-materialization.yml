@@ -14,13 +14,26 @@ on:
       - 'scripts/tests/test_omega_page_js_binding_audit.py'
       - '**/*.js'
       - 'config/omega-page-contracts.json'
+  pull_request:
+    branches: [main]
+    paths:
+      - '.github/workflows/omega-page-evidence-materialization.yml'
+      - '*.html'
+      - 'docs/capabilities/registry.json'
+      - 'docs/OMEGA_DOMAIN_REGISTRY.md'
+      - 'scripts/omega-page-contract-bootstrap.py'
+      - 'scripts/omega-page-action-audit.py'
+      - 'scripts/omega-page-js-binding-audit.py'
+      - 'scripts/tests/test_omega_page_js_binding_audit.py'
+      - '**/*.js'
+      - 'config/omega-page-contracts.json'
   workflow_dispatch:
 
 permissions:
   contents: read
 
 concurrency:
-  group: omega-page-evidence-materialization
+  group: omega-page-evidence-materialization-${{ github.event.pull_request.number || 'main' }}
   cancel-in-progress: true
 
 jobs:
@@ -28,7 +41,7 @@ jobs:
     if: github.actor != 'github-actions[bot]'
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout main
+      - name: Checkout exact event commit
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
@@ -54,17 +67,16 @@ jobs:
           python scripts/omega-page-contract-audit.py
           python scripts/omega-page-contract-bootstrap.py
           python scripts/omega-page-action-audit.py --check
+          python scripts/omega-page-js-binding-audit.py --check
           python -m unittest scripts/tests/test_omega_unified_platform_fabric.py scripts/tests/test_omega_page_contract_bootstrap.py
 
-      # The refreshed files are uploaded, not pushed. The repository setting
-      # "Allow GitHub Actions to create and approve pull requests" is off, so
-      # `gh pr create` failed on every main push and each run left a stray
-      # automation/page-evidence-* branch behind (run 38288717671). A
-      # maintainer reviews the artifact and commits it by hand.
+      # Generated evidence is uploaded, not pushed. The repository's
+      # governance keeps generated registries read-only in CI; a maintainer
+      # reviews the artifact and commits approved changes by hand.
       - name: Upload refreshed evidence when changed
         id: changed
         run: |
-          if git diff --quiet -- config/omega-page-contracts.json config/omega-page-review-tasks.json config/omega-page-action-audit.json config/omega-page-contract-bootstrap.json; then
+          if git diff --quiet -- config/omega-page-contracts.json config/omega-page-review-tasks.json config/omega-page-action-audit.json config/omega-page-contract-bootstrap.json config/omega-page-js-binding-audit.json; then
             echo "No page evidence changes."
             echo "changed=false" >> "$GITHUB_OUTPUT"
           else
@@ -120,5 +132,5 @@ jobs:
             echo ""
             echo "- Generated from direct repository HTML source."
             echo "- Semantic/authorization/production claims remain UNVERIFIED unless independently evidenced."
-            echo "- Page contracts and action audit are uploaded as the page-evidence artifact when they change; nothing is pushed."
+            echo "- Page contracts, action audit and binding inventory are uploaded as review artifacts; nothing is pushed."
           } >> "$GITHUB_STEP_SUMMARY"

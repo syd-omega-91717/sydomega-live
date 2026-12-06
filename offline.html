@@ -95,7 +95,7 @@ body::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;bac
 
       <div class="actions">
         <button class="obtn solid" onclick="window.location.reload()">&#8635; RECONNECT</button>
-        <button class="obtn" onclick="history.back()">&#8592; GO BACK</button>
+        <button class="obtn" data-omega-action-id="offline-go-back-primary" onclick="history.back()">&#8592; GO BACK</button>
         <button class="obtn" onclick="window.location.href='/dashboard.html'">&#937; DASHBOARD</button>
       </div>
     </div>
@@ -144,7 +144,7 @@ body::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;bac
       </div>
       <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:16px">
         <button class="obtn solid" onclick="window.location.reload()">&#8635; ATTEMPT RECONNECT</button>
-        <button class="obtn" onclick="history.back()">&#8592; GO BACK</button>
+        <button class="obtn" data-omega-action-id="offline-go-back-secondary" onclick="history.back()">&#8592; GO BACK</button>
         <button class="obtn" onclick="window.location.href='/dashboard.html'">&#937; DASHBOARD</button>
       </div>
     </div>

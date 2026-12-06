@@ -1,9 +1,16 @@
 /**
- * Vercel Speed Insights Initialization
- * Initializes Speed Insights tracking for the SYD OMEGA platform
+ * Vercel Speed Insights compatibility entrypoint.
+ *
+ * Canonical SYD OMEGA hosting is Cloudflare Pages. Vercel deployments are
+ * disabled in vercel.json. Do not emit requests to Vercel telemetry endpoints
+ * unless a future deployment explicitly opts in AND exposes a verified
+ * analytics-consent grant.
  */
-
 import { injectSpeedInsights } from './omega-speed-insights.js';
 
-// Initialize Vercel Speed Insights for the static HTML site
-injectSpeedInsights();
+const explicitlyEnabled = window.OMEGA_VERCEL_ANALYTICS === true;
+const consentGranted = document.documentElement.dataset.omegaAnalyticsConsent === 'granted';
+
+if (explicitlyEnabled && consentGranted) {
+  injectSpeedInsights();
+}

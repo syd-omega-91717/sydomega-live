@@ -2,6 +2,10 @@ const { test, expect } = require('@playwright/test');
 const { AxeBuilder } = require('@axe-core/playwright');
 
 const BASE_URL = process.env.OMEGA_BASE_URL || 'https://sydomega.com';
+// PR previews can carry provider-level headers distinct from the published
+// artifact. Verify the exact generated Pages artifact locally with Wrangler;
+// production runs leave this unset and verify the live production response.
+const CSP_BASE_URL = process.env.OMEGA_CSP_BASE_URL || BASE_URL;
 
 // A signed-out visitor is sent on by a client-side redirect (bg.js's approval
 // guard, e.g. dashboard.html -> account.html) shortly after DOMContentLoaded.
@@ -79,6 +83,62 @@ test.describe('Omega production release surface', () => {
       await visit(page, url);
       await expect(page.locator('body')).toBeVisible();
     }
+  });
+
+  test('page-world manifest navigation aborts do not become runtime errors', async ({ page }) => {
+    const membraneErrors = [];
+    page.on('console', (message) => {
+      if (message.text().includes('[Omega] page world membrane unavailable')) {
+        membraneErrors.push(message.text());
+      }
+    });
+    await visit(page, BASE_URL);
+    await page.waitForFunction(
+      () => Boolean(window.OmegaPageWorld && window.OmegaPageWorld.getManifest()),
+      null,
+      { timeout: 10000 },
+    );
+    await page.waitForTimeout(900);
+    expect(membraneErrors).toEqual([]);
+  });
+
+  test('signed-out navigation does not write member interest signals', async ({ page }) => {
+    const writes = [];
+    page.on('request', (request) => {
+      if (request.url().includes('/rest/v1/rpc/record_interest_signal')) {
+        writes.push(request.url());
+      }
+    });
+    await visit(page, BASE_URL);
+    await page.goto('about:blank');
+    await page.waitForTimeout(250);
+    expect(writes).toEqual([]);
+  });
+
+  test('Cloudflare runtime does not request disabled Vercel telemetry', async ({ page }) => {
+    const providerRequests = [];
+    page.on('request', (request) => {
+      const url = new URL(request.url());
+      if (
+        url.pathname.startsWith('/_vercel/insights/')
+        || url.pathname.startsWith('/_vercel/speed-insights/')
+      ) providerRequests.push(url.pathname);
+    });
+    await visit(page, BASE_URL);
+    expect(providerRequests).toEqual([]);
+  });
+
+  test('Cloudflare Web Analytics CSP is narrowly permitted', async ({ request }) => {
+    const response = await request.get(CSP_BASE_URL);
+    expect(response.status()).toBeLessThan(400);
+    const policy = response.headers()['content-security-policy'] || '';
+    const directives = Object.fromEntries(policy.split(';').map((part) => {
+      const tokens = part.trim().split(/\\s+/);
+      return tokens.length ? [tokens[0], tokens.slice(1)] : [];
+    }).filter((entry) => entry.length));
+    expect(directives['script-src'] || []).toContain('https://static.cloudflareinsights.com');
+    expect(directives['connect-src'] || []).toContain("'self'");
+    expect(directives['default-src'] || []).toContain("'self'");
   });
 
   test('payment boundary is reachable without initiating a charge', async ({ page }) => {
@@ -237,15 +297,12 @@ test.describe('Omega production release surface', () => {
         });
 
         try {
-          const response = await page.goto(
-            new URL(route, BASE_URL).toString(),
-            { waitUntil: 'domcontentloaded', timeout: 20000 },
-          );
-          expect(response).not.toBeNull();
+          await visit(page, new URL(route, CSP_BASE_URL).toString());
+          const response = await page.request.get(page.url());
           expect(response.status()).toBeLessThan(400);
           expect(response.headers()['content-security-policy']).toBeTruthy();
           await page.waitForTimeout(750);
-          const summary = await page.evaluate(() => {
+          const summary = await onSettled(page, () => page.evaluate(() => {
             const entries = window.__omegaCspViolations || [];
             const counts = {};
             for (const entry of entries) {
@@ -256,8 +313,10 @@ test.describe('Omega production release surface', () => {
               finalPath: location.pathname,
               violationCount: entries.length,
               violations: counts,
+              blockedOrigins: [...new Set(entries.map((entry) => entry.blockedOrigin))],
             };
-          });
+          }));
+          expect(summary.blockedOrigins).not.toContain('https://static.cloudflareinsights.com');
           summaries.push({ requestedRoute: route, ...summary });
           console.log('CSP_RUNTIME_OBSERVATION ' + JSON.stringify(summaries[summaries.length - 1]));
         } finally {

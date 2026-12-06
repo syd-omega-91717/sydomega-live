@@ -28,6 +28,30 @@
 @media(max-width:680px){.media-featured-series{grid-template-columns:minmax(0,1fr)}.media-featured-video{width:min(100%,260px);margin-inline:auto}.media-search-label{margin-left:0}.media-search-input{max-width:none}}
 @media(prefers-reduced-motion:reduce){#media-grid .media-poster-art{transition:none}}
 
+
+.media-rights-notice{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:0 0 18px;padding:12px 14px;border:1px solid rgba(201,168,76,.32);border-left:3px solid var(--gold);background:rgba(201,168,76,.055);font:12px/1.6 var(--M,monospace);letter-spacing:.06em}
+.media-rights-notice strong{color:var(--gold)}
+.media-rights-notice span{color:var(--muted)}
+.media-rights-note{display:block;margin-top:10px;color:var(--gold);font:11px/1.6 var(--M,monospace);letter-spacing:.08em}
+.media-series-slot{min-height:170px;display:flex;align-items:center;justify-content:center;border:1px dashed var(--line);color:var(--muted);font:12px/1.6 var(--M,monospace);letter-spacing:.08em;padding:18px}
+.media-series-card{display:grid;grid-template-columns:minmax(84px,38%) minmax(0,1fr);align-items:stretch;cursor:pointer;text-decoration:none;color:inherit;min-width:0}
+.media-series-card .media-series-art{position:relative;min-height:100%;overflow:hidden;background:var(--void)}
+.media-series-card .media-series-art img{display:block;width:100%;height:100%;min-height:190px;object-fit:cover}
+.media-series-card .media-series-art span{position:absolute;left:6px;right:6px;bottom:6px;padding:5px;background:rgba(2,2,6,.88);color:var(--gold);font:10px/1.4 var(--M,monospace);text-align:center}
+.media-series-card .card-meta{padding:12px;min-width:0}
+.media-series-card .card-title{font:15px/1.35 var(--D,serif);overflow-wrap:anywhere}
+.media-series-card .card-desc{font:13px/1.55 var(--R,sans-serif)}
+.media-series-card:focus-visible,.media-prototype-card:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+.media-prototype-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:12px;margin:14px 0 18px}
+.media-prototype-card{position:relative;display:flex;flex-direction:column;min-height:210px;padding:16px;border:1px solid var(--line);background:linear-gradient(145deg,rgba(201,168,76,.055),rgba(0,229,255,.025) 55%,rgba(2,2,6,.7));color:var(--ink);text-decoration:none;overflow:hidden;transition:border-color .2s,transform .2s}
+.media-prototype-card:hover{border-color:var(--gold);transform:translateY(-3px)}
+.media-prototype-orb{width:42px;height:42px;display:grid;place-items:center;border:1px solid var(--line);border-radius:50%;color:var(--gold);font:24px/1 var(--D,serif);box-shadow:0 0 22px rgba(201,168,76,.12);margin-bottom:12px}
+.media-prototype-card strong{font:15px/1.35 var(--D,serif);color:var(--gold)}
+.media-prototype-card p{margin:8px 0 14px;color:var(--muted);font:13px/1.55 var(--R,sans-serif);flex:1}
+.media-prototype-status{font:10px/1.5 var(--M,monospace);letter-spacing:.08em;color:var(--cyan);border-top:1px solid var(--line);padding-top:9px}
+.media-prototype-note{color:var(--muted);font:12px/1.65 var(--M,monospace);letter-spacing:.04em;max-width:100ch}
+@media(prefers-reduced-motion:reduce){.media-prototype-card{transition:none}.media-prototype-card:hover{transform:none}}
+
 </style><script id="omega-vt-morph" src="/omega-morph.js"></script><!-- omega-morph:end -->
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, nofollow">
@@ -307,6 +331,10 @@ body[data-omega-page="media"] .native-boundary{margin-inline:clamp(14px,3vw,36px
   <section id="media-native-state" aria-label="Canonical media truth state"><div class="native-grid"><div class="native-card"><b>LOADING</b><span>MEDIA STATE</span><small>Truth classification loading.</small></div></div></section>
 <div class="hero-band">
     <div class="hero-eyebrow">M6 // CINEMATIC UNIVERSE</div>
+  <div class="media-rights-notice" role="status" data-rights-status="UNREVIEWED">
+    <strong>MEDIA RIGHTS: UNREVIEWED</strong>
+    <span>Baseline artwork and video remain unreviewed in the rights register. These are internal concept previews, not cleared for redistribution or monetization.</span>
+  </div>
     <h1 class="hero-title">The Living Codex</h1>
     <p class="hero-sub">A living catalog of SYD OMEGA story concepts and member media. Franchise entries below are development concepts, not released films or completed games. Published assets appear only when backed by persisted records and verified rights.</p>
   </div>
@@ -317,20 +345,21 @@ body[data-omega-page="media"] .native-boundary{margin-inline:clamp(14px,3vw,36px
        data-sculpt-label="The Omega signet, tinted to the Universe realm"></div>
 
   <section class="media-featured-series" aria-labelledby="media-featured-title">
-    <video class="media-featured-video" controls playsinline preload="none"
+    <video class="media-featured-video" controls playsinline preload="none" data-rights-status="UNREVIEWED"
            poster="/assets/series/houses-s1-ep01.jpg"
            aria-label="Preview of The Twelve Houses, Season One, Episode One">
       <source src="/assets/series/houses-s1-ep01.mp4" type="video/mp4">
       Your browser does not support embedded video. <a href="/series.html">Open the series page</a>.
     </video>
     <div class="media-featured-copy">
-      <div class="media-featured-kicker">ORIGINAL SERIES · SEASON 01 · 12 EPISODES</div>
+      <div class="media-featured-kicker">FICTIONAL SERIES CONCEPT · S1 · EP01 PROCEDURAL PREVIEW</div>
       <h2 id="media-featured-title">THE TWELVE HOUSES</h2>
-      <p>Enter the first vertical micro-series: twelve sign-led chapters, a continuous story arc, and a playable episode sequence. This is an original fictional production preview, not a claim of external distribution or a completed feature film.</p>
+      <p>Preview the first episode of a twelve-chapter fictional story. This procedural render is not a finished or released production. The underlying media asset remains rights-unreviewed and must not be redistributed or monetized.</p>
       <div class="media-featured-actions">
         <a href="/series.html">OPEN THE SERIES</a>
         <a href="/movies.html">EXPLORE 12 CINEMATIC REELS</a>
       </div>
+      <span class="media-rights-note" data-rights-status="UNREVIEWED">ASSET RIGHTS: UNREVIEWED · INTERNAL PREVIEW ONLY</span>
     </div>
   </section>
 
@@ -364,8 +393,8 @@ body[data-omega-page="media"] .native-boundary{margin-inline:clamp(14px,3vw,36px
 
   <!-- FRANCHISE FILMS -->
   <div class="section-hd">
-    <span class="section-title">Franchise Films</span>
-    <span class="section-count">12 FRANCHISE CONCEPTS // NOT RELEASED FILMS</span>
+    <span class="section-title">Franchise Films &amp; Series</span>
+    <span class="section-count">12 FILM CONCEPTS · 1 SERIES PREVIEW // NOT RELEASED</span>
   </div>
 
   <div class="franchise-grid" id="media-grid">
@@ -374,7 +403,7 @@ body[data-omega-page="media"] .native-boundary{margin-inline:clamp(14px,3vw,36px
     <div class="franchise-card card el-fire" data-cat="film fire">
       <div class="card-poster">
         <div class="poster-bg"></div>
-        <img class="media-poster-art" src="/assets/movies/franchise-01-640.webp" srcset="/assets/movies/franchise-01-640.webp 640w, /assets/movies/franchise-01-960.webp 960w" sizes="(max-width:720px) 100vw, (max-width:1100px) 50vw, 33vw" width="640" height="360" loading="lazy" decoding="async" alt="Concept artwork for Myth of the Stones">
+        <img class="media-poster-art" src="/assets/movies/franchise-01-640.webp" srcset="/assets/movies/franchise-01-640.webp 640w, /assets/movies/franchise-01-960.webp 960w" sizes="(max-width:720px) 100vw, (max-width:1100px) 50vw, 33vw" width="640" height="360" loading="lazy" decoding="async" data-rights-status="UNREVIEWED" alt="Concept artwork for Myth of the Stones">
         <div class="poster-gradient"></div>
         <div class="poster-ring"></div>
         <div class="poster-ring2"></div>
@@ -658,6 +687,8 @@ body[data-omega-page="media"] .native-boundary{margin-inline:clamp(14px,3vw,36px
       </div>
     </div>
 
+  
+    <div id="media-series-slot" class="media-series-slot" role="status">LOADING SERIES CONCEPT PREVIEW…</div>
   </div>
   <p id="media-filter-empty" class="media-filter-empty" role="status" hidden>No works match this search. Clear the search or choose another element filter.</p>
 
@@ -681,6 +712,46 @@ body[data-omega-page="media"] .native-boundary{margin-inline:clamp(14px,3vw,36px
     <div class="game-card card" data-require="grade>=11"><span class="game-icon" style="color:var(--gold)">&#9670;</span><div class="game-num">G-11</div><div class="game-title">Ledger Dark</div><span class="game-el" style="color:var(--muted);border-color:var(--border)">LOCKED</span></div>
     <div class="game-card card" data-require="grade>=12"><span class="game-icon" style="color:var(--gold)">&#937;</span><div class="game-num">G-12</div><div class="game-title">Omega Point</div><span class="game-el" style="color:var(--muted);border-color:var(--border)">LOCKED</span></div>
   </div>
+  <section class="media-prototype-lab" aria-labelledby="media-prototype-title">
+    <div class="section-hd">
+      <span class="section-title" id="media-prototype-title">Playable Prototype Lab</span>
+      <span class="section-count">BROWSER PROTOTYPES · NOT RELEASED GAMES</span>
+    </div>
+    <div class="media-prototype-grid">
+      <a class="media-prototype-card" href="/game-zodiac-wars.html" data-omega-capability-id="media-catalog-navigation" data-prototype-status="PROTOTYPE" aria-label="Open Zodiac Wars Ascension prototype">
+        <span class="media-prototype-orb" aria-hidden="true">Ω</span>
+        <strong>ZODIAC WARS: ASCENSION</strong>
+        <p>Two-House 2D duel prototype with training dummy, Aries Shadow, keyboard, touch and gamepad input</p>
+        <span class="media-prototype-status">PROTOTYPE · HUMAN PLAYTEST PENDING</span>
+      </a>
+      <a class="media-prototype-card" href="/game-origins.html" data-omega-capability-id="media-catalog-navigation" data-prototype-status="PROTOTYPE" aria-label="Open Myth of the Stones Origins prototype">
+        <span class="media-prototype-orb" aria-hidden="true">Ω</span>
+        <strong>MYTH OF THE STONES: ORIGINS</strong>
+        <p>3D vertical-slice prototype set in the Forgotten Valley; WebGL required and device performance still needs validation</p>
+        <span class="media-prototype-status">PROTOTYPE · WEBGL · HUMAN PLAYTEST PENDING</span>
+      </a>
+      <a class="media-prototype-card" href="/game-last-galactic-empire.html" data-omega-capability-id="media-catalog-navigation" data-prototype-status="PROTOTYPE" aria-label="Open Last Galactic Empire prototype">
+        <span class="media-prototype-orb" aria-hidden="true">Ω</span>
+        <strong>LAST GALACTIC EMPIRE</strong>
+        <p>Deterministic grand-strategy prototype with connected systems, factions, laws and transparent battle resolution</p>
+        <span class="media-prototype-status">PROTOTYPE · HUMAN PLAYTEST PENDING</span>
+      </a>
+      <a class="media-prototype-card" href="/game-omega-civilization.html" data-omega-capability-id="media-catalog-navigation" data-prototype-status="PROTOTYPE" aria-label="Open Omega Civilization 91717 prototype">
+        <span class="media-prototype-orb" aria-hidden="true">Ω</span>
+        <strong>OMEGA: CIVILIZATION 91717</strong>
+        <p>Local strategy simulation with deterministic forecasts, explicit assumptions and scored prediction records</p>
+        <span class="media-prototype-status">PROTOTYPE · SIMULATED · HUMAN PLAYTEST PENDING</span>
+      </a>
+      <a class="media-prototype-card" href="/game-origins-bridge.html" data-omega-capability-id="media-catalog-navigation" data-prototype-status="PROTOTYPE" aria-label="Open Two-Hand Bridge puzzle prototype">
+        <span class="media-prototype-orb" aria-hidden="true">Ω</span>
+        <strong>THE TWO-HAND BRIDGE</strong>
+        <p>Two-dimensional logic puzzle prototype with fifteen levels and keyboard, touch and swipe controls</p>
+        <span class="media-prototype-status">PROTOTYPE · HUMAN PLAYTEST PENDING</span>
+      </a>
+    </div>
+    <p class="media-prototype-note">These builds are local browser prototypes. Multiplayer, paid currency, NFT rewards and external asset transactions are unavailable. Automated checks do not replace human playtesting or hardware performance testing.</p>
+  </section>
+
 
   <!-- VISUAL RENDERING CONCEPTS -->
   <div class="render-section">
@@ -1271,6 +1342,51 @@ function filterMedia(cat,btn){
 }
 document.getElementById('media-catalog-search')?.addEventListener('input',applyMediaFilters);
 applyMediaFilters();
+
+function mountSeriesCatalogCard(){
+  var slot=document.getElementById('media-series-slot');
+  if(!slot)return;
+  fetch('/assets/series/twelve-houses-s1.json',{cache:'no-cache'})
+    .then(function(response){if(!response.ok)throw new Error('HTTP '+response.status);return response.json();})
+    .then(function(data){
+      if(!data||!Array.isArray(data.episodes)||!data.episodes.length)throw new Error('season source is malformed');
+      var first=data.episodes[0],card=document.createElement('a');
+      card.className='franchise-card card media-series-card';
+      card.dataset.cat='series';
+      card.href='/series.html';
+      card.setAttribute('data-omega-capability-id','media-catalog-navigation');
+      card.setAttribute('aria-label','Open '+data.series+' season '+data.season+' series preview');
+      var art=document.createElement('div');art.className='media-series-art';
+      var img=document.createElement('img');
+      img.src='/assets/series/houses-s1-ep01.jpg';
+      img.alt='Procedural concept artwork for '+data.series+', episode '+first.n+': '+first.title;
+      img.loading='lazy';img.decoding='async';img.setAttribute('data-rights-status','UNREVIEWED');
+      var stamp=document.createElement('span');stamp.textContent='SEASON '+data.season+' · '+data.episodes.length+' EPISODES';
+      art.appendChild(img);art.appendChild(stamp);
+      var meta=document.createElement('div');meta.className='card-meta';
+      var label=document.createElement('div');label.className='card-label';label.textContent='FICTIONAL SERIES · PROCEDURAL PREVIEW';
+      var title=document.createElement('div');title.className='card-title';title.textContent=data.series;
+      var desc=document.createElement('div');desc.className='card-desc';desc.textContent=data.logline||first.plot||'A twelve-chapter fictional story.';
+      var tags=document.createElement('div');tags.className='card-tags';
+      [first.sign,first.element,'EPISODE 01'].filter(Boolean).forEach(function(value){var tag=document.createElement('span');tag.className='card-tag';tag.textContent=value;tags.appendChild(tag);});
+      var footer=document.createElement('div');footer.className='card-footer';
+      var status=document.createElement('span');status.className='card-status roadmap';status.textContent='CONCEPT PREVIEW';
+      var rights=document.createElement('span');rights.className='card-spin';rights.textContent='RIGHTS UNREVIEWED';
+      footer.appendChild(status);footer.appendChild(rights);
+      meta.appendChild(label);meta.appendChild(title);meta.appendChild(desc);meta.appendChild(tags);meta.appendChild(footer);
+      card.appendChild(art);card.appendChild(meta);
+      slot.replaceWith(card);
+      applyMediaFilters();
+    })
+    .catch(function(error){
+      console.warn('[Omega Media] series catalogue source unavailable:',error);
+      slot.textContent='SERIES PREVIEW UNAVAILABLE · OPEN THE SERIES PAGE TO RETRY';
+      slot.classList.add('media-series-unavailable');
+      slot.setAttribute('data-source-state','UNAVAILABLE');
+    });
+}
+
+mountSeriesCatalogCard();
 </script>
 <script src="/nav.js" defer></script><script src="/omega-content-fabric.js" defer></script><script src="/omega-esc.js"></script><script src="/omega-media-native.js" defer></script><script src="/omega-media-boot.js" defer></script>
 <script src="/bg.js" defer></script>

@@ -176,10 +176,10 @@ def _dom_only_function_body(body, allowed_custom=None, require_dom=True):
         return False
     if re.search(r"\btextContent\s*=", masked):
         return False
-    if not NON_MUTATING_DOM_EVIDENCE.search(masked):
+    if require_dom and not NON_MUTATING_DOM_EVIDENCE.search(masked):
         return False
     calls = re.findall(r"\b([A-Za-z_$][A-Za-z0-9_$]*)\s*\(", masked)
-    if any(name not in NON_MUTATING_CALLS for name in calls):
+    if any(name not in NON_MUTATING_CALLS and name not in allowed_custom for name in calls):
         return False
     set_calls = len(re.findall(r"\bsetAttribute\s*\(", masked, re.I))
     set_attributes = re.findall(r"\bsetAttribute\s*\(\s*['\"]([^'\"]+)['\"]", body, re.I)

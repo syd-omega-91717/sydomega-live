@@ -84,7 +84,7 @@ class PageActionNavigationTests(unittest.TestCase):
 
     def test_pure_template_value_interpolation_is_allowed_for_dom_only_tabs(self):
         source = "<script>function setTab(name){document.getElementById(" + chr(96) + "tab-" + chr(36) + "{name}" + chr(96) + ").classList.add('active');}</script>"
-        action = self.parse('<button type="button" onclick="setTab(\\'science\\')">Science</button>', source)
+        action = self.parse("<button type=\"button\" onclick=\"setTab('science')\">Science</button>", source)
         self.assertEqual(action["state"], "AVAILABLE_WITHOUT_MUTATION")
 
     def test_non_dom_object_attribute_mutator_is_not_assumed_safe(self):
@@ -96,7 +96,7 @@ class PageActionNavigationTests(unittest.TestCase):
         }
         </script>
         """
-        action = self.parse("<button type=\\"button\\" onclick=\\"setTab('science')\\">Science</button>", source)
+        action = self.parse("<button type=\"button\" onclick=\"setTab('science')\">Science</button>", source)
         self.assertEqual(action["state"], "UNMAPPED")
 
     def test_non_dom_object_mutator_is_not_assumed_safe(self):

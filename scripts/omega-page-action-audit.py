@@ -46,6 +46,147 @@ PURE_NAVIGATION_PATTERNS = (
     re.compile(r"""^\s*(?:window\.)?open\s*\(\s*['"]([^'"]+)['"][^)]*\)\s*;?\s*$""", re.I),
 )
 
+INLINE_SCRIPT_RE = re.compile(r"<script\b[^>]*>(.*?)</script\s*>", re.I | re.S)
+NON_MUTATING_FORBIDDEN = re.compile(
+    r"\b(?:fetch|XMLHttpRequest|WebSocket|EventSource|supabase|localStorage|sessionStorage|"
+    r"indexedDB|navigator|location|history|window|globalThis|sendBeacon|postMessage|"
+    r"dispatchEvent|addEventListener|removeEventListener|requestAnimationFrame|setTimeout|"
+    r"setInterval|crypto|serviceWorker|Blob|createObjectURL|clipboard|print|submit|download|"
+    r"click|innerHTML|outerHTML|insertAdjacentHTML|appendChild|removeChild|replaceChildren|cookie)\b",
+    re.I,
+)
+NON_MUTATING_CALLS = {
+    "if", "for", "while", "switch", "catch", "function", "typeof", "return", "new",
+    "throw", "else", "querySelector", "querySelectorAll", "getElementById",
+    "getElementsByClassName", "getElementsByTagName", "forEach", "add", "remove",
+    "toggle", "contains", "setAttribute", "removeAttribute", "focus", "scrollIntoView",
+    "closest", "matches", "getAttribute", "hasAttribute", "trim", "toLowerCase",
+    "toUpperCase", "includes", "indexOf", "startsWith", "endsWith", "split", "join",
+    "map", "filter", "find", "some", "every", "Array",
+}
+NON_MUTATING_DOM_EVIDENCE = re.compile(
+    r"\b(?:classList|className|setAttribute|removeAttribute|tabIndex|hidden|style|focus|scrollIntoView)\b"
+)
+SAFE_ARIA_ATTRIBUTES = {"role", "tabindex", "aria-label", "aria-selected", "aria-expanded",
+                        "aria-controls", "aria-hidden", "aria-pressed", "aria-current",
+                        "aria-describedby", "aria-labelledby", "aria-haspopup"}
+
+
+def _mask_js_non_code(source):
+    """Blank JS strings/comments while preserving offsets and line breaks."""
+    chars = list(source)
+    i = 0
+    while i < len(source):
+        if source.startswith("//", i) or source.startswith("<!--", i):
+            end = source.find("\n", i)
+            end = len(source) if end < 0 else end
+            for pos in range(i, end):
+                chars[pos] = " "
+            i = end
+            continue
+        if source.startswith("/*", i):
+            end = source.find("*/", i + 2)
+            end = len(source) if end < 0 else end + 2
+            for pos in range(i, end):
+                if source[pos] not in "\r\n":
+                    chars[pos] = " "
+            i = end
+            continue
+        if source[i] in {"'", '"', chr(96)}:
+            quote = source[i]
+            chars[i] = " "
+            i += 1
+            while i < len(source):
+                char = source[i]
+                if char in "\r\n":
+                    i += 1
+                    continue
+                if char == "\\":
+                    chars[i] = " "
+                    if i + 1 < len(source):
+                        if source[i + 1] not in "\r\n":
+                            chars[i + 1] = " "
+                        i += 2
+                    else:
+                        i += 1
+                    continue
+                chars[i] = " "
+                i += 1
+                if char == quote:
+                    break
+            continue
+        i += 1
+    return "".join(chars)
+
+
+def _dom_only_function_body(body):
+    """Accept only a narrow, same-page DOM view update with no side effects."""
+    masked = _mask_js_non_code(body)
+    if not masked.strip() or "/" in masked:
+        return False
+    if NON_MUTATING_FORBIDDEN.search(masked):
+        return False
+    if re.search(r"\btextContent\s*=", masked):
+        return False
+    if not NON_MUTATING_DOM_EVIDENCE.search(masked):
+        return False
+    calls = re.findall(r"\b([A-Za-z_$][A-Za-z0-9_$]*)\s*\(", masked)
+    if any(name not in NON_MUTATING_CALLS for name in calls):
+        return False
+    for attribute in re.findall(r"\bsetAttribute\s*\(\s*['\"]([^'\"]+)['\"]", body, re.I):
+        if attribute.lower() not in SAFE_ARIA_ATTRIBUTES:
+            return False
+    for attribute in re.findall(r"\bremoveAttribute\s*\(\s*['\"]([^'\"]+)['\"]", body, re.I):
+        if attribute.lower() not in SAFE_ARIA_ATTRIBUTES:
+            return False
+    safe_style_properties = {
+        "display", "visibility", "opacity", "transform", "transition", "height",
+        "maxHeight", "width", "overflow", "pointerEvents",
+    }
+    for prop in re.findall(r"\.style\.([A-Za-z_$][A-Za-z0-9_$]*)\s*=", body):
+        if prop not in safe_style_properties:
+            return False
+    if re.search(r"\.style\s*\.\s*setProperty\s*\(", masked):
+        return False
+    return True
+
+
+def proven_non_mutating_handler(handler, source):
+    """Return a handler name only when its arguments and inline function body are provably DOM-only."""
+    if not handler or ";" in handler.rstrip().rstrip(";"):
+        return None
+    call = re.fullmatch(
+        r"\s*(?:window\.)?([A-Za-z_$][A-Za-z0-9_$]*)\s*\((.*)\)\s*;?\s*",
+        handler,
+        re.S,
+    )
+    if not call:
+        return None
+    name, arguments = call.groups()
+    masked_arguments = _mask_js_non_code(arguments)
+    if re.search(r"[(){};=<>]", masked_arguments):
+        return None
+    if NON_MUTATING_FORBIDDEN.search(masked_arguments):
+        return None
+    scripts = "\n".join(match.group(1) for match in INLINE_SCRIPT_RE.finditer(source or ""))
+    masked_scripts = _mask_js_non_code(scripts)
+    declaration = re.compile(r"\bfunction\s+" + re.escape(name) + r"\s*\([^)]*\)\s*\{")
+    matches = list(declaration.finditer(masked_scripts))
+    if len(matches) != 1:
+        return None
+    opening = matches[0].end() - 1
+    depth = 0
+    for pos in range(opening, len(masked_scripts)):
+        if masked_scripts[pos] == "{":
+            depth += 1
+        elif masked_scripts[pos] == "}":
+            depth -= 1
+            if depth == 0:
+                body = scripts[opening + 1:pos]
+                return name if _dom_only_function_body(body) else None
+    return None
+
+
 def pure_navigation_target(handler):
     if not handler:
         return None
@@ -56,8 +197,9 @@ def pure_navigation_target(handler):
     return None
 
 class ActionParser(HTMLParser):
-    def __init__(self):
+    def __init__(self, source=""):
         super().__init__(convert_charrefs=True)
+        self.source = source or ""
         self.actions=[]
         self._form_depth=0
         self._index=0
@@ -79,11 +221,23 @@ class ActionParser(HTMLParser):
         disabled=("disabled" in a or a.get("aria-disabled","").lower()=="true")
         unavailable_reason=a.get("data-omega-unavailable-reason","").strip()
         navigation_target = pure_navigation_target(a.get("onclick","")) or pure_navigation_target(a.get("onsubmit",""))
+        button_type = a.get("type", "").lower()
+        safe_click = (
+            kind in {"button", "submit"}
+            and (
+                button_type == "button"
+                or (self._form_depth == 0 and not a.get("form"))
+            )
+        )
+        non_mutating_handler = (
+            proven_non_mutating_handler(a.get("onclick", ""), self.source)
+            if safe_click and "onclick" in a else None
+        )
         if disabled and unavailable_reason:
             state="UNAVAILABLE"
         elif task or (capability and capability in KNOWN_CAPABILITIES):
             state="GOVERNED"
-        elif navigation_target:
+        elif navigation_target or non_mutating_handler:
             state="AVAILABLE_WITHOUT_MUTATION"
         elif kind in {"a"} and a.get("href","").lower().startswith("javascript:"):
             state="UNMAPPED"
@@ -120,6 +274,7 @@ class ActionParser(HTMLParser):
                 "onsubmit": "onsubmit" in a,
                 "javascript_href": a.get("href","").lower().startswith("javascript:"),
                 "navigation_target": navigation_target,
+                "non_mutating_handler": non_mutating_handler,
                 "download": a.get("download") is not None,
                 "data_task_marker": bool(task),
                 "data_capability_marker": bool(capability),
@@ -167,7 +322,7 @@ class ActionParser(HTMLParser):
             self._form_depth -= 1
 
 def audit_html(page_id, path, text):
-    parser=ActionParser()
+    parser=ActionParser(source=text)
     parser.feed(text)
     for action in parser.actions:
         action["page"]=page_id
@@ -193,7 +348,7 @@ def audit_estate(root=ROOT):
         "actions":rows,
         "truth_boundary":"DOM presence does not prove functionality, authorization, truth, production deployment or successful execution.",
         "unmapped_rule":"UNMAPPED actions require an explicit governed task/capability mapping or an explicit unavailable state before production-complete classification.",
-        "navigation_rule":"Pure local HTML navigation proven directly by onclick/onsubmit source is AVAILABLE_WITHOUT_MUTATION; opaque or mutating handlers remain UNMAPPED.",
+        "navigation_rule":"Pure local HTML navigation and same-page DOM-only view handlers with statically checked arguments/function bodies are AVAILABLE_WITHOUT_MUTATION; network, persistence, navigation, submission, download, event-dispatch, opaque or mutating handlers remain UNMAPPED.",
     }
 
 def _identity_compatible(left, right):

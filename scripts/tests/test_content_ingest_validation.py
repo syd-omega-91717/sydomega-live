@@ -1,40 +1,64 @@
-import test from "node:test";
-import assert from "node:assert/strict";
-import { webcrypto } from "node:crypto";
-import { assertUploadSize, detectMime, MAX_UPLOAD_BYTES, sha256Hex } from "../../supabase/functions/_shared/content-validation.mjs";
+from pathlib import Path
+import shutil
+import subprocess
+import unittest
 
-globalThis.crypto ??= webcrypto;
+ROOT = Path(__file__).resolve().parents[2]
+FUNCTION = ROOT / "supabase/functions/content-ingest/index.ts"
+DELIVERY = ROOT / "supabase/functions/content-delivery/index.ts"
+HELPER = ROOT / "supabase/functions/_shared/content-validation.mjs"
+NODE_TEST = ROOT / "scripts/tests/content-validation.test.mjs"
 
-const bytes = (...values) => new Uint8Array(values);
-const ascii = (value) => new TextEncoder().encode(value);
 
-test("server size ceiling matches 50 MiB", () => {
-  assert.equal(MAX_UPLOAD_BYTES, 50 * 1024 * 1024);
-  assert.equal(assertUploadSize(MAX_UPLOAD_BYTES), MAX_UPLOAD_BYTES);
-  assert.throws(() => assertUploadSize(MAX_UPLOAD_BYTES + 1), /upload_too_large/);
-  assert.throws(() => assertUploadSize(-1), /invalid_upload_size/);
-});
+class ContentIngestValidationTests(unittest.TestCase):
+    def test_ingest_downloads_and_validates_actual_object_bytes(self):
+        source = FUNCTION.read_text(encoding="utf-8")
+        self.assertIn('from "../_shared/content-validation.mjs"', source)
+        self.assertIn("storage.download(path)", source)
+        self.assertIn("assertUploadSize(objectBlob.size)", source)
+        self.assertIn("detectMime(bytes)", source)
+        self.assertIn("assertSupportedMime(mimeType)", source)
+        self.assertIn("sha256Hex(bytes)", source)
+        self.assertIn("bytes.byteLength !== sizeBytes", source)
 
-test("detects supported signatures rather than trusting MIME metadata", () => {
-  assert.equal(detectMime(ascii("%PDF-1.7")), "application/pdf");
-  assert.equal(detectMime(bytes(0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a)), "image/png");
-  assert.equal(detectMime(bytes(0xff, 0xd8, 0xff, 0x00)), "image/jpeg");
-  assert.equal(detectMime(ascii("GIF89a")), "image/gif");
-  assert.equal(detectMime(ascii("RIFF0000WEBP")), "image/webp");
-  assert.equal(detectMime(ascii("RIFF0000WAVE")), "audio/wav");
-  assert.equal(detectMime(ascii("OggS0000")), "application/ogg");
-  assert.equal(detectMime(bytes(0x1a, 0x45, 0xdf, 0xa3)), "video/webm");
-  assert.equal(detectMime(ascii("0000ftypisom")), "video/mp4");
-  assert.equal(detectMime(ascii("ID3")), "audio/mpeg");
-  assert.equal(detectMime(ascii("PK\x03\x04")), "application/zip");
-  assert.equal(detectMime(ascii("<svg>")), "text/plain");
-  assert.equal(detectMime(ascii("plain text\n")), "text/plain");
-  assert.equal(detectMime(bytes(0x00, 0xff, 0x81)), "application/octet-stream");
-});
+    def test_persisted_metadata_uses_detected_type_and_checksum(self):
+        source = FUNCTION.read_text(encoding="utf-8")
+        self.assertIn("mime_type: mimeType", source)
+        self.assertIn("size_bytes: sizeBytes", source)
+        self.assertIn("checksum,", source)
+        self.assertIn("declared_mime_type: declaredMimeType", source)
+        self.assertIn('scan_state: "UNAVAILABLE"', source)
+        self.assertIn('rights_state: "UNVERIFIED"', source)
+        self.assertNotIn("checksum: null", source)
 
-test("computes a stable SHA-256 digest", async () => {
-  assert.equal(
-    await sha256Hex(ascii("abc")),
-    "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad",
-  );
-});
+    def test_private_content_delivery_forces_attachment_download(self):
+        source = DELIVERY.read_text(encoding="utf-8")
+        self.assertIn(".createSignedUrl(file.storage_path, 900, { download: true })", source)
+        self.assertIn('delivery: "signed_attachment"', source)
+        self.assertIn('delivery_state: "SIGNED_ATTACHMENT"', source)
+        self.assertNotIn(".getPublicUrl(", source)
+
+    def test_unknown_binary_is_not_promoted_to_a_claimed_mime_type(self):
+        helper = HELPER.read_text(encoding="utf-8")
+        function = FUNCTION.read_text(encoding="utf-8")
+        self.assertIn('return "application/octet-stream"', helper)
+        self.assertIn("UNRECOGNIZED_BINARY", function)
+        self.assertIn('"unsupported_file_type"', function)
+        self.assertIn("ALLOWED_UPLOAD_MIME_TYPES", helper)
+        self.assertNotIn("malware_scan_passed", function)
+
+    @unittest.skipIf(shutil.which("node") is None, "node not available")
+    def test_signature_and_hash_unit_suite(self):
+        result = subprocess.run(
+            ["node", "--test", str(NODE_TEST)],
+            cwd=ROOT,
+            text=True,
+            capture_output=True,
+            timeout=30,
+            check=False,
+        )
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+
+
+if __name__ == "__main__":
+    unittest.main()

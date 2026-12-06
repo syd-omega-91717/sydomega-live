@@ -57,8 +57,29 @@ class Static(unittest.TestCase):
         self.assertIn("OmegaSculptureDataViz.getActiveTaskCount", COUNCIL)
         self.assertNotRegex(COUNCIL, r"supabase|localStorage|\$\d|revenue|balance|token")
 
+    def test_sovereign_uses_the_canonical_command_workspace_route(self):
+        agents = json.loads((ROOT / "omega-agents.json").read_text(encoding="utf-8"))["agents"]
+        sovereign = next(agent for agent in agents if agent["name"] == "Sovereign")
+        self.assertEqual(sovereign["href"], "/dashboard.html#today")
+
+    def test_pointer_activation_preserves_the_declared_same_origin_destination(self):
+        source = (ROOT / "omega-sculpture.js").read_text(encoding="utf-8")
+        self.assertIn("function linkList(m)", source)
+        self.assertIn("a.href = lk.href", source)  # keyboard-accessible destinations remain present
+        self.assertIn("destination.origin !== window.location.origin", source)
+        self.assertIn("window.location.assign(destination.href)", source)
+        self.assertNotIn("anchors[i].click()", source)
+        self.assertIn("if (m.navigationPending) return;", source)
+
     def test_narrow_mounts_pull_the_camera_back(self):
         self.assertIn("var r = Math.max(8.6, 4.1 / (0.364 * asp));", COUNCIL)
+
+    def test_coin_navigation_activates_on_pointer_up_and_rejects_cross_origin_targets(self):
+        source = (ROOT / "omega-sculpture.js").read_text(encoding="utf-8")
+        self.assertIn("m.canvas.addEventListener('pointerup'", source)
+        self.assertIn("destination.origin !== window.location.origin", source)
+        self.assertIn("window.location.assign(destination.href)", source)
+        self.assertIn("if (m.navigationPending) return;", source)
 
     def test_a_flat_fallback_and_an_accessible_name_exist(self):
         self.assertIn("if (kind === 'council') {", SC)

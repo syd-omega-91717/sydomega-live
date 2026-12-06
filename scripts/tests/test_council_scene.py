@@ -60,6 +60,13 @@ class Static(unittest.TestCase):
     def test_narrow_mounts_pull_the_camera_back(self):
         self.assertIn("var r = Math.max(8.6, 4.1 / (0.364 * asp));", COUNCIL)
 
+    def test_coin_navigation_activates_on_pointer_up_and_rejects_cross_origin_targets(self):
+        source = (ROOT / "omega-sculpture.js").read_text(encoding="utf-8")
+        self.assertIn("m.canvas.addEventListener('pointerup'", source)
+        self.assertIn("destination.origin !== window.location.origin", source)
+        self.assertIn("window.location.assign(destination.href)", source)
+        self.assertIn("if (m.navigationPending) return;", source)
+
     def test_a_flat_fallback_and_an_accessible_name_exist(self):
         self.assertIn("if (kind === 'council') {", SC)
         self.assertIn("    council: '", SC)

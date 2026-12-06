@@ -3407,9 +3407,26 @@
        m.hover already reflects what the pointer was actually resting on;
        falling back to a fresh pickAt() only for the pointer-hasn't-moved
        case (a touch tap, which can fire click with no prior pointermove). */
+    function activateLink(hit) {
+      if (m.navigationPending || !hit || typeof hit.href !== 'string' || !hit.href) return;
+      var destination;
+      try { destination = new URL(hit.href, document.baseURI); } catch (e) { return; }
+      if (destination.origin !== window.location.origin) return;
+      m.navigationPending = true;
+      window.location.assign(destination.href);
+    }
+    /* Pointer-up is the primary activation path. It is more reliable than
+       waiting for a synthesized click after a WebGL canvas has continuously
+       changed its hit geometry; the tracked hover is the raycast-confirmed
+       target the user actually saw. The click fallback preserves activation
+       for browsers and assistive integrations that synthesize click only. */
+    m.canvas.addEventListener('pointerup', function (e) {
+      if (e.button !== 0) return;
+      activateLink(m.hover || pickAt(m, e.clientX, e.clientY));
+    });
     m.canvas.addEventListener('click', function (e) {
-      var hit = m.hover || pickAt(m, e.clientX, e.clientY);
-      if (hit && hit.href) window.location.href = hit.href;
+      if (m.navigationPending) return;
+      activateLink(m.hover || pickAt(m, e.clientX, e.clientY));
     });
   }
 

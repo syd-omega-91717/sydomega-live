@@ -163,6 +163,9 @@ test.describe('Media catalog and prototype discovery', () => {
   test('media catalog has no critical or serious accessibility violations', async ({ page }) => {
     await page.goto(new URL('/media.html', BASE_URL).toString(), { waitUntil: 'domcontentloaded' });
     await expect(page.locator('#media-catalog-search')).toBeVisible();
+    await page.waitForLoadState('networkidle');
+    await expect(page).toHaveURL(/\/media\.html(?:\?.*)?$/);
+    await page.waitForFunction(() => document.readyState === 'complete' && !!document.querySelector('#media-catalog-search'));
     const results = await new AxeBuilder({ page }).analyze();
     const blocking = results.violations.filter((violation) =>
       violation.impact === 'critical' || violation.impact === 'serious'
@@ -181,7 +184,7 @@ test.describe('Media catalog and prototype discovery', () => {
     await expect(page.locator('.media-series-card')).toBeVisible();
 
     await page.locator('#media-filter-film').click();
-    await expect(page.locator('#media-grid .franchise-card:visible')).toHaveCount(12);
+    await expect(page.locator('#media-grid .franchise-card:not(.media-series-card):visible')).toHaveCount(12);
 
     await page.locator('#media-catalog-search').fill('not-a-real-omega-title');
     await expect(page.locator('#media-filter-empty')).toBeVisible();

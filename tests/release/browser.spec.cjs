@@ -133,7 +133,7 @@ test.describe('Omega production release surface', () => {
     expect(response.status()).toBeLessThan(400);
     const policy = response.headers()['content-security-policy'] || '';
     const directives = Object.fromEntries(policy.split(';').map((part) => {
-      const tokens = part.trim().split(/\\s+/);
+      const tokens = part.trim().split(/\s+/);
       return tokens.length ? [tokens[0], tokens.slice(1)] : [];
     }).filter((entry) => entry.length));
     expect(directives['script-src'] || []).toContain('https://static.cloudflareinsights.com');

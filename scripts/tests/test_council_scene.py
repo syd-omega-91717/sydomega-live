@@ -62,11 +62,13 @@ class Static(unittest.TestCase):
         sovereign = next(agent for agent in agents if agent["name"] == "Sovereign")
         self.assertEqual(sovereign["href"], "/dashboard.html#today")
 
-    def test_pointer_activation_uses_the_accessible_scene_anchor(self):
+    def test_pointer_activation_preserves_the_declared_same_origin_destination(self):
         source = (ROOT / "omega-sculpture.js").read_text(encoding="utf-8")
-        self.assertIn("m.linkEl && m.linkEl.querySelectorAll('a')", source)
-        self.assertIn("anchors[i].getAttribute('href') === hit.href", source)
-        self.assertIn("anchors[i].click()", source)
+        self.assertIn("function linkList(m)", source)
+        self.assertIn("a.href = lk.href", source)  # keyboard-accessible destinations remain present
+        self.assertIn("destination.origin !== window.location.origin", source)
+        self.assertIn("window.location.assign(destination.href)", source)
+        self.assertNotIn("anchors[i].click()", source)
         self.assertIn("if (m.navigationPending) return;", source)
 
     def test_narrow_mounts_pull_the_camera_back(self):

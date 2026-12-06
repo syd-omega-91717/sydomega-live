@@ -403,7 +403,7 @@ body[data-omega-page="media"] .native-boundary{margin-inline:clamp(14px,3vw,36px
     <div class="franchise-card card el-fire" data-cat="film fire">
       <div class="card-poster">
         <div class="poster-bg"></div>
-        <img class="media-poster-art" data-rights-status="UNREVIEWED" src="/assets/movies/franchise-01-640.webp" srcset="/assets/movies/franchise-01-640.webp 640w, /assets/movies/franchise-01-960.webp 960w" sizes="(max-width:720px) 100vw, (max-width:1100px) 50vw, 33vw" width="640" height="360" loading="lazy" decoding="async" data-rights-status="UNREVIEWED" alt="Concept artwork for Myth of the Stones">
+        <img class="media-poster-art" src="/assets/movies/franchise-01-640.webp" srcset="/assets/movies/franchise-01-640.webp 640w, /assets/movies/franchise-01-960.webp 960w" sizes="(max-width:720px) 100vw, (max-width:1100px) 50vw, 33vw" width="640" height="360" loading="lazy" decoding="async" data-rights-status="UNREVIEWED" alt="Concept artwork for Myth of the Stones">
         <div class="poster-gradient"></div>
         <div class="poster-ring"></div>
         <div class="poster-ring2"></div>
@@ -1047,8 +1047,8 @@ function buildLebanon(){
 }
 
 async function bootUniverse(){
-  const sess=(await sb.auth.getSession()).data.session;
-  if(!sess){window.location.href='/account.html';return;}
+  // The media universe is a public discovery surface. Member-only playback,
+  // purchases and personal progress remain gated by their owning routes.
   buildFranchises();buildSeriesGrid();buildGamesGrid();buildChronos();buildLebanon();
 }
 bootUniverse();
@@ -1259,8 +1259,8 @@ function renderArc(){
 }
 
 async function bootCinema(){
-  var sess=(await sb.auth.getSession()).data.session;
-  if(!sess){window.location.href='/account.html';return;}
+  // Public visitors may discover concepts and previews; protected actions
+  // continue to enforce authentication and entitlement at their entrypoints.
   renderFilms();
   renderSeries();
   renderGames();

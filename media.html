@@ -295,6 +295,14 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:cen
 .media-prototype-card p{margin:8px 0 14px;color:var(--muted);font:13px/1.55 var(--R,sans-serif);flex:1}
 .media-prototype-status{font:10px/1.5 var(--M,monospace);letter-spacing:.08em;color:var(--cyan);border-top:1px solid var(--line);padding-top:9px}
 .media-prototype-note{color:var(--muted);font:12px/1.65 var(--M,monospace);letter-spacing:.04em;max-width:100ch}
+.media-reel-disclosure{margin-top:10px;border:1px solid rgba(201,168,76,.3);background:rgba(2,2,6,.58)}
+.media-reel-disclosure summary{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;padding:10px 12px;cursor:pointer;color:var(--gold);font:11px/1.4 var(--M,monospace);letter-spacing:.1em;list-style:none}
+.media-reel-disclosure summary::-webkit-details-marker{display:none}
+.media-reel-disclosure summary::after{content:"+";font:18px/1 var(--M,monospace);color:var(--cyan)}
+.media-reel-disclosure[open] summary::after{content:"−"}
+.media-reel-disclosure summary:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+.media-concept-reel{display:block;width:100%;max-height:360px;aspect-ratio:16/9;object-fit:contain;background:#020206}
+@media(prefers-reduced-motion:reduce){.media-reel-disclosure *{scroll-behavior:auto}}
 @media(prefers-reduced-motion:reduce){.media-prototype-card{transition:none}.media-prototype-card:hover{transform:none}}
 </style>
 <link rel="stylesheet" href="/omega-readable-layout-v2.css"/>
@@ -421,6 +429,16 @@ body[data-omega-page="media"] .native-boundary{margin-inline:clamp(14px,3vw,36px
         <div class="card-tags"><span class="card-tag">ORIGIN ARC</span><span class="card-tag">CAVE SYSTEM</span><span class="card-tag">ARES</span><span class="card-tag">FIRE</span></div>
         <div class="card-footer"><span class="card-status building">BUILDING</span><span class="card-spin">Aries // Sentinel</span></div>
       </div>
+      <details class="media-reel-disclosure">
+        <summary>PLAY CONCEPT REEL <span>F-01 · RIGHTS UNREVIEWED</span></summary>
+        <video class="media-concept-reel" controls playsinline preload="none"
+               poster="/assets/movies/franchise-01-640.webp"
+               data-rights-status="UNREVIEWED"
+               aria-label="Myth of the Stones concept reel preview">
+          <source src="/assets/movies/franchise-01.mp4" type="video/mp4">
+          Your browser does not support this video. The concept reel remains available as an internal preview only.
+        </video>
+      </details>
     </div>
 
     <!-- F02: COSMIC VAULT -->
@@ -445,6 +463,16 @@ body[data-omega-page="media"] .native-boundary{margin-inline:clamp(14px,3vw,36px
         <div class="card-tags"><span class="card-tag">CELESTIAL</span><span class="card-tag">ZEUS</span><span class="card-tag">CONSTELLATIONS</span><span class="card-tag">SKY</span></div>
         <div class="card-footer"><span class="card-status building">BUILDING</span><span class="card-spin">Gemini // Scout</span></div>
       </div>
+      <details class="media-reel-disclosure">
+        <summary>PLAY CONCEPT REEL <span>F-02 · RIGHTS UNREVIEWED</span></summary>
+        <video class="media-concept-reel" controls playsinline preload="none"
+               poster="/assets/movies/franchise-02-640.webp"
+               data-rights-status="UNREVIEWED"
+               aria-label="Cosmic Vault concept reel preview">
+          <source src="/assets/movies/franchise-02.mp4" type="video/mp4">
+          Your browser does not support this video. The concept reel remains available as an internal preview only.
+        </video>
+      </details>
     </div>
 
     <!-- F03: THE DEEP SOVEREIGN -->
@@ -469,6 +497,16 @@ body[data-omega-page="media"] .native-boundary{margin-inline:clamp(14px,3vw,36px
         <div class="card-tags"><span class="card-tag">POSEIDON</span><span class="card-tag">TRIDENT</span><span class="card-tag">LINEAGE</span><span class="card-tag">WATER</span></div>
         <div class="card-footer"><span class="card-status roadmap">ROADMAP</span><span class="card-spin">Scorpio // Oracle</span></div>
       </div>
+      <details class="media-reel-disclosure">
+        <summary>PLAY CONCEPT REEL <span>F-03 · RIGHTS UNREVIEWED</span></summary>
+        <video class="media-concept-reel" controls playsinline preload="none"
+               poster="/assets/movies/franchise-03-640.webp"
+               data-rights-status="UNREVIEWED"
+               aria-label="The Deep Sovereign concept reel preview">
+          <source src="/assets/movies/franchise-03.mp4" type="video/mp4">
+          Your browser does not support this video. The concept reel remains available as an internal preview only.
+        </video>
+      </details>
     </div>
 
     <!-- F04: HERALD OF WIND -->
@@ -493,6 +531,16 @@ body[data-omega-page="media"] .native-boundary{margin-inline:clamp(14px,3vw,36px
         <div class="card-tags"><span class="card-tag">HERMES</span><span class="card-tag">PROTOCOL</span><span class="card-tag">DUALITY</span><span class="card-tag">WIND</span></div>
         <div class="card-footer"><span class="card-status roadmap">ROADMAP</span><span class="card-spin">Virgo // Auditor</span></div>
       </div>
+      <details class="media-reel-disclosure">
+        <summary>PLAY CONCEPT REEL <span>F-04 · RIGHTS UNREVIEWED</span></summary>
+        <video class="media-concept-reel" controls playsinline preload="none"
+               poster="/assets/movies/franchise-04-640.webp"
+               data-rights-status="UNREVIEWED"
+               aria-label="Herald of Wind concept reel preview">
+          <source src="/assets/movies/franchise-04.mp4" type="video/mp4">
+          Your browser does not support this video. The concept reel remains available as an internal preview only.
+        </video>
+      </details>
     </div>
 
     <!-- F05: HARVEST OF EARTH -->
@@ -517,6 +565,16 @@ body[data-omega-page="media"] .native-boundary{margin-inline:clamp(14px,3vw,36px
         <div class="card-tags"><span class="card-tag">DEMETER</span><span class="card-tag">CYCLE</span><span class="card-tag">UNDERWORLD</span><span class="card-tag">EARTH</span></div>
         <div class="card-footer"><span class="card-status roadmap">ROADMAP</span><span class="card-spin">Taurus // Merchant</span></div>
       </div>
+      <details class="media-reel-disclosure">
+        <summary>PLAY CONCEPT REEL <span>F-05 · RIGHTS UNREVIEWED</span></summary>
+        <video class="media-concept-reel" controls playsinline preload="none"
+               poster="/assets/movies/franchise-05-640.webp"
+               data-rights-status="UNREVIEWED"
+               aria-label="Harvest of Earth concept reel preview">
+          <source src="/assets/movies/franchise-05.mp4" type="video/mp4">
+          Your browser does not support this video. The concept reel remains available as an internal preview only.
+        </video>
+      </details>
     </div>
 
     <!-- F06: CHAIN OF HEPHAESTUS -->
@@ -541,6 +599,16 @@ body[data-omega-page="media"] .native-boundary{margin-inline:clamp(14px,3vw,36px
         <div class="card-tags"><span class="card-tag">HEPHAESTUS</span><span class="card-tag">FORGE</span><span class="card-tag">TIME</span><span class="card-tag">METAL</span></div>
         <div class="card-footer"><span class="card-status roadmap">ROADMAP</span><span class="card-spin">Capricorn // Analyst</span></div>
       </div>
+      <details class="media-reel-disclosure">
+        <summary>PLAY CONCEPT REEL <span>F-06 · RIGHTS UNREVIEWED</span></summary>
+        <video class="media-concept-reel" controls playsinline preload="none"
+               poster="/assets/movies/franchise-06-640.webp"
+               data-rights-status="UNREVIEWED"
+               aria-label="Chain of Hephaestus concept reel preview">
+          <source src="/assets/movies/franchise-06.mp4" type="video/mp4">
+          Your browser does not support this video. The concept reel remains available as an internal preview only.
+        </video>
+      </details>
     </div>
 
     <!-- F07: THE SOLAR CODEX -->
@@ -565,6 +633,16 @@ body[data-omega-page="media"] .native-boundary{margin-inline:clamp(14px,3vw,36px
         <div class="card-tags"><span class="card-tag">APOLLO</span><span class="card-tag">PROPHECY</span><span class="card-tag">ORACLE</span><span class="card-tag">FIRE</span></div>
         <div class="card-footer"><span class="card-status roadmap">ROADMAP</span><span class="card-spin">Leo // Sovereign</span></div>
       </div>
+      <details class="media-reel-disclosure">
+        <summary>PLAY CONCEPT REEL <span>F-07 · RIGHTS UNREVIEWED</span></summary>
+        <video class="media-concept-reel" controls playsinline preload="none"
+               poster="/assets/movies/franchise-07-640.webp"
+               data-rights-status="UNREVIEWED"
+               aria-label="The Solar Codex concept reel preview">
+          <source src="/assets/movies/franchise-07.mp4" type="video/mp4">
+          Your browser does not support this video. The concept reel remains available as an internal preview only.
+        </video>
+      </details>
     </div>
 
     <!-- F08: HUNT OF ARTEMIS -->
@@ -589,6 +667,16 @@ body[data-omega-page="media"] .native-boundary{margin-inline:clamp(14px,3vw,36px
         <div class="card-tags"><span class="card-tag">ARTEMIS</span><span class="card-tag">HUNT</span><span class="card-tag">MOON</span><span class="card-tag">WATER</span></div>
         <div class="card-footer"><span class="card-status roadmap">ROADMAP</span><span class="card-spin">Cancer // Warden</span></div>
       </div>
+      <details class="media-reel-disclosure">
+        <summary>PLAY CONCEPT REEL <span>F-08 · RIGHTS UNREVIEWED</span></summary>
+        <video class="media-concept-reel" controls playsinline preload="none"
+               poster="/assets/movies/franchise-08-640.webp"
+               data-rights-status="UNREVIEWED"
+               aria-label="Hunt of Artemis concept reel preview">
+          <source src="/assets/movies/franchise-08.mp4" type="video/mp4">
+          Your browser does not support this video. The concept reel remains available as an internal preview only.
+        </video>
+      </details>
     </div>
 
     <!-- F09: ATHENA'S GRID -->
@@ -613,6 +701,16 @@ body[data-omega-page="media"] .native-boundary{margin-inline:clamp(14px,3vw,36px
         <div class="card-tags"><span class="card-tag">ATHENA</span><span class="card-tag">WISDOM</span><span class="card-tag">GRID</span><span class="card-tag">SKY</span></div>
         <div class="card-footer"><span class="card-status roadmap">ROADMAP</span><span class="card-spin">Libra // Proxy</span></div>
       </div>
+      <details class="media-reel-disclosure">
+        <summary>PLAY CONCEPT REEL <span>F-09 · RIGHTS UNREVIEWED</span></summary>
+        <video class="media-concept-reel" controls playsinline preload="none"
+               poster="/assets/movies/franchise-09-640.webp"
+               data-rights-status="UNREVIEWED"
+               aria-label="Athena's Grid concept reel preview">
+          <source src="/assets/movies/franchise-09.mp4" type="video/mp4">
+          Your browser does not support this video. The concept reel remains available as an internal preview only.
+        </video>
+      </details>
     </div>
 
     <!-- F10: DIONYSUS PROTOCOL -->
@@ -637,6 +735,16 @@ body[data-omega-page="media"] .native-boundary{margin-inline:clamp(14px,3vw,36px
         <div class="card-tags"><span class="card-tag">DIONYSUS</span><span class="card-tag">TRANSFORM</span><span class="card-tag">IDENTITY</span><span class="card-tag">WIND</span></div>
         <div class="card-footer"><span class="card-status roadmap">ROADMAP</span><span class="card-spin">Pisces // Historian</span></div>
       </div>
+      <details class="media-reel-disclosure">
+        <summary>PLAY CONCEPT REEL <span>F-10 · RIGHTS UNREVIEWED</span></summary>
+        <video class="media-concept-reel" controls playsinline preload="none"
+               poster="/assets/movies/franchise-10-640.webp"
+               data-rights-status="UNREVIEWED"
+               aria-label="Dionysus Protocol concept reel preview">
+          <source src="/assets/movies/franchise-10.mp4" type="video/mp4">
+          Your browser does not support this video. The concept reel remains available as an internal preview only.
+        </video>
+      </details>
     </div>
 
     <!-- F11: HADES LEDGER -->
@@ -661,6 +769,16 @@ body[data-omega-page="media"] .native-boundary{margin-inline:clamp(14px,3vw,36px
         <div class="card-tags"><span class="card-tag">HADES</span><span class="card-tag">LEDGER</span><span class="card-tag">DEBT</span><span class="card-tag">EARTH</span></div>
         <div class="card-footer"><span class="card-status roadmap">ROADMAP</span><span class="card-spin">Aquarius // Tutor</span></div>
       </div>
+      <details class="media-reel-disclosure">
+        <summary>PLAY CONCEPT REEL <span>F-11 · RIGHTS UNREVIEWED</span></summary>
+        <video class="media-concept-reel" controls playsinline preload="none"
+               poster="/assets/movies/franchise-11-640.webp"
+               data-rights-status="UNREVIEWED"
+               aria-label="Hades Ledger concept reel preview">
+          <source src="/assets/movies/franchise-11.mp4" type="video/mp4">
+          Your browser does not support this video. The concept reel remains available as an internal preview only.
+        </video>
+      </details>
     </div>
 
     <!-- F12: THE OMEGA POINT -->
@@ -685,6 +803,16 @@ body[data-omega-page="media"] .native-boundary{margin-inline:clamp(14px,3vw,36px
         <div class="card-tags"><span class="card-tag">CONVERGENCE</span><span class="card-tag">NODE-999</span><span class="card-tag">APEX</span><span class="card-tag">OMEGA</span></div>
         <div class="card-footer"><span class="card-status roadmap">ROADMAP</span><span class="card-spin">All Signs // Sovereign</span></div>
       </div>
+      <details class="media-reel-disclosure">
+        <summary>PLAY CONCEPT REEL <span>F-12 · RIGHTS UNREVIEWED</span></summary>
+        <video class="media-concept-reel" controls playsinline preload="none"
+               poster="/assets/movies/franchise-12-640.webp"
+               data-rights-status="UNREVIEWED"
+               aria-label="The Omega Point concept reel preview">
+          <source src="/assets/movies/franchise-12.mp4" type="video/mp4">
+          Your browser does not support this video. The concept reel remains available as an internal preview only.
+        </video>
+      </details>
     </div>
 
   

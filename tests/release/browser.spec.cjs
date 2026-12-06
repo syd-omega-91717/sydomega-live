@@ -7,6 +7,13 @@ const BASE_URL = process.env.OMEGA_BASE_URL || 'https://sydomega.com';
 // production runs leave this unset and verify the live production response.
 const CSP_BASE_URL = process.env.OMEGA_CSP_BASE_URL || BASE_URL;
 
+function parseCspDirectives(policy) {
+  return Object.fromEntries(String(policy || '').split(';').map((part) => {
+    const tokens = part.trim().split(/\s+/);
+    return tokens.length ? [tokens[0], tokens.slice(1)] : [];
+  }).filter((entry) => entry.length));
+}
+
 // A signed-out visitor is sent on by a client-side redirect (bg.js's approval
 // guard, e.g. dashboard.html -> account.html) shortly after DOMContentLoaded.
 // Evaluating during that hop throws "Execution context was destroyed", which
@@ -128,17 +135,22 @@ test.describe('Omega production release surface', () => {
     expect(providerRequests).toEqual([]);
   });
 
+  test('CSP parser tokenizes directive names and source expressions', async () => {
+    const directives = parseCspDirectives(
+      "default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; connect-src 'self'"
+    );
+    expect(directives['default-src']).toEqual(["'self'"]);
+    expect(directives['script-src']).toContain("'self'");
+    expect(directives['script-src']).toContain('https://static.cloudflareinsights.com');
+    expect(directives['connect-src']).toEqual(["'self'"]);
+  });
+
   test('Cloudflare Web Analytics CSP is narrowly permitted', async ({ request }) => {
-    // Query a concrete HTML document; the root route may redirect and expose
-    // headers from the redirect response rather than the document being tested.
     const response = await request.get(new URL('/account.html', CSP_BASE_URL).toString());
     expect(response.status()).toBeLessThan(400);
     const policy = response.headers()['content-security-policy'] || '';
-    const directives = Object.fromEntries(policy.split(';').map((part) => {
-      const tokens = part.trim().split(/\s+/);
-      return tokens.length ? [tokens[0], tokens.slice(1)] : [];
-    }).filter((entry) => entry.length));
-    expect(directives['script-src'] || []).toContain('https://static.cloudflareinsights.com');
+    const directives = parseCspDirectives(policy);
+    expect(directives['script-src'] || [], 'Production CSP is missing the Cloudflare Analytics script origin. Received: ' + (policy || '<missing CSP header>')).toContain('https://static.cloudflareinsights.com');
     expect(directives['connect-src'] || []).toContain("'self'");
     expect(directives['default-src'] || []).toContain("'self'");
   });

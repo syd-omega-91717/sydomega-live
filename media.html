@@ -1175,8 +1175,8 @@ function buildLebanon(){
 }
 
 async function bootUniverse(){
-  // The media universe is a public discovery surface. Member-only playback,
-  // purchases and personal progress remain gated by their owning routes.
+  const sess=(await sb.auth.getSession()).data.session;
+  if(!sess){window.location.href='/account.html';return;}
   buildFranchises();buildSeriesGrid();buildGamesGrid();buildChronos();buildLebanon();
 }
 bootUniverse();
@@ -1387,8 +1387,8 @@ function renderArc(){
 }
 
 async function bootCinema(){
-  // Public visitors may discover concepts and previews; protected actions
-  // continue to enforce authentication and entitlement at their entrypoints.
+  var sess=(await sb.auth.getSession()).data.session;
+  if(!sess){window.location.href='/account.html';return;}
   renderFilms();
   renderSeries();
   renderGames();

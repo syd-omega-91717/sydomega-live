@@ -148,6 +148,20 @@ class PageActionNavigationTests(unittest.TestCase):
         self.assertEqual(action["state"], "AVAILABLE_WITHOUT_MUTATION")
         self.assertEqual(action["evidence"]["non_mutating_handler"], "delegated:DOM_ONLY_CLICK")
 
+    def test_module_script_delegated_dom_only_tab_is_proven(self):
+        source = """
+        <script type="module">
+        document.querySelectorAll('.lt').forEach(function(button) {
+          button.addEventListener('click', function() {
+            document.querySelectorAll('.lt').forEach(function(item) { item.classList.remove('active'); });
+            button.classList.add('active');
+          });
+        });
+        </script>
+        """
+        action = self.parse('<button class="lt" data-tab="identity">Identity</button>', source)
+        self.assertEqual(action["state"], "AVAILABLE_WITHOUT_MUTATION")
+
     def test_delegated_data_tab_with_persistent_helper_stays_unmapped(self):
         source = """
         <script>

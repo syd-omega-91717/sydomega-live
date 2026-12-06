@@ -28,8 +28,8 @@ test.describe('Media catalog and prototype discovery', () => {
       item.preload === 'none' &&
       !item.autoplay &&
       item.rights === 'UNREVIEWED' &&
-      /^\\/assets\\/movies\\/franchise-\\d{2}\\.mp4$/.test(item.source) &&
-      /^\\/assets\\/movies\\/franchise-\\d{2}-640\\.webp$/.test(item.poster)
+      /^\/assets\/movies\/franchise-\d{2}\.mp4$/.test(item.source) &&
+      /^\/assets\/movies\/franchise-\d{2}-640\.webp$/.test(item.poster)
     )).toBe(true);
     const imageStates = await page.locator('#media-grid .media-poster-art').evaluateAll(async (images) => {
       return Promise.all(images.map(async (image) => {

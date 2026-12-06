@@ -22,6 +22,23 @@ test.describe('Media catalog and prototype discovery', () => {
       }));
     });
     expect(imageStates.every(Boolean)).toBe(true);
+
+    await page.screenshot({
+      path: test.info().outputPath('media-catalog-desktop.png'),
+      fullPage: true,
+      animations: 'disabled',
+    });
+    await page.setViewportSize({ width: 390, height: 844 });
+    const mobileWidth = await page.evaluate(() => ({
+      scroll: document.documentElement.scrollWidth,
+      client: document.documentElement.clientWidth,
+    }));
+    expect(mobileWidth.scroll).toBeLessThanOrEqual(mobileWidth.client + 1);
+    await page.screenshot({
+      path: test.info().outputPath('media-catalog-mobile.png'),
+      fullPage: true,
+      animations: 'disabled',
+    });
   });
 
   test('series filter and search use the canonical season source', async ({ page }) => {

@@ -1,4 +1,5 @@
 const { test, expect } = require('@playwright/test');
+const { AxeBuilder } = require('@axe-core/playwright');
 
 const BASE_URL = process.env.OMEGA_BASE_URL || 'https://sydomega.com';
 
@@ -157,6 +158,15 @@ test.describe('Media catalog and prototype discovery', () => {
       fullPage: true,
       animations: 'disabled',
     });
+  });
+
+  test('media catalog has no critical or serious accessibility violations', async ({ page }) => {
+    await page.goto(new URL('/media.html', BASE_URL).toString(), { waitUntil: 'domcontentloaded' });
+    const results = await new AxeBuilder({ page }).analyze();
+    const blocking = results.violations.filter((violation) =>
+      violation.impact === 'critical' || violation.impact === 'serious'
+    );
+    expect(blocking, JSON.stringify(blocking, null, 2)).toEqual([]);
   });
 
   test('series filter and search use the canonical season source', async ({ page }) => {

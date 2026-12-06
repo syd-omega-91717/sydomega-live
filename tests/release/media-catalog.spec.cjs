@@ -71,7 +71,21 @@ async function installApprovedPreviewSession(page) {
 }
 
 test.describe('Media catalog and prototype discovery', () => {
-  test.beforeEach(async ({ page }) => installApprovedPreviewSession(page));
+  test.beforeEach(async ({ page }, testInfo) => {
+    if (testInfo.title !== 'signed-out visitors are redirected to the account gate') {
+      await installApprovedPreviewSession(page);
+    }
+  });
+
+  test('signed-out visitors are redirected to the account gate', async ({ page }) => {
+    await page.addInitScript(() => {
+      const client = { auth: { getSession: async () => ({ data: { session: null }, error: null }) } };
+      window.__omegaSb = client;
+      window.OmegaSB = { get: async () => client };
+    });
+    await page.goto(new URL('/media.html', BASE_URL).toString(), { waitUntil: 'domcontentloaded' });
+    await expect(page).toHaveURL(/\\/account(?:\\.html)?$/);
+  });
   test('renders local concept art and a rights-labelled procedural video preview', async ({ page }) => {
     await page.goto(new URL('/media.html', BASE_URL).toString(), { waitUntil: 'domcontentloaded' });
     await expect(page.locator('#media-catalog-search')).toBeVisible();

@@ -81,6 +81,24 @@ class PageActionNavigationTests(unittest.TestCase):
         action = self.parse("<button type=\"button\" onclick=\"setTab('science')\">Science</button>", source)
         self.assertEqual(action["state"], "UNMAPPED")
 
+
+    def test_pure_template_value_interpolation_is_allowed_for_dom_only_tabs(self):
+        source = "<script>function setTab(name){document.getElementById(" + chr(96) + "tab-" + chr(36) + "{name}" + chr(96) + ").classList.add('active');}</script>"
+        action = self.parse('<button type="button" onclick="setTab(\\'science\\')">Science</button>', source)
+        self.assertEqual(action["state"], "AVAILABLE_WITHOUT_MUTATION")
+
+    def test_non_dom_object_attribute_mutator_is_not_assumed_safe(self):
+        source = """
+        <script>
+        function setTab(name) {
+          taskStore.setAttribute('aria-label', name);
+          document.getElementById('tab').classList.add('active');
+        }
+        </script>
+        """
+        action = self.parse("<button type=\\"button\\" onclick=\\"setTab('science')\\">Science</button>", source)
+        self.assertEqual(action["state"], "UNMAPPED")
+
     def test_non_dom_object_mutator_is_not_assumed_safe(self):
         source = """
         <script>
@@ -235,7 +253,8 @@ class PageActionNavigationTests(unittest.TestCase):
         parser.feed(html)
         tabs = [item for item in parser.actions if item["identity"].get("data-tab-action")]
         self.assertEqual(len(tabs), 6)
-        self.assertTrue(all(item["state"] == "AVAILABLE_WITHOUT_MUTATION" for item in tabs))
+        self.assertTrue(all(item["state"] == "GOVERNED" for item in tabs))
+        self.assertTrue(all(item["capability_id"] == "dashboard-workspace-navigation" for item in tabs))
 
     def test_handler_arguments_must_not_invoke_other_functions(self):
         source = "<script>function setTab(name){document.getElementById('tab-'+name).classList.add('active');}</script>"
@@ -466,6 +485,12 @@ class PageActionNavigationTests(unittest.TestCase):
             ("trailers", "trailers-tab-reels"): "media-catalog-navigation",
             ("trailers", "trailers-tab-science"): "media-catalog-navigation",
             ("world", "ow-realm-rescan"): "world-route-scan",
+            ("dashboard", "tab-today"): "dashboard-workspace-navigation",
+            ("dashboard", "tab-genesis"): "dashboard-workspace-navigation",
+            ("dashboard", "tab-overview"): "dashboard-workspace-navigation",
+            ("dashboard", "tab-personal"): "dashboard-workspace-navigation",
+            ("dashboard", "tab-platform"): "dashboard-workspace-navigation",
+            ("dashboard", "tab-science"): "dashboard-workspace-navigation",
         }
         data = module.audit_estate()
         found = {}

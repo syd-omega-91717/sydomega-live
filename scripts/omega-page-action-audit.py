@@ -173,11 +173,69 @@ def _top_level_function_body(script, name):
     return None
 
 
-def _dom_only_function_body(body, allowed_custom=None, require_dom=True):
+
+def _template_substitutions_are_pure(source):
+    """Allow simple value interpolation, but never hide calls or writes in templates."""
+    i = 0
+    while i < len(source):
+        if source[i] != chr(96):
+            i += 1
+            continue
+        tag_prefix = source[:i].rstrip()
+        tag = re.search(r"([A-Za-z_$][A-Za-z0-9_$]*)$", tag_prefix)
+        if tag and tag.group(1) not in {"return", "yield", "throw", "case", "typeof", "void", "new", "await", "else"}:
+            return False
+        i += 1
+        while i < len(source):
+            if source[i] == "\\":
+                i += 2
+                continue
+            if source[i] == chr(96):
+                i += 1
+                break
+            if source.startswith(chr(36) + "{", i):
+                start = i + 2
+                depth = 1
+                j = start
+                while j < len(source):
+                    if source[j] == "\\":
+                        j += 2
+                        continue
+                    if source[j] == "{":
+                        depth += 1
+                    elif source[j] == "}":
+                        depth -= 1
+                        if depth == 0:
+                            break
+                    j += 1
+                if depth != 0:
+                    return False
+                expression = source[start:j]
+                if chr(96) in expression:
+                    return False
+                masked_expression = _mask_js_non_code(expression)
+                if NON_MUTATING_FORBIDDEN.search(masked_expression):
+                    return False
+                if re.search(r"\b[A-Za-z_$][A-Za-z0-9_$]*\s*\(", masked_expression):
+                    return False
+                if re.search(r"(?<![=!<>])=(?!=|>)", masked_expression):
+                    return False
+                if re.search(r"\+\+|--|\bnew\b", masked_expression):
+                    return False
+                if re.search(r"\.\s*(?:add|remove|toggle|setAttribute|removeAttribute)\s*\(", masked_expression, re.I):
+                    return False
+                i = j + 1
+                continue
+            i += 1
+        else:
+            return False
+    return True
+
+
+def _dom_only_function_body(body, allowed_custom=None, require_dom=True, context=None):
     """Accept only a narrow, same-page DOM view update with no side effects."""
     allowed_custom = set(allowed_custom or ())
-    # Template substitutions execute JavaScript; the masker blanks them, so proof is inconclusive.
-    if chr(96) in body:
+    if not _template_substitutions_are_pure(body):
         return False
     masked = _mask_js_non_code(body)
     if not masked.strip() or "/" in masked:
@@ -191,14 +249,38 @@ def _dom_only_function_body(body, allowed_custom=None, require_dom=True):
     calls = re.findall(r"\b([A-Za-z_$][A-Za-z0-9_$]*)\s*\(", masked)
     if any(name not in NON_MUTATING_CALLS and name not in allowed_custom for name in calls):
         return False
-    # add/remove/toggle are safe only on DOMTokenList.classList, not arbitrary state objects.
-    for match in re.finditer(
-        r"\b([A-Za-z_$][A-Za-z0-9_$]*(?:\s*\.\s*[A-Za-z_$][A-Za-z0-9_$]*)*)\s*\.\s*(add|remove|toggle)\s*\(",
-        masked,
-        re.I,
-    ):
-        receiver = re.sub(r"\s+", "", match.group(1))
-        if not receiver.endswith(".classList"):
+    # add/remove/toggle are safe only when called on DOMTokenList.classList.
+    mutator_calls = re.findall(r"\.\s*(add|remove|toggle)\s*\(", masked, re.I)
+    class_list_mutators = re.findall(r"\.\s*classList\s*\.\s*(add|remove|toggle)\s*\(", masked, re.I)
+    if len(mutator_calls) != len(class_list_mutators):
+        return False
+    # Attribute writes must target a selected DOM node, not an arbitrary state object.
+    context_masked = _mask_js_non_code(context if context is not None else body)
+    dom_variables = set(re.findall(
+        r"\b(?:var|let|const)\s+([A-Za-z_$][A-Za-z0-9_$]*)\s*=\s*document\s*\.\s*"
+        r"(?:getElementById|querySelector|querySelectorAll|getElementsByClassName|getElementsByTagName)\s*\(",
+        context_masked,
+    ))
+    dom_variables.update(re.findall(
+        r"document\s*\.\s*(?:querySelectorAll|getElementsByClassName|getElementsByTagName)\s*"
+        r"\([^()]*\)\s*\.forEach\s*\(\s*function\s*\(\s*([A-Za-z_$][A-Za-z0-9_$]*)\s*\)",
+        context_masked,
+    ))
+    dom_variables.update(re.findall(
+        r"document\s*\.\s*(?:querySelectorAll|getElementsByClassName|getElementsByTagName)\s*"
+        r"\([^()]*\)\s*\.forEach\s*\(\s*([A-Za-z_$][A-Za-z0-9_$]*)\s*=>",
+        context_masked,
+    ))
+    for method in ("setAttribute", "removeAttribute"):
+        count = len(re.findall(r"\b" + method + r"\s*\(", masked, re.I))
+        receiver_pattern = (
+            r"((?:document\s*\.\s*(?:getElementById|querySelector)\s*\([^()]*\))"
+            r"|[A-Za-z_$][A-Za-z0-9_$]*)\s*\.\s*" + method + r"\s*\("
+        )
+        receivers = [re.sub(r"\s+", "", m.group(1)) for m in re.finditer(receiver_pattern, masked, re.I)]
+        if count != len(receivers):
+            return False
+        if any(not receiver.startswith("document.") and receiver not in dom_variables for receiver in receivers):
             return False
     set_calls = len(re.findall(r"\bsetAttribute\s*\(", masked, re.I))
     set_attributes = re.findall(r"\bsetAttribute\s*\(\s*['\"]([^'\"]+)['\"]", body, re.I)
@@ -283,8 +365,7 @@ def _extract_braced_body(source, masked, opening):
 
 def _dom_only_callback_body(body, script):
     masked = _mask_js_non_code(body)
-    # Do not let executable template substitutions disappear inside the masker.
-    if chr(96) in body:
+    if not _template_substitutions_are_pure(body):
         return False
     if not masked.strip() or "/" in masked or NON_MUTATING_FORBIDDEN.search(masked):
         return False
@@ -301,12 +382,13 @@ def _dom_only_callback_body(body, script):
             if re.search(r"[;{}=<>]", arguments) or NON_MUTATING_FORBIDDEN.search(arguments):
                 return False
         helper = _top_level_function_body(script, name)
-        if helper is None or not _dom_only_function_body(helper):
+        if helper is None or not _dom_only_function_body(helper, context=script):
             return False
     return _dom_only_function_body(
         body,
         allowed_custom=custom,
         require_dom=not custom or bool(NON_MUTATING_DOM_EVIDENCE.search(masked)),
+        context=script,
     )
 
 
@@ -366,12 +448,13 @@ def proven_non_mutating_handler(handler, source):
     if NON_MUTATING_FORBIDDEN.search(masked_arguments):
         return None
     candidates = [
-        body for script in _classic_inline_script_bodies(source)
+        (script, body) for script in _classic_inline_script_bodies(source)
         if (body := _top_level_function_body(script, name)) is not None
     ]
     if len(candidates) != 1:
         return None
-    return name if _dom_only_function_body(candidates[0]) else None
+    script, body = candidates[0]
+    return name if _dom_only_function_body(body, context=script) else None
 
 
 def pure_navigation_target(handler):

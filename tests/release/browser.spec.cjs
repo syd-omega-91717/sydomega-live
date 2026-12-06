@@ -146,7 +146,7 @@ test.describe('Omega production release surface', () => {
   });
 
   test('Cloudflare Web Analytics CSP is narrowly permitted', async ({ request }) => {
-    const response = await request.get(CSP_BASE_URL);
+    const response = await request.get(new URL('/account.html', CSP_BASE_URL).toString());
     expect(response.status()).toBeLessThan(400);
     const policy = response.headers()['content-security-policy'] || '';
     const directives = parseCspDirectives(policy);

@@ -126,11 +126,11 @@ class Tolerance(unittest.TestCase):
 
 
 WORKFLOWS = os.path.join(ROOT, ".github", "workflows")
-# Build the artifact and THROW IT AWAY: may tolerate pointers (they do not fetch LFS, to save bandwidth).
+# Build the artifact and THROW IT AWAY without browser/runtime verification: may tolerate LFS pointers.
 VALIDATION_ONLY = {"lighthouse-audit.yml", "omega-enterprise-gate.yml", "omega-release-readiness.yml",
                    "repository-integrity.yml", "vercel-production.yml"}
-# Build the artifact and DEPLOY IT: must stay strict and fetch the real files.
-DEPLOYING = {"cloudflare-pages.yml", "omega-static-failover.yml"}
+# Build for deployment OR real browser/runtime verification: stay strict and fetch actual LFS objects.
+STRICT_BUILDING = {"cloudflare-pages.yml", "omega-static-failover.yml", "pr-preview-browser-evidence.yml"}
 
 
 def workflow_texts():
@@ -154,8 +154,8 @@ class WorkflowPolicy(unittest.TestCase):
             else:
                 self.assertFalse(has, name + " must not set OMEGA_LFS_POINTERS_OK")
 
-    def test_deploying_workflows_fetch_the_real_files(self):
-        for name in DEPLOYING:
+    def test_strict_build_workflows_fetch_the_real_files(self):
+        for name in STRICT_BUILDING:
             text = read(".github/workflows/" + name)
             self.assertRegex(text, r"actions/checkout@[0-9a-f]{40}[^\n]*\n\s+with:\n\s+lfs: true",
                              name + " deploys what it builds, so its checkout must fetch LFS objects")

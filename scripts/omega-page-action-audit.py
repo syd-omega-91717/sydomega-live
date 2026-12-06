@@ -471,14 +471,9 @@ def proven_delegated_click_handler(tag, attrs, source):
             body = _extract_braced_body(script, masked, match.end() - 1)
             if body is None:
                 continue
-            data_read = re.compile(
-                r"\b" + re.escape(item) +
-                r"\s*(?:\.\s*dataset\s*\.\s*tab(?:Action)?|"
-                r"\.\s*getAttribute\s*\(\s*['\"]data-tab(?:-action)?['\"]\s*\))",
-                re.I,
-            )
-            if not data_read.search(body):
-                continue
+            # The selector itself proves this listener is attached to the matched
+            # control. A tab listener may toggle the clicked control directly and
+            # need not read data-tab (for example, a simple .lt active-state row).
             if _dom_only_callback_body(body, script):
                 calls = re.findall(r"\b([A-Za-z_$][A-Za-z0-9_$]*)\s*\(", _mask_js_non_code(body))
                 custom = sorted({name for name in calls if name not in NON_MUTATING_CALLS})

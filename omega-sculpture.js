@@ -3412,6 +3412,20 @@
       var destination;
       try { destination = new URL(hit.href, document.baseURI); } catch (e) { return; }
       if (destination.origin !== window.location.origin) return;
+      /* Reuse the real, focusable anchor generated for this exact scene link.
+         This keeps pointer activation and keyboard navigation on one native
+         navigation path instead of maintaining a second URL assignment path. */
+      var anchors = m.linkEl && m.linkEl.querySelectorAll('a');
+      if (anchors) {
+        for (var i = 0; i < anchors.length; i++) {
+          if (anchors[i].getAttribute('href') === hit.href &&
+              anchors[i].textContent === hit.label) {
+            m.navigationPending = true;
+            anchors[i].click();
+            return;
+          }
+        }
+      }
       m.navigationPending = true;
       window.location.assign(destination.href);
     }

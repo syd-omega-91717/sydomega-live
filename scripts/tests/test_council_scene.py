@@ -57,6 +57,13 @@ class Static(unittest.TestCase):
         self.assertIn("OmegaSculptureDataViz.getActiveTaskCount", COUNCIL)
         self.assertNotRegex(COUNCIL, r"supabase|localStorage|\$\d|revenue|balance|token")
 
+    def test_pointer_activation_uses_the_accessible_scene_anchor(self):
+        source = (ROOT / "omega-sculpture.js").read_text(encoding="utf-8")
+        self.assertIn("m.linkEl && m.linkEl.querySelectorAll('a')", source)
+        self.assertIn("anchors[i].getAttribute('href') === hit.href", source)
+        self.assertIn("anchors[i].click()", source)
+        self.assertIn("if (m.navigationPending) return;", source)
+
     def test_narrow_mounts_pull_the_camera_back(self):
         self.assertIn("var r = Math.max(8.6, 4.1 / (0.364 * asp));", COUNCIL)
 

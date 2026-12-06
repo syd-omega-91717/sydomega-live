@@ -131,6 +131,9 @@ VALIDATION_ONLY = {"lighthouse-audit.yml", "omega-enterprise-gate.yml", "omega-r
                    "repository-integrity.yml", "vercel-production.yml"}
 # Build the artifact and DEPLOY IT: must stay strict and fetch the real files.
 DEPLOYING = {"cloudflare-pages.yml", "omega-static-failover.yml"}
+# Strict artifact validation: fetch real media and fail on LFS pointers, but do
+# not publish a production deployment from this workflow.
+STRICT_VALIDATION = {"pr-preview-browser-evidence.yml"}
 
 
 def workflow_texts():
@@ -143,7 +146,7 @@ class WorkflowPolicy(unittest.TestCase):
     def test_every_workflow_that_runs_the_build_is_classified(self):
         # A new workflow that builds must be put in one list on purpose; the default is not "tolerate".
         for name, text in workflow_texts():
-            if "scripts/vercel-build.sh" in text and name not in VALIDATION_ONLY | DEPLOYING:
+            if "scripts/vercel-build.sh" in text and name not in VALIDATION_ONLY | DEPLOYING | STRICT_VALIDATION:
                 self.fail("%s runs the build but is not classified validation-only or deploying in this test" % name)
 
     def test_the_flag_appears_in_the_validation_only_workflows_and_nowhere_else(self):
@@ -154,11 +157,19 @@ class WorkflowPolicy(unittest.TestCase):
             else:
                 self.assertFalse(has, name + " must not set OMEGA_LFS_POINTERS_OK")
 
-    def test_deploying_workflows_fetch_the_real_files(self):
-        for name in DEPLOYING:
+    def test_strict_build_workflows_fetch_the_real_files(self):
+        for name in DEPLOYING | STRICT_VALIDATION:
             text = read(".github/workflows/" + name)
-            self.assertRegex(text, r"actions/checkout@[0-9a-f]{40}[^\n]*\n\s+with:\n\s+lfs: true",
-                             name + " deploys what it builds, so its checkout must fetch LFS objects")
+            checkout = re.search(
+                r"uses:\s*actions/checkout@[0-9a-f]{40}[^\n]*\n(?P<step>(?:\s+.*\n){1,8})",
+                text,
+            )
+            self.assertIsNotNone(checkout, name + " must use a pinned checkout action")
+            self.assertRegex(
+                checkout.group("step"),
+                r"(?m)^\s+lfs:\s*true\s*$",
+                name + " must fetch real media rather than tolerate LFS pointers",
+            )
 
     def test_in_vercel_production_the_flag_is_only_on_the_two_validation_steps(self):
         # Two steps build and throw the output away: the Validate job's "Build artifact", and the postponed-promotion live

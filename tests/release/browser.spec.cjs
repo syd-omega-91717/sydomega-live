@@ -129,7 +129,9 @@ test.describe('Omega production release surface', () => {
   });
 
   test('Cloudflare Web Analytics CSP is narrowly permitted', async ({ request }) => {
-    const response = await request.get(CSP_BASE_URL);
+    // Query a concrete HTML document; the root route may redirect and expose
+    // headers from the redirect response rather than the document being tested.
+    const response = await request.get(new URL('/account.html', CSP_BASE_URL).toString());
     expect(response.status()).toBeLessThan(400);
     const policy = response.headers()['content-security-policy'] || '';
     const directives = Object.fromEntries(policy.split(';').map((part) => {

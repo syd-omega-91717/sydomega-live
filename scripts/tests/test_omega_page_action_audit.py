@@ -171,6 +171,24 @@ class PageActionNavigationTests(unittest.TestCase):
         action = self.parse('<button class="tab-btn" data-tab="science">Science</button>', source)
         self.assertEqual(action["state"], "UNMAPPED")
 
+    def test_academy_data_tabs_have_dom_only_click_evidence(self):
+        from pathlib import Path
+        html = Path("academy.html").read_text(encoding="utf-8")
+        parser = ActionParser(source=html)
+        parser.feed(html)
+        tabs = [item for item in parser.actions if item["identity"].get("data-tab")]
+        self.assertEqual(len(tabs), 4)
+        self.assertTrue(all(item["state"] == "AVAILABLE_WITHOUT_MUTATION" for item in tabs))
+
+    def test_account_data_tabs_have_dom_only_click_evidence(self):
+        from pathlib import Path
+        html = Path("account.html").read_text(encoding="utf-8")
+        parser = ActionParser(source=html)
+        parser.feed(html)
+        tabs = [item for item in parser.actions if item["identity"].get("data-tab")]
+        self.assertEqual(len(tabs), 4)
+        self.assertTrue(all(item["state"] == "AVAILABLE_WITHOUT_MUTATION" for item in tabs))
+
     def test_dashboard_tabs_have_a_mouse_click_handler(self):
         from pathlib import Path
         html = Path("dashboard.html").read_text(encoding="utf-8")

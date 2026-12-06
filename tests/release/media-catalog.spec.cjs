@@ -162,6 +162,7 @@ test.describe('Media catalog and prototype discovery', () => {
 
   test('media catalog has no critical or serious accessibility violations', async ({ page }) => {
     await page.goto(new URL('/media.html', BASE_URL).toString(), { waitUntil: 'domcontentloaded' });
+    await expect(page.locator('#media-catalog-search')).toBeVisible();
     const results = await new AxeBuilder({ page }).analyze();
     const blocking = results.violations.filter((violation) =>
       violation.impact === 'critical' || violation.impact === 'serious'

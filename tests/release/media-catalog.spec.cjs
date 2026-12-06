@@ -84,7 +84,7 @@ test.describe('Media catalog and prototype discovery', () => {
       window.OmegaSB = { get: async () => client };
     });
     await page.goto(new URL('/media.html', BASE_URL).toString(), { waitUntil: 'domcontentloaded' });
-    await expect(page).toHaveURL(/\\/account(?:\\.html)?$/);
+    await expect(page).toHaveURL(/\/account(?:\.html)?$/);
   });
   test('renders local concept art and a rights-labelled procedural video preview', async ({ page }) => {
     await page.goto(new URL('/media.html', BASE_URL).toString(), { waitUntil: 'domcontentloaded' });

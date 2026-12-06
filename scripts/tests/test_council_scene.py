@@ -57,6 +57,11 @@ class Static(unittest.TestCase):
         self.assertIn("OmegaSculptureDataViz.getActiveTaskCount", COUNCIL)
         self.assertNotRegex(COUNCIL, r"supabase|localStorage|\$\d|revenue|balance|token")
 
+    def test_sovereign_uses_the_canonical_command_workspace_route(self):
+        agents = json.loads((ROOT / "omega-agents.json").read_text(encoding="utf-8"))["agents"]
+        sovereign = next(agent for agent in agents if agent["name"] == "Sovereign")
+        self.assertEqual(sovereign["href"], "/dashboard.html#today")
+
     def test_pointer_activation_uses_the_accessible_scene_anchor(self):
         source = (ROOT / "omega-sculpture.js").read_text(encoding="utf-8")
         self.assertIn("m.linkEl && m.linkEl.querySelectorAll('a')", source)

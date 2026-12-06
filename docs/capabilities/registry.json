@@ -394,6 +394,24 @@
         "static_evidence": "scripts/tests/test_omega_page_action_audit.py checks the stable rescan control marker and scripts/omega-page-action-audit.py --check rejects a new unregistered executable control.",
         "live_verification": "BLOCKED - the route scan was not re-executed against production as part of this source-only code change."
       }
+    },
+    {
+      "id": "dashboard-workspace-navigation",
+      "name": "Dashboard Workspace Navigation",
+      "status": "BUILT",
+      "confidence": 88,
+      "entrypoints": [
+        "dashboard.html"
+      ],
+      "verified": false,
+      "contract": {
+        "entrypoint": "dashboard.html exposes six keyboard-operable workspaces: Today, Genesis, Overview, Personal, Platform and Science. setTab updates the selected tab, panel visibility and focus state.",
+        "data_contract": "Navigation state is local to the page. Personal and Platform workspaces invoke their existing read/render modules; this capability does not create or mutate persisted member records.",
+        "authorization": "The shared bg.js approval guard remains in force. Each workspace retains the authorization and Supabase RLS boundaries of the module that supplies its data.",
+        "failure_path": "A workspace read failure is handled by the owning module's loading, empty or error state. Tab navigation itself does not grant access or change persisted data.",
+        "static_evidence": "scripts/tests/test_omega_page_action_audit.py checks all six capability markers and the action audit rejects unknown capability ids.",
+        "live_verification": "NOT VERIFIED in production by this change. The capability records the implemented navigation contract, not the freshness or availability of the underlying workspace data."
+      }
     }
   ]
 }

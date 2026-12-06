@@ -126,7 +126,7 @@ class Tolerance(unittest.TestCase):
 
 
 WORKFLOWS = os.path.join(ROOT, ".github", "workflows")
-# Build the artifact and THROW IT AWAY: may tolerate pointers (they do not fetch LFS, to save bandwidth).
+# Build the artifact and THROW IT AWAY without browser/runtime verification: may tolerate LFS pointers.
 VALIDATION_ONLY = {"lighthouse-audit.yml", "omega-enterprise-gate.yml", "omega-release-readiness.yml",
                    "repository-integrity.yml", "vercel-production.yml"}
 # Build for deployment OR real browser/runtime verification: stay strict and fetch actual LFS objects.

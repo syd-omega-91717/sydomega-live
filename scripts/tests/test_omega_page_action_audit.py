@@ -13,8 +13,8 @@ ActionParser = module.ActionParser
 
 
 class PageActionNavigationTests(unittest.TestCase):
-    def parse(self, html):
-        parser = ActionParser()
+    def parse(self, html, source=""):
+        parser = ActionParser(source=source)
         parser.feed(html)
         self.assertEqual(len(parser.actions), 1)
         return parser.actions[0]
@@ -43,6 +43,246 @@ class PageActionNavigationTests(unittest.TestCase):
         action = self.parse("<input type=\"file\" data-omega-capability-id=\"made-up-capability\">")
         self.assertEqual(action["state"], "UNMAPPED")
         self.assertFalse(action["evidence"]["capability_registered"])
+
+    def test_same_page_dom_only_tab_handler_is_non_mutating(self):
+        source = """
+        <script>
+        function setTab(name) {
+          document.querySelectorAll('.tab-btn').forEach(function (button) {
+            button.classList.toggle('active', button.dataset.tab === name);
+            button.setAttribute('aria-selected', button.dataset.tab === name ? 'true' : 'false');
+          });
+        }
+        </script>
+        """
+        action = self.parse('<button type="button" onclick="setTab(\'science\')">Science</button>', source)
+        self.assertEqual(action["state"], "AVAILABLE_WITHOUT_MUTATION")
+        self.assertEqual(action["evidence"]["non_mutating_handler"], "setTab")
+
+    def test_dom_only_handler_inside_form_requires_explicit_button_type(self):
+        source = "<script>function setTab(name){document.getElementById('tab-'+name).classList.add('active');}</script>"
+        parser = ActionParser(source=source)
+        parser.feed('<form><button onclick="setTab(\'science\')">Science</button></form>')
+        self.assertEqual(parser.actions[-1]["state"], "UNMAPPED")
+        parser = ActionParser(source=source)
+        parser.feed('<form><button type="button" onclick="setTab(\'science\')">Science</button></form>')
+        self.assertEqual(parser.actions[-1]["state"], "AVAILABLE_WITHOUT_MUTATION")
+
+
+    def test_template_expression_side_effect_is_not_hidden_by_source_masking(self):
+        source = """
+        <script>
+        function setTab(name) {
+          const label = `${fetch('/side-effect')}`;
+          document.getElementById('tab').classList.add('active');
+        }
+        </script>
+        """
+        action = self.parse("<button type=\"button\" onclick=\"setTab('science')\">Science</button>", source)
+        self.assertEqual(action["state"], "UNMAPPED")
+
+
+    def test_pure_template_value_interpolation_is_allowed_for_dom_only_tabs(self):
+        source = "<script>function setTab(name){document.getElementById(" + chr(96) + "tab-" + chr(36) + "{name}" + chr(96) + ").classList.add('active');}</script>"
+        action = self.parse("<button type=\"button\" onclick=\"setTab('science')\">Science</button>", source)
+        self.assertEqual(action["state"], "AVAILABLE_WITHOUT_MUTATION")
+
+    def test_non_dom_object_attribute_mutator_is_not_assumed_safe(self):
+        source = """
+        <script>
+        function setTab(name) {
+          taskStore.setAttribute('aria-label', name);
+          document.getElementById('tab').classList.add('active');
+        }
+        </script>
+        """
+        action = self.parse("<button type=\"button\" onclick=\"setTab('science')\">Science</button>", source)
+        self.assertEqual(action["state"], "UNMAPPED")
+
+    def test_non_dom_object_mutator_is_not_assumed_safe(self):
+        source = """
+        <script>
+        function setTab(name) {
+          taskStore.add(name);
+          document.getElementById('tab').classList.add('active');
+        }
+        </script>
+        """
+        action = self.parse("<button type=\"button\" onclick=\"setTab('science')\">Science</button>", source)
+        self.assertEqual(action["state"], "UNMAPPED")
+
+    def test_persistent_or_network_side_effect_keeps_handler_unmapped(self):
+        source = """
+        <script>
+        function setTab(name) {
+          localStorage.setItem('active-tab', name);
+          document.getElementById('tab-'+name).classList.add('active');
+        }
+        </script>
+        """
+        action = self.parse('<button type="button" onclick="setTab(\'science\')">Science</button>', source)
+        self.assertEqual(action["state"], "UNMAPPED")
+        self.assertIsNone(action["evidence"]["non_mutating_handler"])
+
+    def test_custom_helper_call_keeps_handler_unmapped(self):
+        source = """
+        <script>
+        function setTab(name) {
+          persistTab(name);
+          document.getElementById('tab-'+name).classList.add('active');
+        }
+        function persistTab(name) { localStorage.setItem('active-tab', name); }
+        </script>
+        """
+        action = self.parse('<button type="button" onclick="setTab(\'science\')">Science</button>', source)
+        self.assertEqual(action["state"], "UNMAPPED")
+
+    def test_missing_or_commented_out_function_is_not_evidence(self):
+        source = "<script>// function setTab(name){document.getElementById('tab-'+name).classList.add('active');}</script>"
+        action = self.parse('<button type="button" onclick="setTab(\'science\')">Science</button>', source)
+        self.assertEqual(action["state"], "UNMAPPED")
+
+    def test_module_scoped_function_is_not_global_handler_evidence(self):
+        source = '<script type="module">function setTab(name){document.getElementById("tab").classList.add("active");}</script>'
+        action = self.parse('<button type="button" onclick="setTab(1)">Science</button>', source)
+        self.assertEqual(action["state"], "UNMAPPED")
+
+    def test_nested_function_is_not_global_handler_evidence(self):
+        source = '<script>function initialize(){function setTab(name){document.getElementById("tab").classList.add("active");}}</script>'
+        action = self.parse('<button type="button" onclick="setTab(1)">Science</button>', source)
+        self.assertEqual(action["state"], "UNMAPPED")
+
+    def test_dynamic_attribute_write_is_not_dom_only_evidence(self):
+        source = '<script>function setTab(name){document.getElementById("tab").setAttribute(name, "x");document.getElementById("tab").classList.add("active");}</script>'
+        action = self.parse('<button type="button" onclick="setTab(1)">Science</button>', source)
+        self.assertEqual(action["state"], "UNMAPPED")
+
+    def test_delegated_data_tab_handler_is_proven_dom_only(self):
+        source = """
+        <script>
+        function setTab(name) {
+          document.querySelectorAll('.tab-panel').forEach(function(panel) {
+            panel.classList.toggle('active', panel.id === name);
+          });
+        }
+        document.querySelectorAll('.tab-btn').forEach(function(button) {
+          button.addEventListener('click', function() {
+            setTab(button.dataset.tab);
+          });
+        });
+        </script>
+        """
+        action = self.parse('<button class="tab-btn" data-tab="science">Science</button>', source)
+        self.assertEqual(action["state"], "AVAILABLE_WITHOUT_MUTATION")
+        self.assertEqual(action["evidence"]["non_mutating_handler"], "delegated:setTab")
+
+    def test_delegated_inline_dom_only_callback_is_proven(self):
+        source = """
+        <script>
+        document.querySelectorAll('.lt').forEach(function(button) {
+          button.addEventListener('click', function() {
+            document.querySelectorAll('.lt').forEach(function(item) { item.classList.remove('active'); });
+            button.classList.add('active');
+          });
+        });
+        </script>
+        """
+        action = self.parse('<button class="lt" data-tab="identity">Identity</button>', source)
+        self.assertEqual(action["state"], "AVAILABLE_WITHOUT_MUTATION")
+        self.assertEqual(action["evidence"]["non_mutating_handler"], "delegated:DOM_ONLY_CLICK")
+
+    def test_module_script_delegated_dom_only_tab_is_proven(self):
+        source = """
+        <script type="module">
+        document.querySelectorAll('.lt').forEach(function(button) {
+          button.addEventListener('click', function() {
+            document.querySelectorAll('.lt').forEach(function(item) { item.classList.remove('active'); });
+            button.classList.add('active');
+          });
+        });
+        </script>
+        """
+        action = self.parse('<button class="lt" data-tab="identity">Identity</button>', source)
+        self.assertEqual(action["state"], "AVAILABLE_WITHOUT_MUTATION")
+
+
+    def test_delegated_listener_in_comment_is_not_evidence(self):
+        source = """
+        <script>
+        /* document.querySelectorAll('.tab-btn').forEach(function(button) {
+             button.addEventListener('click', function() { setTab(button.dataset.tab); });
+           }); */
+        </script>
+        """
+        action = self.parse('<button class="tab-btn" data-tab="science">Science</button>', source)
+        self.assertEqual(action["state"], "UNMAPPED")
+
+    def test_delegated_listener_in_string_is_not_evidence(self):
+        source = """
+        <script>
+        const example = "document.querySelectorAll('.tab-btn').forEach(function(button) {
+          button.addEventListener('click', function() { setTab(button.dataset.tab); });
+        });";
+        </script>
+        """
+        action = self.parse('<button class="tab-btn" data-tab="science">Science</button>', source)
+        self.assertEqual(action["state"], "UNMAPPED")
+
+    def test_delegated_data_tab_with_persistent_helper_stays_unmapped(self):
+        source = """
+        <script>
+        function saveTab(name) { localStorage.setItem('active-tab', name); }
+        document.querySelectorAll('.tab-btn').forEach(function(button) {
+          button.addEventListener('click', function() { saveTab(button.dataset.tab); });
+        });
+        </script>
+        """
+        action = self.parse('<button class="tab-btn" data-tab="science">Science</button>', source)
+        self.assertEqual(action["state"], "UNMAPPED")
+
+    def test_delegated_listener_selector_must_match_the_control(self):
+        source = """
+        <script>
+        document.querySelectorAll('.other-tab').forEach(function(button) {
+          button.addEventListener('click', function() { button.classList.toggle('active'); });
+        });
+        </script>
+        """
+        action = self.parse('<button class="tab-btn" data-tab="science">Science</button>', source)
+        self.assertEqual(action["state"], "UNMAPPED")
+
+    def test_academy_data_tabs_have_dom_only_click_evidence(self):
+        from pathlib import Path
+        html = Path("academy.html").read_text(encoding="utf-8")
+        parser = ActionParser(source=html)
+        parser.feed(html)
+        tabs = [item for item in parser.actions if item["identity"].get("data-tab")]
+        self.assertEqual(len(tabs), 4)
+        self.assertTrue(all(item["state"] == "AVAILABLE_WITHOUT_MUTATION" for item in tabs))
+
+    def test_account_data_tabs_have_dom_only_click_evidence(self):
+        from pathlib import Path
+        html = Path("account.html").read_text(encoding="utf-8")
+        parser = ActionParser(source=html)
+        parser.feed(html)
+        tabs = [item for item in parser.actions if item["identity"].get("data-tab")]
+        self.assertEqual(len(tabs), 4)
+        self.assertTrue(all(item["state"] == "AVAILABLE_WITHOUT_MUTATION" for item in tabs))
+
+    def test_dashboard_tabs_have_a_mouse_click_handler(self):
+        from pathlib import Path
+        html = Path("dashboard.html").read_text(encoding="utf-8")
+        parser = ActionParser(source=html)
+        parser.feed(html)
+        tabs = [item for item in parser.actions if item["identity"].get("data-tab-action")]
+        self.assertEqual(len(tabs), 6)
+        self.assertTrue(all(item["state"] == "GOVERNED" for item in tabs))
+        self.assertTrue(all(item["capability_id"] == "dashboard-workspace-navigation" for item in tabs))
+
+    def test_handler_arguments_must_not_invoke_other_functions(self):
+        source = "<script>function setTab(name){document.getElementById('tab-'+name).classList.add('active');}</script>"
+        action = self.parse('<button type="button" onclick="setTab(loadTab())">Science</button>', source)
+        self.assertEqual(action["state"], "UNMAPPED")
 
     def test_new_unmapped_control_fails_below_global_ceiling(self):
         baseline = {"actions": [{
@@ -268,6 +508,12 @@ class PageActionNavigationTests(unittest.TestCase):
             ("trailers", "trailers-tab-reels"): "media-catalog-navigation",
             ("trailers", "trailers-tab-science"): "media-catalog-navigation",
             ("world", "ow-realm-rescan"): "world-route-scan",
+            ("dashboard", "tab-today"): "dashboard-workspace-navigation",
+            ("dashboard", "tab-genesis"): "dashboard-workspace-navigation",
+            ("dashboard", "tab-overview"): "dashboard-workspace-navigation",
+            ("dashboard", "tab-personal"): "dashboard-workspace-navigation",
+            ("dashboard", "tab-platform"): "dashboard-workspace-navigation",
+            ("dashboard", "tab-science"): "dashboard-workspace-navigation",
         }
         data = module.audit_estate()
         found = {}

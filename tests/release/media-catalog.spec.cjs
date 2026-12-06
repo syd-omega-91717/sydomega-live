@@ -114,6 +114,24 @@ test.describe('Media catalog and prototype discovery', () => {
       /^\/assets\/movies\/franchise-\d{2}\.mp4$/.test(item.source) &&
       /^\/assets\/movies\/franchise-\d{2}-640\.webp$/.test(item.poster)
     )).toBe(true);
+
+    const mediaSources = [
+      await page.locator('.media-featured-video source').getAttribute('src'),
+      ...await reels.locator('source').evaluateAll((sources) => sources.map((source) => source.getAttribute('src'))),
+    ];
+    const mediaResponses = await Promise.all(mediaSources.map(async (src) => {
+      const response = await page.request.head(new URL(src, BASE_URL).toString());
+      return { status: response.status(), contentType: response.headers()['content-type'] || '' };
+    }));
+    expect(mediaResponses.every((response) =>
+      response.status === 200 && response.contentType.toLowerCase().includes('video/mp4')
+    )).toBe(true);
+
+    const featuredVideo = page.locator('.media-featured-video');
+    await featuredVideo.evaluate((video) => { video.preload = 'metadata'; video.load(); });
+    await expect.poll(() => featuredVideo.evaluate((video) =>
+      Number.isFinite(video.duration) && video.duration > 0 && video.videoWidth > 0 && video.videoHeight > 0
+    ), { timeout: 20000 }).toBe(true);
     const imageStates = await page.locator('#media-grid .media-poster-art').evaluateAll(async (images) => {
       return Promise.all(images.map(async (image) => {
         image.loading = 'eager';

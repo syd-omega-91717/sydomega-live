@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { webcrypto } from "node:crypto";
-import { assertUploadSize, detectMime, MAX_UPLOAD_BYTES, sha256Hex } from "../../supabase/functions/_shared/content-validation.mjs";
+import { assertUploadSize, assertSupportedMime, ALLOWED_UPLOAD_MIME_TYPES, detectMime, MAX_UPLOAD_BYTES, sha256Hex } from "../../supabase/functions/_shared/content-validation.mjs";
 
 globalThis.crypto ??= webcrypto;
 
@@ -37,4 +37,15 @@ test("computes a stable SHA-256 digest", async () => {
     await sha256Hex(ascii("abc")),
     "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad",
   );
+});
+
+test("governed uploads accept only the documented signature allowlist", () => {
+  assert.deepEqual(ALLOWED_UPLOAD_MIME_TYPES, [
+    "image/jpeg", "image/png", "image/gif", "image/webp", "application/pdf",
+    "text/plain", "audio/mpeg", "audio/wav", "application/ogg", "video/mp4", "video/webm",
+  ]);
+  for (const mime of ALLOWED_UPLOAD_MIME_TYPES) assert.equal(assertSupportedMime(mime), mime);
+  assert.throws(() => assertSupportedMime("application/octet-stream"), /unsupported_file_type/);
+  assert.throws(() => assertSupportedMime("application/zip"), /unsupported_file_type/);
+  assert.throws(() => assertSupportedMime("image/svg+xml"), /unsupported_file_type/);
 });

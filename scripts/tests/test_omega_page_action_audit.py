@@ -61,10 +61,12 @@ class PageActionNavigationTests(unittest.TestCase):
 
     def test_dom_only_handler_inside_form_requires_explicit_button_type(self):
         source = "<script>function setTab(name){document.getElementById('tab-'+name).classList.add('active');}</script>"
-        action = self.parse('<form><button onclick="setTab(\'science\')">Science</button></form>', source)
-        self.assertEqual(action["state"], "UNMAPPED")
-        action = self.parse('<form><button type="button" onclick="setTab(\'science\')">Science</button></form>', source)
-        self.assertEqual(action["state"], "AVAILABLE_WITHOUT_MUTATION")
+        parser = ActionParser(source=source)
+        parser.feed('<form><button onclick="setTab(\'science\')">Science</button></form>')
+        self.assertEqual(parser.actions[-1]["state"], "UNMAPPED")
+        parser = ActionParser(source=source)
+        parser.feed('<form><button type="button" onclick="setTab(\'science\')">Science</button></form>')
+        self.assertEqual(parser.actions[-1]["state"], "AVAILABLE_WITHOUT_MUTATION")
 
     def test_persistent_or_network_side_effect_keeps_handler_unmapped(self):
         source = """

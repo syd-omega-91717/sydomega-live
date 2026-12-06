@@ -191,6 +191,11 @@ test.describe('Media catalog and prototype discovery', () => {
       '/game-origins.html',
       '/game-zodiac-wars.html',
     ]);
+    const routeStatuses = await Promise.all(paths.map(async (path) => {
+      const response = await page.request.get(new URL(path, BASE_URL).toString());
+      return response.status();
+    }));
+    expect(routeStatuses).toEqual([200, 200, 200, 200, 200]);
     await expect(page.locator('.media-prototype-note')).toContainText('Multiplayer');
     await expect(page.locator('.media-prototype-note')).toContainText('unavailable');
   });

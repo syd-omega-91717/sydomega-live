@@ -166,8 +166,9 @@ def _top_level_function_body(script, name):
     return None
 
 
-def _dom_only_function_body(body):
+def _dom_only_function_body(body, allowed_custom=None, require_dom=True):
     """Accept only a narrow, same-page DOM view update with no side effects."""
+    allowed_custom = set(allowed_custom or ())
     masked = _mask_js_non_code(body)
     if not masked.strip() or "/" in masked:
         return False
@@ -204,6 +205,125 @@ def _dom_only_function_body(body):
     if re.search(r"\.style\s*\.\s*setProperty\s*\(", masked):
         return False
     return True
+
+
+
+
+def _selector_matches_action(selector, tag, attrs):
+    for candidate in selector.split(","):
+        candidate = candidate.strip()
+        if not candidate or any(token in candidate for token in (" ", ">", "+", "~", ":", "*")):
+            continue
+        tag_match = re.match(r"^([A-Za-z][A-Za-z0-9-]*)", candidate)
+        if tag_match and tag_match.group(1).lower() != tag.lower():
+            continue
+        classes = re.findall(r"\.([A-Za-z0-9_-]+)", candidate)
+        if any(value not in attrs.get("class", "").split() for value in classes):
+            continue
+        ids = re.findall(r"#([A-Za-z0-9_-]+)", candidate)
+        if any(attrs.get("id") != value for value in ids):
+            continue
+        attr_matches = list(re.finditer(
+            r"\[([A-Za-z_:][A-Za-z0-9_:.-]*)(?:\s*=\s*(?:'([^']*)'|\"([^\"]*)\"|([^\]\s]+)))?\]",
+            candidate,
+        ))
+        valid = True
+        for match in attr_matches:
+            name = match.group(1).lower()
+            expected = next((value for value in match.groups()[1:] if value is not None), None)
+            if name not in attrs or (expected is not None and attrs.get(name) != expected):
+                valid = False
+                break
+        if not valid:
+            continue
+        remainder = re.sub(r"^([A-Za-z][A-Za-z0-9-]*)", "", candidate)
+        remainder = re.sub(r"\.[A-Za-z0-9_-]+|#[A-Za-z0-9_-]+", "", remainder)
+        remainder = re.sub(
+            r"\[[A-Za-z_:][A-Za-z0-9_:.-]*(?:\s*=\s*(?:'[^']*'|\"[^\"]*\"|[^\]\s]+))?\]",
+            "",
+            remainder,
+        )
+        if remainder:
+            continue
+        if classes or ids or attr_matches:
+            return True
+    return False
+
+
+def _extract_braced_body(source, masked, opening):
+    depth = 0
+    for pos in range(opening, len(masked)):
+        if masked[pos] == "{":
+            depth += 1
+        elif masked[pos] == "}":
+            depth -= 1
+            if depth == 0:
+                return source[opening + 1:pos]
+    return None
+
+
+def _dom_only_callback_body(body, script):
+    masked = _mask_js_non_code(body)
+    if not masked.strip() or "/" in masked or NON_MUTATING_FORBIDDEN.search(masked):
+        return False
+    if re.search(r"\btextContent\s*=", masked):
+        return False
+    calls = re.findall(r"\b([A-Za-z_$][A-Za-z0-9_$]*)\s*\(", masked)
+    custom = {name for name in calls if name not in NON_MUTATING_CALLS}
+    for name in custom:
+        matches = list(re.finditer(r"\b" + re.escape(name) + r"\s*\(([^()]*)\)", masked))
+        if not matches:
+            return False
+        for match in matches:
+            arguments = match.group(1)
+            if re.search(r"[;{}=<>]", arguments) or NON_MUTATING_FORBIDDEN.search(arguments):
+                return False
+        helper = _top_level_function_body(script, name)
+        if helper is None or not _dom_only_function_body(helper):
+            return False
+    return _dom_only_function_body(
+        body,
+        allowed_custom=custom,
+        require_dom=not custom or bool(NON_MUTATING_DOM_EVIDENCE.search(masked)),
+    )
+
+
+def proven_delegated_click_handler(tag, attrs, source):
+    """Prove a data-tab control has a same-page, DOM-only delegated click listener."""
+    tab_attribute = next((name for name in ("data-tab", "data-tab-action") if attrs.get(name)), None)
+    if not tab_attribute:
+        return None
+    item_name = r"([A-Za-z_$][A-Za-z0-9_$]*)"
+    pattern = re.compile(
+        r"\b[A-Za-z_$][A-Za-z0-9_$]*\s*\.\s*querySelectorAll\s*"
+        r"\(\s*['\"]([^'\"]+)['\"]\s*\)\s*\.forEach\s*"
+        r"\(\s*function\s*\(\s*" + item_name + r"\s*\)\s*\{\s*"
+        r"\2\s*\.\s*addEventListener\s*\(\s*['\"]click['\"]\s*,\s*"
+        r"function\s*\([^)]*\)\s*\{",
+        re.I,
+    )
+    for script in _classic_inline_script_bodies(source):
+        masked = _mask_js_non_code(script)
+        for match in pattern.finditer(masked):
+            selector, item = match.group(1), match.group(2)
+            if not _selector_matches_action(selector, tag, attrs):
+                continue
+            body = _extract_braced_body(script, masked, match.end() - 1)
+            if body is None:
+                continue
+            data_read = re.compile(
+                r"\b" + re.escape(item) +
+                r"\s*(?:\.\s*dataset\s*\.\s*tab(?:Action)?|"
+                r"\.\s*getAttribute\s*\(\s*['\"]data-tab(?:-action)?['\"]\s*\))",
+                re.I,
+            )
+            if not data_read.search(body):
+                continue
+            if _dom_only_callback_body(body, script):
+                calls = re.findall(r"\b([A-Za-z_$][A-Za-z0-9_$]*)\s*\(", _mask_js_non_code(body))
+                custom = sorted({name for name in calls if name not in NON_MUTATING_CALLS})
+                return "delegated:" + ("+".join(custom) if custom else "DOM_ONLY_CLICK")
+    return None
 
 
 def proven_non_mutating_handler(handler, source):
@@ -278,6 +398,8 @@ class ActionParser(HTMLParser):
             proven_non_mutating_handler(a.get("onclick", ""), self.source)
             if safe_click and "onclick" in a else None
         )
+        if safe_click and not non_mutating_handler:
+            non_mutating_handler = proven_delegated_click_handler(tag, a, self.source)
         if disabled and unavailable_reason:
             state="UNAVAILABLE"
         elif task or (capability and capability in KNOWN_CAPABILITIES):

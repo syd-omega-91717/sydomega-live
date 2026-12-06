@@ -1276,6 +1276,11 @@ window.setTab=setTab;
   var tablist=document.querySelector('.layer-tabs');
   if(tablist&&!tablist.dataset.omegaKeyboard){
     tablist.dataset.omegaKeyboard='1';
+    document.querySelectorAll('.ltab').forEach(function(button){
+      button.addEventListener('click',function(){
+        setTab(button.dataset.tabAction);
+      });
+    });
     tablist.addEventListener('keydown',function(event){
       var keys=['ArrowLeft','ArrowRight','Home','End'];
       if(keys.indexOf(event.key)===-1)return;

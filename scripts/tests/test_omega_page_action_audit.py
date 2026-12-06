@@ -114,6 +114,72 @@ class PageActionNavigationTests(unittest.TestCase):
         action = self.parse('<button type="button" onclick="setTab(1)">Science</button>', source)
         self.assertEqual(action["state"], "UNMAPPED")
 
+    def test_delegated_data_tab_handler_is_proven_dom_only(self):
+        source = """
+        <script>
+        function setTab(name) {
+          document.querySelectorAll('.tab-panel').forEach(function(panel) {
+            panel.classList.toggle('active', panel.id === name);
+          });
+        }
+        document.querySelectorAll('.tab-btn').forEach(function(button) {
+          button.addEventListener('click', function() {
+            setTab(button.dataset.tab);
+          });
+        });
+        </script>
+        """
+        action = self.parse('<button class="tab-btn" data-tab="science">Science</button>', source)
+        self.assertEqual(action["state"], "AVAILABLE_WITHOUT_MUTATION")
+        self.assertEqual(action["evidence"]["non_mutating_handler"], "delegated:setTab")
+
+    def test_delegated_inline_dom_only_callback_is_proven(self):
+        source = """
+        <script>
+        document.querySelectorAll('.lt').forEach(function(button) {
+          button.addEventListener('click', function() {
+            document.querySelectorAll('.lt').forEach(function(item) { item.classList.remove('active'); });
+            button.classList.add('active');
+          });
+        });
+        </script>
+        """
+        action = self.parse('<button class="lt" data-tab="identity">Identity</button>', source)
+        self.assertEqual(action["state"], "AVAILABLE_WITHOUT_MUTATION")
+        self.assertEqual(action["evidence"]["non_mutating_handler"], "delegated:DOM_ONLY_CLICK")
+
+    def test_delegated_data_tab_with_persistent_helper_stays_unmapped(self):
+        source = """
+        <script>
+        function saveTab(name) { localStorage.setItem('active-tab', name); }
+        document.querySelectorAll('.tab-btn').forEach(function(button) {
+          button.addEventListener('click', function() { saveTab(button.dataset.tab); });
+        });
+        </script>
+        """
+        action = self.parse('<button class="tab-btn" data-tab="science">Science</button>', source)
+        self.assertEqual(action["state"], "UNMAPPED")
+
+    def test_delegated_listener_selector_must_match_the_control(self):
+        source = """
+        <script>
+        document.querySelectorAll('.other-tab').forEach(function(button) {
+          button.addEventListener('click', function() { button.classList.toggle('active'); });
+        });
+        </script>
+        """
+        action = self.parse('<button class="tab-btn" data-tab="science">Science</button>', source)
+        self.assertEqual(action["state"], "UNMAPPED")
+
+    def test_dashboard_tabs_have_a_mouse_click_handler(self):
+        from pathlib import Path
+        html = Path("dashboard.html").read_text(encoding="utf-8")
+        parser = ActionParser(source=html)
+        parser.feed(html)
+        tabs = [item for item in parser.actions if item["identity"].get("data-tab-action")]
+        self.assertEqual(len(tabs), 6)
+        self.assertTrue(all(item["state"] == "AVAILABLE_WITHOUT_MUTATION" for item in tabs))
+
     def test_handler_arguments_must_not_invoke_other_functions(self):
         source = "<script>function setTab(name){document.getElementById('tab-'+name).classList.add('active');}</script>"
         action = self.parse('<button type="button" onclick="setTab(loadTab())">Science</button>', source)

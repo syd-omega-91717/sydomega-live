@@ -66,6 +66,7 @@ async function installApprovedPreviewSession(page) {
       rpc: async () => ({ data: null, error: null }),
       storage: { from: () => ({ getPublicUrl: (path) => ({ data: { publicUrl: path } }) }) },
     };
+    window.OmegaSB = { get: async () => window.__omegaSb };
   });
 }
 

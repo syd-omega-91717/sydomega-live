@@ -4,6 +4,27 @@
 
 export const MAX_UPLOAD_BYTES = 50 * 1024 * 1024;
 
+export const ALLOWED_UPLOAD_MIME_TYPES = Object.freeze([
+  "image/jpeg",
+  "image/png",
+  "image/gif",
+  "image/webp",
+  "application/pdf",
+  "text/plain",
+  "audio/mpeg",
+  "audio/wav",
+  "application/ogg",
+  "video/mp4",
+  "video/webm",
+]);
+
+export function assertSupportedMime(mimeType) {
+  if (!ALLOWED_UPLOAD_MIME_TYPES.includes(mimeType)) {
+    throw new TypeError("unsupported_file_type");
+  }
+  return mimeType;
+}
+
 export function assertUploadSize(size) {
   if (!Number.isSafeInteger(size) || size < 0) {
     throw new TypeError("invalid_upload_size");

@@ -143,7 +143,7 @@ class WorkflowPolicy(unittest.TestCase):
     def test_every_workflow_that_runs_the_build_is_classified(self):
         # A new workflow that builds must be put in one list on purpose; the default is not "tolerate".
         for name, text in workflow_texts():
-            if "scripts/vercel-build.sh" in text and name not in VALIDATION_ONLY | DEPLOYING:
+            if "scripts/vercel-build.sh" in text and name not in VALIDATION_ONLY | STRICT_BUILDING:
                 self.fail("%s runs the build but is not classified validation-only or deploying in this test" % name)
 
     def test_the_flag_appears_in_the_validation_only_workflows_and_nowhere_else(self):
@@ -158,7 +158,7 @@ class WorkflowPolicy(unittest.TestCase):
         for name in STRICT_BUILDING:
             text = read(".github/workflows/" + name)
             self.assertRegex(text, r"actions/checkout@[0-9a-f]{40}[^\n]*\n\s+with:\n\s+lfs: true",
-                             name + " deploys what it builds, so its checkout must fetch LFS objects")
+                             name + " performs a strict build, so its checkout must fetch LFS objects")
 
     def test_in_vercel_production_the_flag_is_only_on_the_two_validation_steps(self):
         # Two steps build and throw the output away: the Validate job's "Build artifact", and the postponed-promotion live

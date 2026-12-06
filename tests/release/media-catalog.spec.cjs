@@ -2,7 +2,75 @@ const { test, expect } = require('@playwright/test');
 
 const BASE_URL = process.env.OMEGA_BASE_URL || 'https://sydomega.com';
 
+
+async function installApprovedPreviewSession(page) {
+  await page.addInitScript(() => {
+    const user = {
+      id: '00000000-0000-4000-8000-000000000001',
+      email: 'media-preview@example.invalid',
+      aud: 'authenticated',
+      role: 'authenticated',
+      app_metadata: { provider: 'email', providers: ['email'] },
+      user_metadata: {},
+      created_at: '2026-12-06T00:00:00.000Z',
+    };
+    const session = {
+      access_token: 'preview-only-no-network-token',
+      refresh_token: 'preview-only-no-network-refresh',
+      expires_at: 4102444800,
+      expires_in: 3600,
+      token_type: 'bearer',
+      user,
+    };
+    const profile = {
+      id: user.id,
+      is_owner: false,
+      access_approved: true,
+      is_trial: false,
+      trial_expires_at: null,
+      sign: 'Aries',
+      terms_accepted: true,
+      axis_a: 9,
+      axis_b: 9,
+      axis_c: 9,
+    };
+    const from = (table) => {
+      const data = table === 'profiles' ? profile : [];
+      const query = {
+        select() { return query; },
+        eq() { return query; },
+        neq() { return query; },
+        not() { return query; },
+        is() { return query; },
+        order() { return query; },
+        limit() { return query; },
+        range() { return query; },
+        maybeSingle() { return Promise.resolve({ data: table === 'profiles' ? profile : null, error: null }); },
+        single() { return Promise.resolve({ data: table === 'profiles' ? profile : null, error: null }); },
+        insert() { return query; },
+        update() { return query; },
+        upsert() { return query; },
+        delete() { return query; },
+        then(resolve, reject) { return Promise.resolve({ data, error: null }).then(resolve, reject); },
+      };
+      return query;
+    };
+    window.__omegaSb = {
+      auth: {
+        getSession: async () => ({ data: { session }, error: null }),
+        getUser: async () => ({ data: { user }, error: null }),
+        onAuthStateChange: () => ({ data: { subscription: { unsubscribe() {} } } }),
+        signOut: async () => ({ error: null }),
+      },
+      from,
+      rpc: async () => ({ data: null, error: null }),
+      storage: { from: () => ({ getPublicUrl: (path) => ({ data: { publicUrl: path } }) }) },
+    };
+  });
+}
+
 test.describe('Media catalog and prototype discovery', () => {
+  test.beforeEach(async ({ page }) => installApprovedPreviewSession(page));
   test('renders local concept art and a rights-labelled procedural video preview', async ({ page }) => {
     await page.goto(new URL('/media.html', BASE_URL).toString(), { waitUntil: 'domcontentloaded' });
     await expect(page.locator('#media-catalog-search')).toBeVisible();

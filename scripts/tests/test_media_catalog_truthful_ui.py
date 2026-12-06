@@ -10,9 +10,31 @@ HTML = (ROOT / "media.html").read_text(encoding="utf-8")
 class MediaCatalogTruthfulUiTests(unittest.TestCase):
     def test_unreleased_catalog_entries_are_not_presented_as_published_films(self):
         self.assertIn("development concepts, not released films or completed games", HTML)
-        self.assertIn("12 FRANCHISE CONCEPTS // NOT RELEASED FILMS", HTML)
+        self.assertIn("12 FILM CONCEPTS · 1 SERIES PREVIEW // NOT RELEASED", HTML)
+        self.assertIn("MEDIA RIGHTS: UNREVIEWED", HTML)
+        self.assertIn("not a finished or released production", HTML)
+        self.assertIn("ASSET RIGHTS: UNREVIEWED", HTML)
         self.assertNotIn("12 franchise films, each spawning", HTML)
         self.assertNotIn("12 SERIES // 12 SUB-GAMES", HTML)
+
+    def test_series_catalog_uses_the_canonical_season_manifest(self):
+        self.assertIn("fetch('/assets/series/twelve-houses-s1.json'", HTML)
+        self.assertIn("card.dataset.cat='series'", HTML)
+        self.assertIn("card.href='/series.html'", HTML)
+        self.assertIn("RIGHTS UNREVIEWED", HTML)
+
+    def test_game_prototype_links_are_real_and_never_claim_release(self):
+        for route in (
+            "/game-zodiac-wars.html",
+            "/game-origins.html",
+            "/game-last-galactic-empire.html",
+            "/game-omega-civilization.html",
+            "/game-origins-bridge.html",
+        ):
+            self.assertIn('href="' + route + '"', HTML)
+        self.assertEqual(HTML.count('class="media-prototype-card"'), 5)
+        self.assertIn("BROWSER PROTOTYPES · NOT RELEASED GAMES", HTML)
+        self.assertIn("Multiplayer, paid currency, NFT rewards and external asset transactions are unavailable", HTML)
 
     def test_unsupported_catalog_kpis_are_removed(self):
         self.assertNotIn('class="universe-stats"', HTML)

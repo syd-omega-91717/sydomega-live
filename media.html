@@ -2,7 +2,33 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<!-- omega-morph:start --><style id="omega-vt">:where(html){background-color:#0A0A0F;color-scheme:dark}@view-transition{navigation:auto}::view-transition-group(omega-morph){animation-duration:.5s;animation-timing-function:cubic-bezier(.2,.8,.2,1)}::view-transition-old(omega-morph),::view-transition-new(omega-morph){height:100%;object-fit:contain}@media(prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}</style><script id="omega-vt-morph" src="/omega-morph.js"></script><!-- omega-morph:end -->
+<!-- omega-morph:start --><style id="omega-vt">:where(html){background-color:#0A0A0F;color-scheme:dark}@view-transition{navigation:auto}::view-transition-group(omega-morph){animation-duration:.5s;animation-timing-function:cubic-bezier(.2,.8,.2,1)}::view-transition-old(omega-morph),::view-transition-new(omega-morph){height:100%;object-fit:contain}@media(prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
+/* Verified local cinematic art: preserve the film slate's 16:9 source ratio. */
+#media-grid .card-poster{aspect-ratio:16/9}
+#media-grid .media-poster-art{position:absolute;inset:0;z-index:1;display:block;width:100%;height:100%;object-fit:cover;opacity:.86;transition:transform .7s cubic-bezier(.2,.7,.2,1),filter .35s}
+#media-grid .poster-gradient{z-index:2}
+#media-grid .poster-ring,#media-grid .poster-ring2{z-index:2}
+#media-grid .poster-glyph{z-index:3}
+#media-grid .poster-number,#media-grid .poster-phase,#media-grid .poster-bottom-bar{z-index:4}
+#media-grid .franchise-card:hover .media-poster-art{transform:scale(1.035);filter:saturate(1.12) brightness(1.06)}
+.media-featured-series{display:grid;grid-template-columns:minmax(180px,260px) minmax(0,1fr);gap:clamp(18px,3vw,36px);align-items:center;margin:18px 0 26px;padding:clamp(14px,2.5vw,24px);border:1px solid var(--line);background:linear-gradient(115deg,rgba(201,168,76,.075),rgba(0,229,255,.035) 58%,rgba(2,2,6,.72));}
+.media-featured-video{width:100%;aspect-ratio:9/16;max-height:460px;object-fit:cover;display:block;background:var(--void);border:1px solid var(--line)}
+.media-featured-copy{min-width:0}
+.media-featured-kicker{font:12px/1.5 var(--M,monospace);letter-spacing:.16em;color:var(--cyan);text-transform:uppercase}
+.media-featured-copy h2{font:clamp(1.1rem,2vw,1.65rem)/1.25 var(--D,serif);color:var(--gold);margin:.55rem 0}
+.media-featured-copy p{max-width:68ch;color:var(--ink);font:16px/1.7 var(--R,sans-serif)}
+.media-featured-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.media-featured-actions a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 14px;border:1px solid var(--line);color:var(--gold);font:12px/1.4 var(--M,monospace);letter-spacing:.1em;text-decoration:none}
+.media-featured-actions a:hover,.media-featured-actions a:focus-visible{border-color:var(--cyan);color:var(--cyan)}
+.media-search-label{font:12px/1.4 var(--M,monospace);letter-spacing:.12em;color:var(--muted);margin-left:auto}
+.media-search-input{flex:1 1 210px;min-width:min(100%,180px);max-width:320px;min-height:44px;padding:9px 12px;border:1px solid var(--line);border-radius:2px;background:rgba(2,2,6,.72);color:var(--ink);font:14px/1.4 var(--R,sans-serif)}
+.media-search-input:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+.media-filter-count{font:12px/1.4 var(--M,monospace);letter-spacing:.1em;color:var(--cyan);white-space:nowrap}
+.media-filter-empty{padding:18px;border:1px dashed var(--line);color:var(--muted);font:13px/1.6 var(--M,monospace);letter-spacing:.08em}
+@media(max-width:680px){.media-featured-series{grid-template-columns:minmax(0,1fr)}.media-featured-video{width:min(100%,260px);margin-inline:auto}.media-search-label{margin-left:0}.media-search-input{max-width:none}}
+@media(prefers-reduced-motion:reduce){#media-grid .media-poster-art{transition:none}}
+
+</style><script id="omega-vt-morph" src="/omega-morph.js"></script><!-- omega-morph:end -->
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, nofollow">
 <title>&#937; SYD OMEGA 91717 &mdash; Creative Universe</title>
@@ -290,6 +316,24 @@ body[data-omega-page="media"] .native-boundary{margin-inline:clamp(14px,3vw,36px
        data-sculpt-accent="#C4453C" data-sculpt-bloom="off"
        data-sculpt-label="The Omega signet, tinted to the Universe realm"></div>
 
+  <section class="media-featured-series" aria-labelledby="media-featured-title">
+    <video class="media-featured-video" controls playsinline preload="none"
+           poster="/assets/series/houses-s1-ep01.jpg"
+           aria-label="Preview of The Twelve Houses, Season One, Episode One">
+      <source src="/assets/series/houses-s1-ep01.mp4" type="video/mp4">
+      Your browser does not support embedded video. <a href="/series.html">Open the series page</a>.
+    </video>
+    <div class="media-featured-copy">
+      <div class="media-featured-kicker">ORIGINAL SERIES · SEASON 01 · 12 EPISODES</div>
+      <h2 id="media-featured-title">THE TWELVE HOUSES</h2>
+      <p>Enter the first vertical micro-series: twelve sign-led chapters, a continuous story arc, and a playable episode sequence. This is an original fictional production preview, not a claim of external distribution or a completed feature film.</p>
+      <div class="media-featured-actions">
+        <a href="/series.html">OPEN THE SERIES</a>
+        <a href="/movies.html">EXPLORE 12 CINEMATIC REELS</a>
+      </div>
+    </div>
+  </section>
+
   <section data-omega-media-core aria-label="Read and publish"></section>
 
   <!-- ===== TOP-LEVEL MEDIA HUB TABS (merged: Catalog / Universe / Saga Films) ===== -->
@@ -313,6 +357,9 @@ body[data-omega-page="media"] .native-boundary{margin-inline:clamp(14px,3vw,36px
     <button type="button" id="media-filter-earth" data-omega-capability-id="media-catalog-navigation" class="filter-btn" aria-pressed="false" onclick="filterMedia('earth',this)">Earth</button>
     <button type="button" id="media-filter-wind" data-omega-capability-id="media-catalog-navigation" class="filter-btn" aria-pressed="false" onclick="filterMedia('wind',this)">Wind</button>
     <button type="button" id="media-filter-metal" data-omega-capability-id="media-catalog-navigation" class="filter-btn" aria-pressed="false" onclick="filterMedia('metal',this)">Metal</button>
+    <label class="media-search-label" for="media-catalog-search">SEARCH THE CODEX</label>
+    <input id="media-catalog-search" class="media-search-input" type="search" autocomplete="off" placeholder="Title, element, character…" aria-label="Search film concepts by title, element, character or description">
+    <output id="media-filter-count" class="media-filter-count" aria-live="polite">12 / 12 WORKS</output>
   </div>
 
   <!-- FRANCHISE FILMS -->
@@ -327,6 +374,7 @@ body[data-omega-page="media"] .native-boundary{margin-inline:clamp(14px,3vw,36px
     <div class="franchise-card card el-fire" data-cat="film fire">
       <div class="card-poster">
         <div class="poster-bg"></div>
+        <img class="media-poster-art" src="/assets/movies/franchise-01-640.webp" srcset="/assets/movies/franchise-01-640.webp 640w, /assets/movies/franchise-01-960.webp 960w" sizes="(max-width:720px) 100vw, (max-width:1100px) 50vw, 33vw" width="640" height="360" loading="lazy" decoding="async" alt="Concept artwork for Myth of the Stones">
         <div class="poster-gradient"></div>
         <div class="poster-ring"></div>
         <div class="poster-ring2"></div>
@@ -350,6 +398,7 @@ body[data-omega-page="media"] .native-boundary{margin-inline:clamp(14px,3vw,36px
     <div class="franchise-card card el-sky" data-cat="film sky">
       <div class="card-poster">
         <div class="poster-bg"></div>
+        <img class="media-poster-art" src="/assets/movies/franchise-02-640.webp" srcset="/assets/movies/franchise-02-640.webp 640w, /assets/movies/franchise-02-960.webp 960w" sizes="(max-width:720px) 100vw, (max-width:1100px) 50vw, 33vw" width="640" height="360" loading="lazy" decoding="async" alt="Concept artwork for Cosmic Vault">
         <div class="poster-gradient"></div>
         <div class="poster-ring"></div>
         <div class="poster-ring2"></div>
@@ -373,6 +422,7 @@ body[data-omega-page="media"] .native-boundary{margin-inline:clamp(14px,3vw,36px
     <div class="franchise-card card el-water" data-cat="film water">
       <div class="card-poster">
         <div class="poster-bg"></div>
+        <img class="media-poster-art" src="/assets/movies/franchise-03-640.webp" srcset="/assets/movies/franchise-03-640.webp 640w, /assets/movies/franchise-03-960.webp 960w" sizes="(max-width:720px) 100vw, (max-width:1100px) 50vw, 33vw" width="640" height="360" loading="lazy" decoding="async" alt="Concept artwork for The Deep Sovereign">
         <div class="poster-gradient"></div>
         <div class="poster-ring"></div>
         <div class="poster-ring2"></div>
@@ -396,6 +446,7 @@ body[data-omega-page="media"] .native-boundary{margin-inline:clamp(14px,3vw,36px
     <div class="franchise-card card el-wind" data-cat="film wind">
       <div class="card-poster">
         <div class="poster-bg"></div>
+        <img class="media-poster-art" src="/assets/movies/franchise-04-640.webp" srcset="/assets/movies/franchise-04-640.webp 640w, /assets/movies/franchise-04-960.webp 960w" sizes="(max-width:720px) 100vw, (max-width:1100px) 50vw, 33vw" width="640" height="360" loading="lazy" decoding="async" alt="Concept artwork for Herald of Wind">
         <div class="poster-gradient"></div>
         <div class="poster-ring"></div>
         <div class="poster-ring2"></div>
@@ -419,6 +470,7 @@ body[data-omega-page="media"] .native-boundary{margin-inline:clamp(14px,3vw,36px
     <div class="franchise-card card el-earth" data-cat="film earth">
       <div class="card-poster">
         <div class="poster-bg"></div>
+        <img class="media-poster-art" src="/assets/movies/franchise-05-640.webp" srcset="/assets/movies/franchise-05-640.webp 640w, /assets/movies/franchise-05-960.webp 960w" sizes="(max-width:720px) 100vw, (max-width:1100px) 50vw, 33vw" width="640" height="360" loading="lazy" decoding="async" alt="Concept artwork for Harvest of Earth">
         <div class="poster-gradient"></div>
         <div class="poster-ring"></div>
         <div class="poster-ring2"></div>
@@ -442,6 +494,7 @@ body[data-omega-page="media"] .native-boundary{margin-inline:clamp(14px,3vw,36px
     <div class="franchise-card card el-metal" data-cat="film metal">
       <div class="card-poster">
         <div class="poster-bg"></div>
+        <img class="media-poster-art" src="/assets/movies/franchise-06-640.webp" srcset="/assets/movies/franchise-06-640.webp 640w, /assets/movies/franchise-06-960.webp 960w" sizes="(max-width:720px) 100vw, (max-width:1100px) 50vw, 33vw" width="640" height="360" loading="lazy" decoding="async" alt="Concept artwork for Chain of Hephaestus">
         <div class="poster-gradient"></div>
         <div class="poster-ring"></div>
         <div class="poster-ring2"></div>
@@ -465,6 +518,7 @@ body[data-omega-page="media"] .native-boundary{margin-inline:clamp(14px,3vw,36px
     <div class="franchise-card card el-fire" data-cat="film fire">
       <div class="card-poster">
         <div class="poster-bg"></div>
+        <img class="media-poster-art" src="/assets/movies/franchise-07-640.webp" srcset="/assets/movies/franchise-07-640.webp 640w, /assets/movies/franchise-07-960.webp 960w" sizes="(max-width:720px) 100vw, (max-width:1100px) 50vw, 33vw" width="640" height="360" loading="lazy" decoding="async" alt="Concept artwork for The Solar Codex">
         <div class="poster-gradient"></div>
         <div class="poster-ring"></div>
         <div class="poster-ring2"></div>
@@ -488,6 +542,7 @@ body[data-omega-page="media"] .native-boundary{margin-inline:clamp(14px,3vw,36px
     <div class="franchise-card card el-water" data-cat="film water">
       <div class="card-poster">
         <div class="poster-bg"></div>
+        <img class="media-poster-art" src="/assets/movies/franchise-08-640.webp" srcset="/assets/movies/franchise-08-640.webp 640w, /assets/movies/franchise-08-960.webp 960w" sizes="(max-width:720px) 100vw, (max-width:1100px) 50vw, 33vw" width="640" height="360" loading="lazy" decoding="async" alt="Concept artwork for Hunt of Artemis">
         <div class="poster-gradient"></div>
         <div class="poster-ring"></div>
         <div class="poster-ring2"></div>
@@ -511,6 +566,7 @@ body[data-omega-page="media"] .native-boundary{margin-inline:clamp(14px,3vw,36px
     <div class="franchise-card card el-sky" data-cat="film sky">
       <div class="card-poster">
         <div class="poster-bg"></div>
+        <img class="media-poster-art" src="/assets/movies/franchise-09-640.webp" srcset="/assets/movies/franchise-09-640.webp 640w, /assets/movies/franchise-09-960.webp 960w" sizes="(max-width:720px) 100vw, (max-width:1100px) 50vw, 33vw" width="640" height="360" loading="lazy" decoding="async" alt="Concept artwork for Athena's Grid">
         <div class="poster-gradient"></div>
         <div class="poster-ring"></div>
         <div class="poster-ring2"></div>
@@ -534,6 +590,7 @@ body[data-omega-page="media"] .native-boundary{margin-inline:clamp(14px,3vw,36px
     <div class="franchise-card card el-wind" data-cat="film wind">
       <div class="card-poster">
         <div class="poster-bg"></div>
+        <img class="media-poster-art" src="/assets/movies/franchise-10-640.webp" srcset="/assets/movies/franchise-10-640.webp 640w, /assets/movies/franchise-10-960.webp 960w" sizes="(max-width:720px) 100vw, (max-width:1100px) 50vw, 33vw" width="640" height="360" loading="lazy" decoding="async" alt="Concept artwork for Dionysus Protocol">
         <div class="poster-gradient"></div>
         <div class="poster-ring"></div>
         <div class="poster-ring2"></div>
@@ -557,6 +614,7 @@ body[data-omega-page="media"] .native-boundary{margin-inline:clamp(14px,3vw,36px
     <div class="franchise-card card el-gold" data-cat="film earth">
       <div class="card-poster">
         <div class="poster-bg"></div>
+        <img class="media-poster-art" src="/assets/movies/franchise-11-640.webp" srcset="/assets/movies/franchise-11-640.webp 640w, /assets/movies/franchise-11-960.webp 960w" sizes="(max-width:720px) 100vw, (max-width:1100px) 50vw, 33vw" width="640" height="360" loading="lazy" decoding="async" alt="Concept artwork for Hades Ledger">
         <div class="poster-gradient"></div>
         <div class="poster-ring"></div>
         <div class="poster-ring2"></div>
@@ -580,6 +638,7 @@ body[data-omega-page="media"] .native-boundary{margin-inline:clamp(14px,3vw,36px
     <div class="franchise-card card el-gold" data-cat="film sky">
       <div class="card-poster">
         <div class="poster-bg"></div>
+        <img class="media-poster-art" src="/assets/movies/franchise-12-640.webp" srcset="/assets/movies/franchise-12-640.webp 640w, /assets/movies/franchise-12-960.webp 960w" sizes="(max-width:720px) 100vw, (max-width:1100px) 50vw, 33vw" width="640" height="360" loading="lazy" decoding="async" alt="Concept artwork for The Omega Point">
         <div class="poster-gradient"></div>
         <div class="poster-ring"></div>
         <div class="poster-ring2"></div>
@@ -600,6 +659,7 @@ body[data-omega-page="media"] .native-boundary{margin-inline:clamp(14px,3vw,36px
     </div>
 
   </div>
+  <p id="media-filter-empty" class="media-filter-empty" role="status" hidden>No works match this search. Clear the search or choose another element filter.</p>
 
   <!-- GAMES GRID -->
   <div class="section-hd">
@@ -1183,15 +1243,34 @@ for(let i=0;i<60;i++)pts.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.rand
 function draw(){ctx.clearRect(0,0,W,H);ctx.fillStyle='rgba(201,168,76,0.022)';for(const p of pts){p.x+=p.vx;p.y+=p.vy;if(p.x<0)p.x=W;if(p.x>W)p.x=0;if(p.y<0)p.y=H;if(p.y>H)p.y=0;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fill();}requestAnimationFrame(draw);}draw();
 })();
 
-function filterMedia(cat,btn){
-document.querySelectorAll('.filter-btn').forEach(b=>{b.classList.remove('active');b.setAttribute('aria-pressed','false');});
-btn.classList.add('active');
-btn.setAttribute('aria-pressed','true');
-document.querySelectorAll('.franchise-card').forEach(card=>{
-const cats=(card.dataset.cat||'').split(' ');
-if(cat==='all'||cats.includes(cat)){card.style.display='';}else{card.style.display='none';}
-});
+var activeMediaFilter='all';
+function applyMediaFilters(){
+  var query=(document.getElementById('media-catalog-search')?.value||'').trim().toLowerCase();
+  var cards=document.querySelectorAll('#media-grid .franchise-card');
+  var shown=0;
+  cards.forEach(function(card){
+    var cats=(card.dataset.cat||'').toLowerCase().split(/\s+/);
+    var categoryMatch=activeMediaFilter==='all'||cats.includes(activeMediaFilter);
+    var textMatch=!query||card.textContent.toLowerCase().includes(query);
+    var visible=categoryMatch&&textMatch;
+    card.hidden=!visible;
+    if(visible)shown++;
+  });
+  var count=document.getElementById('media-filter-count');
+  var empty=document.getElementById('media-filter-empty');
+  if(count)count.textContent=shown+' / '+cards.length+' WORKS';
+  if(empty)empty.hidden=shown!==0;
 }
+function filterMedia(cat,btn){
+  activeMediaFilter=cat||'all';
+  document.querySelectorAll('.filter-btn').forEach(function(b){
+    b.classList.remove('active');b.setAttribute('aria-pressed','false');
+  });
+  if(btn){btn.classList.add('active');btn.setAttribute('aria-pressed','true');}
+  applyMediaFilters();
+}
+document.getElementById('media-catalog-search')?.addEventListener('input',applyMediaFilters);
+applyMediaFilters();
 </script>
 <script src="/nav.js" defer></script><script src="/omega-content-fabric.js" defer></script><script src="/omega-esc.js"></script><script src="/omega-media-native.js" defer></script><script src="/omega-media-boot.js" defer></script>
 <script src="/bg.js" defer></script>

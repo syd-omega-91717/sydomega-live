@@ -78,7 +78,7 @@ class PageActionNavigationTests(unittest.TestCase):
         }
         </script>
         """
-        action = self.parse('<button type="button" onclick="setTab(\\'science\\')">Science</button>', source)
+        action = self.parse("<button type=\"button\" onclick=\"setTab('science')\">Science</button>", source)
         self.assertEqual(action["state"], "UNMAPPED")
 
     def test_non_dom_object_mutator_is_not_assumed_safe(self):
@@ -90,7 +90,7 @@ class PageActionNavigationTests(unittest.TestCase):
         }
         </script>
         """
-        action = self.parse('<button type="button" onclick="setTab(\\'science\\')">Science</button>', source)
+        action = self.parse("<button type=\"button\" onclick=\"setTab('science')\">Science</button>", source)
         self.assertEqual(action["state"], "UNMAPPED")
 
     def test_persistent_or_network_side_effect_keeps_handler_unmapped(self):

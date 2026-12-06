@@ -220,12 +220,12 @@
 
     <!-- 6-TAB COMMAND WORKSPACE -->
     <div class="layer-tabs" role="tablist" aria-label="Command workspaces" aria-orientation="horizontal">
-      <button id="tab-today" class="ltab active" role="tab" aria-selected="true" aria-controls="l-today" data-tab-action="today" data-i18n="tab_today" tabindex="0">&#9670; TODAY</button>
-      <button id="tab-genesis" class="ltab" role="tab" aria-selected="false" aria-controls="l-genesis" data-tab-action="genesis" tabindex="-1">Ω GENESIS</button>
-      <button id="tab-overview" class="ltab" role="tab" aria-selected="false" aria-controls="l-overview" data-tab-action="overview" data-i18n="tab_overview" tabindex="-1">&#9650; OVERVIEW</button>
-      <button id="tab-personal" class="ltab" role="tab" aria-selected="false" aria-controls="l-personal" data-tab-action="personal" data-i18n="tab_personal" tabindex="-1">&#9670; PERSONAL</button>
-      <button id="tab-platform" class="ltab" role="tab" aria-selected="false" aria-controls="l-platform" data-tab-action="platform" data-i18n="tab_platform" tabindex="-1">&#9654; PLATFORM</button>
-      <button id="tab-science" class="ltab" role="tab" aria-selected="false" aria-controls="l-science" data-tab-action="science" data-i18n="tab_science" tabindex="-1">&#8982; SCIENCE</button>
+      <button id="tab-today" class="ltab active" role="tab" aria-selected="true" aria-controls="l-today" data-tab-action="today" data-omega-capability-id="dashboard-workspace-navigation" data-i18n="tab_today" tabindex="0">&#9670; TODAY</button>
+      <button id="tab-genesis" class="ltab" role="tab" aria-selected="false" aria-controls="l-genesis" data-tab-action="genesis" data-omega-capability-id="dashboard-workspace-navigation" tabindex="-1">Ω GENESIS</button>
+      <button id="tab-overview" class="ltab" role="tab" aria-selected="false" aria-controls="l-overview" data-tab-action="overview" data-omega-capability-id="dashboard-workspace-navigation" data-i18n="tab_overview" tabindex="-1">&#9650; OVERVIEW</button>
+      <button id="tab-personal" class="ltab" role="tab" aria-selected="false" aria-controls="l-personal" data-tab-action="personal" data-omega-capability-id="dashboard-workspace-navigation" data-i18n="tab_personal" tabindex="-1">&#9670; PERSONAL</button>
+      <button id="tab-platform" class="ltab" role="tab" aria-selected="false" aria-controls="l-platform" data-tab-action="platform" data-omega-capability-id="dashboard-workspace-navigation" data-i18n="tab_platform" tabindex="-1">&#9654; PLATFORM</button>
+      <button id="tab-science" class="ltab" role="tab" aria-selected="false" aria-controls="l-science" data-tab-action="science" data-omega-capability-id="dashboard-workspace-navigation" data-i18n="tab_science" tabindex="-1">&#8982; SCIENCE</button>
     </div>
 
     <!-- LAYER: GENESIS / COMMAND -->
@@ -1276,6 +1276,11 @@ window.setTab=setTab;
   var tablist=document.querySelector('.layer-tabs');
   if(tablist&&!tablist.dataset.omegaKeyboard){
     tablist.dataset.omegaKeyboard='1';
+    document.querySelectorAll('.ltab').forEach(function(button){
+      button.addEventListener('click',function(){
+        setTab(button.dataset.tabAction);
+      });
+    });
     tablist.addEventListener('keydown',function(event){
       var keys=['ArrowLeft','ArrowRight','Home','End'];
       if(keys.indexOf(event.key)===-1)return;

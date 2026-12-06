@@ -46,7 +46,7 @@ PURE_NAVIGATION_PATTERNS = (
     re.compile(r"""^\s*(?:window\.)?open\s*\(\s*['"]([^'"]+)['"][^)]*\)\s*;?\s*$""", re.I),
 )
 
-INLINE_SCRIPT_RE = re.compile(r"<script\b[^>]*>(.*?)</script\s*>", re.I | re.S)
+INLINE_SCRIPT_RE = re.compile(r"<script\b([^>]*)>(.*?)</script\s*>", re.I | re.S)
 NON_MUTATING_FORBIDDEN = re.compile(
     r"\b(?:fetch|XMLHttpRequest|WebSocket|EventSource|supabase|localStorage|sessionStorage|"
     r"indexedDB|navigator|location|history|window|globalThis|sendBeacon|postMessage|"
@@ -62,7 +62,7 @@ NON_MUTATING_CALLS = {
     "toggle", "contains", "setAttribute", "removeAttribute", "focus", "scrollIntoView",
     "closest", "matches", "getAttribute", "hasAttribute", "trim", "toLowerCase",
     "toUpperCase", "includes", "indexOf", "startsWith", "endsWith", "split", "join",
-    "map", "filter", "find", "some", "every", "Array",
+    "map", "filter", "find", "some", "every",
 }
 NON_MUTATING_DOM_EVIDENCE = re.compile(
     r"\b(?:classList|className|setAttribute|removeAttribute|tabIndex|hidden|style|focus|scrollIntoView)\b"
@@ -119,6 +119,53 @@ def _mask_js_non_code(source):
     return "".join(chars)
 
 
+def _classic_inline_script_bodies(source):
+    for attrs, body in INLINE_SCRIPT_RE.findall(source or ""):
+        if re.search(r"\bsrc\s*=", attrs, re.I):
+            continue
+        type_match = re.search(
+            r"\btype\s*=\s*(?:\"([^\"]*)\"|'([^']*)'|([^\s>]+))",
+            attrs,
+            re.I,
+        )
+        if type_match:
+            script_type = next(value for value in type_match.groups() if value is not None).strip().lower()
+            if script_type not in {"text/javascript", "application/javascript"}:
+                continue
+        yield body
+
+
+def _top_level_function_body(script, name):
+    masked = _mask_js_non_code(script)
+    declaration = re.compile(r"\bfunction\s+" + re.escape(name) + r"\s*\([^)]*\)\s*\{")
+    candidates = []
+    for match in declaration.finditer(masked):
+        depth = 0
+        valid = True
+        for char in masked[:match.start()]:
+            if char == "{":
+                depth += 1
+            elif char == "}":
+                depth -= 1
+                if depth < 0:
+                    valid = False
+                    break
+        if valid and depth == 0:
+            candidates.append(match)
+    if len(candidates) != 1:
+        return None
+    opening = candidates[0].end() - 1
+    depth = 0
+    for pos in range(opening, len(masked)):
+        if masked[pos] == "{":
+            depth += 1
+        elif masked[pos] == "}":
+            depth -= 1
+            if depth == 0:
+                return script[opening + 1:pos]
+    return None
+
+
 def _dom_only_function_body(body):
     """Accept only a narrow, same-page DOM view update with no side effects."""
     masked = _mask_js_non_code(body)
@@ -133,16 +180,24 @@ def _dom_only_function_body(body):
     calls = re.findall(r"\b([A-Za-z_$][A-Za-z0-9_$]*)\s*\(", masked)
     if any(name not in NON_MUTATING_CALLS for name in calls):
         return False
-    for attribute in re.findall(r"\bsetAttribute\s*\(\s*['\"]([^'\"]+)['\"]", body, re.I):
-        if attribute.lower() not in SAFE_ARIA_ATTRIBUTES:
-            return False
-    for attribute in re.findall(r"\bremoveAttribute\s*\(\s*['\"]([^'\"]+)['\"]", body, re.I):
-        if attribute.lower() not in SAFE_ARIA_ATTRIBUTES:
-            return False
+    set_calls = len(re.findall(r"\bsetAttribute\s*\(", masked, re.I))
+    set_attributes = re.findall(r"\bsetAttribute\s*\(\s*['\"]([^'\"]+)['\"]", body, re.I)
+    if set_calls != len(set_attributes) or any(
+        attribute.lower() not in SAFE_ARIA_ATTRIBUTES for attribute in set_attributes
+    ):
+        return False
+    remove_calls = len(re.findall(r"\bremoveAttribute\s*\(", masked, re.I))
+    remove_attributes = re.findall(r"\bremoveAttribute\s*\(\s*['\"]([^'\"]+)['\"]", body, re.I)
+    if remove_calls != len(remove_attributes) or any(
+        attribute.lower() not in SAFE_ARIA_ATTRIBUTES for attribute in remove_attributes
+    ):
+        return False
     safe_style_properties = {
         "display", "visibility", "opacity", "transform", "transition", "height",
         "maxHeight", "width", "overflow", "pointerEvents",
     }
+    if re.search(r"\.style\s*\[", masked):
+        return False
     for prop in re.findall(r"\.style\.([A-Za-z_$][A-Za-z0-9_$]*)\s*=", body):
         if prop not in safe_style_properties:
             return False
@@ -168,23 +223,13 @@ def proven_non_mutating_handler(handler, source):
         return None
     if NON_MUTATING_FORBIDDEN.search(masked_arguments):
         return None
-    scripts = "\n".join(match.group(1) for match in INLINE_SCRIPT_RE.finditer(source or ""))
-    masked_scripts = _mask_js_non_code(scripts)
-    declaration = re.compile(r"\bfunction\s+" + re.escape(name) + r"\s*\([^)]*\)\s*\{")
-    matches = list(declaration.finditer(masked_scripts))
-    if len(matches) != 1:
+    candidates = [
+        body for script in _classic_inline_script_bodies(source)
+        if (body := _top_level_function_body(script, name)) is not None
+    ]
+    if len(candidates) != 1:
         return None
-    opening = matches[0].end() - 1
-    depth = 0
-    for pos in range(opening, len(masked_scripts)):
-        if masked_scripts[pos] == "{":
-            depth += 1
-        elif masked_scripts[pos] == "}":
-            depth -= 1
-            if depth == 0:
-                body = scripts[opening + 1:pos]
-                return name if _dom_only_function_body(body) else None
-    return None
+    return name if _dom_only_function_body(candidates[0]) else None
 
 
 def pure_navigation_target(handler):

@@ -176,6 +176,9 @@ def _top_level_function_body(script, name):
 def _dom_only_function_body(body, allowed_custom=None, require_dom=True):
     """Accept only a narrow, same-page DOM view update with no side effects."""
     allowed_custom = set(allowed_custom or ())
+    # Template substitutions execute JavaScript; the masker blanks them, so proof is inconclusive.
+    if chr(96) in body:
+        return False
     masked = _mask_js_non_code(body)
     if not masked.strip() or "/" in masked:
         return False
@@ -188,6 +191,15 @@ def _dom_only_function_body(body, allowed_custom=None, require_dom=True):
     calls = re.findall(r"\b([A-Za-z_$][A-Za-z0-9_$]*)\s*\(", masked)
     if any(name not in NON_MUTATING_CALLS and name not in allowed_custom for name in calls):
         return False
+    # add/remove/toggle are safe only on DOMTokenList.classList, not arbitrary state objects.
+    for match in re.finditer(
+        r"\b([A-Za-z_$][A-Za-z0-9_$]*(?:\s*\.\s*[A-Za-z_$][A-Za-z0-9_$]*)*)\s*\.\s*(add|remove|toggle)\s*\(",
+        masked,
+        re.I,
+    ):
+        receiver = re.sub(r"\s+", "", match.group(1))
+        if not receiver.endswith(".classList"):
+            return False
     set_calls = len(re.findall(r"\bsetAttribute\s*\(", masked, re.I))
     set_attributes = re.findall(r"\bsetAttribute\s*\(\s*['\"]([^'\"]+)['\"]", body, re.I)
     if set_calls != len(set_attributes) or any(
@@ -271,6 +283,9 @@ def _extract_braced_body(source, masked, opening):
 
 def _dom_only_callback_body(body, script):
     masked = _mask_js_non_code(body)
+    # Do not let executable template substitutions disappear inside the masker.
+    if chr(96) in body:
+        return False
     if not masked.strip() or "/" in masked or NON_MUTATING_FORBIDDEN.search(masked):
         return False
     if re.search(r"\btextContent\s*=", masked):
@@ -377,7 +392,7 @@ class ActionParser(HTMLParser):
         self._index=0
         self._text_targets=[]
 
-    def _record(self, kind, attrs, reason=None):
+    def _record(self, kind, attrs, reason=None, tag=None):
         a=dict(attrs)
         executable = (
             kind in {"button","form","submit","file_input"} or
@@ -406,7 +421,7 @@ class ActionParser(HTMLParser):
             if safe_click and "onclick" in a else None
         )
         if safe_click and not non_mutating_handler:
-            non_mutating_handler = proven_delegated_click_handler(tag, a, self.source)
+            non_mutating_handler = proven_delegated_click_handler(tag or kind, a, self.source)
         if disabled and unavailable_reason:
             state="UNAVAILABLE"
         elif task or (capability and capability in KNOWN_CAPABILITIES):
@@ -463,17 +478,17 @@ class ActionParser(HTMLParser):
         t=tag.lower()
         if t=="form":
             self._form_depth += 1
-            self._record("form", attrs)
+            self._record("form", attrs, tag=t)
         elif t=="button":
-            self._record("button", attrs)
+            self._record("button", attrs, tag=t)
         elif t=="input":
             a=dict(attrs)
             if a.get("type","").lower() in {"submit","button","image"}:
-                self._record("submit", attrs)
+                self._record("submit", attrs, tag=t)
             elif a.get("type","").lower()=="file":
-                self._record("file_input", attrs)
+                self._record("file_input", attrs, tag=t)
         elif t=="a":
-            self._record("a", attrs)
+            self._record("a", attrs, tag=t)
 
     def handle_startendtag(self, tag, attrs):
         self.handle_starttag(tag, attrs)

@@ -68,6 +68,31 @@ class PageActionNavigationTests(unittest.TestCase):
         parser.feed('<form><button type="button" onclick="setTab(\'science\')">Science</button></form>')
         self.assertEqual(parser.actions[-1]["state"], "AVAILABLE_WITHOUT_MUTATION")
 
+
+    def test_template_expression_side_effect_is_not_hidden_by_source_masking(self):
+        source = """
+        <script>
+        function setTab(name) {
+          const label = `${fetch('/side-effect')}`;
+          document.getElementById('tab').classList.add('active');
+        }
+        </script>
+        """
+        action = self.parse('<button type="button" onclick="setTab(\\'science\\')">Science</button>', source)
+        self.assertEqual(action["state"], "UNMAPPED")
+
+    def test_non_dom_object_mutator_is_not_assumed_safe(self):
+        source = """
+        <script>
+        function setTab(name) {
+          taskStore.add(name);
+          document.getElementById('tab').classList.add('active');
+        }
+        </script>
+        """
+        action = self.parse('<button type="button" onclick="setTab(\\'science\\')">Science</button>', source)
+        self.assertEqual(action["state"], "UNMAPPED")
+
     def test_persistent_or_network_side_effect_keeps_handler_unmapped(self):
         source = """
         <script>

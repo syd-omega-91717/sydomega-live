@@ -55,15 +55,15 @@ class PageActionNavigationTests(unittest.TestCase):
         }
         </script>
         """
-        action = self.parse('<button type="button" onclick="setTab(\\'science\\')">Science</button>', source)
+        action = self.parse('<button type="button" onclick="setTab(\'science\')">Science</button>', source)
         self.assertEqual(action["state"], "AVAILABLE_WITHOUT_MUTATION")
         self.assertEqual(action["evidence"]["non_mutating_handler"], "setTab")
 
     def test_dom_only_handler_inside_form_requires_explicit_button_type(self):
         source = "<script>function setTab(name){document.getElementById('tab-'+name).classList.add('active');}</script>"
-        action = self.parse('<form><button onclick="setTab(\\'science\\')">Science</button></form>', source)
+        action = self.parse('<form><button onclick="setTab(\'science\')">Science</button></form>', source)
         self.assertEqual(action["state"], "UNMAPPED")
-        action = self.parse('<form><button type="button" onclick="setTab(\\'science\\')">Science</button></form>', source)
+        action = self.parse('<form><button type="button" onclick="setTab(\'science\')">Science</button></form>', source)
         self.assertEqual(action["state"], "AVAILABLE_WITHOUT_MUTATION")
 
     def test_persistent_or_network_side_effect_keeps_handler_unmapped(self):
@@ -75,7 +75,7 @@ class PageActionNavigationTests(unittest.TestCase):
         }
         </script>
         """
-        action = self.parse('<button type="button" onclick="setTab(\\'science\\')">Science</button>', source)
+        action = self.parse('<button type="button" onclick="setTab(\'science\')">Science</button>', source)
         self.assertEqual(action["state"], "UNMAPPED")
         self.assertIsNone(action["evidence"]["non_mutating_handler"])
 
@@ -89,12 +89,27 @@ class PageActionNavigationTests(unittest.TestCase):
         function persistTab(name) { localStorage.setItem('active-tab', name); }
         </script>
         """
-        action = self.parse('<button type="button" onclick="setTab(\\'science\\')">Science</button>', source)
+        action = self.parse('<button type="button" onclick="setTab(\'science\')">Science</button>', source)
         self.assertEqual(action["state"], "UNMAPPED")
 
     def test_missing_or_commented_out_function_is_not_evidence(self):
         source = "<script>// function setTab(name){document.getElementById('tab-'+name).classList.add('active');}</script>"
-        action = self.parse('<button type="button" onclick="setTab(\\'science\\')">Science</button>', source)
+        action = self.parse('<button type="button" onclick="setTab(\'science\')">Science</button>', source)
+        self.assertEqual(action["state"], "UNMAPPED")
+
+    def test_module_scoped_function_is_not_global_handler_evidence(self):
+        source = '<script type="module">function setTab(name){document.getElementById("tab").classList.add("active");}</script>'
+        action = self.parse('<button type="button" onclick="setTab(1)">Science</button>', source)
+        self.assertEqual(action["state"], "UNMAPPED")
+
+    def test_nested_function_is_not_global_handler_evidence(self):
+        source = '<script>function initialize(){function setTab(name){document.getElementById("tab").classList.add("active");}}</script>'
+        action = self.parse('<button type="button" onclick="setTab(1)">Science</button>', source)
+        self.assertEqual(action["state"], "UNMAPPED")
+
+    def test_dynamic_attribute_write_is_not_dom_only_evidence(self):
+        source = '<script>function setTab(name){document.getElementById("tab").setAttribute(name, "x");document.getElementById("tab").classList.add("active");}</script>'
+        action = self.parse('<button type="button" onclick="setTab(1)">Science</button>', source)
         self.assertEqual(action["state"], "UNMAPPED")
 
     def test_handler_arguments_must_not_invoke_other_functions(self):

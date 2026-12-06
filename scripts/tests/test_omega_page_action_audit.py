@@ -205,6 +205,29 @@ class PageActionNavigationTests(unittest.TestCase):
         action = self.parse('<button class="lt" data-tab="identity">Identity</button>', source)
         self.assertEqual(action["state"], "AVAILABLE_WITHOUT_MUTATION")
 
+
+    def test_delegated_listener_in_comment_is_not_evidence(self):
+        source = """
+        <script>
+        /* document.querySelectorAll('.tab-btn').forEach(function(button) {
+             button.addEventListener('click', function() { setTab(button.dataset.tab); });
+           }); */
+        </script>
+        """
+        action = self.parse('<button class="tab-btn" data-tab="science">Science</button>', source)
+        self.assertEqual(action["state"], "UNMAPPED")
+
+    def test_delegated_listener_in_string_is_not_evidence(self):
+        source = """
+        <script>
+        const example = "document.querySelectorAll('.tab-btn').forEach(function(button) {
+          button.addEventListener('click', function() { setTab(button.dataset.tab); });
+        });";
+        </script>
+        """
+        action = self.parse('<button class="tab-btn" data-tab="science">Science</button>', source)
+        self.assertEqual(action["state"], "UNMAPPED")
+
     def test_delegated_data_tab_with_persistent_helper_stays_unmapped(self):
         source = """
         <script>

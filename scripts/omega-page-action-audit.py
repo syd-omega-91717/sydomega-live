@@ -119,6 +119,58 @@ def _mask_js_non_code(source):
     return "".join(chars)
 
 
+
+def _mask_js_comments_and_templates(source):
+    """Mask comments and template literals while preserving quoted selector/event strings."""
+    chars = list(source)
+    i = 0
+    while i < len(source):
+        if source.startswith("//", i) or source.startswith("<!--", i):
+            end = source.find("\n", i)
+            end = len(source) if end < 0 else end
+            for pos in range(i, end):
+                chars[pos] = " "
+            i = end
+            continue
+        if source.startswith("/*", i):
+            end = source.find("*/", i + 2)
+            end = len(source) if end < 0 else end + 2
+            for pos in range(i, end):
+                if source[pos] not in "\r\n":
+                    chars[pos] = " "
+            i = end
+            continue
+        if source[i] in {"'", '"'}:
+            quote = source[i]
+            i += 1
+            while i < len(source):
+                if source[i] == "\\":
+                    i += 2
+                    continue
+                if source[i] == quote:
+                    i += 1
+                    break
+                i += 1
+            continue
+        if source[i] == chr(96):
+            start = i
+            i += 1
+            while i < len(source):
+                if source[i] == "\\":
+                    i += 2
+                    continue
+                if source[i] == chr(96):
+                    i += 1
+                    break
+                i += 1
+            for pos in range(start, min(i, len(source))):
+                if source[pos] not in "\r\n":
+                    chars[pos] = " "
+            continue
+        i += 1
+    return "".join(chars)
+
+
 def _inline_script_bodies(source, include_modules=False):
     allowed_types = {"text/javascript", "application/javascript"}
     if include_modules:
@@ -407,8 +459,12 @@ def proven_delegated_click_handler(tag, attrs, source):
         re.I,
     )
     for script in _inline_script_bodies(source, include_modules=True):
+        # Keep quoted selectors and event names for the narrow pattern, but
+        # remove comments/templates; the extracted callback is still proven
+        # against the fully masked executable source below.
+        pattern_source = _mask_js_comments_and_templates(script)
         masked = _mask_js_non_code(script)
-        for match in pattern.finditer(masked):
+        for match in pattern.finditer(pattern_source):
             selector, item = match.group(1), match.group(2)
             if not _selector_matches_action(selector, tag, attrs):
                 continue

@@ -180,6 +180,16 @@ test.describe('Media catalog and prototype discovery', () => {
     await expect(page.locator('#media-filter-count')).toHaveText('1 / 13 WORKS');
   });
 
+  test('canonical movie and series destinations remain reachable', async ({ page }) => {
+    await page.goto(new URL('/media.html', BASE_URL).toString(), { waitUntil: 'domcontentloaded' });
+    for (const route of ['/movies.html', '/series.html']) {
+      const response = await page.request.get(new URL(route, BASE_URL).toString());
+      expect(response.status(), route).toBe(200);
+    }
+    await expect(page.locator('.media-featured-actions a[href="/movies.html"]')).toHaveAttribute('href', '/movies.html');
+    await expect(page.locator('.media-featured-actions a[href="/series.html"]')).toHaveAttribute('href', '/series.html');
+  });
+
   test('links to all existing local game prototypes without claiming release or multiplayer', async ({ page }) => {
     await page.goto(new URL('/media.html', BASE_URL).toString(), { waitUntil: 'domcontentloaded' });
     await expect(page.locator('.media-prototype-card')).toHaveCount(5);

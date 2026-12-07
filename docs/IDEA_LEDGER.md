@@ -11,8 +11,8 @@ production serves it.
 | status | count |
 |---|---|
 | NEEDS_DECISION | 16 |
-| PROPOSED | 16 |
-| PARTIAL | 61 |
+| PROPOSED | 15 |
+| PARTIAL | 62 |
 | OPEN_GAP | 38 |
 | DORMANT | 1 |
 | SHIPPED | 45 |
@@ -48,7 +48,7 @@ works this list top-down: it builds one LOW-RISK `PROPOSED` item per run and re-
 | I08 | IDEA_INTAKE.md | Member sticker and logo pack | from the Unified Blueprint board; no sticker surface exists in the repo (2026-10-13) |
 | I13 | IDEA_INTAKE.md | Align the passport PDF's 12 gate names with the canon tiers | omega-passport.js GATE_NAMES (INITIATE, ACOLYTE, SCHOLAR...) differ from omega-canon.json tiers (Initiate, Seeker, Adept...); its authority… |
 
-### PROPOSED (16)
+### PROPOSED (15)
 
 | id | source | idea | evidence |
 |---|---|---|---|
@@ -67,9 +67,8 @@ works this list top-down: it builds one LOW-RISK `PROPOSED` item per run and re-
 | B769 | 999 blueprint [ECONOMIC_R&D] | The Ω-Confessional (Audit): The Auditor Agent (Agent 10) provides a "Self-Correction" interface. Users can su… | private reflection journal: the member writes what went wrong, the copilot suggests lessons |
 | N238 | 999 blueprint [APPENDIX_NODE] | The Mastery Promotion Trigger (stage -> sticker + certificate) | on a stage promotion, award the honors.html badge and issue the certificate via the already-callable private.omega_issue_certificate |
 | I18 | IDEA_INTAKE.md | Review scheduling that predicts recall (FSRS) instead of a fixed ease factor | one scheduler decides every flashcard and word review: omega-srs.js:45-68 sets the next interval as interval × a per-item ease (starting 2.… |
-| I20 | IDEA_INTAKE.md | One member-controlled pause for every in-app nudge | omega-reminders.js (prefs omega_reminder_prefs, :44) and omega-microlesson.js (prefs omega_micro_prefs, :29) each keep their own on/off and… |
 
-### PARTIAL (61)
+### PARTIAL (62)
 
 | id | source | idea | evidence |
 |---|---|---|---|
@@ -134,6 +133,7 @@ works this list top-down: it builds one LOW-RISK `PROPOSED` item per run and re-
 | N788 | 999 blueprint [APPENDIX_NODE] | The 10-Step Foresight Engine | web-trend-scout + the weekly idea routine scan for ideas; nothing auto-releases |
 | I17 | IDEA_INTAKE.md | Let text areas grow with what the member writes (field-sizing: content) | opt-in shipped, not global. The global form in the original plan was built and measured on 2026-11-16 and rejected: across the 37 pages wit… |
 | I19 | IDEA_INTAKE.md | Member-collapsible panels as the real density control | built 2026-11-30 on the dashboard only: omega-collapse.js (:65 enhance adds a labelled aria-expanded button to a panel heading; :36 hides e… |
+| I20 | IDEA_INTAKE.md | One member-controlled pause for every in-app nudge | built 2026-12-07: omega-nudge-pause.js (:29 state, :37 paused, :62 render) holds one `omega_nudge_pause_until` value the member sets with a… |
 
 ### OPEN_GAP (38)
 

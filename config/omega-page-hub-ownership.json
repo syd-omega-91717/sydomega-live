@@ -609,8 +609,8 @@
       ]
     },
     {
-      "page_id": "command",
-      "path": "command.html",
+      "page_id": "command-center",
+      "path": "command-center.html",
       "navigation_section": "command",
       "candidate_hub": "dashboard.html",
       "protected_hub": null,
@@ -623,8 +623,8 @@
       ]
     },
     {
-      "page_id": "command-center",
-      "path": "command-center.html",
+      "page_id": "command",
+      "path": "command.html",
       "navigation_section": "command",
       "candidate_hub": "dashboard.html",
       "protected_hub": null,
@@ -1242,8 +1242,8 @@
       ]
     },
     {
-      "page_id": "game-origins",
-      "path": "game-origins.html",
+      "page_id": "game-origins-bridge",
+      "path": "game-origins-bridge.html",
       "navigation_section": "media",
       "candidate_hub": "media.html",
       "protected_hub": null,
@@ -1256,8 +1256,8 @@
       ]
     },
     {
-      "page_id": "game-origins-bridge",
-      "path": "game-origins-bridge.html",
+      "page_id": "game-origins",
+      "path": "game-origins.html",
       "navigation_section": "media",
       "candidate_hub": "media.html",
       "protected_hub": null,
@@ -1354,20 +1354,6 @@
       ]
     },
     {
-      "page_id": "graph",
-      "path": "graph.html",
-      "navigation_section": "cosmos",
-      "candidate_hub": "cosmos.html",
-      "protected_hub": null,
-      "classification": "CANDIDATE_MERGE_PANEL",
-      "rationale": "Mapped by the effective page-section entry in nav.js; functional and authorization parity still unverified.",
-      "contract_authority": "REPOSITORY_SOURCE_EVIDENCE_ONLY",
-      "authorization_state": "UNVERIFIED",
-      "truth_states": [
-        "UNVERIFIED"
-      ]
-    },
-    {
       "page_id": "graph-admin",
       "path": "graph-admin.html",
       "navigation_section": "intel",
@@ -1445,6 +1431,20 @@
       "protected_hub": null,
       "classification": "UNMAPPED",
       "rationale": "No effective page-section entry found in nav.js.",
+      "contract_authority": "REPOSITORY_SOURCE_EVIDENCE_ONLY",
+      "authorization_state": "UNVERIFIED",
+      "truth_states": [
+        "UNVERIFIED"
+      ]
+    },
+    {
+      "page_id": "graph",
+      "path": "graph.html",
+      "navigation_section": "cosmos",
+      "candidate_hub": "cosmos.html",
+      "protected_hub": null,
+      "classification": "CANDIDATE_MERGE_PANEL",
+      "rationale": "Mapped by the effective page-section entry in nav.js; functional and authorization parity still unverified.",
       "contract_authority": "REPOSITORY_SOURCE_EVIDENCE_ONLY",
       "authorization_state": "UNVERIFIED",
       "truth_states": [
@@ -1777,10 +1777,10 @@
       ]
     },
     {
-      "page_id": "knowledge",
-      "path": "knowledge.html",
-      "navigation_section": "intel",
-      "candidate_hub": "intel.html",
+      "page_id": "knowledge-loom",
+      "path": "knowledge-loom.html",
+      "navigation_section": "govern",
+      "candidate_hub": "govern.html",
       "protected_hub": null,
       "classification": "CANDIDATE_MERGE_PANEL",
       "rationale": "Mapped by the effective page-section entry in nav.js; functional and authorization parity still unverified.",
@@ -1791,10 +1791,10 @@
       ]
     },
     {
-      "page_id": "knowledge-loom",
-      "path": "knowledge-loom.html",
-      "navigation_section": "govern",
-      "candidate_hub": "govern.html",
+      "page_id": "knowledge",
+      "path": "knowledge.html",
+      "navigation_section": "intel",
+      "candidate_hub": "intel.html",
       "protected_hub": null,
       "classification": "CANDIDATE_MERGE_PANEL",
       "rationale": "Mapped by the effective page-section entry in nav.js; functional and authorization parity still unverified.",
@@ -1924,6 +1924,20 @@
       "protected_hub": null,
       "classification": "KEEP_SEPARATE",
       "rationale": "System, identity, legal, financial or owner-control route; retain a dedicated route until its independent access and lifecycle contracts are verified.",
+      "contract_authority": "REPOSITORY_SOURCE_EVIDENCE_ONLY",
+      "authorization_state": "UNVERIFIED",
+      "truth_states": [
+        "UNVERIFIED"
+      ]
+    },
+    {
+      "page_id": "manga",
+      "path": "manga.html",
+      "navigation_section": "media",
+      "candidate_hub": "media.html",
+      "protected_hub": null,
+      "classification": "CANDIDATE_MERGE_PANEL",
+      "rationale": "Mapped by the effective page-section entry in nav.js; functional and authorization parity still unverified.",
       "contract_authority": "REPOSITORY_SOURCE_EVIDENCE_ONLY",
       "authorization_state": "UNVERIFIED",
       "truth_states": [
@@ -3052,10 +3066,10 @@
       ]
     },
     {
-      "page_id": "studio",
-      "path": "studio.html",
-      "navigation_section": "services",
-      "candidate_hub": "services.html",
+      "page_id": "studio-library",
+      "path": "studio-library.html",
+      "navigation_section": "media",
+      "candidate_hub": "media.html",
       "protected_hub": null,
       "classification": "CANDIDATE_MERGE_PANEL",
       "rationale": "Mapped by the effective page-section entry in nav.js; functional and authorization parity still unverified.",
@@ -3066,10 +3080,10 @@
       ]
     },
     {
-      "page_id": "studio-library",
-      "path": "studio-library.html",
-      "navigation_section": "media",
-      "candidate_hub": "media.html",
+      "page_id": "studio",
+      "path": "studio.html",
+      "navigation_section": "services",
+      "candidate_hub": "services.html",
       "protected_hub": null,
       "classification": "CANDIDATE_MERGE_PANEL",
       "rationale": "Mapped by the effective page-section entry in nav.js; functional and authorization parity still unverified.",
@@ -3374,20 +3388,6 @@
       ]
     },
     {
-      "page_id": "world",
-      "path": "world.html",
-      "navigation_section": "command",
-      "candidate_hub": "dashboard.html",
-      "protected_hub": null,
-      "classification": "CANDIDATE_MERGE_PANEL",
-      "rationale": "Mapped by the effective page-section entry in nav.js; functional and authorization parity still unverified.",
-      "contract_authority": "REPOSITORY_SOURCE_EVIDENCE_ONLY",
-      "authorization_state": "UNVERIFIED",
-      "truth_states": [
-        "UNVERIFIED"
-      ]
-    },
-    {
       "page_id": "world-atlas",
       "path": "world-atlas.html",
       "navigation_section": "command",
@@ -3416,10 +3416,10 @@
       ]
     },
     {
-      "page_id": "worlds",
-      "path": "worlds.html",
-      "navigation_section": "media",
-      "candidate_hub": "media.html",
+      "page_id": "world",
+      "path": "world.html",
+      "navigation_section": "command",
+      "candidate_hub": "dashboard.html",
       "protected_hub": null,
       "classification": "CANDIDATE_MERGE_PANEL",
       "rationale": "Mapped by the effective page-section entry in nav.js; functional and authorization parity still unverified.",
@@ -3430,8 +3430,8 @@
       ]
     },
     {
-      "page_id": "manga",
-      "path": "manga.html",
+      "page_id": "worlds",
+      "path": "worlds.html",
       "navigation_section": "media",
       "candidate_hub": "media.html",
       "protected_hub": null,

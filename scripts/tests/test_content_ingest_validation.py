@@ -17,6 +17,7 @@ class ContentIngestValidationTests(unittest.TestCase):
         self.assertIn("storage.download(path)", source)
         self.assertIn("assertUploadSize(objectBlob.size)", source)
         self.assertIn("detectMime(bytes)", source)
+        self.assertIn("assertSupportedMime(mimeType)", source)
         self.assertIn("sha256Hex(bytes)", source)
         self.assertIn("bytes.byteLength !== sizeBytes", source)
 
@@ -39,9 +40,12 @@ class ContentIngestValidationTests(unittest.TestCase):
 
     def test_unknown_binary_is_not_promoted_to_a_claimed_mime_type(self):
         helper = HELPER.read_text(encoding="utf-8")
+        function = FUNCTION.read_text(encoding="utf-8")
         self.assertIn('return "application/octet-stream"', helper)
-        self.assertIn("UNRECOGNIZED_BINARY", FUNCTION.read_text(encoding="utf-8"))
-        self.assertNotIn("malware_scan_passed", FUNCTION.read_text(encoding="utf-8"))
+        self.assertIn("UNRECOGNIZED_BINARY", function)
+        self.assertIn('"unsupported_file_type"', function)
+        self.assertIn("ALLOWED_UPLOAD_MIME_TYPES", helper)
+        self.assertNotIn("malware_scan_passed", function)
 
     @unittest.skipIf(shutil.which("node") is None, "node not available")
     def test_signature_and_hash_unit_suite(self):

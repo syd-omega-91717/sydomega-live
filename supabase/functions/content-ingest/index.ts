@@ -1,6 +1,6 @@
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.39.8";
 import { secretKey, publishableKey } from "../_shared/keys.ts";
-import { assertUploadSize, detectMime, sha256Hex } from "../_shared/content-validation.mjs";
+import { assertUploadSize, assertSupportedMime, detectMime, sha256Hex } from "../_shared/content-validation.mjs";
 
 const url = Deno.env.get("SUPABASE_URL")!;
 const adminKey = secretKey();
@@ -95,6 +95,7 @@ Deno.serve(async (req: Request) => {
     const bytes = new Uint8Array(await objectBlob.arrayBuffer());
     if (bytes.byteLength !== sizeBytes) throw new Error("object_size_mismatch");
     const mimeType = detectMime(bytes);
+    assertSupportedMime(mimeType);
     const checksum = await sha256Hex(bytes);
     const declaredMime = object.metadata?.mimetype;
     const declaredMimeType = typeof declaredMime === "string" && declaredMime.length <= 255
@@ -215,10 +216,11 @@ Deno.serve(async (req: Request) => {
       "invalid_path",
       "path_not_owned",
       "upload_too_large",
+      "unsupported_file_type",
     ]);
     return json(
       { error: clientErrors.has(message) ? message : "content_ingest_failed" },
-      clientErrors.has(message) ? (message === "path_not_owned" ? 403 : message === "upload_too_large" ? 413 : 400) : 500,
+      clientErrors.has(message) ? (message === "path_not_owned" ? 403 : message === "upload_too_large" ? 413 : message === "unsupported_file_type" ? 415 : 400) : 500,
     );
   }
 });

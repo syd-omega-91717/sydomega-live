@@ -52,7 +52,7 @@ class CloudflarePreviewSelectionTests(unittest.TestCase):
     def test_required_preview_check_runs_on_every_pull_request(self):
         workflow = (ROOT / ".github/workflows/pr-preview-browser-evidence.yml").read_text(encoding="utf-8")
         self.assertIn("pull_request:", workflow)
-        self.assertNotRegex(workflow.split("permissions:", 1)[0], r"(?m)^\\s+paths:")
+        self.assertNotRegex(workflow.split("permissions:", 1)[0], r"(?m)^\s+paths:")
         self.assertIn("Chromium browser evidence on exact Cloudflare PR preview", workflow)
 
     def test_selector_is_run_locally_and_has_no_stale_parity_exemption(self):

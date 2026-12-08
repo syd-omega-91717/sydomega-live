@@ -1,28 +1,25 @@
 #!/usr/bin/env python3
 """
 KYC document intake -- docs/decisions/kyc-intake/PLAN.md,
-supabase/migrations/20260927110344_kyc_intake_rpcs.sql.
+supabase/migrations/20260927110344_kyc_intake_rpcs.sql and
+supabase/migrations/20261208204900_kyc_ingest_only_rpc.sql.
 
-Two failures stacked on this flow, both measured:
-  - profile.html's Passport code called `ppSb`, which nothing ever defined, so
-    bootPassportExtra() threw ReferenceError on open (pinned previous version:
-    "THREW ppSb is not defined");
-  - behind that, the page wrote kyc_* columns directly, which members cannot
-    (and must not) update: every submission would have failed with 42501, after
-    the identity document had already been uploaded.
+The old member-callable submit_kyc RPC is revoked. The only submission path is
+the authenticated content-ingest Edge Function, which verifies the caller JWT
+subject and AAL2 claim, checks all three governance flags, validates the actual
+document bytes, and invokes a service-role-only SQL bridge. The SQL bridge
+rechecks intake, document-scan, provider-approval, consent, member approval,
+path and Storage ownership. The UI and Edge Function keep a source-level
+malware-scanner hard stop false until a real scanner is integrated; the three
+database flags also remain closed in production.
 
-These tests hold the fix's rules:
-  - the only write path is the RPC; the page never writes kyc_* itself;
-  - intake ships closed behind kyc_intake_enabled and the RPC re-checks it;
-  - the server checks own-folder path, object ownership, approval, state and
-    actual JPEG/PNG/PDF byte signatures; the intake flag is re-checked server-side;
-  - AAL2 is required before upload and submit_kyc still acts only on auth.uid();
-  - explicit rejected uploads are removed and verified, while uncertain RPC
-    outcomes preserve the private object to avoid orphaning a committed record;
-  - owner review renders names with textContent and opens documents through a
-    short signed URL.
-
-Live evidence (rolled-back impersonation block) is in the migration header.
+These tests hold the safety rules:
+  - no client-side direct KYC RPC or direct profile write;
+  - explicit rejection removes and verifies the private upload;
+  - ambiguous RPC/transport outcomes preserve the private object;
+  - superseded-document cleanup is verified and uncertainty is surfaced;
+  - owner review renders untrusted names with textContent and uses short
+    signed attachment URLs.
 
 Run: python3 -m unittest scripts/tests/test_kyc_intake.py -v
 """

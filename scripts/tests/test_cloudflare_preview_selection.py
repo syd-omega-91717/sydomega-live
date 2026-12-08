@@ -21,8 +21,9 @@ class CloudflarePreviewSelectionTests(unittest.TestCase):
             ),
         }]
         result = subprocess.run(
-            [sys.executable, str(SELECTOR), json.dumps(comments), "26218ee"],
+            [sys.executable, str(SELECTOR), "26218ee"],
             cwd=ROOT,
+            input=json.dumps(comments),
             text=True,
             capture_output=True,
             timeout=10,
@@ -37,8 +38,9 @@ class CloudflarePreviewSelectionTests(unittest.TestCase):
             "body": "Latest commit: 1111111 https://old.sydomega.pages.dev",
         }]
         result = subprocess.run(
-            [sys.executable, str(SELECTOR), json.dumps(comments), "2222222"],
+            [sys.executable, str(SELECTOR), "2222222"],
             cwd=ROOT,
+            input=json.dumps(comments),
             text=True,
             capture_output=True,
             timeout=10,
@@ -53,8 +55,9 @@ class CloudflarePreviewSelectionTests(unittest.TestCase):
             "body": "Latest commit: 26218ee https://not-cloudflare.sydomega.pages.dev",
         }]
         result = subprocess.run(
-            [sys.executable, str(SELECTOR), json.dumps(comments), "26218ee"],
+            [sys.executable, str(SELECTOR), "26218ee"],
             cwd=ROOT,
+            input=json.dumps(comments),
             text=True,
             capture_output=True,
             timeout=10,

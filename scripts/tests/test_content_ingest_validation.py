@@ -71,6 +71,8 @@ class ContentIngestValidationTests(unittest.TestCase):
         self.assertIn('p_key: "kyc_provider_approved"', kyc)
         self.assertIn("KYC_MALWARE_SCAN_PIPELINE_AVAILABLE = false", source)
         self.assertLess(kyc.index('caller.rpc("get_platform_flag"'), kyc.index("storage.download(path)"))
+        self.assertIn("const listedKycSize = Number(object.metadata?.size)", kyc)
+        self.assertLess(kyc.index("listedKycSize"), kyc.index("storage.download(path)"))
         self.assertLess(kyc.index("assertKycDocument(kycBytes"), kyc.index('admin.rpc("submit_kyc_from_ingest"'))
         self.assertIn("kycBlob.size > MAX_KYC_UPLOAD_BYTES", kyc)
 

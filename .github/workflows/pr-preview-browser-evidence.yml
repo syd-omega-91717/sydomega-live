@@ -79,7 +79,7 @@ jobs:
             # Cloudflare posts the deployment-specific URL first and the stable branch
             # alias second. The alias can lag while concurrent commits deploy, so
             # exact-SHA browser evidence must use the immutable deployment URL.
-            preview="$(printf '%s' "$comments" | jq -r --arg bot "cloudflare-workers-and-pages[bot]" --arg sha "$short_sha" '[.[] | select(.user.login == $bot and (.body | contains($sha))) | .body] | last // ""' | grep -oE 'https://[A-Za-z0-9-]+\\.sydomega\\.pages\\.dev' | head -n 1 || true)"
+            preview="$(printf '%s' "$comments" | python scripts/select_cloudflare_preview_url.py "$short_sha")"
             [ -n "$preview" ] && break
             sleep 5
           done

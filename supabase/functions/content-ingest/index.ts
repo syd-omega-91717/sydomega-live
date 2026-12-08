@@ -22,7 +22,7 @@ function callerClient(req: Request) {
 
 function requestJwtClaims(req: Request): Record<string, unknown> | null {
   const authorization = req.headers.get("Authorization") || "";
-  const token = authorization.replace(/^Bearer\\s+/i, "");
+  const token = authorization.replace(/^Bearer\s+/i, "");
   const parts = token.split(".");
   if (parts.length !== 3 || !parts[1]) return null;
   try {
@@ -163,11 +163,12 @@ Deno.serve(async (req: Request) => {
 
       let submission;
       try {
-        submission = await admin.rpc("submit_kyc_from_ingest", {
-          p_user_id: userId,
+        // Use the caller-bound client so the existing submit_kyc RPC derives
+        // auth.uid() and AAL2 from the verified JWT rather than trusting an
+        // admin-supplied user id or a new service-role bridge.
+        submission = await caller.rpc("submit_kyc", {
           p_doc_path: path,
           p_consent: true,
-          p_aal2: claims.aal === "aal2",
         });
       } catch {
         return json({ ok: false, error: "kyc_submission_uncertain", cleanup_state: "NOT_ATTEMPTED" });

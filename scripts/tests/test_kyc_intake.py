@@ -84,22 +84,22 @@ class Server(unittest.TestCase):
 
     def test_kyc_database_write_cannot_bypass_the_byte_validating_edge_function(self):
         self.assertIn(
-            "revoke execute on function public.submit_kyc(text, boolean)\\n  from public, anon, authenticated, service_role;",
+            "revoke execute on function public.submit_kyc(text, boolean)\n  from public, anon, authenticated, service_role;",
             INGEST_MIG,
         )
         self.assertIn(
-            "revoke execute on function private.submit_kyc(text, boolean)\\n  from public, anon, authenticated, service_role;",
+            "revoke execute on function private.submit_kyc(text, boolean)\n  from public, anon, authenticated, service_role;",
             INGEST_MIG,
         )
         self.assertIn("if coalesce(auth.role(), '') <> 'service_role'", INGEST_MIG)
-        self.assertIn("set_config(\\n    'request.jwt.claims'", INGEST_MIG)
+        self.assertIn("set_config(\n    'request.jwt.claims'", INGEST_MIG)
         self.assertIn("'aal', 'aal2'", INGEST_MIG)
         self.assertIn(
-            "grant execute on function public.submit_kyc_from_ingest(uuid, text, boolean, boolean)\\n  to service_role;",
+            "grant execute on function public.submit_kyc_from_ingest(uuid, text, boolean, boolean)\n  to service_role;",
             INGEST_MIG,
         )
         self.assertIn(
-            "revoke execute on function public.submit_kyc_from_ingest(uuid, text, boolean, boolean)\\n  from public, anon, authenticated;",
+            "revoke execute on function public.submit_kyc_from_ingest(uuid, text, boolean, boolean)\n  from public, anon, authenticated;",
             INGEST_MIG,
         )
 

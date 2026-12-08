@@ -28,10 +28,10 @@ The KYC file picker is narrowed to JPEG, PNG, and PDF. KYC remains on its dedica
 
 **Important:** the KYC RPC currently checks the intake flag, authenticated owner path, object existence, consent, and member status. It does not inspect object bytes. The UI `accept` attribute is not a security control. KYC intake must remain closed until a server-side byte-signature check and the dedicated retention/deletion workflow are verified end-to-end.
 
-## What this change does not do
+## Current limitations after the follow-up
 
 - It does not set `uploads.allowed_mime_types`.
-- It does not reject unknown binary signatures in `content-ingest`; the current function can register them as `application/octet-stream` with `UNRECOGNIZED_BINARY`.
+- The general `content-ingest` path now rejects signatures outside its server-side allowlist with HTTP 415. The KYC branch enforces the stricter JPEG/PNG/PDF subset and a 10 MiB limit.
 - It does not add malware scanning or quarantine. Existing scan state remains `UNAVAILABLE`.
 - It does not publish media, approve rights, or change delivery permissions.
 - It does not create, upload, or delete any production Storage object.
@@ -39,11 +39,11 @@ The KYC file picker is narrowed to JPEG, PNG, and PDF. KYC remains on its dedica
 
 ## Remaining owner-lane work
 
-1. Define a server-enforced MIME/signature allowlist for the three governed attachment workflows.
-2. Add KYC-specific server-side byte-signature validation before `submit_kyc` records a document.
-3. Preserve private-by-default storage and the 50 MiB limit.
+1. [x] Define and enforce the server-side MIME/signature allowlist for the governed attachment workflow.
+2. [x] Implement the dedicated KYC byte-signature, extension, declared-MIME, 10 MiB and caller-session checks in source. Deployment and live verification are still pending.
+3. [x] Preserve private-by-default storage; general content remains capped at 50 MiB and KYC at 10 MiB.
 4. Add malware scanning/quarantine before any public delivery or AI ingestion.
-5. Only after callsites and server validation are proven, apply the matching bucket-level allowlist through an approved migration/Storage configuration change.
+5. After the KYC source is deployed and runtime-tested, apply the matching bucket-level allowlist through an approved Storage configuration change.
 6. Run controlled authenticated upload, registration, signed download, expiry, deletion, cleanup, and audit tests; do not use production member content as test data.
 
 

@@ -9,6 +9,12 @@ begin;
 -- Grant schema resolution only to the server role; no client role gains access.
 grant usage on schema private to service_role;
 
+-- Keep the bridge invoker-only with the minimum profile columns it reads/writes.
+grant select (id, kyc_status, kyc_doc_path, access_approved, is_owner)
+  on table public.profiles to service_role;
+grant update (kyc_status, kyc_doc_path, kyc_submitted_at, kyc_consent_at, kyc_reviewed_at, kyc_doc_purged_at)
+  on table public.profiles to service_role;
+
 -- No client may call the legacy member RPC directly after this migration.
 drop function if exists public.submit_kyc(text, boolean);
 drop function if exists private.submit_kyc(text, boolean);
@@ -21,7 +27,7 @@ create or replace function private.submit_kyc_from_ingest(
 )
 returns jsonb
 language plpgsql
-security definer
+security invoker
 set search_path = public, pg_temp
 as $function$
 declare

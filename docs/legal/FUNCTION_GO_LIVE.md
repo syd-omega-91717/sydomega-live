@@ -1,17 +1,17 @@
 # Edge Functions: what is live, what is held, and what unlocks each
 
-Provider inventory refreshed 2026-12-02T18:44:16.126Z: all 22 configured functions were ACTIVE. All 22 live entrypoints and every additional file returned by Supabase were compared byte-for-byte with repository source at commit `09d4e6ce26895a792ef99cc0f932a96a014390cd`; all comparisons matched. Provider versions, `verify_jwt`, live SHA-256 and repository blob SHAs are recorded in `docs/runtime/supabase-edge-functions-live.json`. This is source-parity evidence, not runtime invocation, secret presence, or end-to-end behavior. Evidence for the historical findings referenced here is in `LEGAL_GAP_AUDIT.md`.
+Provider inventory refreshed 2026-12-08T20:53:25.787Z: all 22 configured functions were ACTIVE. Thirteen functions whose deployed bundle SHA changed since the previous verified capture were re-fetched; every entrypoint matched the current repository source at commit `c341b80b3063c4005ec814f9f59c97968e1c5dc9`, and all additional dependency files returned for the re-fetched functions matched repository files. The other nine functions retained their previously verified deployed bundle SHA and unchanged repository entrypoint blob. Provider versions, `verify_jwt`, live SHA-256 and repository blob SHAs are recorded in `docs/runtime/supabase-edge-functions-live.json`. This is source-parity evidence, not runtime invocation, secret presence, or end-to-end behavior. Evidence for the historical findings referenced here is in `LEGAL_GAP_AUDIT.md`.
 
 A function absent from `supabase/config.toml` never deploys, and merging a change to that file
 deploys to production, so "go live" is always a reviewed PR that also updates
 `config/omega-edge-function-auth.json` and `docs/runtime/supabase-edge-functions-live.json`
 (`scripts/edge-function-auth-config-contract.py` fails if the three disagree).
 
-## Provider inventory (22 ACTIVE; 22 source-matched; captured 2026-12-02)
+## Provider inventory (22 ACTIVE; 22 source-matched; captured 2026-12-08)
 
 All 22 names below match both `supabase/config.toml` and `config/omega-edge-function-auth.json`. The provider `verify_jwt` setting matches the auth registry for every function. Exact repository source parity is confirmed for all 22 functions, including every provider-returned dependency file. A deployed function is not automatically a proven working business flow: secret presence, invocation results and downstream delivery still require separate tests.
 
-**Verification boundary:** All 22 provider entrypoints and every additional provider-returned source file matched repository source byte-for-byte at the recorded commit. Source parity does not prove runtime request behavior, secret availability, quotas, or end-to-end workflows.
+**Verification boundary:** All 22 deployed entrypoints have exact source-parity evidence: 13 changed deployed fingerprints were re-fetched and compared byte-for-byte in this refresh; the remaining nine fingerprints are unchanged from the previous byte-for-byte verified capture, with unchanged repository entrypoint blobs. Shared dependencies returned by the re-fetched functions were also compared byte-for-byte. Source parity does not prove runtime request behavior, secret availability, quotas, or end-to-end workflows.
 
 | Function | Provider version | `verify_jwt` | Auth mode | Source parity | Security boundary / purpose |
 |---|---:|---:|---|---|---|

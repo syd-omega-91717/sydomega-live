@@ -29,6 +29,9 @@ def select_preview_url(comments: Any, short_sha: str) -> str:
 
 
 if __name__ == "__main__":
+    if "--help" in sys.argv[1:] or "-h" in sys.argv[1:]:
+        print(__doc__)
+        raise SystemExit(0)
     if len(sys.argv) != 2:
         raise SystemExit("usage: select_cloudflare_preview_url.py SHORT_SHA")
     try:

@@ -2561,6 +2561,8 @@ function ppArt(sign, tier){
    is now submit_kyc(), which checks the flag, the member's own folder and the
    object on the server. Intake ships closed (kyc_intake_enabled = false) until
    the owner settles retention and notice for identity documents. */
+// Keep the UI closed until the document malware-scanning pipeline is implemented.
+var KYC_MALWARE_SCAN_PIPELINE_AVAILABLE=false;
 var KYC_ERR={
   intake_closed:'Identity document intake remains closed until compliance approval is complete.',
   kyc_intake_unavailable:'Secure document intake is temporarily unavailable. No submission was recorded.',
@@ -2591,7 +2593,7 @@ async function kycIntakeState(){
     var results=await Promise.all(keys.map(function(p_key){ return ppSb.rpc('get_platform_flag',{p_key:p_key}); }));
     if(results.some(function(r){ return !r || r.error; })) return 'kyc_intake_unavailable';
     if(results[0].data!==true) return 'intake_closed';
-    if(results[1].data!==true) return 'kyc_scanning_unavailable';
+    if(results[1].data!==true || !KYC_MALWARE_SCAN_PIPELINE_AVAILABLE) return 'kyc_scanning_unavailable';
     if(results[2].data!==true) return 'kyc_provider_not_approved';
     return null;
   }catch(e){ return 'kyc_intake_unavailable'; }

@@ -9,7 +9,7 @@ The existing repository ruleset `sydomega_merged` (ID `20176798`) is configured 
 - apply only to `refs/heads/main`;
 - use active enforcement;
 - require changes to enter through a pull request;
-- require the reviewed blocking check contexts in `config/github-main-ruleset.json`, with strict up-to-date checks;
+- require the reviewed blocking check contexts in `config/github-main-ruleset.json`, with strict up-to-date checks. This includes the exact Cloudflare deployment-preview browser evidence and both HiDPI Chromium regression suites;
 - require review-thread resolution;
 - block branch deletion and force pushes;
 - configure no bypass actors.
@@ -22,8 +22,9 @@ The approval count is deliberately zero because the current repository is mainta
 2. Add at least one required reviewer to that environment. Do not leave this privileged environment unprotected.
 3. Add environment secret `GH_REPO_ADMIN_TOKEN`. Use a fine-grained PAT or GitHub App token scoped to this repository with **Administration: write** (and the standard metadata read permission). Do not use a classic broad-scope token if a fine-grained token is available.
 4. Review `config/github-main-ruleset.json` and the required check contexts against the latest successful PR run before execution.
-5. Open [Activate GitHub Main Ruleset](https://github.com/syd-omega-91717/sydomega-live/actions/workflows/github-main-ruleset-activation.yml), select `main`, and run it after the environment approval.
-6. Confirm the workflow reports `GITHUB_MAIN_RULESET=ACTIVE`, then independently re-read the ruleset in GitHub Settings. It must show active enforcement, target only main, and no bypass actors.
+5. Confirm the required-check list includes `Chromium browser evidence on exact Cloudflare PR preview`, `Core Chromium browser regressions (HiDPI isolated)`, and `Dedicated HiDPI Chromium regression suite`.
+6. Open [Activate GitHub Main Ruleset](https://github.com/syd-omega-91717/sydomega-live/actions/workflows/github-main-ruleset-activation.yml), select `main`, and run it after the environment approval.
+7. Confirm the workflow reports `GITHUB_MAIN_RULESET=ACTIVE`, then independently re-read the ruleset in GitHub Settings. It must show active enforcement, target only main, and no bypass actors.
 
 The helper performs GET → guarded PUT → GET. It refuses to overwrite a different ruleset identity and fails if the provider does not return the reviewed target, enforcement state, PR rule, deletion/force-push rules, strict status checks, or all required check contexts. It never prints or stores the token.
 

@@ -47,6 +47,13 @@ class CloudflarePreviewUrlTests(unittest.TestCase):
         ]
         self.assertEqual(MODULE.select_preview_url(comments, "abcdef1"), "")
 
+    def test_rejects_cloudflare_hostname_suffix_spoofing(self):
+        comments = [
+            comment("abcdef1 https://preview.sydomega.pages.dev.evil.example"),
+            comment("abcdef1 https://preview.sydomega.pages.dev:8443"),
+        ]
+        self.assertEqual(MODULE.select_preview_url(comments, "abcdef1"), "")
+
     def test_rejects_missing_or_malformed_inputs(self):
         self.assertEqual(MODULE.select_preview_url(None, "abcdef1"), "")
         self.assertEqual(MODULE.select_preview_url([], ""), "")

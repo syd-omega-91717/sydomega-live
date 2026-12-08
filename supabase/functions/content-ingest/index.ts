@@ -92,6 +92,13 @@ Deno.serve(async (req: Request) => {
     if (body?.requested_content_type === "kyc_identity_document") {
       const rejectKyc = async (error: string) => {
         const cleanupConfirmed = await removeAndConfirm(path, folder, objectName);
+        if (!cleanupConfirmed) {
+          console.error(JSON.stringify({
+            event: "KYC_REJECTED_UPLOAD_CLEANUP_UNCONFIRMED",
+            actor_user_id: userId,
+            reason: error,
+          }));
+        }
         return json({
           ok: false,
           error,
@@ -161,6 +168,12 @@ Deno.serve(async (req: Request) => {
           replacedCleanupState = removed ? "CONFIRMED" : "UNCONFIRMED";
         } catch {
           replacedCleanupState = "UNCONFIRMED";
+        }
+        if (replacedCleanupState === "UNCONFIRMED") {
+          console.error(JSON.stringify({
+            event: "KYC_REPLACED_DOCUMENT_CLEANUP_UNCONFIRMED",
+            actor_user_id: userId,
+          }));
         }
       }
 

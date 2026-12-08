@@ -4,22 +4,6 @@ on:
   pull_request:
     branches: [main]
     types: [opened, synchronize, reopened, ready_for_review]
-    paths:
-      - ".github/workflows/pr-preview-browser-evidence.yml"
-      - "tests/release/**"
-      - "playwright.config.cjs"
-      - "sw.js"
-      - "omega-sw-register.js"
-      - "offline.html"
-      - "elements.html"
-      - "elemental-resonance.js"
-      - "media.html"
-      - "trailers.html"
-      - "world.html"
-      - "world-realm-scan.js"
-      - "omega-world-engine.js"
-      - "scripts/select_cloudflare_preview_url.py"
-
 permissions:
   contents: read
   checks: read

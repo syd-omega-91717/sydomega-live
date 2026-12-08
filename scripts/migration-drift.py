@@ -147,6 +147,9 @@ def main(argv):
     if pending_local:
         print('MIGRATION DRIFT: SOURCE PASS (%d live versions; %d explicitly pending; snapshot %s).'
               % (len(remote), len(pending_local), captured))
+        for v in pending_local:
+            print('- %s (%s) is registered PENDING_REVIEW / NOT_APPLIED; production release is blocked'
+                  % (v, pending[v]))
         print('Release state: BLOCKED until pending migrations pass review and are applied with provider evidence.')
         return 0
 

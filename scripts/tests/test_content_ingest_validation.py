@@ -80,7 +80,12 @@ class ContentIngestValidationTests(unittest.TestCase):
     def test_service_role_bridge_migration_revokes_the_legacy_member_rpc(self):
         migration = (ROOT / "supabase/migrations/20261208204900_kyc_ingest_only_rpc.sql").read_text(encoding="utf-8")
         self.assertIn("drop function if exists public.submit_kyc(text, boolean)", migration)
-        self.assertIn("auth.role(), '') <> 'service_role'", migration)
+        self.assertIn("auth.jwt()->>'role', '') <> 'service_role'", migration)
+        self.assertIn("security invoker", migration)
+        self.assertNotIn("security definer", migration)
+        self.assertIn("grant usage on schema private to service_role", migration)
+        self.assertIn("grant select (id, kyc_status, kyc_doc_path, access_approved, is_owner)", migration)
+        self.assertIn("grant update (kyc_status, kyc_doc_path", migration)
         self.assertIn("revoke execute on function public.submit_kyc_from_ingest", migration)
         self.assertIn("to service_role", migration)
         self.assertIn("from public, anon, authenticated", migration)

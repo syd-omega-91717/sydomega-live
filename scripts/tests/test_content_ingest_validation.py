@@ -63,7 +63,7 @@ class ContentIngestValidationTests(unittest.TestCase):
         self.assertIn('caller.rpc("get_platform_flag"', kyc)
         self.assertIn('admin.rpc("submit_kyc_from_ingest"', kyc)
         self.assertNotIn('caller.rpc("submit_kyc"', kyc)
-        self.assertIn("requestJwtClaims(req)", kyc)
+        self.assertIn("ctx.jwtClaims", kyc)
         self.assertIn("claims.sub !== userId", kyc)
         self.assertIn('claims.aal !== "aal2"', kyc)
         self.assertIn('if (intake.data !== true)', kyc)
@@ -90,10 +90,18 @@ class ContentIngestValidationTests(unittest.TestCase):
         self.assertIn("to service_role", migration)
         self.assertIn("from public, anon, authenticated", migration)
 
-    def test_bearer_claim_parser_removes_the_real_authorization_prefix(self):
+    def test_supabase_server_wrapper_uses_secret_key_safe_admin_client(self):
         source = FUNCTION.read_text(encoding="utf-8")
-        self.assertIn(r'authorization.replace(/^Bearer\s+/i, "")', source)
-        self.assertNotIn(r'authorization.replace(/^Bearer\\s+/i, "")', source)
+        self.assertIn('import { withSupabase } from "npm:@supabase/server@1.10.0";', source)
+        self.assertIn('withSupabase({ auth: "user" }', source)
+        self.assertIn("const caller = ctx.supabase;", source)
+        self.assertIn("const admin = ctx.supabaseAdmin;", source)
+        self.assertIn("ctx.jwtClaims", source)
+        self.assertNotIn("requestJwtClaims", source)
+        self.assertNotIn("callerClient(", source)
+        self.assertNotIn("createClient(", source)
+        self.assertNotIn("secretKey()", source)
+        self.assertIn('req.method === "OPTIONS"', source)
 
     def test_private_content_delivery_forces_attachment_download(self):
         source = DELIVERY.read_text(encoding="utf-8")

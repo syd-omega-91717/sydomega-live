@@ -89,7 +89,7 @@ definer function (advisor lint 0029). Every function returns
    - The client stages the file privately and invokes authenticated `content-ingest`
      with the dedicated `kyc_identity_document` content type.
    - The Edge Function re-checks the flag, validates actual bytes and MIME/extension,
-     then calls `submit_kyc` using the caller JWT. Explicit rejection is deleted and
+     then calls the service-role-only `submit_kyc_from_ingest` bridge with the user id and AAL2 result derived from the verified JWT. The bridge establishes transaction-local user claims and invokes the existing private `submit_kyc` logic; direct execution of the old public/private member RPC is revoked. Explicit rejection is deleted and
      verified server-side; uncertain RPC outcomes preserve the private object until
      submission state can be re-read.
    - The Edge Function deletes and verifies a superseded document after successful

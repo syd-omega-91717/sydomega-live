@@ -58,6 +58,7 @@ class ContentIngestValidationTests(unittest.TestCase):
         self.assertIn('caller.rpc("submit_kyc"', kyc)
         self.assertNotIn("admin.rpc(", kyc)
         self.assertIn("requestJwtClaims(req)", kyc)
+        self.assertIn("new TextDecoder().decode(payload)", kyc)
         self.assertIn("claims.sub !== userId", kyc)
         self.assertIn('claims.aal !== "aal2"', kyc)
         self.assertIn('if (intake.data !== true)', kyc)

@@ -2562,6 +2562,15 @@ function ppArt(sign, tier){
    the owner settles retention and notice for identity documents. */
 var KYC_ERR={
   intake_closed:'Identity document intake is not open yet. It opens once the platform’s compliance review is complete.',
+  kyc_intake_unavailable:'Secure document intake is temporarily unavailable. No submission was recorded.',
+  kyc_validation_unavailable:'The document could not be validated. The private upload was preserved; contact support before retrying.',
+  kyc_submission_uncertain:'Submission status is unknown. The private upload was preserved to avoid losing a possible submission. Refresh your Passport status or contact support before retrying.',
+  kyc_file_too_large:'Choose a JPEG, PNG or PDF document no larger than 10 MB.',
+  kyc_size_mismatch:'The uploaded document was incomplete and was not accepted.',
+  unsupported_kyc_file_type:'Only genuine JPEG, PNG and PDF documents are accepted.',
+  kyc_mime_mismatch:'The document content does not match its declared file type.',
+  kyc_extension_mismatch:'The file extension does not match the document content.',
+  aal2_required:'Confirm your identity with an enrolled authenticator before submitting this document.',
   signed_out:'Sign in again, then retry.',
   not_approved:'Document intake opens once your membership is approved.',
   bad_path:'The upload landed outside your private folder, so it was not recorded.',
@@ -2593,26 +2602,56 @@ async function submitKyc(){
   function fail(t){ msg.style.color='var(--crim)'; msg.textContent=t; }
   if(!(await kycIntakeOpen())){ fail(KYC_ERR.intake_closed); return; }
   if(!fileEl.files || !fileEl.files[0]){ fail('Choose a document to submit.'); return; }
+  var file=fileEl.files[0];
   var consentEl=document.getElementById('kyc-consent');
   if(!consentEl || !consentEl.checked){ fail(KYC_ERR.consent_required); return; }
+  if(file.size>10*1024*1024){ fail(KYC_ERR.kyc_file_too_large); return; }
   if(!window.OmegaStorage){ fail('Secure storage isn’t available right now.'); return; }
+  if(!window.OmegaMFA || typeof window.OmegaMFA.stepUp!=='function'){
+    fail(KYC_ERR.aal2_required); return;
+  }
+  var steppedUp=false;
+  try{ steppedUp=await window.OmegaMFA.stepUp(); }catch(e){ steppedUp=false; }
+  if(!steppedUp){ fail(KYC_ERR.aal2_required); return; }
+
   msg.style.color='var(--muted)'; msg.textContent='Uploading securely…';
   var path=null;
-  try{ var up=await window.OmegaStorage.upload('uploads',fileEl.files[0]);
-       if(!up||up.error){ fail('Upload failed: '+((up&&up.error)||'no response from storage.')); return; }
-       path=up.path||null;
-       if(!path){ fail('Upload failed: storage returned no path.'); return; } }
-  catch(e){ fail('Upload failed: '+(e.message||e)); return; }
-  var r=await ppSb.rpc('submit_kyc',{p_doc_path:path,p_consent:true});
-  var res=r.data||{};
-  if(r.error || res.ok!==true){
-    /* Never leave an identity document in storage without a record. */
-    try{ await window.OmegaStorage.remove('uploads',path); }catch(e){}
-    fail(r.error ? 'Could not record the submission: '+r.error.message+' The upload was removed.' : (KYC_ERR[res.error]||('Not recorded ('+res.error+').'))+' The upload was removed.');
+  try{
+    var up=await window.OmegaStorage.upload('uploads',file);
+    if(!up||up.error){ fail('Upload failed: '+((up&&up.error)||'no response from storage.')); return; }
+    path=up.path||null;
+    if(!path){ fail('Upload failed: storage returned no path.'); return; }
+  }catch(e){ fail('Upload failed: '+(e.message||e)); return; }
+
+  var r=null;
+  try{
+    r=await ppSb.functions.invoke('content-ingest',{body:{
+      bucket:'uploads',
+      path:path,
+      filename:file.name,
+      mime_type:file.type||null,
+      size_bytes:file.size,
+      requested_content_type:'kyc_identity_document',
+      consent:true
+    }});
+  }catch(e){ r=null; }
+
+  var res=r&&r.data?r.data:{};
+  if(!r || r.error || res.ok!==true){
+    if(res.cleanup_state==='CONFIRMED'){
+      fail((KYC_ERR[res.error]||'The document was not accepted.')+' The private upload was removed.');
+    }else if(res.cleanup_state==='UNCONFIRMED'){
+      fail('The document was not accepted, but deletion could not be confirmed. Do not retry; contact support.');
+    }else{
+      fail(KYC_ERR[res.error]||KYC_ERR.kyc_submission_uncertain);
+    }
     return;
   }
-  if(res.replaced){ try{ await window.OmegaStorage.remove('uploads',res.replaced); }catch(e){} }
-  msg.style.color='var(--green)'; msg.textContent='Document submitted. A person reviews it; it is deleted once a decision is recorded.';
+
+  msg.style.color=res.replaced_cleanup_state==='UNCONFIRMED'?'var(--crim)':'var(--green)';
+  msg.textContent=res.replaced_cleanup_state==='UNCONFIRMED'
+    ?'Document submitted. The previous identity document could not be confirmed deleted; contact support.'
+    :'Document submitted. A person reviews it; it is deleted once a decision is recorded.';
   ppSetStatus('submitted');
   fileEl.value=''; consentEl.checked=false;
 }

@@ -37,7 +37,9 @@ class ContentIngestValidationTests(unittest.TestCase):
         helper = HELPER.read_text(encoding="utf-8")
         self.assertIn("assertKycDocument(kycBytes, declaredKycMime, objectName)", source)
         self.assertIn("MAX_KYC_UPLOAD_BYTES = 10 * 1024 * 1024", helper)
-        self.assertIn('KYC_ALLOWED_MIME_TYPES = Object.freeze([', helper)
+        self.assertIn("KYC_ALLOWED_MIME_TYPES = Object.freeze([", helper)
+        for mime in ("image/jpeg", "image/png", "application/pdf"):
+            self.assertIn(f'"{mime}"', helper)
         self.assertIn("detectMime(bytes)", helper)
         self.assertIn("declaredMime !== mimeType", helper)
         self.assertIn("KYC_EXTENSIONS", helper)

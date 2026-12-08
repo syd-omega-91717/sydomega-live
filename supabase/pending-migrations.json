@@ -10,7 +10,7 @@
       "liveStatus": "NOT_APPLIED",
       "blocksProduction": true,
       "reason": "Revoke the legacy member-callable KYC submission RPC and introduce the service-role-only byte-validated ingest bridge. Apply only after fresh replay and security review.",
-      "rationale": "The Edge Function verifies the caller subject and AAL2 claim, then invokes the service-role-only bridge after byte validation. KYC submissions remain hard-blocked by KYC_MALWARE_SCAN_AVAILABLE=false until a real malware scanner is integrated and verified; kyc_intake_enabled also remains false. Apply only after fresh SQL replay and security review."
+      "rationale": "The Edge Function verifies the caller subject and AAL2 claim, then invokes the service-role-only bridge after byte validation. The Edge Function also requires kyc_intake_enabled, kyc_document_scan_enabled and kyc_provider_approved, while KYC_MALWARE_SCAN_PIPELINE_AVAILABLE remains hard-coded false until a real scanner is integrated and verified. Apply only after fresh SQL replay and security review; intake remains closed."
     }
   ]
 }

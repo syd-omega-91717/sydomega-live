@@ -14,9 +14,11 @@ Two failures stacked on this flow, both measured:
 These tests hold the fix's rules:
   - the only write path is the RPC; the page never writes kyc_* itself;
   - intake ships closed behind kyc_intake_enabled and the RPC re-checks it;
-  - the server checks own-folder path, object ownership, approval and state;
-    owner functions check is_platform_owner() first; anon gets no EXECUTE;
-  - an upload the server refuses is removed (no orphaned identity document);
+  - the server checks own-folder path, object ownership, approval, state and
+    actual JPEG/PNG/PDF byte signatures; the intake flag is re-checked server-side;
+  - AAL2 is required before upload and submit_kyc still acts only on auth.uid();
+  - explicit rejected uploads are removed and verified, while uncertain RPC
+    outcomes preserve the private object to avoid orphaning a committed record;
   - owner review renders names with textContent and opens documents through a
     short signed URL.
 

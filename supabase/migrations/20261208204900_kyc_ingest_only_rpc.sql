@@ -8,7 +8,6 @@ begin;
 -- The public SECURITY INVOKER wrapper calls this private bridge as service_role.
 -- Grant schema resolution only to the server role; no client role gains access.
 grant usage on schema private to service_role;
-grant execute on function private.get_platform_flag(text) to service_role;
 
 -- Keep the bridge invoker-only with the minimum profile columns it reads/writes.
 grant select (id, kyc_status, kyc_doc_path, access_approved, is_owner)

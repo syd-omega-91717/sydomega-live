@@ -1,15 +1,13 @@
 -- KYC submission is byte-validated by the authenticated content-ingest Edge Function.
 -- The old member-callable RPC is an alternate path around that validation.
--- Keep the existing private business logic, but make it reachable only through
--- a service-role bridge that receives a user identity and AAL2 result from the
--- JWT-verified Edge Function. Intake remains disabled by default.
+-- Keep the intake flag off until legal/provider approval; make the Edge Function
+-- the only API path to the existing KYC state transition.
 
 begin;
 
-revoke execute on function public.submit_kyc(text, boolean)
-  from public, anon, authenticated, service_role;
-revoke execute on function private.submit_kyc(text, boolean)
-  from public, anon, authenticated, service_role;
+-- No client may call the legacy member RPC directly after this migration.
+drop function if exists public.submit_kyc(text, boolean);
+drop function if exists private.submit_kyc(text, boolean);
 
 create or replace function private.submit_kyc_from_ingest(
   p_user_id uuid,
@@ -23,12 +21,10 @@ security definer
 set search_path = public, pg_temp
 as $function$
 declare
-  v_previous_claims text := current_setting('request.jwt.claims', true);
-  v_previous_sub text := current_setting('request.jwt.claim.sub', true);
-  v_previous_role text := current_setting('request.jwt.claim.role', true);
-  v_result jsonb;
+  prof record;
 begin
-  -- Only the JWT-verified Edge Function's service-role client may enter.
+  -- This bridge is callable only by the service-role client inside the
+  -- JWT-verified content-ingest Edge Function.
   if coalesce(auth.role(), '') <> 'service_role' then
     return jsonb_build_object('ok', false, 'error', 'forbidden');
   end if;
@@ -38,32 +34,53 @@ begin
   if p_aal2 is not true then
     return jsonb_build_object('ok', false, 'error', 'aal2_required');
   end if;
+  if not coalesce(private.get_platform_flag('kyc_intake_enabled'), false) then
+    return jsonb_build_object('ok', false, 'error', 'intake_closed');
+  end if;
+  if p_consent is not true then
+    return jsonb_build_object('ok', false, 'error', 'consent_required');
+  end if;
+  if p_doc_path is null or p_doc_path !~ ('^' || p_user_id::text || '/[^/]{1,255}$') then
+    return jsonb_build_object('ok', false, 'error', 'bad_path');
+  end if;
+  if not exists (
+    select 1 from storage.objects o
+    where o.bucket_id = 'uploads'
+      and o.name = p_doc_path
+      and o.owner_id = p_user_id::text
+  ) then
+    return jsonb_build_object('ok', false, 'error', 'no_document');
+  end if;
 
-  -- The service-role bridge is the only caller allowed to establish these
-  -- transaction-local claims. private.submit_kyc continues to enforce the
-  -- existing auth.uid(), AAL2, consent, intake, approval and object-owner rules.
-  perform set_config(
-    'request.jwt.claims',
-    jsonb_build_object(
-      'sub', p_user_id::text,
-      'role', 'authenticated',
-      'aal', 'aal2'
-    )::text,
-    true
+  select id, kyc_status, kyc_doc_path, access_approved, is_owner
+    into prof
+    from public.profiles
+   where id = p_user_id
+   for update;
+  if not found then
+    return jsonb_build_object('ok', false, 'error', 'no_profile');
+  end if;
+  if not (coalesce(prof.access_approved, false) or coalesce(prof.is_owner, false)) then
+    return jsonb_build_object('ok', false, 'error', 'not_approved');
+  end if;
+  if prof.kyc_status = 'verified' then
+    return jsonb_build_object('ok', false, 'error', 'already_verified');
+  end if;
+
+  update public.profiles
+     set kyc_status = 'submitted',
+         kyc_doc_path = p_doc_path,
+         kyc_submitted_at = now(),
+         kyc_consent_at = now(),
+         kyc_reviewed_at = null,
+         kyc_doc_purged_at = null
+   where id = p_user_id;
+
+  return jsonb_build_object(
+    'ok', true,
+    'status', 'submitted',
+    'replaced', case when prof.kyc_doc_path is distinct from p_doc_path then prof.kyc_doc_path end
   );
-  perform set_config('request.jwt.claim.sub', p_user_id::text, true);
-  perform set_config('request.jwt.claim.role', 'authenticated', true);
-
-  v_result := private.submit_kyc(p_doc_path, p_consent);
-
-  -- Do not leak the impersonated member context into subsequent work in this
-  -- transaction.
-  perform set_config('request.jwt.claims', coalesce(v_previous_claims, '{}'), true);
-  perform set_config('request.jwt.claim.sub', coalesce(v_previous_sub, ''), true);
-  perform set_config('request.jwt.claim.role', coalesce(v_previous_role, ''), true);
-  return v_result;
-exception when others then
-  return jsonb_build_object('ok', false, 'error', 'kyc_submission_failed');
 end;
 $function$;
 

@@ -29,10 +29,10 @@ def select_preview_url(comments: Any, short_sha: str) -> str:
 
 
 if __name__ == "__main__":
-    if len(sys.argv) != 3:
-        raise SystemExit("usage: select_cloudflare_preview_url.py COMMENTS_JSON SHORT_SHA")
+    if len(sys.argv) != 2:
+        raise SystemExit("usage: select_cloudflare_preview_url.py SHORT_SHA")
     try:
-        comments = json.loads(sys.argv[1])
+        comments = json.load(sys.stdin)
     except json.JSONDecodeError as exc:
         raise SystemExit(f"invalid comments JSON: {exc}") from exc
-    print(select_preview_url(comments, sys.argv[2]))
+    print(select_preview_url(comments, sys.argv[1]))

@@ -50,21 +50,28 @@ class ContentIngestValidationTests(unittest.TestCase):
         self.assertIn('"KYC_REPLACED_DOCUMENT_CLEANUP_UNCONFIRMED"', source)
         self.assertIn('replaced_cleanup_state: replacedCleanupState', source)
 
-    def test_kyc_rpc_uses_the_verified_callers_jwt_and_existing_aal2_guard(self):
+    def test_kyc_rpc_uses_the_service_role_bridge_after_verifying_the_callers_jwt(self):
         source = FUNCTION.read_text(encoding="utf-8")
         kyc = source[source.index('body?.requested_content_type === "kyc_identity_document"'):]
         kyc = kyc[:kyc.index("// Never trust client-supplied size or MIME.")]
         self.assertIn('caller.rpc("get_platform_flag"', kyc)
-        self.assertIn('caller.rpc("submit_kyc"', kyc)
-        self.assertNotIn("admin.rpc(", kyc)
+        self.assertIn('admin.rpc("submit_kyc_from_ingest"', kyc)
+        self.assertNotIn('caller.rpc("submit_kyc"', kyc)
         self.assertIn("requestJwtClaims(req)", kyc)
-        self.assertIn("new TextDecoder().decode(payload)", kyc)
         self.assertIn("claims.sub !== userId", kyc)
         self.assertIn('claims.aal !== "aal2"', kyc)
         self.assertIn('if (intake.data !== true)', kyc)
         self.assertLess(kyc.index('caller.rpc("get_platform_flag"'), kyc.index("storage.download(path)"))
-        self.assertLess(kyc.index("assertKycDocument(kycBytes"), kyc.index('caller.rpc("submit_kyc"'))
+        self.assertLess(kyc.index("assertKycDocument(kycBytes"), kyc.index('admin.rpc("submit_kyc_from_ingest"'))
         self.assertIn("kycBlob.size > MAX_KYC_UPLOAD_BYTES", kyc)
+
+    def test_service_role_bridge_migration_revokes_the_legacy_member_rpc(self):
+        migration = (ROOT / "supabase/migrations/20261208204900_kyc_ingest_only_rpc.sql").read_text(encoding="utf-8")
+        self.assertIn("drop function if exists public.submit_kyc(text, boolean)", migration)
+        self.assertIn("auth.role(), '') <> 'service_role'", migration)
+        self.assertIn("revoke execute on function public.submit_kyc_from_ingest", migration)
+        self.assertIn("to service_role", migration)
+        self.assertIn("from public, anon, authenticated", migration)
 
     def test_bearer_claim_parser_removes_the_real_authorization_prefix(self):
         source = FUNCTION.read_text(encoding="utf-8")

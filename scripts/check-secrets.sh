@@ -59,10 +59,10 @@ for fn in "${!REQUIRED[@]}"; do
   for secret in ${REQUIRED[$fn]}; do
     if echo "$configured" | grep -q "^$secret"; then
       echo "  OK       $secret"
-      ((ok++))
+      ((ok+=1))
     else
       echo "  MISSING  $secret"
-      ((missing++))
+      ((missing+=1))
     fi
   done
   echo

@@ -86,6 +86,7 @@ class Server(unittest.TestCase):
         self.assertIn("security invoker", INGEST_MIG)
         self.assertNotIn("security definer", INGEST_MIG)
         self.assertIn("grant usage on schema private to service_role", INGEST_MIG)
+        self.assertIn("grant execute on function private.get_platform_flag(text) to service_role", INGEST_MIG)
         self.assertIn("if p_aal2 is not true", INGEST_MIG)
         self.assertIn("kyc_document_scan_enabled", INGEST_MIG)
         self.assertIn("kyc_provider_approved", INGEST_MIG)

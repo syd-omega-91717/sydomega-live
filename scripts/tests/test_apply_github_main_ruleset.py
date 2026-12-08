@@ -43,6 +43,22 @@ class RulesetConfigTests(unittest.TestCase):
         contexts = [x["context"] for x in rules["required_status_checks"]["required_status_checks"]]
         self.assertEqual(len(contexts), len(set(contexts)))
         self.assertGreaterEqual(len(contexts), 15)
+        self.assertIn("integrity", contexts)
+        self.assertIn("evidence", contexts)
+        self.assertNotIn("Repository Integrity", contexts)
+        self.assertNotIn("Capability Evidence", contexts)
+
+    def test_exact_preview_and_hidpi_browser_suites_are_required(self):
+        rules = {r["type"]: r.get("parameters", {}) for r in self.config["rules"]}
+        contexts = {
+            item["context"]
+            for item in rules["required_status_checks"]["required_status_checks"]
+        }
+        self.assertTrue({
+            "Chromium browser evidence on exact Cloudflare PR preview",
+            "Core Chromium browser regressions (HiDPI isolated)",
+            "Dedicated HiDPI Chromium regression suite",
+        }.issubset(contexts))
 
 
 class RulesetApplyTests(unittest.TestCase):

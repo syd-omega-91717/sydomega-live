@@ -60,6 +60,9 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:cen
 .franchise-card{border:1px solid var(--border);background:var(--glass);position:relative;overflow:hidden;transition:all .35s cubic-bezier(.4,0,.2,1);cursor:default}
 .franchise-card:hover{border-color:var(--gold);transform:translateY(-6px)}
 .franchise-card.locked{opacity:.4;pointer-events:none}
+/* The author-level card display rule overrides the browser's default [hidden] rule.
+   Keep category/search filtering truthful in the rendered grid, not just in counters. */
+#media-grid > .franchise-card[hidden]{display:none!important}
 
 /* CARD POSTER */
 .card-poster{position:relative;width:100%;aspect-ratio:2/3;display:flex;align-items:center;justify-content:center;overflow:hidden}

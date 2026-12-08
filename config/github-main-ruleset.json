@@ -94,6 +94,15 @@
           },
           {
             "context": "intelligence-fabric"
+          },
+          {
+            "context": "Chromium browser evidence on exact Cloudflare PR preview"
+          },
+          {
+            "context": "Core Chromium browser regressions (HiDPI isolated)"
+          },
+          {
+            "context": "Dedicated HiDPI Chromium regression suite"
           }
         ]
       }

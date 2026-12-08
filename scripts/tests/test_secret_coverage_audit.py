@@ -65,13 +65,19 @@ class SecretCoverageAuditTests(unittest.TestCase):
             root = Path(tmp)
             self.make_repo(root)
             (root / "scripts/check-secrets.sh").write_text(
-                'REQUIRED["concierge"]="ANTHROPIC_API_KEY OPENAI_API_KEY"\n'
-                'REQUIRED["worker"]="OMEGA_PROVIDER_WORKER_SECRET"\n',
+                'REQUIRED["concierge"]="ANTHROPIC_API_KEY"\n'
+                'OPTIONAL["concierge"]="OPENAI_API_KEY"\n'
+                'REQUIRED["worker"]="OMEGA_PROVIDER_WORKER_SECRET"\n'
+                'OPTIONAL["worker"]="OMEGA_EMBEDDING_GATEWAY_SECRET"\n',
                 encoding="utf-8",
             )
             result = MODULE.audit(root)
         self.assertIn("OPENAI_API_KEY", result["checker_secret_names"])
         self.assertIn("OMEGA_PROVIDER_WORKER_SECRET", result["checker_secret_names"])
+        self.assertIn("OPENAI_API_KEY", result["optional_checker_secret_names"])
+        self.assertIn("OMEGA_EMBEDDING_GATEWAY_SECRET", result["optional_checker_secret_names"])
+        self.assertIn("OMEGA_PROVIDER_WORKER_SECRET", result["required_checker_secret_names"])
+        self.assertNotIn("OPENAI_API_KEY", result["required_checker_secret_names"])
         self.assertNotIn("OPENAI_API_KEY", result["uncovered_secret_names"])
 
     def test_missing_checker_is_reported_without_crashing(self):
@@ -109,6 +115,10 @@ class SecretCoverageAuditTests(unittest.TestCase):
         self.assertIn("SUPABASE_SECRET_KEYS", result["source_secret_names"])
         self.assertIn("SUPABASE_SECRET_KEYS", result["platform_managed_excluded_from_checker_gap"])
         self.assertIsInstance(result["uncovered_secret_names"], list)
+        self.assertIn("OPENAI_API_KEY", result["optional_checker_secret_names"])
+        self.assertIn("OMEGA_EMBEDDING_GATEWAY_SECRET", result["optional_checker_secret_names"])
+        self.assertIn("OMEGA_MEDIA_PROVIDER_SECRET", result["optional_checker_secret_names"])
+        self.assertIn("OMEGA_PROVIDER_WORKER_SECRET", result["required_checker_secret_names"])
         resolved_files = {item["file"] for item in result["resolved_dynamic_reads"]}
         self.assertIn("supabase/functions/_shared/omega-model-router.ts", resolved_files)
         self.assertFalse(any("omega-model-router.ts" in item for item in result["unresolved_dynamic_reads"]))

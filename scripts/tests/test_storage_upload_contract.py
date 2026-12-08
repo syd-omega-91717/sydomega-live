@@ -158,7 +158,9 @@ class UploadCallContract(unittest.TestCase):
             {"image/jpeg", "image/png", "application/pdf"},
         )
         self.assertIn("OmegaStorage.upload('uploads',fileEl.files[0])", page)
-        self.assertIn("ppSb.rpc('submit_kyc'", page)
+        self.assertIn("ppSb.functions.invoke('content-ingest'", page)
+        self.assertIn("requested_content_type:'kyc_identity_document'", page)
+        self.assertNotIn("ppSb.rpc('submit_kyc'", page)
         self.assertNotIn("OmegaContentTasks.upload(fileEl.files[0]", page)
 
     def test_there_are_call_sites_to_check(self):
@@ -179,8 +181,11 @@ class UploadCallContract(unittest.TestCase):
         submit = page[start:end]
         self.assertLess(submit.index("if(!(await kycIntakeOpen()))"), submit.index("OmegaStorage.upload("))
         self.assertLess(submit.index("if(!consentEl || !consentEl.checked)"), submit.index("OmegaStorage.upload("))
-        self.assertIn("submit_kyc", submit)
-        self.assertIn("OmegaStorage.remove('uploads',path)", submit)
+        self.assertLess(submit.index("window.OmegaMFA.stepUp()"), submit.index("OmegaStorage.upload("))
+        self.assertIn("ppSb.functions.invoke('content-ingest'", submit)
+        self.assertIn("requested_content_type:'kyc_identity_document'", submit)
+        self.assertNotIn("ppSb.rpc('submit_kyc'", submit)
+        self.assertNotIn("OmegaStorage.remove('uploads',path)", submit)
 
     def test_publishing_attachment_uses_governed_registration_instead_of_legacy_direct_upload(self):
         with open(os.path.join(ROOT, "publishing.html"), encoding="utf-8") as fh:

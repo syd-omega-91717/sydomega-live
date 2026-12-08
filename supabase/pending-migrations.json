@@ -2,5 +2,14 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "schemaVersion": "1.0.0",
   "policy": "All source migrations are recorded in the authenticated provider migration ledger. A source migration absent from provider history must be explicitly added here as pending and must block production until reviewed and applied. Provider-applied versions belong in remote-migrations.json; a ledger entry alone does not prove the migration's intended behavior has been independently verified.",
-  "pending": []
+  "pending": [
+    {
+      "version": "20261208204900",
+      "file": "20261208204900_kyc_ingest_only_rpc.sql",
+      "status": "PENDING_REVIEW",
+      "liveStatus": "NOT_APPLIED",
+      "blocksProduction": true,
+      "rationale": "Removes direct member execution of the legacy KYC RPC and introduces a service-role-only bridge for the JWT-verified, AAL2 and byte-validated content-ingest path. Apply only after SQL replay/security review; KYC intake remains disabled."
+    }
+  ]
 }

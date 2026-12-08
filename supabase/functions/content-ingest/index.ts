@@ -95,7 +95,6 @@ Deno.serve(async (req: Request) => {
         if (!cleanupConfirmed) {
           console.error(JSON.stringify({
             event: "KYC_REJECTED_UPLOAD_CLEANUP_UNCONFIRMED",
-            actor_user_id: userId,
             reason: error,
           }));
         }
@@ -172,7 +171,6 @@ Deno.serve(async (req: Request) => {
         if (replacedCleanupState === "UNCONFIRMED") {
           console.error(JSON.stringify({
             event: "KYC_REPLACED_DOCUMENT_CLEANUP_UNCONFIRMED",
-            actor_user_id: userId,
           }));
         }
       }

@@ -46,6 +46,8 @@ class ContentIngestValidationTests(unittest.TestCase):
         self.assertIn('caller.rpc("get_platform_flag"', source)
         self.assertIn('caller.rpc("submit_kyc"', source)
         self.assertIn("removeAndConfirm(path, folder, objectName)", source)
+        self.assertIn('"KYC_REJECTED_UPLOAD_CLEANUP_UNCONFIRMED"', source)
+        self.assertIn('"KYC_REPLACED_DOCUMENT_CLEANUP_UNCONFIRMED"', source)
         self.assertIn('replaced_cleanup_state: replacedCleanupState', source)
 
     def test_kyc_rpc_uses_the_authenticated_caller_not_the_admin_client(self):

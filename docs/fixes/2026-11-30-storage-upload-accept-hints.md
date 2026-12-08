@@ -57,7 +57,7 @@ The server re-downloads the private object and enforces:
 - extension and declared Storage MIME consistency;
 - a 10 MiB KYC-specific limit;
 - a fresh server-side `kyc_intake_enabled` check;
-- the existing `submit_kyc` RPC using the caller's JWT and AAL2 session;
+- the service-role-only `submit_kyc_from_ingest` bridge, with user identity and AAL2 derived from the verified caller JWT;
 - verified cleanup for explicit rejection and replacement, while preserving an object when RPC outcome is uncertain.
 
 The client performs AAL2 step-up before upload. The intake flag remains **false**. This source change is not yet deployed or live-verified. It does not provide malware scanning, legal clearance, or a licensed KYC/AML provider.

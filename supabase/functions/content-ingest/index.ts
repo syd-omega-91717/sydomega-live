@@ -165,12 +165,14 @@ Deno.serve(async (req: Request) => {
 
       let submission;
       try {
-        // Use the caller-bound client so the existing submit_kyc RPC derives
-        // auth.uid() and AAL2 from the verified JWT rather than trusting an
-        // admin-supplied user id or a new service-role bridge.
-        submission = await caller.rpc("submit_kyc", {
+        // The migration revokes the legacy member-callable submit_kyc RPC.
+        // Only this JWT-verified Edge Function may invoke the service-role
+        // bridge after binding the signed subject and AAL2 claim to getUser().
+        submission = await admin.rpc("submit_kyc_from_ingest", {
+          p_user_id: userId,
           p_doc_path: path,
           p_consent: true,
+          p_aal2: claims.aal === "aal2",
         });
       } catch {
         return json({ ok: false, error: "kyc_submission_uncertain", cleanup_state: "NOT_ATTEMPTED" });

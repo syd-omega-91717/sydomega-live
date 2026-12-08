@@ -2562,8 +2562,10 @@ function ppArt(sign, tier){
    object on the server. Intake ships closed (kyc_intake_enabled = false) until
    the owner settles retention and notice for identity documents. */
 var KYC_ERR={
-  intake_closed:'Identity document intake is not open yet. It opens once the platform’s compliance review is complete.',
+  intake_closed:'Identity document intake remains closed until compliance approval is complete.',
   kyc_intake_unavailable:'Secure document intake is temporarily unavailable. No submission was recorded.',
+  kyc_scanning_unavailable:'Identity document intake remains closed until an approved malware-scanning pipeline is active.',
+  kyc_provider_not_approved:'Identity document intake remains closed until the licensed KYC/AML provider and compliance approval are complete.',
   kyc_validation_unavailable:'The document could not be validated. The private upload was preserved; contact support before retrying.',
   kyc_submission_uncertain:'Submission status is unknown. The private upload was preserved to avoid losing a possible submission. Refresh your Passport status or contact support before retrying.',
   kyc_file_too_large:'Choose a JPEG, PNG or PDF document no larger than 10 MB.',
@@ -2583,25 +2585,34 @@ var KYC_ERR={
   still_stored:'The document could not be deleted yet. Try again.',
   document_delete_failed:'The document could not be deleted. Try again.'
 };
-async function kycIntakeOpen(){
-  try{ var r=await ppSb.rpc('get_platform_flag',{p_key:'kyc_intake_enabled'}); return !r.error && r.data===true; }
-  catch(e){ return false; }
+async function kycIntakeState(){
+  try{
+    var keys=['kyc_intake_enabled','kyc_document_scan_enabled','kyc_provider_approved'];
+    var results=await Promise.all(keys.map(function(p_key){ return ppSb.rpc('get_platform_flag',{p_key:p_key}); }));
+    if(results.some(function(r){ return !r || r.error; })) return 'kyc_intake_unavailable';
+    if(results[0].data!==true) return 'intake_closed';
+    if(results[1].data!==true) return 'kyc_scanning_unavailable';
+    if(results[2].data!==true) return 'kyc_provider_not_approved';
+    return null;
+  }catch(e){ return 'kyc_intake_unavailable'; }
 }
+async function kycIntakeOpen(){ return (await kycIntakeState())===null; }
 async function kycGate(){
   var btn=document.getElementById('kyc-submit'), fileEl=document.getElementById('kyc-file'), msg=document.getElementById('kyc-msg');
   if(!btn) return;
-  var open=await kycIntakeOpen();
+  var gate=await kycIntakeState(), open=gate===null;
   var cEl=document.getElementById('kyc-consent');
   btn.disabled=!open; if(fileEl) fileEl.disabled=!open; if(cEl) cEl.disabled=!open;
   btn.setAttribute('data-kyc-intake', open?'open':'closed');
-  if(!open && msg){ msg.style.color='var(--muted)'; msg.textContent=KYC_ERR.intake_closed; }
+  if(!open && msg){ msg.style.color='var(--muted)'; msg.textContent=KYC_ERR[gate]||KYC_ERR.intake_closed; }
 }
 async function submitKyc(){
   var msg=document.getElementById('kyc-msg');
   var fileEl=document.getElementById('kyc-file');
   if(!msg||!fileEl) return;
   function fail(t){ msg.style.color='var(--crim)'; msg.textContent=t; }
-  if(!(await kycIntakeOpen())){ fail(KYC_ERR.intake_closed); return; }
+  var gate=await kycIntakeState();
+  if(gate){ fail(KYC_ERR[gate]||KYC_ERR.intake_closed); return; }
   if(!fileEl.files || !fileEl.files[0]){ fail('Choose a document to submit.'); return; }
   var file=fileEl.files[0];
   var consentEl=document.getElementById('kyc-consent');

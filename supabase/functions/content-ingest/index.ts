@@ -142,6 +142,12 @@ Deno.serve(async (req: Request) => {
       }
       if (providerGate.data !== true) return await rejectKyc("kyc_provider_not_approved");
 
+      const claims = requestJwtClaims(req);
+      if (!claims || claims.sub !== userId || claims.role !== "authenticated") {
+        return await rejectKyc("not_authenticated");
+      }
+      if (claims.aal !== "aal2") return await rejectKyc("aal2_required");
+
       // Use Storage metadata as a bounded preflight only; the downloaded Blob
       // size remains authoritative and is checked again below.
       const listedKycSize = Number(object.metadata?.size);
@@ -175,12 +181,6 @@ Deno.serve(async (req: Request) => {
         return json({ ok: false, error: "kyc_validation_unavailable", cleanup_state: "NOT_ATTEMPTED" });
       }
       const kycMimeType = kycValidation.mimeType;
-
-      const claims = requestJwtClaims(req);
-      if (!claims || claims.sub !== userId || claims.role !== "authenticated") {
-        return await rejectKyc("not_authenticated");
-      }
-      if (claims.aal !== "aal2") return await rejectKyc("aal2_required");
 
       let submission;
       try {

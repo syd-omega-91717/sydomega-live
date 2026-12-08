@@ -35,7 +35,7 @@ declare
 begin
   -- This bridge is callable only by the service-role client inside the
   -- JWT-verified content-ingest Edge Function.
-  if coalesce(auth.jwt()->>'role', '') <> 'service_role' then
+  if current_user <> 'service_role' then
     return jsonb_build_object('ok', false, 'error', 'forbidden');
   end if;
   if p_user_id is null then

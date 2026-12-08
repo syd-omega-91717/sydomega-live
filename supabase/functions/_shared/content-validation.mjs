@@ -89,3 +89,34 @@ export async function sha256Hex(input) {
   const digest = await globalThis.crypto.subtle.digest("SHA-256", bytes);
   return Array.from(new Uint8Array(digest), (value) => value.toString(16).padStart(2, "0")).join("");
 }
+
+export const MAX_KYC_UPLOAD_BYTES = 10 * 1024 * 1024;
+export const KYC_ALLOWED_MIME_TYPES = Object.freeze([
+  "image/jpeg",
+  "image/png",
+  "application/pdf",
+]);
+const KYC_EXTENSIONS = Object.freeze({
+  "image/jpeg": ["jpg", "jpeg"],
+  "image/png": ["png"],
+  "application/pdf": ["pdf"],
+});
+
+export function assertKycDocument(input, declaredMime, filename) {
+  const bytes = input instanceof Uint8Array ? input : new Uint8Array(input);
+  if (!bytes.length) throw new TypeError("kyc_size_mismatch");
+  const mimeType = detectMime(bytes);
+  if (!KYC_ALLOWED_MIME_TYPES.includes(mimeType)) {
+    throw new TypeError("unsupported_kyc_file_type");
+  }
+  if (typeof declaredMime === "string" && declaredMime && declaredMime !== mimeType) {
+    throw new TypeError("kyc_mime_mismatch");
+  }
+  const extension = typeof filename === "string" && filename.includes(".")
+    ? filename.split(".").pop().toLowerCase()
+    : "";
+  if (!(KYC_EXTENSIONS[mimeType] || []).includes(extension)) {
+    throw new TypeError("kyc_extension_mismatch");
+  }
+  return { mimeType, sizeBytes: bytes.byteLength };
+}

@@ -92,6 +92,8 @@ class Server(unittest.TestCase):
         self.assertIn("grant execute on function public.submit_kyc_from_ingest(uuid, text, boolean, boolean)", INGEST_MIG)
         self.assertIn("to service_role;", INGEST_MIG)
         self.assertIn("from public, anon, authenticated;", INGEST_MIG)
+        self.assertIn("grant usage on schema private to service_role", INGEST_MIG)
+        self.assertNotIn("grant usage on schema private to authenticated", INGEST_MIG)
         self.assertNotIn("set_config", INGEST_MIG)
 
     def test_guard_trigger_still_omits_kyc(self):

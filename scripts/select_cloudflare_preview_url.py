@@ -8,7 +8,7 @@ import sys
 from typing import Any
 
 BOT_LOGIN = "cloudflare-workers-and-pages[bot]"
-PREVIEW_URL = re.compile(r"https://[A-Za-z0-9-]+\.sydomega\.pages\.dev(?=$|[\s'"/>)])")
+PREVIEW_URL = re.compile(r"""https://[A-Za-z0-9-]+\.sydomega\.pages\.dev(?=$|[\s'"/>)])""")
 
 
 def select_preview_url(comments: Any, short_sha: str) -> str:

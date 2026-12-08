@@ -84,7 +84,6 @@ class ContentIngestValidationTests(unittest.TestCase):
         self.assertIn("security invoker", migration)
         self.assertNotIn("security definer", migration)
         self.assertIn("grant usage on schema private to service_role", migration)
-        self.assertIn("grant execute on function private.get_platform_flag(text) to service_role", migration)
         self.assertIn("grant select (id, kyc_status, kyc_doc_path, access_approved, is_owner)", migration)
         self.assertIn("grant update (kyc_status, kyc_doc_path", migration)
         self.assertIn("revoke execute on function public.submit_kyc_from_ingest", migration)

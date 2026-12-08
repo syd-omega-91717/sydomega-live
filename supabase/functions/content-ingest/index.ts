@@ -6,6 +6,13 @@ const url = Deno.env.get("SUPABASE_URL")!;
 const adminKey = secretKey();
 const publicKey = publishableKey();
 const admin = adminKey ? createClient(url, adminKey) : null;
+const MAX_KYC_UPLOAD_BYTES = 10 * 1024 * 1024;
+const KYC_ALLOWED_MIME_TYPES = new Set(["image/jpeg", "image/png", "application/pdf"]);
+const KYC_EXTENSIONS: Record<string, string[]> = {
+  "image/jpeg": ["jpg", "jpeg"],
+  "image/png": ["png"],
+  "application/pdf": ["pdf"],
+};
 
 const json = (body: unknown, status = 200) =>
   new Response(JSON.stringify(body), {
@@ -13,16 +20,10 @@ const json = (body: unknown, status = 200) =>
     headers: { "Content-Type": "application/json", "Cache-Control": "no-store" },
   });
 
-async function callerId(req: Request): Promise<string | null> {
+function callerClient(req: Request) {
   const auth = req.headers.get("Authorization");
   if (!auth || !publicKey) return null;
-  try {
-    const caller = createClient(url, publicKey, { global: { headers: { Authorization: auth } } });
-    const { data, error } = await caller.auth.getUser();
-    return error || !data?.user ? null : data.user.id;
-  } catch {
-    return null;
-  }
+  return createClient(url, publicKey, { global: { headers: { Authorization: auth } } });
 }
 
 function safeName(value: unknown): string {
@@ -51,9 +52,27 @@ function parseOwnedPath(value: unknown, userId: string): { path: string; folder:
   return { path: value, folder, objectName };
 }
 
+async function removeAndConfirm(path: string, folder: string, objectName: string): Promise<boolean> {
+  if (!admin) return false;
+  const storage = admin.storage.from("uploads");
+  const removed = await storage.remove([path]);
+  if (removed.error) return false;
+  const { data, error } = await storage.list(folder, { limit: 100, search: objectName });
+  if (error) return false;
+  return !(data || []).some((entry) => entry.name === objectName && entry.id);
+}
+
 Deno.serve(async (req: Request) => {
   if (req.method !== "POST") return json({ error: "method_not_allowed" }, 405);
-  const userId = await callerId(req);
+  const caller = callerClient(req);
+  if (!caller) return json({ error: "not_authenticated" }, 401);
+  let userId: string | null = null;
+  try {
+    const { data, error } = await caller.auth.getUser();
+    userId = error || !data?.user ? null : data.user.id;
+  } catch {
+    userId = null;
+  }
   if (!userId) return json({ error: "not_authenticated" }, 401);
   if (!admin) return json({ error: "server_not_configured" }, 503);
 
@@ -75,6 +94,85 @@ Deno.serve(async (req: Request) => {
     if (listError) throw listError;
     const object = (objects || []).find((entry) => entry.name === objectName && entry.id);
     if (!object) return json({ error: "object_not_found" }, 404);
+
+    if (body?.requested_content_type === "kyc_identity_document") {
+      const rejectKyc = async (error: string) => {
+        const cleanupConfirmed = await removeAndConfirm(path, folder, objectName);
+        return json({
+          ok: false,
+          error,
+          cleanup_state: cleanupConfirmed ? "CONFIRMED" : "UNCONFIRMED",
+        });
+      };
+
+      if (body?.consent !== true) return await rejectKyc("consent_required");
+
+      // KYC remains closed by default. Re-check the flag server-side before
+      // reading identity bytes; a caller cannot bypass the page-level gate.
+      const intake = await caller.rpc("get_platform_flag", { p_key: "kyc_intake_enabled" });
+      if (intake.error) return await rejectKyc("kyc_intake_unavailable");
+      if (intake.data !== true) return await rejectKyc("intake_closed");
+
+      const { data: kycBlob, error: kycDownloadError } = await storage.download(path);
+      if (kycDownloadError || !kycBlob) {
+        return json({ ok: false, error: "kyc_validation_unavailable", cleanup_state: "NOT_ATTEMPTED" });
+      }
+      if (!Number.isFinite(kycBlob.size) || kycBlob.size <= 0 || kycBlob.size > MAX_KYC_UPLOAD_BYTES) {
+        return await rejectKyc("kyc_file_too_large");
+      }
+
+      const kycBytes = new Uint8Array(await kycBlob.arrayBuffer());
+      if (kycBytes.byteLength !== kycBlob.size) return await rejectKyc("kyc_size_mismatch");
+      const kycMimeType = detectMime(kycBytes);
+      if (!KYC_ALLOWED_MIME_TYPES.has(kycMimeType)) return await rejectKyc("unsupported_kyc_file_type");
+
+      const declaredKycMime = object.metadata?.mimetype;
+      if (typeof declaredKycMime === "string" && declaredKycMime && declaredKycMime !== kycMimeType) {
+        return await rejectKyc("kyc_mime_mismatch");
+      }
+      const extension = objectName.includes(".") ? objectName.split(".").pop()!.toLowerCase() : "";
+      if (!(KYC_EXTENSIONS[kycMimeType] || []).includes(extension)) {
+        return await rejectKyc("kyc_extension_mismatch");
+      }
+
+      let submission;
+      try {
+        submission = await caller.rpc("submit_kyc", { p_doc_path: path, p_consent: true });
+      } catch {
+        return json({ ok: false, error: "kyc_submission_uncertain", cleanup_state: "NOT_ATTEMPTED" });
+      }
+      if (submission.error) {
+        // The RPC may have committed before a transport failure was observed.
+        // Preserve the private object until the member's state can be re-read.
+        return json({ ok: false, error: "kyc_submission_uncertain", cleanup_state: "NOT_ATTEMPTED" });
+      }
+      if (!submission.data || submission.data.ok !== true) {
+        const reason = typeof submission.data?.error === "string"
+          ? submission.data.error
+          : "kyc_submission_rejected";
+        return await rejectKyc(reason);
+      }
+
+      let replacedCleanupState = "NOT_REQUIRED";
+      const replacedPath = typeof submission.data.replaced === "string" ? submission.data.replaced : null;
+      if (replacedPath && replacedPath !== path) {
+        try {
+          const previous = parseOwnedPath(replacedPath, userId);
+          const removed = await removeAndConfirm(previous.path, previous.folder, previous.objectName);
+          replacedCleanupState = removed ? "CONFIRMED" : "UNCONFIRMED";
+        } catch {
+          replacedCleanupState = "UNCONFIRMED";
+        }
+      }
+
+      return json({
+        ok: true,
+        status: "submitted",
+        detected_mime_type: kycMimeType,
+        size_bytes: kycBytes.byteLength,
+        replaced_cleanup_state: replacedCleanupState,
+      });
+    }
 
     // Never trust client-supplied size or MIME. Download the private object,
     // enforce the same 50 MiB limit as the bucket, identify its byte signature,

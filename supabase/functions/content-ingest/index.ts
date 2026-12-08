@@ -20,6 +20,21 @@ function callerClient(req: Request) {
   return createClient(url, publicKey, { global: { headers: { Authorization: auth } } });
 }
 
+function requestJwtClaims(req: Request): Record<string, unknown> | null {
+  const authorization = req.headers.get("Authorization") || "";
+  const token = authorization.replace(/^Bearer\\s+/i, "");
+  const parts = token.split(".");
+  if (parts.length !== 3 || !parts[1]) return null;
+  try {
+    const encoded = parts[1].replace(/-/g, "+").replace(/_/g, "/");
+    const padded = encoded.padEnd(Math.ceil(encoded.length / 4) * 4, "=");
+    const claims = JSON.parse(atob(padded));
+    return claims && typeof claims === "object" && !Array.isArray(claims) ? claims : null;
+  } catch {
+    return null;
+  }
+}
+
 function safeName(value: unknown): string {
   if (typeof value !== "string" || !value.trim() || value.length > 255) {
     throw new Error("invalid_filename");
@@ -140,9 +155,20 @@ Deno.serve(async (req: Request) => {
       }
       const kycMimeType = kycValidation.mimeType;
 
+      const claims = requestJwtClaims(req);
+      if (!claims || claims.sub !== userId || claims.role !== "authenticated") {
+        return await rejectKyc("not_authenticated");
+      }
+      if (claims.aal !== "aal2") return await rejectKyc("aal2_required");
+
       let submission;
       try {
-        submission = await caller.rpc("submit_kyc", { p_doc_path: path, p_consent: true });
+        submission = await admin.rpc("submit_kyc_from_ingest", {
+          p_user_id: userId,
+          p_doc_path: path,
+          p_consent: true,
+          p_aal2: claims.aal === "aal2",
+        });
       } catch {
         return json({ ok: false, error: "kyc_submission_uncertain", cleanup_state: "NOT_ATTEMPTED" });
       }

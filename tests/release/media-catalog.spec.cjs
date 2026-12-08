@@ -84,11 +84,11 @@ test.describe('Media catalog and prototype discovery', () => {
       window.__omegaSb = client;
       window.OmegaSB = { get: async () => client };
     });
-    await page.goto(new URL('/media.html', BASE_URL).toString(), { waitUntil: 'domcontentloaded' });
+    await page.goto(new URL('/media', BASE_URL).toString(), { waitUntil: 'domcontentloaded' });
     await expect(page).toHaveURL(/\/account(?:\.html)?$/);
   });
   test('renders local concept art and a rights-labelled procedural video preview', async ({ page }) => {
-    await page.goto(new URL('/media.html', BASE_URL).toString(), { waitUntil: 'domcontentloaded' });
+    await page.goto(new URL('/media', BASE_URL).toString(), { waitUntil: 'domcontentloaded' });
     await expect(page.locator('#media-catalog-search')).toBeVisible();
     await expect(page.locator('.media-rights-notice')).toContainText('UNREVIEWED');
     await expect(page.locator('.media-featured-video')).toHaveAttribute('preload', 'none');
@@ -161,7 +161,7 @@ test.describe('Media catalog and prototype discovery', () => {
   });
 
   test('media catalog has no critical or serious accessibility violations', async ({ page }) => {
-    await page.goto(new URL('/media.html', BASE_URL).toString(), { waitUntil: 'domcontentloaded' });
+    await page.goto(new URL('/media', BASE_URL).toString(), { waitUntil: 'domcontentloaded' });
     await expect(page.locator('#media-catalog-search')).toBeVisible();
     await page.waitForLoadState('networkidle');
     await expect(page).toHaveURL(/\/media\.html(?:\?.*)?$/);
@@ -174,7 +174,7 @@ test.describe('Media catalog and prototype discovery', () => {
   });
 
   test('series filter and search use the canonical season source', async ({ page }) => {
-    await page.goto(new URL('/media.html', BASE_URL).toString(), { waitUntil: 'domcontentloaded' });
+    await page.goto(new URL('/media', BASE_URL).toString(), { waitUntil: 'domcontentloaded' });
     await expect(page.locator('.media-series-card')).toHaveCount(1);
     await expect(page.locator('.media-series-card')).toContainText('THE TWELVE HOUSES');
     await expect(page.locator('#media-filter-count')).toHaveText('13 / 13 WORKS');
@@ -190,12 +190,13 @@ test.describe('Media catalog and prototype discovery', () => {
     await expect(page.locator('#media-filter-empty')).toBeVisible();
     await expect(page.locator('#media-filter-count')).toHaveText('0 / 13 WORKS');
     await page.locator('#media-catalog-search').fill('Myth of the Stones');
+    await expect(page.locator('.media-series-card')).toBeHidden();
     await expect(page.locator('#media-grid .franchise-card:visible')).toHaveCount(1);
     await expect(page.locator('#media-filter-count')).toHaveText('1 / 13 WORKS');
   });
 
   test('canonical movie and series destinations remain reachable', async ({ page }) => {
-    await page.goto(new URL('/media.html', BASE_URL).toString(), { waitUntil: 'domcontentloaded' });
+    await page.goto(new URL('/media', BASE_URL).toString(), { waitUntil: 'domcontentloaded' });
     for (const route of ['/movies.html', '/series.html']) {
       const response = await page.request.get(new URL(route, BASE_URL).toString());
       expect(response.status(), route).toBe(200);
@@ -205,7 +206,7 @@ test.describe('Media catalog and prototype discovery', () => {
   });
 
   test('links to all existing local game prototypes without claiming release or multiplayer', async ({ page }) => {
-    await page.goto(new URL('/media.html', BASE_URL).toString(), { waitUntil: 'domcontentloaded' });
+    await page.goto(new URL('/media', BASE_URL).toString(), { waitUntil: 'domcontentloaded' });
     await expect(page.locator('.media-prototype-card')).toHaveCount(5);
     const paths = await page.locator('.media-prototype-card').evaluateAll((links) => links.map((link) => new URL(link.href).pathname).sort());
     expect(paths).toEqual([

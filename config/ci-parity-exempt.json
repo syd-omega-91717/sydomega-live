@@ -6,6 +6,5 @@
   "tests/test_content_pipeline_e2e.py": "Needs the `supabase` CLI and a database (FileNotFoundError: 'supabase' locally); runs in supabase-full-migration-replay.yml.",
   "vercel-deployment-auth-check.sh": "Needs a valid VERCEL_TOKEN secret (exits VERCEL_AUTH=FAIL without one); the deploy path is postponed anyway (see vercel-production.yml env).",
   "vercel-production-smoke.sh": "Fetches the live production site over the network; its result depends on what is deployed, not on the diff.",
-  "vercel-production-surface-smoke.py": "Fetches the live production site over the network (64 s locally); depends on what is deployed, not on the diff.",
-  "select_cloudflare_preview_url.py": "Requires the exact pull request head SHA and the Cloudflare Pages bot deployment comment, which do not exist in a generic local checkout. The pure selector logic is exercised by scripts/tests/test_select_cloudflare_preview_url.py."
+  "vercel-production-surface-smoke.py": "Fetches the live production site over the network (64 s locally); depends on what is deployed, not on the diff."
 }

@@ -9,7 +9,7 @@ The existing repository ruleset `sydomega_merged` (ID `20176798`) is configured 
 - apply only to `refs/heads/main`;
 - use active enforcement;
 - require changes to enter through a pull request;
-- require the reviewed blocking check contexts in `config/github-main-ruleset.json`, with strict up-to-date checks. This includes the exact Cloudflare deployment-preview browser evidence and both HiDPI Chromium regression suites;
+- require the exact emitted check contexts in `config/github-main-ruleset.json`, including `Repository Integrity` and `Capability Evidence`, with strict up-to-date checks. This includes the exact Cloudflare deployment-preview browser evidence and both HiDPI Chromium regression suites;
 - require review-thread resolution;
 - block branch deletion and force pushes;
 - configure no bypass actors.

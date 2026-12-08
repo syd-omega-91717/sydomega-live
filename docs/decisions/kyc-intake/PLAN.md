@@ -1,6 +1,6 @@
 > **Round 4 — 2026-12-08: server-side KYC byte validation (source implementation; deployment pending).**
 > - Profile stages the document in the private uploads bucket, then invokes authenticated `content-ingest` with the dedicated `kyc_identity_document` content type.
-> - The Edge Function downloads actual bytes, limits KYC documents to 10 MiB, accepts only JPEG/PNG/PDF signatures, checks extension and declared MIME consistency, re-checks `kyc_intake_enabled`, and calls `submit_kyc` using the caller's JWT/AAL2 context.
+> - The Edge Function downloads actual bytes, limits KYC documents to 10 MiB, accepts only JPEG/PNG/PDF signatures, checks extension and declared MIME consistency, re-checks `kyc_intake_enabled`, and calls the service-role-only `submit_kyc_from_ingest` bridge with the user id and AAL2 result derived from the verified JWT. The bridge independently enforces consent, intake, approval, path and object-owner checks; the legacy public/private member RPC is dropped.
 > - Explicit rejections are removed and verified by the server. An uncertain RPC outcome preserves the private object so a possible committed submission is not orphaned.
 > - The client performs AAL2 step-up before upload. The flag remains false; this is not permission to collect identity documents.
 > - Source tests cover the signature, size, MIME, flag, caller-session and cleanup contracts. Production deployment, live verification, malware scanning/quarantine, licensed KYC/AML provider integration and legal approval remain outstanding.
@@ -89,7 +89,7 @@ definer function (advisor lint 0029). Every function returns
    - The client stages the file privately and invokes authenticated `content-ingest`
      with the dedicated `kyc_identity_document` content type.
    - The Edge Function re-checks the flag, validates actual bytes and MIME/extension,
-     then calls the service-role-only `submit_kyc_from_ingest` bridge with the user id and AAL2 result derived from the verified JWT. The bridge establishes transaction-local user claims and invokes the existing private `submit_kyc` logic; direct execution of the old public/private member RPC is revoked. Explicit rejection is deleted and
+     then calls the service-role-only `submit_kyc_from_ingest` bridge with the user id and AAL2 result derived from the verified JWT. The bridge independently enforces consent, intake, approval, path and object-owner checks; the old public/private member RPC is dropped. Explicit rejection is deleted and
      verified server-side; uncertain RPC outcomes preserve the private object until
      submission state can be re-read.
    - The Edge Function deletes and verifies a superseded document after successful

@@ -38,6 +38,7 @@ def read(*p):
 
 MIG = read("supabase", "migrations", "20260927110344_kyc_intake_rpcs.sql")
 PROFILE = read("profile.html")
+INGEST = read("supabase", "functions", "content-ingest", "index.ts")
 APPROVALS = read("approvals.js")
 
 
@@ -90,16 +91,38 @@ class Client(unittest.TestCase):
     def test_passport_client_is_defined(self):
         self.assertRegex(PROFILE, r"\bvar ppSb\s*=\s*sb;")
 
-    def test_no_direct_kyc_write(self):
+    def test_kyc_submission_uses_authenticated_server_ingest_not_direct_rpc(self):
         self.assertNotRegex(PROFILE, r"from\('profiles'\)\.update\(\{kyc_status")
-        self.assertIn("ppSb.rpc('submit_kyc',{p_doc_path:path,p_consent:true})", PROFILE)
+        self.assertIn("ppSb.functions.invoke('content-ingest'", PROFILE)
+        self.assertIn("requested_content_type:'kyc_identity_document'", PROFILE)
+        self.assertNotIn("ppSb.rpc('submit_kyc'", PROFILE)
 
-    def test_refused_upload_is_removed(self):
+    def test_kyc_ingest_validates_actual_bytes_and_uses_the_caller_session(self):
+        self.assertIn('body?.requested_content_type === "kyc_identity_document"', INGEST)
+        self.assertIn('new Set(["image/jpeg", "image/png", "application/pdf"])', INGEST)
+        self.assertIn("MAX_KYC_UPLOAD_BYTES = 10 * 1024 * 1024", INGEST)
+        self.assertIn('caller.rpc("get_platform_flag"', INGEST)
+        self.assertIn('caller.rpc("submit_kyc"', INGEST)
+        self.assertIn("detectMime(kycBytes)", INGEST)
+        self.assertIn("KYC_EXTENSIONS", INGEST)
+        self.assertIn("declaredKycMime !== kycMimeType", INGEST)
+        self.assertIn("removeAndConfirm", INGEST)
+        self.assertIn('replaced_cleanup_state', INGEST)
+
+    def test_refused_upload_cleanup_is_server_confirmed_and_uncertain_uploads_are_preserved(self):
         body = PROFILE[PROFILE.index("async function submitKyc()"):]
         body = body[:body.index("\n}\n")]
-        refuse = body.index("if(r.error || res.ok!==true){")
-        self.assertIn("OmegaStorage.remove('uploads',path)", body[refuse:refuse + 400])
-        self.assertIn("OmegaStorage.remove('uploads',res.replaced)", body)
+        self.assertIn("res.cleanup_state==='CONFIRMED'", body)
+        self.assertIn("res.cleanup_state==='UNCONFIRMED'", body)
+        self.assertIn("kyc_submission_uncertain", body)
+        self.assertNotIn("OmegaStorage.remove('uploads',path)", body)
+        self.assertIn("removeAndConfirm(path, folder, objectName)", INGEST)
+
+    def test_aal2_step_up_happens_before_any_kyc_file_upload(self):
+        body = PROFILE[PROFILE.index("async function submitKyc()"):]
+        body = body[:body.index("\n}\n")]
+        self.assertLess(body.index("window.OmegaMFA.stepUp()"), body.index("OmegaStorage.upload('uploads',file)"))
+        self.assertIn("aal2_required", body)
 
     def test_intake_checked_before_upload(self):
         body = PROFILE[PROFILE.index("async function submitKyc()"):]

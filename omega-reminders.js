@@ -152,6 +152,7 @@
 
   function tick() {
     var p = prefs(); if (!p.on || !approved()) return;
+    if (window.OmegaNudgePause && window.OmegaNudgePause.paused()) return;   // the member's one pause (I20): no offer is claimed while it holds
     var ev = evaluate(); if (!ev) return;
     var m = nowMin();
     if (m < QUIET_END || m >= QUIET_START || !canDeliver()) return;

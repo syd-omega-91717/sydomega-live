@@ -113,6 +113,7 @@
   }
   function eligible() {
     if (!prefs().on) return false;
+    if (window.OmegaNudgePause && window.OmegaNudgePause.paused()) return false;   // the member's one pause (I20)
     if (document.visibilityState !== 'visible') return false;
     if (PUBLIC.test(location.pathname)) return false;
     if (!document.body || !document.body.classList.contains('omega-approval-confirmed')) return false;

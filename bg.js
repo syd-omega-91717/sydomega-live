@@ -1379,6 +1379,14 @@ if(!document.querySelector('script[data-omega-theme]')){ var s=document.createEl
     _s_data_omega_mfa_gate.defer=true;
     __omegaAppend(_s_data_omega_mfa_gate);
   }
+  /* One pause for every in-app nudge (intake I20): loaded ahead of the two nudge modules, which ask it before they speak. */
+  if(!document.querySelector('script[data-omega-nudge-pause-mod]')){
+    var _s_data_omega_nudge_pause=document.createElement('script');
+    _s_data_omega_nudge_pause.src='/omega-nudge-pause.js';
+    _s_data_omega_nudge_pause.setAttribute('data-omega-nudge-pause-mod','1');
+    _s_data_omega_nudge_pause.defer=true;
+    __omegaAppend(_s_data_omega_nudge_pause);
+  }
   /* Ritual reminders (FEATURE_IDEAS.md S4): opt-in, inert until the member
      turns them on; loads omega-today.js itself only then. */
   if(!document.querySelector('script[data-omega-reminders-mod]')){

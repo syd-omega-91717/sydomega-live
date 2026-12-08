@@ -9002,6 +9002,7 @@
           ],
           "attributes": {
             "data-tab-action": "today",
+            "data-omega-capability-id": "dashboard-workspace-navigation",
             "data-i18n": "tab_today"
           },
           "type": null,
@@ -9015,7 +9016,8 @@
             "ltab"
           ],
           "attributes": {
-            "data-tab-action": "genesis"
+            "data-tab-action": "genesis",
+            "data-omega-capability-id": "dashboard-workspace-navigation"
           },
           "type": null,
           "name": null
@@ -9029,6 +9031,7 @@
           ],
           "attributes": {
             "data-tab-action": "overview",
+            "data-omega-capability-id": "dashboard-workspace-navigation",
             "data-i18n": "tab_overview"
           },
           "type": null,
@@ -9043,6 +9046,7 @@
           ],
           "attributes": {
             "data-tab-action": "personal",
+            "data-omega-capability-id": "dashboard-workspace-navigation",
             "data-i18n": "tab_personal"
           },
           "type": null,
@@ -9057,6 +9061,7 @@
           ],
           "attributes": {
             "data-tab-action": "platform",
+            "data-omega-capability-id": "dashboard-workspace-navigation",
             "data-i18n": "tab_platform"
           },
           "type": null,
@@ -9071,6 +9076,7 @@
           ],
           "attributes": {
             "data-tab-action": "science",
+            "data-omega-capability-id": "dashboard-workspace-navigation",
             "data-i18n": "tab_science"
           },
           "type": null,

@@ -49,3 +49,27 @@ test("governed uploads accept only the documented signature allowlist", () => {
   assert.throws(() => assertSupportedMime("application/zip"), /unsupported_file_type/);
   assert.throws(() => assertSupportedMime("image/svg+xml"), /unsupported_file_type/);
 });
+
+test("KYC accepts only real JPEG, PNG and PDF signatures with matching metadata", async () => {
+  const { assertKycDocument, KYC_ALLOWED_MIME_TYPES, MAX_KYC_UPLOAD_BYTES } =
+    await import("../../supabase/functions/_shared/content-validation.mjs");
+  assert.deepEqual(KYC_ALLOWED_MIME_TYPES, ["image/jpeg", "image/png", "application/pdf"]);
+  assert.equal(MAX_KYC_UPLOAD_BYTES, 10 * 1024 * 1024);
+  assert.deepEqual(
+    assertKycDocument(bytes(0xff, 0xd8, 0xff, 0x00), "image/jpeg", "proof.jpg"),
+    { mimeType: "image/jpeg", sizeBytes: 4 },
+  );
+  assert.deepEqual(
+    assertKycDocument(bytes(0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a), "image/png", "proof.png"),
+    { mimeType: "image/png", sizeBytes: 8 },
+  );
+  assert.deepEqual(
+    assertKycDocument(ascii("%PDF-1.7"), "application/pdf", "proof.pdf"),
+    { mimeType: "application/pdf", sizeBytes: 8 },
+  );
+  assert.throws(() => assertKycDocument(ascii("<svg/>"), "image/svg+xml", "proof.svg"), /unsupported_kyc_file_type/);
+  assert.throws(() => assertKycDocument(ascii("plain text"), "text/plain", "proof.txt"), /unsupported_kyc_file_type/);
+  assert.throws(() => assertKycDocument(bytes(0xff, 0xd8, 0xff), "image/png", "proof.jpg"), /kyc_mime_mismatch/);
+  assert.throws(() => assertKycDocument(bytes(0xff, 0xd8, 0xff), "image/jpeg", "proof.png"), /kyc_extension_mismatch/);
+  assert.throws(() => assertKycDocument(new Uint8Array(), "application/pdf", "proof.pdf"), /kyc_size_mismatch/);
+});

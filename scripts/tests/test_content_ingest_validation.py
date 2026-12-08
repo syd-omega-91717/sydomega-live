@@ -73,6 +73,7 @@ class ContentIngestValidationTests(unittest.TestCase):
         self.assertLess(kyc.index('caller.rpc("get_platform_flag"'), kyc.index("storage.download(path)"))
         self.assertIn("const listedKycSize = Number(object.metadata?.size)", kyc)
         self.assertLess(kyc.index("listedKycSize"), kyc.index("storage.download(path)"))
+        self.assertLess(kyc.index('claims.aal !== "aal2"'), kyc.index("storage.download(path)"))
         self.assertLess(kyc.index("assertKycDocument(kycBytes"), kyc.index('admin.rpc("submit_kyc_from_ingest"'))
         self.assertIn("kycBlob.size > MAX_KYC_UPLOAD_BYTES", kyc)
 

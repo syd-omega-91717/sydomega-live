@@ -7,8 +7,6 @@ const adminKey = secretKey();
 const publicKey = publishableKey();
 const admin = adminKey ? createClient(url, adminKey) : null;
 
-// KYC intake must remain fail-closed until a real malware scanner is integrated and verified.
-const KYC_MALWARE_SCAN_AVAILABLE = false;
 // Fail closed until a real malware scanner is integrated and independently verified.
 const KYC_MALWARE_SCAN_PIPELINE_AVAILABLE = false;
 
@@ -128,8 +126,6 @@ Deno.serve(async (req: Request) => {
       };
 
       if (body?.consent !== true) return await rejectKyc("consent_required");
-      if (!KYC_MALWARE_SCAN_AVAILABLE) return await rejectKyc("kyc_scanning_unavailable");
-
       // KYC remains closed by default. Re-check the flag server-side before
       // reading identity bytes; a caller cannot bypass the page-level gate.
       const [intake, scanGate, providerGate] = await Promise.all([

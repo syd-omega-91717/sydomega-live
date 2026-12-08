@@ -87,6 +87,8 @@ class Server(unittest.TestCase):
         self.assertIn("drop function if exists private.submit_kyc(text, boolean);", INGEST_MIG)
         self.assertIn("if coalesce(auth.role(), '') <> 'service_role'", INGEST_MIG)
         self.assertIn("if p_aal2 is not true", INGEST_MIG)
+        self.assertIn("kyc_document_scan_enabled", INGEST_MIG)
+        self.assertIn("kyc_provider_approved", INGEST_MIG)
         self.assertIn("p_user_id::text", INGEST_MIG)
         self.assertIn("o.owner_id = p_user_id::text", INGEST_MIG)
         self.assertIn("where id = p_user_id", INGEST_MIG)
@@ -112,6 +114,8 @@ class Client(unittest.TestCase):
         self.assertNotRegex(PROFILE, r"from\('profiles'\)\.update\(\{kyc_status")
         self.assertIn("ppSb.functions.invoke('content-ingest'", PROFILE)
         self.assertIn("requested_content_type:'kyc_identity_document'", PROFILE)
+        self.assertIn("kyc_document_scan_enabled", PROFILE)
+        self.assertIn("kyc_provider_approved", PROFILE)
         self.assertNotIn("ppSb.rpc('submit_kyc'", PROFILE)
 
     def test_kyc_ingest_validates_actual_bytes_and_uses_the_caller_session(self):

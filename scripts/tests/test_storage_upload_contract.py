@@ -179,11 +179,13 @@ class UploadCallContract(unittest.TestCase):
         start = page.index("async function submitKyc()")
         end = page.index("async function withdrawKyc()", start)
         submit = page[start:end]
-        self.assertLess(submit.index("if(!(await kycIntakeOpen()))"), submit.index("OmegaStorage.upload("))
+        self.assertLess(submit.index("var gate=await kycIntakeState();"), submit.index("OmegaStorage.upload("))
         self.assertLess(submit.index("if(!consentEl || !consentEl.checked)"), submit.index("OmegaStorage.upload("))
         self.assertLess(submit.index("window.OmegaMFA.stepUp()"), submit.index("OmegaStorage.upload("))
         self.assertIn("ppSb.functions.invoke('content-ingest'", submit)
         self.assertIn("requested_content_type:'kyc_identity_document'", submit)
+        self.assertIn("kyc_document_scan_enabled", submit)
+        self.assertIn("kyc_provider_approved", submit)
         self.assertNotIn("ppSb.rpc('submit_kyc'", submit)
         self.assertNotIn("OmegaStorage.remove('uploads',path)", submit)
 

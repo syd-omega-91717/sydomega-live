@@ -15,28 +15,28 @@ All 22 names below match both `supabase/config.toml` and `config/omega-edge-func
 
 | Function | Provider version | `verify_jwt` | Auth mode | Source parity | Security boundary / purpose |
 |---|---:|---:|---|---|---|
-| `agent-execute` | 27 | true | `SUPABASE_JWT` | Exact entrypoint match | Requires a valid Supabase JWT; handler performs its own authorization. |
-| `concierge` | 34 | true | `SUPABASE_JWT` | Exact entrypoint match | Authenticated orchestration endpoint. |
-| `concierge-orchestrator` | 41 | true | `SUPABASE_JWT` | Exact entrypoint match | Authenticated orchestration endpoint. |
+| `agent-execute` | 31 | true | `SUPABASE_JWT` | Exact entrypoint match | Requires a valid Supabase JWT; handler performs its own authorization. |
+| `concierge` | 44 | true | `SUPABASE_JWT` | Exact entrypoint match | Authenticated orchestration endpoint. |
+| `concierge-orchestrator` | 52 | true | `SUPABASE_JWT` | Exact entrypoint match | Authenticated orchestration endpoint. |
 | `content-delivery` | 12 | true | `SUPABASE_JWT` | Exact entrypoint match | Authenticated owner-only delivery endpoint. |
-| `content-ingest` | 14 | true | `SUPABASE_JWT` | Exact entrypoint match | Authenticated owner-only ingestion endpoint. |
-| `evidence-graph` | 547 | false | `USER_SESSION` | Exact entrypoint match | Supabase server adapter enforces auth=user and handler requires userClaims.sub. |
-| `growth-orchestrator` | 32 | true | `SUPABASE_JWT` | Exact entrypoint match | Authenticated orchestration endpoint. |
+| `content-ingest` | 15 | true | `SUPABASE_JWT` | Exact entrypoint match | Authenticated owner-only ingestion endpoint. |
+| `evidence-graph` | 548 | false | `USER_SESSION` | Exact entrypoint match | Supabase server adapter enforces auth=user and handler requires userClaims.sub. |
+| `growth-orchestrator` | 35 | true | `SUPABASE_JWT` | Exact entrypoint match | Authenticated orchestration endpoint. |
 | `intel-feed` | 3 | false | `PUBLIC_READONLY` | Exact entrypoint match | Public GET-only Hacker News industry feed; no privileged database writes. |
 | `market-price` | 4 | false | `PUBLIC_READONLY` | Exact entrypoint match | Public GET-only stock/ETF quote proxy; dormant (configured:false) until TWELVE_DATA_API_KEY is set; no privileged database access. |
 | `notify-access` | 2 | false | `SHARED_SECRET` | Exact entrypoint match | Called by the database through pg_net, never by a member. Requires x-omega-webhook-secret to match the Vault secret notify_access_webhook_secret, read through the server-only RPC public.omega_notify_access_secret(); rejects any other caller with 401 (migration 20261025100000). |
-| `omega-knowledge-embedding-worker` | 637 | false | `SHARED_SECRET` | Exact entrypoint match | Worker verifies OMEGA_PROVIDER_WORKER_SECRET in x-omega-worker-secret. |
-| `omega-media-worker` | 727 | false | `SHARED_SECRET` | Exact entrypoint match | Supabase server adapter enforces auth=secret. |
-| `omega-notification-worker` | 726 | false | `SHARED_SECRET` | Exact entrypoint match | Supabase server adapter enforces auth=secret. |
-| `omega-provider-worker` | 548 | false | `SHARED_SECRET` | Exact entrypoint match | Worker verifies OMEGA_PROVIDER_WORKER_SECRET in x-omega-worker-secret. |
-| `omega-runtime-gateway` | 731 | true | `SUPABASE_JWT` | Exact entrypoint match | User-authenticated governed runtime gateway. |
-| `product-orchestrator` | 42 | true | `SUPABASE_JWT` | Exact entrypoint match | Authenticated orchestration endpoint. |
-| `rankings` | 27 | true | `SUPABASE_JWT` | Exact entrypoint match | Authenticated member leaderboard; caller rank derives only from the verified JWT, body user_id is never trusted. |
-| `secrets-health` | 32 | true | `SUPABASE_JWT` | Exact entrypoint match | Authenticated operational health endpoint. |
-| `snapshot-leaderboard` | 26 | true | `SUPABASE_JWT` | Exact entrypoint match | Owner-only on-demand snapshot; the function re-checks profiles.is_owner. The service-key bearer path was removed before deploy (not timing-safe). |
-| `stripe-webhook` | 26 | false | `STRIPE_SIGNATURE` | Exact entrypoint match | Webhook authenticates using Stripe's signed raw request body; Supabase JWT verification is not the webhook trust boundary. |
-| `studio-canon` | 35 | true | `SUPABASE_JWT` | Exact entrypoint match | Owner-only delivery of unreleased Studios canon; the owner flag is re-checked server-side. |
-| `studio-library` | 37 | true | `SUPABASE_JWT` | Exact entrypoint match | Owner-only delivery of the unreleased Studios library (scripts, design documents, catalog); the owner flag is re-checked server-side. |
+| `omega-knowledge-embedding-worker` | 638 | false | `SHARED_SECRET` | Exact entrypoint match | Worker verifies OMEGA_PROVIDER_WORKER_SECRET in x-omega-worker-secret. |
+| `omega-media-worker` | 728 | false | `SHARED_SECRET` | Exact entrypoint match | Supabase server adapter enforces auth=secret. |
+| `omega-notification-worker` | 727 | false | `SHARED_SECRET` | Exact entrypoint match | Supabase server adapter enforces auth=secret. |
+| `omega-provider-worker` | 549 | false | `SHARED_SECRET` | Exact entrypoint match | Worker verifies OMEGA_PROVIDER_WORKER_SECRET in x-omega-worker-secret. |
+| `omega-runtime-gateway` | 732 | true | `SUPABASE_JWT` | Exact entrypoint match | User-authenticated governed runtime gateway. |
+| `product-orchestrator` | 50 | true | `SUPABASE_JWT` | Exact entrypoint match | Authenticated orchestration endpoint. |
+| `rankings` | 32 | true | `SUPABASE_JWT` | Exact entrypoint match | Authenticated member leaderboard; caller rank derives only from the verified JWT, body user_id is never trusted. |
+| `secrets-health` | 39 | true | `SUPABASE_JWT` | Exact entrypoint match | Authenticated operational health endpoint. |
+| `snapshot-leaderboard` | 34 | true | `SUPABASE_JWT` | Exact entrypoint match | Owner-only on-demand snapshot; the function re-checks profiles.is_owner. The service-key bearer path was removed before deploy (not timing-safe). |
+| `stripe-webhook` | 31 | false | `STRIPE_SIGNATURE` | Exact entrypoint match | Webhook authenticates using Stripe's signed raw request body; Supabase JWT verification is not the webhook trust boundary. |
+| `studio-canon` | 40 | true | `SUPABASE_JWT` | Exact entrypoint match | Owner-only delivery of unreleased Studios canon; the owner flag is re-checked server-side. |
+| `studio-library` | 45 | true | `SUPABASE_JWT` | Exact entrypoint match | Owner-only delivery of the unreleased Studios library (scripts, design documents, catalog); the owner flag is re-checked server-side. |
 
 **Before enabling member-facing stock quotes — licensing gate remains.** Twelve Data's terms were read on 2026-11-04
 (`https://twelvedata.com/terms`, "Last updated: January 1, 2026", fetched through a cached copy, so confirm

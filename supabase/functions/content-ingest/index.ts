@@ -1,18 +1,12 @@
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.39.8";
 import { secretKey, publishableKey } from "../_shared/keys.ts";
-import { assertUploadSize, assertSupportedMime, detectMime, sha256Hex } from "../_shared/content-validation.mjs";
+import { assertUploadSize, assertSupportedMime, assertKycDocument, MAX_KYC_UPLOAD_BYTES, detectMime, sha256Hex } from "../_shared/content-validation.mjs";
 
 const url = Deno.env.get("SUPABASE_URL")!;
 const adminKey = secretKey();
 const publicKey = publishableKey();
 const admin = adminKey ? createClient(url, adminKey) : null;
-const MAX_KYC_UPLOAD_BYTES = 10 * 1024 * 1024;
-const KYC_ALLOWED_MIME_TYPES = new Set(["image/jpeg", "image/png", "application/pdf"]);
-const KYC_EXTENSIONS: Record<string, string[]> = {
-  "image/jpeg": ["jpg", "jpeg"],
-  "image/png": ["png"],
-  "application/pdf": ["pdf"],
-};
+
 
 const json = (body: unknown, status = 200) =>
   new Response(JSON.stringify(body), {
@@ -117,23 +111,28 @@ Deno.serve(async (req: Request) => {
       if (kycDownloadError || !kycBlob) {
         return json({ ok: false, error: "kyc_validation_unavailable", cleanup_state: "NOT_ATTEMPTED" });
       }
-      if (!Number.isFinite(kycBlob.size) || kycBlob.size <= 0 || kycBlob.size > MAX_KYC_UPLOAD_BYTES) {
-        return await rejectKyc("kyc_file_too_large");
+      if (!Number.isFinite(kycBlob.size) || kycBlob.size <= 0) {
+        return await rejectKyc("kyc_size_mismatch");
       }
+      if (kycBlob.size > MAX_KYC_UPLOAD_BYTES) return await rejectKyc("kyc_file_too_large");
 
       const kycBytes = new Uint8Array(await kycBlob.arrayBuffer());
       if (kycBytes.byteLength !== kycBlob.size) return await rejectKyc("kyc_size_mismatch");
-      const kycMimeType = detectMime(kycBytes);
-      if (!KYC_ALLOWED_MIME_TYPES.has(kycMimeType)) return await rejectKyc("unsupported_kyc_file_type");
-
       const declaredKycMime = object.metadata?.mimetype;
-      if (typeof declaredKycMime === "string" && declaredKycMime && declaredKycMime !== kycMimeType) {
-        return await rejectKyc("kyc_mime_mismatch");
+      let kycValidation;
+      try {
+        kycValidation = assertKycDocument(kycBytes, declaredKycMime, objectName);
+      } catch (error) {
+        const reason = error instanceof Error ? error.message : "kyc_validation_unavailable";
+        if ([
+          "unsupported_kyc_file_type",
+          "kyc_mime_mismatch",
+          "kyc_extension_mismatch",
+          "kyc_size_mismatch",
+        ].includes(reason)) return await rejectKyc(reason);
+        return json({ ok: false, error: "kyc_validation_unavailable", cleanup_state: "NOT_ATTEMPTED" });
       }
-      const extension = objectName.includes(".") ? objectName.split(".").pop()!.toLowerCase() : "";
-      if (!(KYC_EXTENSIONS[kycMimeType] || []).includes(extension)) {
-        return await rejectKyc("kyc_extension_mismatch");
-      }
+      const kycMimeType = kycValidation.mimeType;
 
       let submission;
       try {

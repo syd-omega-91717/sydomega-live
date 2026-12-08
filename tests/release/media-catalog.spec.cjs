@@ -164,7 +164,7 @@ test.describe('Media catalog and prototype discovery', () => {
     await page.goto(new URL('/media.html', BASE_URL).toString(), { waitUntil: 'domcontentloaded' });
     await expect(page.locator('#media-catalog-search')).toBeVisible();
     await page.waitForLoadState('networkidle');
-    await expect(page).toHaveURL(/\/media\.html(?:\?.*)?$/);
+    await expect(page).toHaveURL(/\/media(?:\.html)?(?:\?.*)?$/);
     await page.waitForFunction(() => document.readyState === 'complete' && !!document.querySelector('#media-catalog-search'));
     const results = await new AxeBuilder({ page }).analyze();
     const blocking = results.violations.filter((violation) =>

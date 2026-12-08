@@ -39,6 +39,7 @@ def read(*p):
 
 
 MIG = read("supabase", "migrations", "20260927110344_kyc_intake_rpcs.sql")
+INGEST_MIG = read("supabase", "migrations", "20261208204900_kyc_ingest_only_rpc.sql")
 PROFILE = read("profile.html")
 INGEST = read("supabase", "functions", "content-ingest", "index.ts")
 VALIDATION = read("supabase", "functions", "_shared", "content-validation.mjs")
@@ -81,6 +82,27 @@ class Server(unittest.TestCase):
             m = re.search(r"create or replace function public\.%s\([^)]*\)\s*returns jsonb language sql[^\n]*security invoker" % fn, MIG)
             self.assertIsNotNone(m, fn)
 
+    def test_kyc_database_write_cannot_bypass_the_byte_validating_edge_function(self):
+        self.assertIn(
+            "revoke execute on function public.submit_kyc(text, boolean)\\n  from public, anon, authenticated, service_role;",
+            INGEST_MIG,
+        )
+        self.assertIn(
+            "revoke execute on function private.submit_kyc(text, boolean)\\n  from public, anon, authenticated, service_role;",
+            INGEST_MIG,
+        )
+        self.assertIn("if coalesce(auth.role(), '') <> 'service_role'", INGEST_MIG)
+        self.assertIn("set_config(\\n    'request.jwt.claims'", INGEST_MIG)
+        self.assertIn("'aal', 'aal2'", INGEST_MIG)
+        self.assertIn(
+            "grant execute on function public.submit_kyc_from_ingest(uuid, text, boolean, boolean)\\n  to service_role;",
+            INGEST_MIG,
+        )
+        self.assertIn(
+            "revoke execute on function public.submit_kyc_from_ingest(uuid, text, boolean, boolean)\\n  from public, anon, authenticated;",
+            INGEST_MIG,
+        )
+
     def test_guard_trigger_still_omits_kyc(self):
         # submit_kyc relies on guard_profile_privileges not blocking kyc_*.
         for f in ("0085_permanent_access_policy.sql", "20260927143525_guard_profile_trial_expiry.sql"):
@@ -112,7 +134,10 @@ class Client(unittest.TestCase):
         self.assertIn("KYC_EXTENSIONS", VALIDATION)
         self.assertIn("declaredMime !== mimeType", VALIDATION)
         self.assertIn('caller.rpc("get_platform_flag"', INGEST)
-        self.assertIn('caller.rpc("submit_kyc"', INGEST)
+        self.assertIn('admin.rpc("submit_kyc_from_ingest"', INGEST)
+        self.assertIn("requestJwtClaims(req)", INGEST)
+        self.assertIn("claims.sub !== userId", INGEST)
+        self.assertIn('claims.aal !== "aal2"', INGEST)
         self.assertIn("removeAndConfirm", INGEST)
         self.assertIn('replaced_cleanup_state', INGEST)
 

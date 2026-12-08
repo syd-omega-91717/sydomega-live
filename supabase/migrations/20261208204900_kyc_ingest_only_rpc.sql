@@ -37,6 +37,12 @@ begin
   if not coalesce(private.get_platform_flag('kyc_intake_enabled'), false) then
     return jsonb_build_object('ok', false, 'error', 'intake_closed');
   end if;
+  if not coalesce(private.get_platform_flag('kyc_document_scan_enabled'), false) then
+    return jsonb_build_object('ok', false, 'error', 'kyc_scanning_unavailable');
+  end if;
+  if not coalesce(private.get_platform_flag('kyc_provider_approved'), false) then
+    return jsonb_build_object('ok', false, 'error', 'kyc_provider_not_approved');
+  end if;
   if p_consent is not true then
     return jsonb_build_object('ok', false, 'error', 'consent_required');
   end if;

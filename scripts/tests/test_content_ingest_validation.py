@@ -34,8 +34,8 @@ class ContentIngestValidationTests(unittest.TestCase):
     def test_kyc_branch_has_a_separate_server_side_signature_and_retention_contract(self):
         source = FUNCTION.read_text(encoding="utf-8")
         self.assertIn('body?.requested_content_type === "kyc_identity_document"', source)
-        self.assertIn("const KYC_MALWARE_SCAN_AVAILABLE = false", source)
-        self.assertIn('if (!KYC_MALWARE_SCAN_AVAILABLE) return await rejectKyc("kyc_scanning_unavailable")', source)
+        self.assertIn("const KYC_MALWARE_SCAN_PIPELINE_AVAILABLE = false", source)
+        self.assertIn("scanGate.data !== true || !KYC_MALWARE_SCAN_PIPELINE_AVAILABLE", source)
         helper = HELPER.read_text(encoding="utf-8")
         self.assertIn("assertKycDocument(kycBytes, declaredKycMime, objectName)", source)
         self.assertIn("MAX_KYC_UPLOAD_BYTES = 10 * 1024 * 1024", helper)

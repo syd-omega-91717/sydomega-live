@@ -82,12 +82,18 @@ definer function (advisor lint 0029). Every function returns
    - It writes a `raise log` line naming the actor, the target and the verdict.
 4. **`kyc_queue()`, called by the owner.** It lists submitted rows: id, display name,
    submitted time and path. It returns nothing to non-owners.
-5. **Client.**
+5. **Client and server.**
    - `profile.html` reads the flag before uploading. When closed, it shows why and
      disables the button.
-   - On **any** `ok:false` (including a flag flipped mid-flight) it removes the uploaded file (the member may DELETE in their own
-     folder: the policy was verified live).
-   - It deletes a superseded document after a successful resubmission.
+   - Before upload, the client requires AAL2 step-up through the enrolled authenticator.
+   - The client stages the file privately and invokes authenticated `content-ingest`
+     with the dedicated `kyc_identity_document` content type.
+   - The Edge Function re-checks the flag, validates actual bytes and MIME/extension,
+     then calls `submit_kyc` using the caller JWT. Explicit rejection is deleted and
+     verified server-side; uncertain RPC outcomes preserve the private object until
+     submission state can be re-read.
+   - The Edge Function deletes and verifies a superseded document after successful
+     resubmission; the client warns if that cleanup is not confirmed.
 6. **Owner review.** `approvals.html` gets a KYC section listing the queue:
    - VIEW opens a **60-second** signed URL (the owner may read `uploads` under the live
      storage policy);

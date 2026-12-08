@@ -1,3 +1,10 @@
+> **Round 4 — 2026-12-08: server-side KYC byte validation (source implementation; deployment pending).**
+> - Profile stages the document in the private uploads bucket, then invokes authenticated `content-ingest` with the dedicated `kyc_identity_document` content type.
+> - The Edge Function downloads actual bytes, limits KYC documents to 10 MiB, accepts only JPEG/PNG/PDF signatures, checks extension and declared MIME consistency, re-checks `kyc_intake_enabled`, and calls `submit_kyc` using the caller's JWT/AAL2 context.
+> - Explicit rejections are removed and verified by the server. An uncertain RPC outcome preserves the private object so a possible committed submission is not orphaned.
+> - The client performs AAL2 step-up before upload. The flag remains false; this is not permission to collect identity documents.
+> - Source tests cover the signature, size, MIME, flag, caller-session and cleanup contracts. Production deployment, live verification, malware scanning/quarantine, licensed KYC/AML provider integration and legal approval remain outstanding.
+
 # Status: APPROVED-BY-CODEX
 
 > **Round 3 — 2026-09-27: retention rule, privacy notice, consent, withdrawal, owner switch.** Owner request: "a retention rule and a privacy notice for ID documents … do all the needs correctly."

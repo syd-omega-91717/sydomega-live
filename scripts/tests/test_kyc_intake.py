@@ -116,6 +116,7 @@ class Client(unittest.TestCase):
         self.assertIn("requested_content_type:'kyc_identity_document'", PROFILE)
         self.assertIn("kyc_document_scan_enabled", PROFILE)
         self.assertIn("kyc_provider_approved", PROFILE)
+        self.assertIn("KYC_MALWARE_SCAN_PIPELINE_AVAILABLE=false", PROFILE)
         self.assertNotIn("ppSb.rpc('submit_kyc'", PROFILE)
 
     def test_kyc_ingest_validates_actual_bytes_and_uses_the_service_role_bridge(self):

@@ -142,6 +142,13 @@ Deno.serve(async (req: Request) => {
       }
       if (providerGate.data !== true) return await rejectKyc("kyc_provider_not_approved");
 
+      // Use Storage metadata as a bounded preflight only; the downloaded Blob
+      // size remains authoritative and is checked again below.
+      const listedKycSize = Number(object.metadata?.size);
+      if (Number.isFinite(listedKycSize) && listedKycSize > MAX_KYC_UPLOAD_BYTES) {
+        return await rejectKyc("kyc_file_too_large");
+      }
+
       const { data: kycBlob, error: kycDownloadError } = await storage.download(path);
       if (kycDownloadError || !kycBlob) {
         return json({ ok: false, error: "kyc_validation_unavailable", cleanup_state: "NOT_ATTEMPTED" });

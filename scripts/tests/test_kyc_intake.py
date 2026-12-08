@@ -85,7 +85,7 @@ class Server(unittest.TestCase):
     def test_kyc_database_write_cannot_bypass_the_byte_validating_edge_function(self):
         self.assertIn("drop function if exists public.submit_kyc(text, boolean);", INGEST_MIG)
         self.assertIn("drop function if exists private.submit_kyc(text, boolean);", INGEST_MIG)
-        self.assertIn("if coalesce(auth.role(), '') <> 'service_role'", INGEST_MIG)
+        self.assertIn("if coalesce(auth.jwt()->>'role', '') <> 'service_role'", INGEST_MIG)
         self.assertIn("if p_aal2 is not true", INGEST_MIG)
         self.assertIn("kyc_document_scan_enabled", INGEST_MIG)
         self.assertIn("kyc_provider_approved", INGEST_MIG)

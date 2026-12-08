@@ -45,3 +45,19 @@ The KYC file picker is narrowed to JPEG, PNG, and PDF. KYC remains on its dedica
 4. Add malware scanning/quarantine before any public delivery or AI ingestion.
 5. Only after callsites and server validation are proven, apply the matching bucket-level allowlist through an approved migration/Storage configuration change.
 6. Run controlled authenticated upload, registration, signed download, expiry, deletion, cleanup, and audit tests; do not use production member content as test data.
+
+
+## Follow-up — server-side KYC validation (2026-12-08)
+
+The KYC path remains separate from the general `storage_files` content registry, but it no longer relies on the browser's `accept` attribute or a direct client RPC. The profile page stages the file in the private `uploads` bucket and invokes authenticated `content-ingest` with `requested_content_type: kyc_identity_document`.
+
+The server re-downloads the private object and enforces:
+
+- JPEG, PNG or PDF byte signature only;
+- extension and declared Storage MIME consistency;
+- a 10 MiB KYC-specific limit;
+- a fresh server-side `kyc_intake_enabled` check;
+- the existing `submit_kyc` RPC using the caller's JWT and AAL2 session;
+- verified cleanup for explicit rejection and replacement, while preserving an object when RPC outcome is uncertain.
+
+The client performs AAL2 step-up before upload. The intake flag remains **false**. This source change is not yet deployed or live-verified. It does not provide malware scanning, legal clearance, or a licensed KYC/AML provider.

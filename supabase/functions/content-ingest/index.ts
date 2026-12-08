@@ -1,44 +1,20 @@
-import { createClient } from "https://esm.sh/@supabase/supabase-js@2.39.8";
-import { secretKey, publishableKey } from "../_shared/keys.ts";
+import { withSupabase } from "npm:@supabase/server@1.10.0";
 import { assertUploadSize, assertSupportedMime, assertKycDocument, MAX_KYC_UPLOAD_BYTES, detectMime, sha256Hex } from "../_shared/content-validation.mjs";
 
-const url = Deno.env.get("SUPABASE_URL")!;
-const adminKey = secretKey();
-const publicKey = publishableKey();
-const admin = adminKey ? createClient(url, adminKey) : null;
+const corsHeaders = {
+  "Access-Control-Allow-Origin": "*",
+  "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
+  "Access-Control-Allow-Methods": "POST, OPTIONS",
+};
 
 // Fail closed until a real malware scanner is integrated and independently verified.
 const KYC_MALWARE_SCAN_PIPELINE_AVAILABLE = false;
 
-
 const json = (body: unknown, status = 200) =>
   new Response(JSON.stringify(body), {
     status,
-    headers: { "Content-Type": "application/json", "Cache-Control": "no-store" },
+    headers: { ...corsHeaders, "Content-Type": "application/json", "Cache-Control": "no-store" },
   });
-
-function callerClient(req: Request) {
-  const auth = req.headers.get("Authorization");
-  if (!auth || !publicKey) return null;
-  return createClient(url, publicKey, { global: { headers: { Authorization: auth } } });
-}
-
-function requestJwtClaims(req: Request): Record<string, unknown> | null {
-  const authorization = req.headers.get("Authorization") || "";
-  const token = authorization.replace(/^Bearer\s+/i, "");
-  const parts = token.split(".");
-  if (parts.length !== 3 || !parts[1]) return null;
-  try {
-    const encoded = parts[1].replace(/-/g, "+").replace(/_/g, "/");
-    const padded = encoded.padEnd(Math.ceil(encoded.length / 4) * 4, "=");
-    const binary = atob(padded);
-    const payload = Uint8Array.from(binary, (character) => character.charCodeAt(0));
-    const claims = JSON.parse(new TextDecoder().decode(payload));
-    return claims && typeof claims === "object" && !Array.isArray(claims) ? claims : null;
-  } catch {
-    return null;
-  }
-}
 
 function safeName(value: unknown): string {
   if (typeof value !== "string" || !value.trim() || value.length > 255) {
@@ -66,20 +42,12 @@ function parseOwnedPath(value: unknown, userId: string): { path: string; folder:
   return { path: value, folder, objectName };
 }
 
-async function removeAndConfirm(path: string, folder: string, objectName: string): Promise<boolean> {
-  if (!admin) return false;
-  const storage = admin.storage.from("uploads");
-  const removed = await storage.remove([path]);
-  if (removed.error) return false;
-  const { data, error } = await storage.list(folder, { limit: 100, search: objectName });
-  if (error) return false;
-  return !(data || []).some((entry) => entry.name === objectName && entry.id);
-}
-
-Deno.serve(async (req: Request) => {
+const handler = withSupabase({ auth: "user" }, async (req: Request, ctx) => {
   if (req.method !== "POST") return json({ error: "method_not_allowed" }, 405);
-  const caller = callerClient(req);
+  const caller = ctx.supabase;
+  const admin = ctx.supabaseAdmin;
   if (!caller) return json({ error: "not_authenticated" }, 401);
+  if (!admin) return json({ error: "server_not_configured" }, 503);
   let userId: string | null = null;
   try {
     const { data, error } = await caller.auth.getUser();
@@ -88,7 +56,15 @@ Deno.serve(async (req: Request) => {
     userId = null;
   }
   if (!userId) return json({ error: "not_authenticated" }, 401);
-  if (!admin) return json({ error: "server_not_configured" }, 503);
+
+  const removeAndConfirm = async (path: string, folder: string, objectName: string): Promise<boolean> => {
+    const storage = admin.storage.from("uploads");
+    const removed = await storage.remove([path]);
+    if (removed.error) return false;
+    const { data, error } = await storage.list(folder, { limit: 100, search: objectName });
+    if (error) return false;
+    return !(data || []).some((entry) => entry.name === objectName && entry.id);
+  };
 
   try {
     const body = await req.json();
@@ -142,7 +118,7 @@ Deno.serve(async (req: Request) => {
       }
       if (providerGate.data !== true) return await rejectKyc("kyc_provider_not_approved");
 
-      const claims = requestJwtClaims(req);
+      const claims = ctx.jwtClaims as Record<string, unknown> | null;
       if (!claims || claims.sub !== userId || claims.role !== "authenticated") {
         return await rejectKyc("not_authenticated");
       }
@@ -382,3 +358,9 @@ Deno.serve(async (req: Request) => {
     );
   }
 });
+
+Deno.serve((req: Request) =>
+  req.method === "OPTIONS"
+    ? new Response("ok", { headers: corsHeaders })
+    : handler(req)
+);

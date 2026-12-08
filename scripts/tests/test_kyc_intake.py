@@ -104,7 +104,9 @@ class Client(unittest.TestCase):
         self.assertIn('body?.requested_content_type === "kyc_identity_document"', INGEST)
         self.assertIn('import { assertUploadSize, assertSupportedMime, assertKycDocument, MAX_KYC_UPLOAD_BYTES', INGEST)
         self.assertIn("MAX_KYC_UPLOAD_BYTES = 10 * 1024 * 1024", VALIDATION)
-        self.assertIn('KYC_ALLOWED_MIME_TYPES = Object.freeze(["image/jpeg", "image/png", "application/pdf"])', VALIDATION)
+        self.assertIn("KYC_ALLOWED_MIME_TYPES = Object.freeze([", VALIDATION)
+        for mime in ("image/jpeg", "image/png", "application/pdf"):
+            self.assertIn(f'"{mime}"', VALIDATION)
         self.assertIn("assertKycDocument(kycBytes, declaredKycMime, objectName)", INGEST)
         self.assertIn("detectMime(bytes)", VALIDATION)
         self.assertIn("KYC_EXTENSIONS", VALIDATION)

@@ -55,6 +55,9 @@ class ContentIngestValidationTests(unittest.TestCase):
         self.assertIn('caller.rpc("submit_kyc"', kyc)
         self.assertNotIn("admin.rpc(", kyc)
         self.assertIn('if (intake.data !== true)', kyc)
+        self.assertLess(kyc.index('caller.rpc("get_platform_flag"'), kyc.index("storage.download(path)"))
+        self.assertLess(kyc.index("assertKycDocument(kycBytes"), kyc.index('caller.rpc("submit_kyc"'))
+        self.assertIn("kycBlob.size > MAX_KYC_UPLOAD_BYTES", kyc)
 
     def test_private_content_delivery_forces_attachment_download(self):
         source = DELIVERY.read_text(encoding="utf-8")

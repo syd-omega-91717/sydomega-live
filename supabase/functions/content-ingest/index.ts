@@ -28,7 +28,9 @@ function requestJwtClaims(req: Request): Record<string, unknown> | null {
   try {
     const encoded = parts[1].replace(/-/g, "+").replace(/_/g, "/");
     const padded = encoded.padEnd(Math.ceil(encoded.length / 4) * 4, "=");
-    const claims = JSON.parse(atob(padded));
+    const binary = atob(padded);
+    const payload = Uint8Array.from(binary, (character) => character.charCodeAt(0));
+    const claims = JSON.parse(new TextDecoder().decode(payload));
     return claims && typeof claims === "object" && !Array.isArray(claims) ? claims : null;
   } catch {
     return null;

@@ -180,17 +180,20 @@ test.describe('Media catalog and prototype discovery', () => {
     await expect(page.locator('#media-filter-count')).toHaveText('13 / 13 WORKS');
 
     await page.locator('#media-filter-series').click();
-    await expect(page.locator('#media-grid .franchise-card:visible')).toHaveCount(1);
+    await expect(page.locator('#media-grid .franchise-card:not(.media-series-card):visible')).toHaveCount(0);
     await expect(page.locator('.media-series-card')).toBeVisible();
 
     await page.locator('#media-filter-film').click();
     await expect(page.locator('#media-grid .franchise-card:not(.media-series-card):visible')).toHaveCount(12);
+    await expect(page.locator('.media-series-card')).toBeHidden();
 
     await page.locator('#media-catalog-search').fill('not-a-real-omega-title');
     await expect(page.locator('#media-filter-empty')).toBeVisible();
     await expect(page.locator('#media-filter-count')).toHaveText('0 / 13 WORKS');
+    await expect(page.locator('#media-grid .franchise-card:visible')).toHaveCount(0);
     await page.locator('#media-catalog-search').fill('Myth of the Stones');
     await expect(page.locator('#media-grid .franchise-card:visible')).toHaveCount(1);
+    await expect(page.locator('.media-series-card')).toBeHidden();
     await expect(page.locator('#media-filter-count')).toHaveText('1 / 13 WORKS');
   });
 

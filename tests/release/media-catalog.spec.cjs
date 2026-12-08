@@ -160,6 +160,26 @@ test.describe('Media catalog and prototype discovery', () => {
     });
   });
 
+  test('canvas-backed glyphs retain an accessible image role after enhancement', async ({ page }) => {
+    await page.goto(new URL('/media', BASE_URL).toString(), { waitUntil: 'domcontentloaded' });
+    await expect(page.locator('#media-catalog-search')).toBeVisible();
+    await page.waitForLoadState('networkidle');
+    await page.waitForFunction(() => {
+      const marks = document.querySelectorAll('.poster-glyph canvas, .game-icon canvas, .omega-sig canvas');
+      return marks.length > 0 && Array.from(marks).every((canvas) => {
+        const host = canvas.parentElement;
+        return host && host.getAttribute('role') === 'img' && !!host.getAttribute('aria-label');
+      });
+    });
+    const invalidMarks = await page.locator('.poster-glyph canvas, .game-icon canvas, .omega-sig canvas').evaluateAll((canvases) =>
+      canvases.filter((canvas) => {
+        const host = canvas.parentElement;
+        return !host || host.getAttribute('role') !== 'img' || !host.getAttribute('aria-label');
+      }).length
+    );
+    expect(invalidMarks).toBe(0);
+  });
+
   test('media catalog has no critical or serious accessibility violations', async ({ page }) => {
     await page.goto(new URL('/media', BASE_URL).toString(), { waitUntil: 'domcontentloaded' });
     await expect(page.locator('#media-catalog-search')).toBeVisible();

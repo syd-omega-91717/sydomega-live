@@ -6,6 +6,8 @@ const url = Deno.env.get("SUPABASE_URL")!;
 const adminKey = secretKey();
 const publicKey = publishableKey();
 const admin = adminKey ? createClient(url, adminKey) : null;
+// Fail closed until a real malware scanner is integrated and independently verified.
+const KYC_MALWARE_SCAN_PIPELINE_AVAILABLE = false;
 
 
 const json = (body: unknown, status = 200) =>

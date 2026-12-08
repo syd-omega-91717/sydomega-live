@@ -137,10 +137,10 @@ Deno.serve(async (req: Request) => {
         return await rejectKyc("kyc_intake_unavailable");
       }
       if (intake.data !== true) return await rejectKyc("intake_closed");
-      if (providerGate.data !== true) return await rejectKyc("kyc_provider_not_approved");
       if (scanGate.data !== true || !KYC_MALWARE_SCAN_PIPELINE_AVAILABLE) {
         return await rejectKyc("kyc_scanning_unavailable");
       }
+      if (providerGate.data !== true) return await rejectKyc("kyc_provider_not_approved");
 
       const { data: kycBlob, error: kycDownloadError } = await storage.download(path);
       if (kycDownloadError || !kycBlob) {

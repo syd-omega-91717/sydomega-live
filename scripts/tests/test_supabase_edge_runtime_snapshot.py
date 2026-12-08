@@ -118,6 +118,20 @@ class SupabaseEdgeRuntimeSnapshotTests(unittest.TestCase):
                 self.assertEqual(auth_mode, AUTH[name]["auth_mode"])
                 self.assertEqual(item["source_parity"], "EXACT_ENTRYPOINT_MATCH")
 
+    def test_go_live_document_capture_and_source_commit_match_runtime_snapshot(self):
+        self.assertIn(
+            f"Provider inventory refreshed {SNAPSHOT['captured_at']}",
+            GO_LIVE,
+        )
+        self.assertIn(
+            f"at commit `{SNAPSHOT['source_tree_commit']}`",
+            GO_LIVE,
+        )
+        self.assertIn(
+            f"captured {SNAPSHOT['captured_at'][:10]}",
+            GO_LIVE,
+        )
+
     def test_snapshot_does_not_claim_runtime_health_or_publish_project_ref(self):
         self.assertNotIn("project_ref", SNAPSHOT)
         note = SNAPSHOT["verification_note"].lower()

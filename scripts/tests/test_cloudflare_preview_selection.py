@@ -49,6 +49,13 @@ class CloudflarePreviewSelectionTests(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertEqual(result.stdout.strip(), "")
 
+    def test_selector_is_run_locally_and_has_no_stale_parity_exemption(self):
+        exemptions = json.loads((ROOT / "config/ci-parity-exempt.json").read_text(encoding="utf-8"))
+        suite = (ROOT / "scripts/contract-suite.py").read_text(encoding="utf-8")
+        self.assertNotIn("select_cloudflare_preview_url.py", exemptions)
+        self.assertIn("scripts/select_cloudflare_preview_url.py", suite)
+        self.assertIn("scripts/tests/test_cloudflare_preview_selection.py", suite)
+
     def test_ignores_non_cloudflare_comments(self):
         comments = [{
             "user": {"login": "human"},

@@ -2,7 +2,7 @@
 > - Profile stages the document in the private uploads bucket, then invokes authenticated `content-ingest` with the dedicated `kyc_identity_document` content type.
 > - The Edge Function downloads actual bytes, limits KYC documents to 10 MiB, accepts only JPEG/PNG/PDF signatures, checks extension and declared MIME consistency, re-checks `kyc_intake_enabled`, and calls the service-role-only `submit_kyc_from_ingest` bridge with the user id and AAL2 result derived from the verified JWT. The bridge independently enforces consent, intake, approval, path and object-owner checks; the legacy public/private member RPC is dropped.
 > - Explicit rejections are removed and verified by the server. An uncertain RPC outcome preserves the private object so a possible committed submission is not orphaned.
-> - The client performs AAL2 step-up before upload. The flag remains false; this is not permission to collect identity documents.
+> - The client performs AAL2 step-up before upload. The flag remains false; the profile and Edge Function additionally require `kyc_document_scan_enabled` and `kyc_provider_approved`, with a source-level scanner hard stop until a real scanner is integrated. This is not permission to collect identity documents.
 > - Source tests cover the signature, size, MIME, flag, caller-session and cleanup contracts. Production deployment, live verification, malware scanning/quarantine, licensed KYC/AML provider integration and legal approval remain outstanding.
 
 # Status: APPROVED-BY-CODEX

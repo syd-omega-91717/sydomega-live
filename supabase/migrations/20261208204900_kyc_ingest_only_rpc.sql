@@ -5,6 +5,10 @@
 
 begin;
 
+-- The public SECURITY INVOKER wrapper calls this private bridge as service_role.
+-- Grant schema resolution only to the server role; no client role gains access.
+grant usage on schema private to service_role;
+
 -- No client may call the legacy member RPC directly after this migration.
 drop function if exists public.submit_kyc(text, boolean);
 drop function if exists private.submit_kyc(text, boolean);

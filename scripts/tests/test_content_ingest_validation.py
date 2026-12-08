@@ -31,6 +31,27 @@ class ContentIngestValidationTests(unittest.TestCase):
         self.assertIn('rights_state: "UNVERIFIED"', source)
         self.assertNotIn("checksum: null", source)
 
+    def test_kyc_branch_has_a_separate_server_side_signature_and_retention_contract(self):
+        source = FUNCTION.read_text(encoding="utf-8")
+        self.assertIn('body?.requested_content_type === "kyc_identity_document"', source)
+        self.assertIn('new Set(["image/jpeg", "image/png", "application/pdf"])', source)
+        self.assertIn("MAX_KYC_UPLOAD_BYTES = 10 * 1024 * 1024", source)
+        self.assertIn("detectMime(kycBytes)", source)
+        self.assertIn("declaredKycMime !== kycMimeType", source)
+        self.assertIn("KYC_EXTENSIONS", source)
+        self.assertIn('caller.rpc("get_platform_flag"', source)
+        self.assertIn('caller.rpc("submit_kyc"', source)
+        self.assertIn("removeAndConfirm(path, folder, objectName)", source)
+        self.assertIn('replaced_cleanup_state: replacedCleanupState', source)
+
+    def test_kyc_rpc_uses_the_authenticated_caller_not_the_admin_client(self):
+        source = FUNCTION.read_text(encoding="utf-8")
+        kyc = source[source.index('body?.requested_content_type === "kyc_identity_document"'):]
+        kyc = kyc[:kyc.index("// Never trust client-supplied size or MIME.")]
+        self.assertIn('caller.rpc("submit_kyc"', kyc)
+        self.assertNotIn("admin.rpc(", kyc)
+        self.assertIn('if (intake.data !== true)', kyc)
+
     def test_private_content_delivery_forces_attachment_download(self):
         source = DELIVERY.read_text(encoding="utf-8")
         self.assertIn(".createSignedUrl(file.storage_path, 900, { download: true })", source)

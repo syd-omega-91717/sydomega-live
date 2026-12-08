@@ -15,7 +15,7 @@
 > - **Erasure and deletion never strand a document** (`20260927142646`): both refuse while one exists and return its path; `OmegaStorage.clearIdentityDocThen` deletes it and retries.
 > - **Found and fixed on the way (live, measured):** `request_account_erasure` and `deactivate_account` failed for every member (guard trigger `text[] || 'x'` → 22P02), and **`approve_member` failed for every approval** (all 10 notification writers omit NOT NULL `title`/`type` → 23502; `notifications` had 0 rows ever). Migrations `20260927142829`, `20260927143525`, `20260927143903`.
 > - **Owner switch:** OPEN/CLOSE INTAKE on approvals.html (`owner_set_kyc_intake`). Intake is still **closed**; opening it is the owner's decision.
-> - Verified live in rolled-back blocks; tests `scripts/tests/test_kyc_intake.py` (29).
+> - Verified live in rolled-back blocks; tests `scripts/tests/test_kyc_intake.py` (31, including byte-signature and AAL2 contracts).
 
 # Plan: KYC document intake that actually saves, dormant behind a flag
 

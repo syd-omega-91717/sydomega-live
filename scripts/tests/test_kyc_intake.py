@@ -93,6 +93,10 @@ class Server(unittest.TestCase):
         self.assertIn("to service_role;", INGEST_MIG)
         self.assertIn("from public, anon, authenticated;", INGEST_MIG)
         self.assertIn("grant usage on schema private to service_role", INGEST_MIG)
+        self.assertIn("security invoker", INGEST_MIG[INGEST_MIG.index("function private.submit_kyc_from_ingest"):INGEST_MIG.index("$function$", INGEST_MIG.index("function private.submit_kyc_from_ingest"))])
+        self.assertIn("grant select (id, kyc_status, kyc_doc_path, access_approved, is_owner)", INGEST_MIG)
+        self.assertIn("grant update (kyc_status, kyc_doc_path, kyc_submitted_at, kyc_consent_at, kyc_reviewed_at, kyc_doc_purged_at)", INGEST_MIG)
+        self.assertNotIn("security definer", INGEST_MIG.lower())
         self.assertNotIn("grant usage on schema private to authenticated", INGEST_MIG)
         self.assertNotIn("set_config", INGEST_MIG)
 

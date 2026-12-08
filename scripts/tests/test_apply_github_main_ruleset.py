@@ -43,10 +43,10 @@ class RulesetConfigTests(unittest.TestCase):
         contexts = [x["context"] for x in rules["required_status_checks"]["required_status_checks"]]
         self.assertEqual(len(contexts), len(set(contexts)))
         self.assertGreaterEqual(len(contexts), 15)
-        self.assertIn("Repository Integrity", contexts)
-        self.assertIn("Capability Evidence", contexts)
-        self.assertNotIn("integrity", contexts)
-        self.assertNotIn("evidence", contexts)
+        self.assertIn("integrity", contexts)
+        self.assertIn("evidence", contexts)
+        self.assertNotIn("Repository Integrity", contexts)
+        self.assertNotIn("Capability Evidence", contexts)
 
     def test_exact_preview_and_hidpi_browser_suites_are_required(self):
         rules = {r["type"]: r.get("parameters", {}) for r in self.config["rules"]}

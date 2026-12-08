@@ -83,25 +83,17 @@ class Server(unittest.TestCase):
             self.assertIsNotNone(m, fn)
 
     def test_kyc_database_write_cannot_bypass_the_byte_validating_edge_function(self):
-        self.assertIn(
-            "revoke execute on function public.submit_kyc(text, boolean)\n  from public, anon, authenticated, service_role;",
-            INGEST_MIG,
-        )
-        self.assertIn(
-            "revoke execute on function private.submit_kyc(text, boolean)\n  from public, anon, authenticated, service_role;",
-            INGEST_MIG,
-        )
+        self.assertIn("drop function if exists public.submit_kyc(text, boolean);", INGEST_MIG)
+        self.assertIn("drop function if exists private.submit_kyc(text, boolean);", INGEST_MIG)
         self.assertIn("if coalesce(auth.role(), '') <> 'service_role'", INGEST_MIG)
-        self.assertIn("set_config(\n    'request.jwt.claims'", INGEST_MIG)
-        self.assertIn("'aal', 'aal2'", INGEST_MIG)
-        self.assertIn(
-            "grant execute on function public.submit_kyc_from_ingest(uuid, text, boolean, boolean)\n  to service_role;",
-            INGEST_MIG,
-        )
-        self.assertIn(
-            "revoke execute on function public.submit_kyc_from_ingest(uuid, text, boolean, boolean)\n  from public, anon, authenticated;",
-            INGEST_MIG,
-        )
+        self.assertIn("if p_aal2 is not true", INGEST_MIG)
+        self.assertIn("p_user_id::text", INGEST_MIG)
+        self.assertIn("o.owner_id = p_user_id::text", INGEST_MIG)
+        self.assertIn("where id = p_user_id", INGEST_MIG)
+        self.assertIn("grant execute on function public.submit_kyc_from_ingest(uuid, text, boolean, boolean)", INGEST_MIG)
+        self.assertIn("to service_role;", INGEST_MIG)
+        self.assertIn("from public, anon, authenticated;", INGEST_MIG)
+        self.assertNotIn("set_config", INGEST_MIG)
 
     def test_guard_trigger_still_omits_kyc(self):
         # submit_kyc relies on guard_profile_privileges not blocking kyc_*.

@@ -41,6 +41,7 @@ def read(*p):
 MIG = read("supabase", "migrations", "20260927110344_kyc_intake_rpcs.sql")
 PROFILE = read("profile.html")
 INGEST = read("supabase", "functions", "content-ingest", "index.ts")
+VALIDATION = read("supabase", "functions", "_shared", "content-validation.mjs")
 APPROVALS = read("approvals.js")
 
 
@@ -101,13 +102,15 @@ class Client(unittest.TestCase):
 
     def test_kyc_ingest_validates_actual_bytes_and_uses_the_caller_session(self):
         self.assertIn('body?.requested_content_type === "kyc_identity_document"', INGEST)
-        self.assertIn('new Set(["image/jpeg", "image/png", "application/pdf"])', INGEST)
-        self.assertIn("MAX_KYC_UPLOAD_BYTES = 10 * 1024 * 1024", INGEST)
+        self.assertIn('import { assertUploadSize, assertSupportedMime, assertKycDocument, MAX_KYC_UPLOAD_BYTES', INGEST)
+        self.assertIn("MAX_KYC_UPLOAD_BYTES = 10 * 1024 * 1024", VALIDATION)
+        self.assertIn('KYC_ALLOWED_MIME_TYPES = Object.freeze(["image/jpeg", "image/png", "application/pdf"])', VALIDATION)
+        self.assertIn("assertKycDocument(kycBytes, declaredKycMime, objectName)", INGEST)
+        self.assertIn("detectMime(bytes)", VALIDATION)
+        self.assertIn("KYC_EXTENSIONS", VALIDATION)
+        self.assertIn("declaredMime !== mimeType", VALIDATION)
         self.assertIn('caller.rpc("get_platform_flag"', INGEST)
         self.assertIn('caller.rpc("submit_kyc"', INGEST)
-        self.assertIn("detectMime(kycBytes)", INGEST)
-        self.assertIn("KYC_EXTENSIONS", INGEST)
-        self.assertIn("declaredKycMime !== kycMimeType", INGEST)
         self.assertIn("removeAndConfirm", INGEST)
         self.assertIn('replaced_cleanup_state', INGEST)
 

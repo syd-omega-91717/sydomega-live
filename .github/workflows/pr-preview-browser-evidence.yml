@@ -76,10 +76,10 @@ jobs:
           preview=""
           for attempt in $(seq 1 30); do
             comments="$(gh api "repos/$GITHUB_REPOSITORY/issues/$PR_NUMBER/comments?per_page=100" 2>/dev/null || echo '[]')"
-            # Cloudflare posts a deployment-specific URL first and the stable branch
-            # preview second. Test the branch preview so project-level headers
-            # and redirects are exercised exactly as they will be on main.
-            preview="$(printf '%s' "$comments" | jq -r --arg bot "cloudflare-workers-and-pages[bot]" --arg sha "$short_sha" '[.[] | select(.user.login == $bot and (.body | contains($sha))) | .body] | last // ""' | grep -oE 'https://[A-Za-z0-9-]+\.sydomega\.pages\.dev' | tail -n 1 || true)"
+            # Cloudflare posts the deployment-specific URL first and the stable branch
+            # alias second. The alias can lag while concurrent commits deploy, so
+            # exact-SHA browser evidence must use the immutable deployment URL.
+            preview="$(printf '%s' "$comments" | jq -r --arg bot "cloudflare-workers-and-pages[bot]" --arg sha "$short_sha" '[.[] | select(.user.login == $bot and (.body | contains($sha))) | .body] | last // ""' | grep -oE 'https://[A-Za-z0-9-]+\\.sydomega\\.pages\\.dev' | head -n 1 || true)"
             [ -n "$preview" ] && break
             sleep 5
           done

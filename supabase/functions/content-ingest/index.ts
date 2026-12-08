@@ -126,9 +126,19 @@ Deno.serve(async (req: Request) => {
 
       // KYC remains closed by default. Re-check the flag server-side before
       // reading identity bytes; a caller cannot bypass the page-level gate.
-      const intake = await caller.rpc("get_platform_flag", { p_key: "kyc_intake_enabled" });
-      if (intake.error) return await rejectKyc("kyc_intake_unavailable");
+      const [intake, scanGate, providerGate] = await Promise.all([
+        caller.rpc("get_platform_flag", { p_key: "kyc_intake_enabled" }),
+        caller.rpc("get_platform_flag", { p_key: "kyc_document_scan_enabled" }),
+        caller.rpc("get_platform_flag", { p_key: "kyc_provider_approved" }),
+      ]);
+      if (intake.error || scanGate.error || providerGate.error) {
+        return await rejectKyc("kyc_intake_unavailable");
+      }
       if (intake.data !== true) return await rejectKyc("intake_closed");
+      if (providerGate.data !== true) return await rejectKyc("kyc_provider_not_approved");
+      if (scanGate.data !== true || !KYC_MALWARE_SCAN_PIPELINE_AVAILABLE) {
+        return await rejectKyc("kyc_scanning_unavailable");
+      }
 
       const { data: kycBlob, error: kycDownloadError } = await storage.download(path);
       if (kycDownloadError || !kycBlob) {

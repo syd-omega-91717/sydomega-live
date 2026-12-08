@@ -118,7 +118,7 @@ class Client(unittest.TestCase):
         self.assertIn("kyc_provider_approved", PROFILE)
         self.assertNotIn("ppSb.rpc('submit_kyc'", PROFILE)
 
-    def test_kyc_ingest_validates_actual_bytes_and_uses_the_caller_session(self):
+    def test_kyc_ingest_validates_actual_bytes_and_uses_the_service_role_bridge(self):
         self.assertIn('body?.requested_content_type === "kyc_identity_document"', INGEST)
         self.assertIn('import { assertUploadSize, assertSupportedMime, assertKycDocument, MAX_KYC_UPLOAD_BYTES', INGEST)
         self.assertIn("MAX_KYC_UPLOAD_BYTES = 10 * 1024 * 1024", VALIDATION)
@@ -154,7 +154,7 @@ class Client(unittest.TestCase):
 
     def test_intake_checked_before_upload(self):
         body = PROFILE[PROFILE.index("async function submitKyc()"):]
-        self.assertLess(body.index("kycIntakeOpen()"), body.index("OmegaStorage.upload("))
+        self.assertLess(body.index("kycIntakeState()"), body.index("OmegaStorage.upload("))
 
     def test_owner_review(self):
         self.assertIn("sb.rpc('kyc_queue')", APPROVALS)

@@ -23,11 +23,19 @@ set -euo pipefail
 PROJECT_REF="ydqhzvvoyufiiqvzcjns"
 
 declare -A REQUIRED
+# Credentials needed to authenticate the active workers themselves.
+REQUIRED["omega-provider-worker"]="OMEGA_PROVIDER_WORKER_SECRET"
+REQUIRED["omega-knowledge-embedding-worker"]="OMEGA_PROVIDER_WORKER_SECRET"
 REQUIRED["concierge"]="ANTHROPIC_API_KEY"
 REQUIRED["checkout"]="STRIPE_SECRET_KEY STRIPE_PRICE_MAP SITE_URL"
 REQUIRED["stripe-webhook"]="STRIPE_WEBHOOK_SECRET STRIPE_SECRET_KEY"
 REQUIRED["notify-access"]="RESEND_API_KEY"  # webhook secret is in Vault; MEMBER_EMAIL_FROM optional
 REQUIRED["market-price"]="TWELVE_DATA_API_KEY"
+# Optional / activation-gated credentials. Their absence must not block unrelated deployments.
+declare -A OPTIONAL
+OPTIONAL["concierge"]="OPENAI_API_KEY"  # Opt-in conversational provider; Anthropic remains the default.
+OPTIONAL["omega-knowledge-embedding-worker"]="OMEGA_EMBEDDING_GATEWAY_SECRET"  # Required only when embedding_http is READY.
+OPTIONAL["omega-media-worker"]="OMEGA_MEDIA_PROVIDER_SECRET"  # Required only when the media provider is READY.
 # intel-feed uses only Hacker News public API — no secrets required
 
 echo "=============================================================="
@@ -61,6 +69,18 @@ for fn in "${!REQUIRED[@]}"; do
 done
 
 echo "=============================================================="
+for fn in "${!OPTIONAL[@]}"; do
+  echo "--- optional / activation-gated: supabase/functions/$fn ---"
+  for secret in ${OPTIONAL[$fn]}; do
+    if echo "$configured" | grep -q "^$secret"; then
+      echo "  CONFIGURED (optional)  $secret"
+    else
+      echo "  NOT SET (optional)     $secret"
+    fi
+  done
+  echo
+done
+
 echo "  configured: $ok    missing: $missing"
 echo
 if [ "$missing" -gt 0 ]; then

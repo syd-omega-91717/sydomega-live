@@ -67,7 +67,7 @@ class ContentIngestValidationTests(unittest.TestCase):
 
     def test_bearer_claim_parser_removes_the_real_authorization_prefix(self):
         source = FUNCTION.read_text(encoding="utf-8")
-        self.assertIn(r'authorization.replace(/^Bearer\\s+/i, "")', source)
+        self.assertIn(r'authorization.replace(/^Bearer\s+/i, "")', source)
         self.assertNotIn(r'authorization.replace(/^Bearer\\s+/i, "")', source)
 
     def test_private_content_delivery_forces_attachment_download(self):

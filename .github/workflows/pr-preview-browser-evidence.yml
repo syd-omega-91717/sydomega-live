@@ -18,6 +18,7 @@ on:
       - "world.html"
       - "world-realm-scan.js"
       - "omega-world-engine.js"
+      - "scripts/select_cloudflare_preview_url.py"
 
 permissions:
   contents: read

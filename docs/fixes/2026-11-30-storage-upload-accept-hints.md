@@ -61,3 +61,6 @@ The server re-downloads the private object and enforces:
 - verified cleanup for explicit rejection and replacement, while preserving an object when RPC outcome is uncertain.
 
 The client performs AAL2 step-up before upload. The intake flag remains **false**. This source change is not yet deployed or live-verified. It does not provide malware scanning, legal clearance, or a licensed KYC/AML provider.
+
+
+The 2026-12-08 follow-up also closes the direct-RPC bypass: authenticated users cannot execute the old public or private `submit_kyc` function. Only the service-role bridge invoked by the JWT-verifying Edge Function can reach the existing private submission logic. This database migration is source-only until it is applied to the canonical project; production reconciliation must pass before the KYC flow is considered live.

@@ -9,7 +9,7 @@
       "status": "PENDING_REVIEW",
       "liveStatus": "NOT_APPLIED",
       "blocksProduction": true,
-      "rationale": "Removes direct member execution of the legacy KYC RPC and introduces a service-role-only bridge for the JWT-verified, AAL2 and byte-validated content-ingest path. Apply only after SQL replay/security review; KYC intake remains disabled."
+      "reason": "Revoke the legacy member-callable KYC submission RPC and introduce the service-role-only byte-validated ingest bridge. Apply only after fresh replay and security review."
     }
   ]
 }

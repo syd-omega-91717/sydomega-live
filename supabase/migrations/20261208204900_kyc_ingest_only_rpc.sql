@@ -35,6 +35,7 @@ declare
 begin
   -- This bridge is callable only by the service-role client inside the
   -- JWT-verified content-ingest Edge Function.
+  -- Check the effective PostgREST role, not JWT payload text: opaque sb_secret keys are not JWTs.
   if current_user <> 'service_role' then
     return jsonb_build_object('ok', false, 'error', 'forbidden');
   end if;

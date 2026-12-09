@@ -289,6 +289,8 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:cen
 .media-series-card .card-title{font:15px/1.35 var(--D,serif);overflow-wrap:anywhere}
 .media-series-card .card-desc{font:13px/1.55 var(--R,sans-serif)}
 .media-series-card:hover{border-color:var(--gold)}
+/* The series card uses display:grid, which otherwise overrides the browser's [hidden] default. */
+#media-grid > .franchise-card[hidden]{display:none!important}
 .media-series-card:focus-visible,.media-prototype-card:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
 .media-prototype-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:12px;margin:14px 0 18px}
 .media-prototype-card{position:relative;display:flex;flex-direction:column;min-height:210px;padding:16px;border:1px solid var(--line);background:linear-gradient(145deg,rgba(201,168,76,.055),rgba(0,229,255,.025) 55%,rgba(2,2,6,.7));color:var(--ink);text-decoration:none;overflow:hidden;transition:border-color .2s,transform .2s}

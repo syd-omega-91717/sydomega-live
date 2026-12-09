@@ -1,26 +1,25 @@
 #!/usr/bin/env python3
 """
 KYC document intake -- docs/decisions/kyc-intake/PLAN.md,
-supabase/migrations/20260927110344_kyc_intake_rpcs.sql.
+supabase/migrations/20260927110344_kyc_intake_rpcs.sql and
+supabase/migrations/20261208204900_kyc_ingest_only_rpc.sql.
 
-Two failures stacked on this flow, both measured:
-  - profile.html's Passport code called `ppSb`, which nothing ever defined, so
-    bootPassportExtra() threw ReferenceError on open (pinned previous version:
-    "THREW ppSb is not defined");
-  - behind that, the page wrote kyc_* columns directly, which members cannot
-    (and must not) update: every submission would have failed with 42501, after
-    the identity document had already been uploaded.
+The old member-callable submit_kyc RPC is revoked. The only submission path is
+the authenticated content-ingest Edge Function, which verifies the caller JWT
+subject and AAL2 claim, checks all three governance flags, validates the actual
+document bytes, and invokes a service-role-only SQL bridge. The SQL bridge
+rechecks intake, document-scan, provider-approval, consent, member approval,
+path and Storage ownership. The UI and Edge Function keep a source-level
+malware-scanner hard stop false until a real scanner is integrated; the three
+database flags also remain closed in production.
 
-These tests hold the fix's rules:
-  - the only write path is the RPC; the page never writes kyc_* itself;
-  - intake ships closed behind kyc_intake_enabled and the RPC re-checks it;
-  - the server checks own-folder path, object ownership, approval and state;
-    owner functions check is_platform_owner() first; anon gets no EXECUTE;
-  - an upload the server refuses is removed (no orphaned identity document);
-  - owner review renders names with textContent and opens documents through a
-    short signed URL.
-
-Live evidence (rolled-back impersonation block) is in the migration header.
+These tests hold the safety rules:
+  - no client-side direct KYC RPC or direct profile write;
+  - explicit rejection removes and verifies the private upload;
+  - ambiguous RPC/transport outcomes preserve the private object;
+  - superseded-document cleanup is verified and uncertainty is surfaced;
+  - owner review renders untrusted names with textContent and uses short
+    signed attachment URLs.
 
 Run: python3 -m unittest scripts/tests/test_kyc_intake.py -v
 """
@@ -37,7 +36,10 @@ def read(*p):
 
 
 MIG = read("supabase", "migrations", "20260927110344_kyc_intake_rpcs.sql")
+INGEST_MIG = read("supabase", "migrations", "20261208204900_kyc_ingest_only_rpc.sql")
 PROFILE = read("profile.html")
+INGEST = read("supabase", "functions", "content-ingest", "index.ts")
+VALIDATION = read("supabase", "functions", "_shared", "content-validation.mjs")
 APPROVALS = read("approvals.js")
 
 
@@ -77,6 +79,30 @@ class Server(unittest.TestCase):
             m = re.search(r"create or replace function public\.%s\([^)]*\)\s*returns jsonb language sql[^\n]*security invoker" % fn, MIG)
             self.assertIsNotNone(m, fn)
 
+    def test_kyc_database_write_cannot_bypass_the_byte_validating_edge_function(self):
+        self.assertIn("drop function if exists public.submit_kyc(text, boolean);", INGEST_MIG)
+        self.assertIn("drop function if exists private.submit_kyc(text, boolean);", INGEST_MIG)
+        self.assertIn("if coalesce(auth.jwt()->>'role', '') <> 'service_role'", INGEST_MIG)
+        self.assertIn("security invoker", INGEST_MIG)
+        self.assertNotIn("security definer", INGEST_MIG)
+        self.assertIn("grant usage on schema private to service_role", INGEST_MIG)
+        self.assertIn("if p_aal2 is not true", INGEST_MIG)
+        self.assertIn("kyc_document_scan_enabled", INGEST_MIG)
+        self.assertIn("kyc_provider_approved", INGEST_MIG)
+        self.assertIn("p_user_id::text", INGEST_MIG)
+        self.assertIn("o.owner_id = p_user_id::text", INGEST_MIG)
+        self.assertIn("where id = p_user_id", INGEST_MIG)
+        self.assertIn("grant execute on function public.submit_kyc_from_ingest(uuid, text, boolean, boolean)", INGEST_MIG)
+        self.assertIn("to service_role;", INGEST_MIG)
+        self.assertIn("from public, anon, authenticated;", INGEST_MIG)
+        self.assertIn("grant usage on schema private to service_role", INGEST_MIG)
+        self.assertIn("security invoker", INGEST_MIG[INGEST_MIG.index("function private.submit_kyc_from_ingest"):INGEST_MIG.index("$function$", INGEST_MIG.index("function private.submit_kyc_from_ingest"))])
+        self.assertIn("grant select (id, kyc_status, kyc_doc_path, access_approved, is_owner)", INGEST_MIG)
+        self.assertIn("grant update (kyc_status, kyc_doc_path, kyc_submitted_at, kyc_consent_at, kyc_reviewed_at, kyc_doc_purged_at)", INGEST_MIG)
+        self.assertNotIn("security definer", INGEST_MIG.lower())
+        self.assertNotIn("grant usage on schema private to authenticated", INGEST_MIG)
+        self.assertNotIn("set_config", INGEST_MIG)
+
     def test_guard_trigger_still_omits_kyc(self):
         # submit_kyc relies on guard_profile_privileges not blocking kyc_*.
         for f in ("0085_permanent_access_policy.sql", "20260927143525_guard_profile_trial_expiry.sql"):
@@ -90,20 +116,52 @@ class Client(unittest.TestCase):
     def test_passport_client_is_defined(self):
         self.assertRegex(PROFILE, r"\bvar ppSb\s*=\s*sb;")
 
-    def test_no_direct_kyc_write(self):
+    def test_kyc_submission_uses_authenticated_server_ingest_not_direct_rpc(self):
         self.assertNotRegex(PROFILE, r"from\('profiles'\)\.update\(\{kyc_status")
-        self.assertIn("ppSb.rpc('submit_kyc',{p_doc_path:path,p_consent:true})", PROFILE)
+        self.assertIn("ppSb.functions.invoke('content-ingest'", PROFILE)
+        self.assertIn("requested_content_type:'kyc_identity_document'", PROFILE)
+        self.assertIn("kyc_document_scan_enabled", PROFILE)
+        self.assertIn("kyc_provider_approved", PROFILE)
+        self.assertIn("KYC_MALWARE_SCAN_PIPELINE_AVAILABLE=false", PROFILE)
+        self.assertNotIn("ppSb.rpc('submit_kyc'", PROFILE)
 
-    def test_refused_upload_is_removed(self):
+    def test_kyc_ingest_validates_actual_bytes_and_uses_the_service_role_bridge(self):
+        self.assertIn('body?.requested_content_type === "kyc_identity_document"', INGEST)
+        self.assertIn('import { assertUploadSize, assertSupportedMime, assertKycDocument, MAX_KYC_UPLOAD_BYTES', INGEST)
+        self.assertIn("MAX_KYC_UPLOAD_BYTES = 10 * 1024 * 1024", VALIDATION)
+        self.assertIn("KYC_ALLOWED_MIME_TYPES = Object.freeze([", VALIDATION)
+        for mime in ("image/jpeg", "image/png", "application/pdf"):
+            self.assertIn(f'"{mime}"', VALIDATION)
+        self.assertIn("assertKycDocument(kycBytes, declaredKycMime, objectName)", INGEST)
+        self.assertIn("detectMime(bytes)", VALIDATION)
+        self.assertIn("KYC_EXTENSIONS", VALIDATION)
+        self.assertIn("declaredMime !== mimeType", VALIDATION)
+        self.assertIn('caller.rpc("get_platform_flag"', INGEST)
+        self.assertIn('admin.rpc("submit_kyc_from_ingest"', INGEST)
+        self.assertIn("requestJwtClaims(req)", INGEST)
+        self.assertIn("claims.sub !== userId", INGEST)
+        self.assertIn('claims.aal !== "aal2"', INGEST)
+        self.assertIn("removeAndConfirm", INGEST)
+        self.assertIn('replaced_cleanup_state', INGEST)
+
+    def test_refused_upload_cleanup_is_server_confirmed_and_uncertain_uploads_are_preserved(self):
         body = PROFILE[PROFILE.index("async function submitKyc()"):]
         body = body[:body.index("\n}\n")]
-        refuse = body.index("if(r.error || res.ok!==true){")
-        self.assertIn("OmegaStorage.remove('uploads',path)", body[refuse:refuse + 400])
-        self.assertIn("OmegaStorage.remove('uploads',res.replaced)", body)
+        self.assertIn("res.cleanup_state==='CONFIRMED'", body)
+        self.assertIn("res.cleanup_state==='UNCONFIRMED'", body)
+        self.assertIn("kyc_submission_uncertain", body)
+        self.assertNotIn("OmegaStorage.remove('uploads',path)", body)
+        self.assertIn("removeAndConfirm(path, folder, objectName)", INGEST)
+
+    def test_aal2_step_up_happens_before_any_kyc_file_upload(self):
+        body = PROFILE[PROFILE.index("async function submitKyc()"):]
+        body = body[:body.index("\n}\n")]
+        self.assertLess(body.index("window.OmegaMFA.stepUp()"), body.index("OmegaStorage.upload('uploads',file)"))
+        self.assertIn("aal2_required", body)
 
     def test_intake_checked_before_upload(self):
         body = PROFILE[PROFILE.index("async function submitKyc()"):]
-        self.assertLess(body.index("kycIntakeOpen()"), body.index("OmegaStorage.upload("))
+        self.assertLess(body.index("kycIntakeState()"), body.index("OmegaStorage.upload("))
 
     def test_owner_review(self):
         self.assertIn("sb.rpc('kyc_queue')", APPROVALS)

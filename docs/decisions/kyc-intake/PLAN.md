@@ -1,3 +1,10 @@
+> **Round 4 — 2026-12-08: server-side KYC byte validation (source implementation; deployment pending).**
+> - Profile stages the document in the private uploads bucket, then invokes authenticated `content-ingest` with the dedicated `kyc_identity_document` content type.
+> - The Edge Function downloads actual bytes, limits KYC documents to 10 MiB, accepts only JPEG/PNG/PDF signatures, checks extension and declared MIME consistency, re-checks `kyc_intake_enabled`, and calls the service-role-only `submit_kyc_from_ingest` bridge with the user id and AAL2 result derived from the verified JWT. The bridge independently enforces consent, intake, approval, path and object-owner checks; the legacy public/private member RPC is dropped.
+> - Explicit rejections are removed and verified by the server. An uncertain RPC outcome preserves the private object so a possible committed submission is not orphaned.
+> - The client performs AAL2 step-up before upload. The flag remains false; the profile and Edge Function additionally require `kyc_document_scan_enabled` and `kyc_provider_approved`, with a source-level scanner hard stop until a real scanner is integrated. This is not permission to collect identity documents.
+> - Source tests cover the signature, size, MIME, flag, caller-session and cleanup contracts. Production deployment, live verification, malware scanning/quarantine, licensed KYC/AML provider integration and legal approval remain outstanding.
+
 # Status: APPROVED-BY-CODEX
 
 > **Round 3 — 2026-09-27: retention rule, privacy notice, consent, withdrawal, owner switch.** Owner request: "a retention rule and a privacy notice for ID documents … do all the needs correctly."
@@ -8,7 +15,7 @@
 > - **Erasure and deletion never strand a document** (`20260927142646`): both refuse while one exists and return its path; `OmegaStorage.clearIdentityDocThen` deletes it and retries.
 > - **Found and fixed on the way (live, measured):** `request_account_erasure` and `deactivate_account` failed for every member (guard trigger `text[] || 'x'` → 22P02), and **`approve_member` failed for every approval** (all 10 notification writers omit NOT NULL `title`/`type` → 23502; `notifications` had 0 rows ever). Migrations `20260927142829`, `20260927143525`, `20260927143903`.
 > - **Owner switch:** OPEN/CLOSE INTAKE on approvals.html (`owner_set_kyc_intake`). Intake is still **closed**; opening it is the owner's decision.
-> - Verified live in rolled-back blocks; tests `scripts/tests/test_kyc_intake.py` (29).
+> - Verified live in rolled-back blocks; tests `scripts/tests/test_kyc_intake.py` (32, including byte-signature, AAL2, scanner/provider and direct-RPC lockdown contracts).
 
 # Plan: KYC document intake that actually saves, dormant behind a flag
 
@@ -75,12 +82,18 @@ definer function (advisor lint 0029). Every function returns
    - It writes a `raise log` line naming the actor, the target and the verdict.
 4. **`kyc_queue()`, called by the owner.** It lists submitted rows: id, display name,
    submitted time and path. It returns nothing to non-owners.
-5. **Client.**
+5. **Client and server.**
    - `profile.html` reads the flag before uploading. When closed, it shows why and
      disables the button.
-   - On **any** `ok:false` (including a flag flipped mid-flight) it removes the uploaded file (the member may DELETE in their own
-     folder: the policy was verified live).
-   - It deletes a superseded document after a successful resubmission.
+   - Before upload, the client requires AAL2 step-up through the enrolled authenticator.
+   - The client stages the file privately and invokes authenticated `content-ingest`
+     with the dedicated `kyc_identity_document` content type.
+   - The Edge Function re-checks the flag, validates actual bytes and MIME/extension,
+     then calls the service-role-only `submit_kyc_from_ingest` bridge with the user id and AAL2 result derived from the verified JWT. The bridge independently enforces consent, intake, approval, path and object-owner checks; the old public/private member RPC is dropped. Explicit rejection is deleted and
+     verified server-side; uncertain RPC outcomes preserve the private object until
+     submission state can be re-read.
+   - The Edge Function deletes and verifies a superseded document after successful
+     resubmission; the client warns if that cleanup is not confirmed.
 6. **Owner review.** `approvals.html` gets a KYC section listing the queue:
    - VIEW opens a **60-second** signed URL (the owner may read `uploads` under the live
      storage policy);

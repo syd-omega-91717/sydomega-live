@@ -22,7 +22,9 @@ SNAPSHOT = ROOT / "docs" / "runtime" / "supabase-edge-functions-live.json"
 
 
 def blob_sha(data: bytes) -> str:
-    # Git blob identity, as scripts/supabase-edge-runtime-reconciliation.py computes it.
+    # Git defines a blob's identity as SHA-1 of this header + content (as scripts/supabase-edge-runtime-reconciliation.py
+    # computes it); this is an identity comparison against git, not a security use.
+    # nosemgrep: python.lang.security.insecure-hash-algorithms.insecure-hash-algorithm-sha1
     return hashlib.sha1(b"blob %d\0" % len(data) + data, usedforsecurity=False).hexdigest()
 
 

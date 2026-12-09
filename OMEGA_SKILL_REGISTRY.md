@@ -99,7 +99,7 @@ Counted at generation time. These are the numbers that kept going stale in prose
 | `omega-*.js` modules | 305 (3189 KB) |
 | root `.js` files | 324 |
 | `supabase/*.sql` (flat bag) | 127 |
-| `supabase/migrations/*.sql` | 443 (107 numbered `NNNN_`, 336 timestamped) |
+| `supabase/migrations/*.sql` | 444 (107 numbered `NNNN_`, 337 timestamped) |
 | Edge Functions | 28 |
 | skills | 23 |
 | agent definitions | 2 |

@@ -80,7 +80,9 @@ class ContentIngestValidationTests(unittest.TestCase):
     def test_service_role_bridge_migration_revokes_the_legacy_member_rpc(self):
         migration = (ROOT / "supabase/migrations/20261208204900_kyc_ingest_only_rpc.sql").read_text(encoding="utf-8")
         self.assertIn("drop function if exists public.submit_kyc(text, boolean)", migration)
-        self.assertIn("auth.jwt()->>'role', '') <> 'service_role'", migration)
+        # The effective PostgREST role, not JWT payload text: opaque sb_secret keys are not JWTs.
+        self.assertIn("if current_user <> 'service_role'", migration)
+        self.assertNotIn("auth.jwt()", migration)
         self.assertIn("security invoker", migration)
         self.assertNotIn("security definer", migration)
         self.assertIn("grant usage on schema private to service_role", migration)

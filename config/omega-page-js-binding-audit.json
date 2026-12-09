@@ -3,7 +3,7 @@
   "name": "Ω Page JavaScript Binding Audit",
   "status": "STATIC_SOURCE_CORRELATION_ONLY",
   "page_count": 240,
-  "control_count": 2350,
+  "control_count": 2359,
   "direct_binding_count": 268,
   "delegated_binding_count": 863,
   "missing_local_script_count": 0,
@@ -23120,7 +23120,7 @@
     },
     {
       "page": "media.html",
-      "control_count": 15,
+      "control_count": 24,
       "controls_with_static_direct_bindings": 0,
       "unmatched_controls": [
         1,
@@ -23137,7 +23137,16 @@
         12,
         13,
         14,
-        15
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24
       ],
       "controls": [
         {
@@ -23153,6 +23162,33 @@
         },
         {
           "control_id": 2,
+          "tag": "a",
+          "id": null,
+          "classes": [],
+          "attributes": {},
+          "type": null,
+          "name": null
+        },
+        {
+          "control_id": 3,
+          "tag": "a",
+          "id": null,
+          "classes": [],
+          "attributes": {},
+          "type": null,
+          "name": null
+        },
+        {
+          "control_id": 4,
+          "tag": "a",
+          "id": null,
+          "classes": [],
+          "attributes": {},
+          "type": null,
+          "name": null
+        },
+        {
+          "control_id": 5,
           "tag": "button",
           "id": "media-tab-catalog",
           "classes": [
@@ -23167,7 +23203,7 @@
           "name": null
         },
         {
-          "control_id": 3,
+          "control_id": 6,
           "tag": "button",
           "id": "media-tab-universe",
           "classes": [
@@ -23181,7 +23217,7 @@
           "name": null
         },
         {
-          "control_id": 4,
+          "control_id": 7,
           "tag": "button",
           "id": "media-tab-saga",
           "classes": [
@@ -23195,7 +23231,7 @@
           "name": null
         },
         {
-          "control_id": 5,
+          "control_id": 8,
           "tag": "button",
           "id": "media-tab-science",
           "classes": [
@@ -23209,7 +23245,7 @@
           "name": null
         },
         {
-          "control_id": 6,
+          "control_id": 9,
           "tag": "button",
           "id": "media-filter-all",
           "classes": [
@@ -23223,7 +23259,7 @@
           "name": null
         },
         {
-          "control_id": 7,
+          "control_id": 10,
           "tag": "button",
           "id": "media-filter-film",
           "classes": [
@@ -23236,7 +23272,7 @@
           "name": null
         },
         {
-          "control_id": 8,
+          "control_id": 11,
           "tag": "button",
           "id": "media-filter-series",
           "classes": [
@@ -23249,7 +23285,7 @@
           "name": null
         },
         {
-          "control_id": 9,
+          "control_id": 12,
           "tag": "button",
           "id": "media-filter-fire",
           "classes": [
@@ -23262,7 +23298,7 @@
           "name": null
         },
         {
-          "control_id": 10,
+          "control_id": 13,
           "tag": "button",
           "id": "media-filter-water",
           "classes": [
@@ -23275,7 +23311,7 @@
           "name": null
         },
         {
-          "control_id": 11,
+          "control_id": 14,
           "tag": "button",
           "id": "media-filter-sky",
           "classes": [
@@ -23288,7 +23324,7 @@
           "name": null
         },
         {
-          "control_id": 12,
+          "control_id": 15,
           "tag": "button",
           "id": "media-filter-earth",
           "classes": [
@@ -23301,7 +23337,7 @@
           "name": null
         },
         {
-          "control_id": 13,
+          "control_id": 16,
           "tag": "button",
           "id": "media-filter-wind",
           "classes": [
@@ -23314,7 +23350,7 @@
           "name": null
         },
         {
-          "control_id": 14,
+          "control_id": 17,
           "tag": "button",
           "id": "media-filter-metal",
           "classes": [
@@ -23327,7 +23363,88 @@
           "name": null
         },
         {
-          "control_id": 15,
+          "control_id": 18,
+          "tag": "input",
+          "id": "media-catalog-search",
+          "classes": [
+            "media-search-input"
+          ],
+          "attributes": {},
+          "type": "search",
+          "name": null
+        },
+        {
+          "control_id": 19,
+          "tag": "a",
+          "id": null,
+          "classes": [
+            "media-prototype-card"
+          ],
+          "attributes": {
+            "data-omega-capability-id": "media-catalog-navigation",
+            "data-prototype-status": "PROTOTYPE"
+          },
+          "type": null,
+          "name": null
+        },
+        {
+          "control_id": 20,
+          "tag": "a",
+          "id": null,
+          "classes": [
+            "media-prototype-card"
+          ],
+          "attributes": {
+            "data-omega-capability-id": "media-catalog-navigation",
+            "data-prototype-status": "PROTOTYPE"
+          },
+          "type": null,
+          "name": null
+        },
+        {
+          "control_id": 21,
+          "tag": "a",
+          "id": null,
+          "classes": [
+            "media-prototype-card"
+          ],
+          "attributes": {
+            "data-omega-capability-id": "media-catalog-navigation",
+            "data-prototype-status": "PROTOTYPE"
+          },
+          "type": null,
+          "name": null
+        },
+        {
+          "control_id": 22,
+          "tag": "a",
+          "id": null,
+          "classes": [
+            "media-prototype-card"
+          ],
+          "attributes": {
+            "data-omega-capability-id": "media-catalog-navigation",
+            "data-prototype-status": "PROTOTYPE"
+          },
+          "type": null,
+          "name": null
+        },
+        {
+          "control_id": 23,
+          "tag": "a",
+          "id": null,
+          "classes": [
+            "media-prototype-card"
+          ],
+          "attributes": {
+            "data-omega-capability-id": "media-catalog-navigation",
+            "data-prototype-status": "PROTOTYPE"
+          },
+          "type": null,
+          "name": null
+        },
+        {
+          "control_id": 24,
           "tag": "a",
           "id": null,
           "classes": [

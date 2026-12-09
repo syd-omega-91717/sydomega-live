@@ -4010,7 +4010,9 @@
           "omega_dashboard_public_metrics",
           "owner_security_status"
         ],
-        "capability_candidates": [],
+        "capability_candidates": [
+          "dashboard-workspace-navigation"
+        ],
         "domain_candidates": [],
         "interactive_counts": {
           "buttons": 27,
@@ -4025,7 +4027,9 @@
           "iframes": 0
         }
       },
-      "candidate_capabilities": [],
+      "candidate_capabilities": [
+        "dashboard-workspace-navigation"
+      ],
       "candidate_domains": [],
       "missing_contract_fields": [
         "accessibility",
@@ -9828,12 +9832,12 @@
         "interactive_counts": {
           "buttons": 13,
           "forms": 0,
-          "inputs": 0,
-          "links": 5
+          "inputs": 1,
+          "links": 13
         },
         "media_counts": {
-          "images": 0,
-          "video": 0,
+          "images": 12,
+          "video": 13,
           "audio": 0,
           "iframes": 0
         }
@@ -12362,7 +12366,6 @@
           "my_subscription",
           "set_member_preferences",
           "set_profile_visibility",
-          "submit_kyc",
           "withdraw_kyc"
         ],
         "capability_candidates": [

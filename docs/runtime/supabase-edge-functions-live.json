@@ -214,20 +214,21 @@
       }
     },
     "content-ingest": {
-      "state": "DEPLOYED",
+      "state": "PENDING_DEPLOY",
       "version": 15,
       "verify_jwt": true,
       "live_sha256": "ea6ca6e2c8bf979438c3f40e7e1fdf43a9a0f6f3142dee023bd97699d12c3543",
-      "repository_blob_sha": "12324f9606bcd9b9933e7ab787415c9594456b9f",
+      "repository_blob_sha": "437720a2410f79677d767c3f59c01c6808c0396c",
       "provider_status": "ACTIVE",
-      "source_parity": "EXACT_ENTRYPOINT_MATCH",
+      "source_parity": "SOURCE_AHEAD_OF_PROVIDER",
       "provider_observed_at": "2026-12-08T20:53:25.787Z",
       "provider_updated_at": "2026-12-07T14:28:25.776Z",
       "repository_files_blob_sha": {
-        "index.ts": "12324f9606bcd9b9933e7ab787415c9594456b9f",
+        "index.ts": "437720a2410f79677d767c3f59c01c6808c0396c",
         "../_shared/keys.ts": "27c9e0547739cfa15ae27288e71bc6856595f8e6",
-        "../_shared/content-validation.mjs": "58f8ee63f9f5ec18fb1415c94fb92323ba53ad2a"
-      }
+        "../_shared/content-validation.mjs": "6107b20a08bc09e12e2c2faac0a049646541131a"
+      },
+      "pending_note": "Source changed after the 2026-12-08T20:53Z provider capture (KYC byte validation, PR #1736). version and live_sha256 describe the build the provider ran at capture. Not re-verified against the provider; refresh after the main-merge deploy."
     },
     "content-delivery": {
       "state": "DEPLOYED",

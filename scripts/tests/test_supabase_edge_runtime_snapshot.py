@@ -31,10 +31,11 @@ EXPECTED_LOCAL_ONLY = {
 
 class SupabaseEdgeRuntimeSnapshotTests(unittest.TestCase):
     def test_provider_inventory_matches_config_and_auth_registry(self):
-        self.assertEqual(len(DEPLOYED), 22)
-        self.assertEqual(PENDING, {})
-        self.assertEqual(set(DEPLOYED), set(AUTH))
-        self.assertEqual(set(DEPLOYED), CONFIGURED)
+        # PENDING_DEPLOY = provider-ACTIVE but running an older build than the repo source.
+        provider_active = {**DEPLOYED, **PENDING}
+        self.assertEqual(len(provider_active), 22)
+        self.assertEqual(set(provider_active), set(AUTH))
+        self.assertEqual(set(provider_active), CONFIGURED)
         self.assertEqual(SNAPSHOT["inventory_summary"]["provider_active_count"], 22)
         self.assertEqual(SNAPSHOT["inventory_summary"]["configured_count"], 22)
         self.assertEqual(SNAPSHOT["inventory_summary"]["auth_registry_count"], 22)
@@ -51,6 +52,15 @@ class SupabaseEdgeRuntimeSnapshotTests(unittest.TestCase):
                 self.assertRegex(item["repository_blob_sha"], r"^[0-9a-f]{40}$")
                 self.assertEqual(item["source_parity"], "EXACT_ENTRYPOINT_MATCH")
                 self.assertEqual(item["provider_observed_at"], SNAPSHOT["captured_at"])
+
+    def test_pending_deploy_entries_are_honest_about_source_being_ahead(self):
+        for name, item in PENDING.items():
+            with self.subTest(function=name):
+                self.assertEqual(item["provider_status"], "ACTIVE")
+                self.assertEqual(item["source_parity"], "SOURCE_AHEAD_OF_PROVIDER")
+                self.assertTrue(item.get("pending_note"))
+                self.assertRegex(item["live_sha256"], r"^[0-9a-f]{64}$")
+                self.assertRegex(item["repository_blob_sha"], r"^[0-9a-f]{40}$")
 
     def test_outbound_egress_workers_have_current_source_parity(self):
         for name in ("omega-provider-worker", "omega-knowledge-embedding-worker"):
@@ -88,7 +98,7 @@ class SupabaseEdgeRuntimeSnapshotTests(unittest.TestCase):
         self.assertRegex(INDEX, r"22\s+edge services\s+—\s+DEPLOYED")
         table_rows = [
             line for line in GO_LIVE.splitlines()
-            if line.startswith("| `") and "| Exact entrypoint match |" in line
+            if line.startswith("| `") and ("| Exact entrypoint match |" in line or "| Pending redeploy" in line)
         ]
         self.assertEqual(len(table_rows), 22)
         self.assertIn("22 ACTIVE", GO_LIVE)
@@ -100,23 +110,24 @@ class SupabaseEdgeRuntimeSnapshotTests(unittest.TestCase):
     def test_owner_go_live_versions_and_auth_contract_match_provider_snapshot(self):
         rows = [
             line for line in GO_LIVE.splitlines()
-            if line.startswith("| `") and "| Exact entrypoint match |" in line
+            if line.startswith("| `") and ("| Exact entrypoint match |" in line or "| Pending redeploy" in line)
         ]
         self.assertEqual(len(rows), 22)
         pattern = re.compile(
-            r"^\| `([^\`]+)` \| (\d+) \| (true|false) \| `([A-Z_]+)` \| Exact entrypoint match \|"
+            r"^\| `([^\`]+)` \| (\d+) \| (true|false) \| `([A-Z_]+)` \| (Exact entrypoint match|Pending redeploy[^|]*?) \|"
         )
         for line in rows:
             match = pattern.match(line)
             self.assertIsNotNone(match, line)
-            name, version, verify_jwt, auth_mode = match.groups()
+            name, version, verify_jwt, auth_mode, parity = match.groups()
             with self.subTest(function=name):
                 item = SNAPSHOT["functions"][name]
-                self.assertEqual(item["state"], "DEPLOYED")
+                pending = parity.startswith("Pending redeploy")
+                self.assertEqual(item["state"], "PENDING_DEPLOY" if pending else "DEPLOYED")
                 self.assertEqual(int(version), item["version"])
                 self.assertEqual(verify_jwt == "true", item["verify_jwt"])
                 self.assertEqual(auth_mode, AUTH[name]["auth_mode"])
-                self.assertEqual(item["source_parity"], "EXACT_ENTRYPOINT_MATCH")
+                self.assertEqual(item["source_parity"], "SOURCE_AHEAD_OF_PROVIDER" if pending else "EXACT_ENTRYPOINT_MATCH")
 
     def test_go_live_document_capture_and_source_commit_match_runtime_snapshot(self):
         self.assertIn(

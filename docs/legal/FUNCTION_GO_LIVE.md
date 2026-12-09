@@ -7,11 +7,13 @@ deploys to production, so "go live" is always a reviewed PR that also updates
 `config/omega-edge-function-auth.json` and `docs/runtime/supabase-edge-functions-live.json`
 (`scripts/edge-function-auth-config-contract.py` fails if the three disagree).
 
-## Provider inventory (22 ACTIVE; 22 source-matched; captured 2026-12-08)
+## Provider inventory (22 ACTIVE; 21 source-matched, 1 pending redeploy; captured 2026-12-08)
 
-All 22 names below match both `supabase/config.toml` and `config/omega-edge-function-auth.json`. The provider `verify_jwt` setting matches the auth registry for every function. Exact repository source parity is confirmed for all 22 functions, including every provider-returned dependency file. A deployed function is not automatically a proven working business flow: secret presence, invocation results and downstream delivery still require separate tests.
+All 22 names below match both `supabase/config.toml` and `config/omega-edge-function-auth.json`. The provider `verify_jwt` setting matches the auth registry for every function. Exact repository source parity is confirmed for 21 of the 22 functions, including every provider-returned dependency file; `content-ingest` is the exception (see below). A deployed function is not automatically a proven working business flow: secret presence, invocation results and downstream delivery still require separate tests.
 
-**Verification boundary:** All 22 deployed entrypoints have exact source-parity evidence: 13 changed deployed fingerprints were re-fetched and compared byte-for-byte in this refresh; the remaining nine fingerprints are unchanged from the previous byte-for-byte verified capture, with unchanged repository entrypoint blobs. Shared dependencies returned by the re-fetched functions were also compared byte-for-byte. Source parity does not prove runtime request behavior, secret availability, quotas, or end-to-end workflows.
+**`content-ingest` pending redeploy:** its repository source (KYC byte validation, PR #1736) changed after this capture, so the provider's version 15 is an older build than the repo. It is recorded as pending redeploy in the runtime snapshot and has not been re-verified against the provider; refresh the capture after the main-merge deploy.
+
+**Verification boundary:** 21 of the 22 provider entrypoints have exact source-parity evidence (all but `content-ingest`): 13 changed deployed fingerprints were re-fetched and compared byte-for-byte in this refresh; the remaining nine fingerprints are unchanged from the previous byte-for-byte verified capture, with unchanged repository entrypoint blobs. Shared dependencies returned by the re-fetched functions were also compared byte-for-byte. Source parity does not prove runtime request behavior, secret availability, quotas, or end-to-end workflows.
 
 | Function | Provider version | `verify_jwt` | Auth mode | Source parity | Security boundary / purpose |
 |---|---:|---:|---|---|---|
@@ -19,7 +21,7 @@ All 22 names below match both `supabase/config.toml` and `config/omega-edge-func
 | `concierge` | 44 | true | `SUPABASE_JWT` | Exact entrypoint match | Authenticated orchestration endpoint. |
 | `concierge-orchestrator` | 52 | true | `SUPABASE_JWT` | Exact entrypoint match | Authenticated orchestration endpoint. |
 | `content-delivery` | 12 | true | `SUPABASE_JWT` | Exact entrypoint match | Authenticated owner-only delivery endpoint. |
-| `content-ingest` | 15 | true | `SUPABASE_JWT` | Exact entrypoint match | Authenticated owner-only ingestion endpoint. |
+| `content-ingest` | 15 | true | `SUPABASE_JWT` | Pending redeploy (source ahead of provider) | Authenticated owner-only ingestion endpoint. |
 | `evidence-graph` | 548 | false | `USER_SESSION` | Exact entrypoint match | Supabase server adapter enforces auth=user and handler requires userClaims.sub. |
 | `growth-orchestrator` | 35 | true | `SUPABASE_JWT` | Exact entrypoint match | Authenticated orchestration endpoint. |
 | `intel-feed` | 3 | false | `PUBLIC_READONLY` | Exact entrypoint match | Public GET-only Hacker News industry feed; no privileged database writes. |

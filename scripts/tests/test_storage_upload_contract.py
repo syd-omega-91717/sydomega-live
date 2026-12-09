@@ -157,7 +157,8 @@ class UploadCallContract(unittest.TestCase):
             set(match.group(1).split(",")),
             {"image/jpeg", "image/png", "application/pdf"},
         )
-        self.assertIn("OmegaStorage.upload('uploads',fileEl.files[0])", page)
+        self.assertIn("var file=fileEl.files[0];", page)
+        self.assertIn("OmegaStorage.upload('uploads',file)", page)
         self.assertIn("ppSb.functions.invoke('content-ingest'", page)
         self.assertIn("requested_content_type:'kyc_identity_document'", page)
         self.assertNotIn("ppSb.rpc('submit_kyc'", page)
@@ -171,7 +172,7 @@ class UploadCallContract(unittest.TestCase):
         sites = call_sites()
         self.assertEqual(len(sites), 1)
         self.assertEqual(sites[0][0], "profile.html")
-        self.assertIn("window.OmegaStorage.upload('uploads',fileEl.files[0])", sites[0][3][0])
+        self.assertIn("window.OmegaStorage.upload('uploads',file)", sites[0][3][0])
 
     def test_kyc_direct_upload_is_gated_by_intake_flag_and_explicit_consent(self):
         with open(os.path.join(ROOT, "profile.html"), encoding="utf-8") as fh:
@@ -184,8 +185,11 @@ class UploadCallContract(unittest.TestCase):
         self.assertLess(submit.index("window.OmegaMFA.stepUp()"), submit.index("OmegaStorage.upload("))
         self.assertIn("ppSb.functions.invoke('content-ingest'", submit)
         self.assertIn("requested_content_type:'kyc_identity_document'", submit)
-        self.assertIn("kyc_document_scan_enabled", submit)
-        self.assertIn("kyc_provider_approved", submit)
+        # submitKyc delegates the three-flag check to kycIntakeState(), asserted above to run first.
+        gate_start = page.index("async function kycIntakeState()")
+        gate_src = page[gate_start:page.index("async function kycIntakeOpen()", gate_start)]
+        for flag in ("kyc_intake_enabled", "kyc_document_scan_enabled", "kyc_provider_approved"):
+            self.assertIn(flag, gate_src)
         self.assertNotIn("ppSb.rpc('submit_kyc'", submit)
         self.assertNotIn("OmegaStorage.remove('uploads',path)", submit)
 

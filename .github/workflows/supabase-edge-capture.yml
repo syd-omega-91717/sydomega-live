@@ -1,0 +1,81 @@
+name: Supabase Edge Capture (read-only)
+
+# Captures what the production project actually runs and PROPOSES a refreshed
+# docs/runtime/supabase-edge-functions-live.json as a build artifact. Read-only by construction: it GETs the
+# function list from the Management API and runs `supabase functions download` (which only reads). It never
+# deploys, never links a database, never writes to the repository. Manual only, main only, and in the
+# supabase-production environment, so the same approvals and secrets as the controlled migration push apply.
+# A person reviews the artifact and lands it in a normal PR; byte parity is recorded only where the provider
+# copy is identical to repository source (scripts/supabase-edge-capture.py).
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: supabase-edge-capture
+  cancel-in-progress: false
+
+jobs:
+  capture:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment: supabase-production
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Set up Supabase CLI
+        uses: supabase/setup-cli@45a513f8c64c0bc8e0e3dfe572b5c95be85f6359 # v3.0.1
+        with:
+          version: 2.119.0
+
+      - name: List and download the deployed functions (read-only)
+        env:
+          SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+        run: |
+          set -euo pipefail
+          test -n "${SUPABASE_ACCESS_TOKEN}" || { echo "::error::Missing SUPABASE_ACCESS_TOKEN secret."; exit 1; }
+          REF=ydqhzvvoyufiiqvzcjns
+          mkdir -p "${RUNNER_TEMP}/provider"
+          python3 - <<'PY'
+          import json, os, urllib.request
+          req = urllib.request.Request(
+              "https://api.supabase.com/v1/projects/ydqhzvvoyufiiqvzcjns/functions",
+              headers={"Authorization": "Bearer " + os.environ["SUPABASE_ACCESS_TOKEN"],
+                       "User-Agent": "sydomega-edge-capture"})
+          data = json.load(urllib.request.urlopen(req, timeout=60))
+          out = os.path.join(os.environ["RUNNER_TEMP"], "provider-list.json")
+          json.dump(data, open(out, "w"))
+          print(f"provider lists {len(data)} functions")
+          open(os.path.join(os.environ["RUNNER_TEMP"], "slugs.txt"), "w").write("\n".join(f["slug"] for f in data) + "\n")
+          PY
+          cd "${RUNNER_TEMP}/provider"
+          while read -r slug; do
+            test -n "${slug}" || continue
+            supabase functions download "${slug}" --project-ref "${REF}" --use-api \
+              || echo "::warning::could not download ${slug}; it will be reported UNVERIFIED"
+          done < "${RUNNER_TEMP}/slugs.txt"
+
+      - name: Compare byte for byte and propose the snapshot
+        run: |
+          set -euo pipefail
+          python3 scripts/supabase-edge-capture.py \
+            --list "${RUNNER_TEMP}/provider-list.json" \
+            --downloads "${RUNNER_TEMP}/provider" \
+            --out "${RUNNER_TEMP}/supabase-edge-functions-live.proposed.json" \
+            --source-commit "${GITHUB_SHA}" | tee "${RUNNER_TEMP}/capture-report.txt"
+          { echo '### Edge capture'; echo '```'; cat "${RUNNER_TEMP}/capture-report.txt"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload the proposed snapshot
+        if: always()
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: edge-snapshot-proposed
+          path: |
+            ${{ runner.temp }}/supabase-edge-functions-live.proposed.json
+            ${{ runner.temp }}/capture-report.txt
+          if-no-files-found: warn
+          retention-days: 14

@@ -2,5 +2,15 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "schemaVersion": "1.0.0",
   "policy": "All source migrations are recorded in the authenticated provider migration ledger. A source migration absent from provider history must be explicitly added here as pending and must block production until reviewed and applied. Provider-applied versions belong in remote-migrations.json; a ledger entry alone does not prove the migration's intended behavior has been independently verified.",
-  "pending": []
+  "pending": [
+    {
+      "version": "20261208204900",
+      "file": "20261208204900_kyc_ingest_only_rpc.sql",
+      "status": "PENDING_REVIEW",
+      "liveStatus": "NOT_APPLIED",
+      "blocksProduction": true,
+      "reason": "Revoke the legacy member-callable KYC submission RPC and introduce the service-role-only byte-validated ingest bridge. Apply only after fresh replay and security review.",
+      "rationale": "The Edge Function verifies the caller subject and AAL2 claim, then invokes the service-role-only bridge after byte validation. The Edge Function also requires kyc_intake_enabled, kyc_document_scan_enabled and kyc_provider_approved, while KYC_MALWARE_SCAN_PIPELINE_AVAILABLE remains hard-coded false until a real scanner is integrated and verified. Apply only after fresh SQL replay and security review; intake remains closed."
+    }
+  ]
 }

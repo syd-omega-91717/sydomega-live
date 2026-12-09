@@ -56,3 +56,19 @@ The initial scan reported one unresolved read: `Deno.env.get(name)` in `supabase
 - The dynamic provider family is reconciled to READY registry rows without exposing secret values.
 - The checker and its tests report missing names safely and fail when a required credential is absent.
 - Provider-specific authenticated health and request evidence is recorded separately from this static inventory.
+
+## Implementation and live registry re-check — 2026-12-08
+
+The checker/source-coverage gap is now closed in source:
+
+- `OMEGA_PROVIDER_WORKER_SECRET` is declared REQUIRED for both active worker endpoints: `omega-provider-worker` and `omega-knowledge-embedding-worker`.
+- `OPENAI_API_KEY` is declared OPTIONAL because OpenAI routing is profile opt-in; Anthropic remains the default.
+- `OMEGA_EMBEDDING_GATEWAY_SECRET` is OPTIONAL until the `embedding_http` provider is intentionally READY.
+- `OMEGA_MEDIA_PROVIDER_SECRET` is OPTIONAL until the media provider is intentionally READY.
+- `scripts/secret-coverage-audit.py` now distinguishes REQUIRED from OPTIONAL declarations. Its tests assert that optional credentials are covered without being made globally mandatory.
+- `scripts/check-secrets.sh` reports optional credentials without failing unrelated deployments. Its counters use strict-shell-safe arithmetic under `set -e`.
+
+A read-only live query of `public.omega_provider_registry` returned 13 rows; all 13 provider statuses were `UNCONFIGURED`, including `embedding_http`. Therefore no provider-specific `OMEGA_PROVIDER_<KEY>_SECRET` is currently required by a READY provider row. The dynamic family remains explicitly gated: when a provider is moved to READY, its exact URL/secret names must be added to the required check and its authenticated positive/negative runtime tests must pass.
+
+**Evidence boundary:** this closes the static checker-name coverage gap, not provider readiness. No secret values were read, printed, set, rotated, or validated. The live query read provider keys and statuses only. The static audit remains PARTIAL while the dynamic provider family exists and is intentionally gated.
+

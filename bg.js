@@ -2683,6 +2683,8 @@ setTimeout(function(){
       cvs.width=cvs.height=Math.floor(sz*DPR);
       cvs.style.cssText='width:'+sz+'px;height:'+sz+'px;display:inline-block;vertical-align:middle';
       var ctx=cvs.getContext('2d');ctx.setTransform(DPR,0,0,DPR,0,0);
+      /* The text glyph is replaced by a canvas. Expose the canvas-backed mark as an image. */
+      el.setAttribute('role','img');
       el.setAttribute('aria-label',txt);
       el.textContent='';el.appendChild(cvs);el.__omegaIcon=1;
       var it={ctx:ctx,sz:sz,glyph:txt,col:rgbOf(cs.color),motif:hash(txt)%4,

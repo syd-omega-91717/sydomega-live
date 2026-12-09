@@ -29,7 +29,7 @@ PROVIDER_SECRET_RE = re.compile(
     r"""Deno\.env\.get\s*\(\s*key\s*\([^,]+,\s*(['"])SECRET\1\s*\)\s*\)"""
 )
 CHECKER_ENTRY_RE = re.compile(
-    r"""^\s*REQUIRED\["([^"]+)"\]="([^"]*)"\s*(?:#.*)?$"""
+    r"""^\s*(?P<kind>REQUIRED|OPTIONAL)\["(?P<function>[^"]+)"\]="(?P<names>[^"]*)"\s*(?:#.*)?$"""
 )
 
 # These are supplied by the Supabase runtime/key migration, not app-managed
@@ -66,16 +66,21 @@ def _source_files(root: Path) -> list[Path]:
     )
 
 
-def _read_checker(root: Path) -> tuple[dict[str, set[str]], list[str]]:
+def _read_checker(
+    root: Path,
+) -> tuple[dict[str, set[str]], dict[str, set[str]], list[str]]:
     path = root / "scripts" / "check-secrets.sh"
     if not path.is_file():
-        return {}, ["scripts/check-secrets.sh is missing"]
-    entries: dict[str, set[str]] = defaultdict(set)
+        return {}, {}, ["scripts/check-secrets.sh is missing"]
+    required: dict[str, set[str]] = defaultdict(set)
+    optional: dict[str, set[str]] = defaultdict(set)
     for line in path.read_text(encoding="utf-8", errors="replace").splitlines():
         match = CHECKER_ENTRY_RE.match(line)
-        if match:
-            entries[match.group(1)].update(match.group(2).split())
-    return dict(entries), []
+        if not match:
+            continue
+        target = required if match.group("kind") == "REQUIRED" else optional
+        target[match.group("function")].update(match.group("names").split())
+    return dict(required), dict(optional), []
 
 
 def audit(root: Path) -> dict[str, object]:
@@ -136,13 +141,16 @@ def audit(root: Path) -> dict[str, object]:
                     continue
                 unresolved_dynamic_reads.append(f"{relative}: Deno.env.get({argument[:48]})")
 
-    checker_entries, checker_issues = _read_checker(root)
-    checker_names = {
-        name
-        for names in checker_entries.values()
-        for name in names
+    required_entries, optional_entries, checker_issues = _read_checker(root)
+    required_names = {
+        name for names in required_entries.values() for name in names
         if is_secret_name(name)
     }
+    optional_names = {
+        name for names in optional_entries.values() for name in names
+        if is_secret_name(name)
+    }
+    checker_names = required_names | optional_names
     source_names = set(source_locations)
     app_managed_source_names = source_names - PLATFORM_MANAGED_SECRET_NAMES
     uncovered = sorted(app_managed_source_names - checker_names)
@@ -172,9 +180,14 @@ def audit(root: Path) -> dict[str, object]:
         "platform_managed_excluded_from_checker_gap": sorted(
             source_names & PLATFORM_MANAGED_SECRET_NAMES
         ),
-        "checker_functions": {
-            function: sorted(names) for function, names in sorted(checker_entries.items())
+        "required_checker_functions": {
+            function: sorted(names) for function, names in sorted(required_entries.items())
         },
+        "optional_checker_functions": {
+            function: sorted(names) for function, names in sorted(optional_entries.items())
+        },
+        "required_checker_secret_names": sorted(required_names),
+        "optional_checker_secret_names": sorted(optional_names),
         "checker_secret_names": sorted(checker_names),
         "uncovered_secret_names": uncovered,
         "dynamic_secret_patterns": dynamic_report,

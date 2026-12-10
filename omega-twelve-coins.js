@@ -9,6 +9,7 @@ var SIGNS=[];
 var $=function(i){return document.getElementById(i)};
 var board=$('tcBoard'),msg=$('tcMsg'),modal=$('tcModal');
 var pairs=6,cards=[],open=[],matched=0,moves=0,misses=0,streak=0,score=0,lock=false,t0=0,timer=null,started=false,audio=null;
+function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
 var esc=(window.OmegaEsc&&window.OmegaEsc.esc)||function(){return ''};
 function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
 function bestKey(){return 'twelvecoins-best-'+pairs}
@@ -61,10 +62,11 @@ function build(){
   deck.forEach(function(c,i){
     var b=document.createElement('button');b.type='button';b.className='tc-card';b.dataset.i=i;
     b.style.setProperty('--ec',EL[c.s[4]]);
-    var front=c.kind==='sign'
-      ? '<span class="glyph">'+c.s[1]+'\uFE0E</span><span class="nm">'+esc(c.s[0])+'</span><span class="tag">'+esc(c.s[4].toUpperCase())+'</span>'
-      : '<span class="nm" style="font-size:clamp(13px,2.6vw,19px)">'+esc(c.s[2])+'</span><span class="tag">'+esc(c.s[3].toUpperCase())+'</span><span class="tag" style="opacity:.7">PATRON</span>';
-    b.innerHTML='<span class="face back" aria-hidden="true">Ω</span><span class="face front">'+front+'</span>';
+    var fr=el('span','face front');
+    if(c.kind==='sign'){fr.appendChild(el('span','glyph',c.s[1]+'\uFE0E'));fr.appendChild(el('span','nm',c.s[0]));fr.appendChild(el('span','tag',c.s[4].toUpperCase()))}
+    else{var nm=el('span','nm',c.s[2]);nm.style.fontSize='clamp(13px,2.6vw,19px)';fr.appendChild(nm);fr.appendChild(el('span','tag',c.s[3].toUpperCase()));var pt=el('span','tag','PATRON');pt.style.opacity='.7';fr.appendChild(pt)}
+    var bk=el('span','face back','\u03A9');bk.setAttribute('aria-hidden','true');
+    b.appendChild(bk);b.appendChild(fr);
     b.setAttribute('aria-label','Coin '+(i+1)+', face down');
     b.addEventListener('click',function(){flip(i,b)});
     board.appendChild(b);
@@ -100,7 +102,11 @@ function finish(){
   clearInterval(timer);var secs=Math.floor((Date.now()-t0)/1000);
   var bonus=Math.max(0,pairs*30-secs*2);score+=bonus;paint();
   var best=getBest(),isBest=best==null||score>best;if(isBest)setBest(score);paint();
-  $('tcModalBody').innerHTML='Moves <b>'+moves+'</b> · Time <b>'+fmt(secs)+'</b> · Speed bonus <b>'+bonus+'</b><br>Score <b style="color:var(--solar);font-size:22px">'+score+'</b>'+(isBest?'<br><span style="color:var(--cyan);font-family:var(--M);font-size:12px;letter-spacing:2px">NEW BEST</span>':'');
+  var mb=$('tcModalBody');mb.textContent='';
+  function stat(label,val,big){mb.appendChild(document.createTextNode(label+' '));var b=el('b',null,String(val));if(big){b.style.color='var(--solar)';b.style.fontSize='22px'}mb.appendChild(b)}
+  stat('Moves',moves);mb.appendChild(document.createTextNode(' \u00B7 '));stat('Time',fmt(secs));mb.appendChild(document.createTextNode(' \u00B7 '));stat('Speed bonus',bonus);
+  mb.appendChild(el('br'));stat('Score',score,true);
+  if(isBest){mb.appendChild(el('br'));var nb=el('span',null,'NEW BEST');nb.style.cssText='color:var(--cyan);font-family:var(--M);font-size:12px;letter-spacing:2px';mb.appendChild(nb)}
   sfx('win');setTimeout(function(){say('win')},900);setTimeout(function(){modal.classList.add('show');$('tcModalAgain').focus()},650);
 }
 function mode(n){pairs=n;$('tcM6').classList.toggle('on',n===6);$('tcM12').classList.toggle('on',n===12);modal.classList.remove('show');build()}
@@ -109,8 +115,7 @@ $('tcVoice').onclick=function(){snd.voice=!snd.voice;saveSnd();if(!snd.voice&&vE
 syncSnd();
 $('tcM6').onclick=function(){mode(6)};$('tcM12').onclick=function(){mode(12)};
 $('tcAgain').onclick=function(){mode(pairs)};$('tcModalAgain').onclick=function(){mode(pairs)};
-var lg='';Object.keys(EL).forEach(function(k){lg+='<span><i style="--c:'+EL[k]+'"></i>'+k.toUpperCase()+'</span>'});
-$('tcLegend').innerHTML=lg;
+var lgEl=$('tcLegend');Object.keys(EL).forEach(function(k){var sp=el('span');var i=el('i');i.style.setProperty('--c',EL[k]);sp.appendChild(i);sp.appendChild(document.createTextNode(k.toUpperCase()));lgEl.appendChild(sp)});
 
 function load(){
   fetch('/omega-agents.json').then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}).then(function(j){

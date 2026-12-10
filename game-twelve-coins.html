@@ -59,11 +59,11 @@
       <p class="tc-load" id="tcLoad" role="status">Loading the roster&hellip;</p>
       <div id="tcGame" hidden>
         <div class="tc-bar">
-          <button class="tc-btn on" id="tcM6" type="button">SHORT &middot; 6 PAIRS</button>
-          <button class="tc-btn" id="tcM12" type="button">FULL &middot; 12 PAIRS</button>
-          <button class="tc-btn" id="tcAgain" type="button">NEW GAME</button>
-          <button class="tc-btn on" id="tcSnd" type="button" aria-pressed="true">SOUND: ON</button>
-          <button class="tc-btn on" id="tcVoice" type="button" aria-pressed="true">VOICE: ON</button>
+          <button class="tc-btn on" id="tcM6" type="button" data-omega-task-id="twelvecoins.mode.short">SHORT &middot; 6 PAIRS</button>
+          <button class="tc-btn" id="tcM12" type="button" data-omega-task-id="twelvecoins.mode.full">FULL &middot; 12 PAIRS</button>
+          <button class="tc-btn" id="tcAgain" type="button" data-omega-task-id="twelvecoins.game.new">NEW GAME</button>
+          <button class="tc-btn on" id="tcSnd" type="button" data-omega-task-id="twelvecoins.sound.toggle" aria-pressed="true">SOUND: ON</button>
+          <button class="tc-btn on" id="tcVoice" type="button" data-omega-task-id="twelvecoins.voice.toggle" aria-pressed="true">VOICE: ON</button>
         </div>
         <div class="tc-bar">
           <div class="tc-stat"><b id="tcMoves">0</b><span>MOVES</span></div>
@@ -80,7 +80,7 @@
     <div class="tc-modal" id="tcModal"><div class="tc-box" role="dialog" aria-modal="true" aria-labelledby="tcModalTitle">
       <h2 id="tcModalTitle">ALL COINS FOUND</h2>
       <p id="tcModalBody"></p>
-      <p style="margin-top:16px"><button class="tc-btn on" id="tcModalAgain" type="button">PLAY AGAIN</button></p>
+      <p style="margin-top:16px"><button class="tc-btn on" id="tcModalAgain" type="button" data-omega-task-id="twelvecoins.game.again">PLAY AGAIN</button></p>
     </div></div>
   </main>
 </div>

@@ -2,8 +2,8 @@
   "version": 1,
   "generated_by": "scripts/omega-page-contract-bootstrap.py",
   "authority": "evidence-only; does not populate config/omega-page-contracts.json",
-  "page_count": 240,
-  "open_task_count": 3245,
+  "page_count": 241,
+  "open_task_count": 3259,
   "pages": [
     {
       "page_id": "404",
@@ -6049,6 +6049,73 @@
         "PAGE::game-origins::MISSING::TRACEABILITY",
         "PAGE::game-origins::MISSING::TRUTH_STATES",
         "PAGE::game-origins::MISSING::WORKSPACE"
+      ],
+      "truth_rule": "SOURCE_EVIDENCE_ONLY"
+    },
+    {
+      "page_id": "game-twelve-coins",
+      "path": "game-twelve-coins.html",
+      "contract_state": "BOOTSTRAP_OPEN",
+      "authoritative_contract_present": false,
+      "evidence": {
+        "title": "&#937; SYD OMEGA 91717 &mdash; TWELVE COINS",
+        "h1": [],
+        "scripts": [
+          "/bg.js",
+          "/omega-esc.js",
+          "/omega-morph.js",
+          "/omega-twelve-coins.js"
+        ],
+        "supabase_tables": [],
+        "supabase_rpcs": [],
+        "capability_candidates": [],
+        "domain_candidates": [],
+        "interactive_counts": {
+          "buttons": 6,
+          "forms": 0,
+          "inputs": 0,
+          "links": 0
+        },
+        "media_counts": {
+          "images": 0,
+          "video": 0,
+          "audio": 0,
+          "iframes": 0
+        }
+      },
+      "candidate_capabilities": [],
+      "candidate_domains": [],
+      "missing_contract_fields": [
+        "accessibility",
+        "asset_requirements",
+        "authorization",
+        "data_sources",
+        "domain",
+        "events",
+        "failure_paths",
+        "primary_role",
+        "purpose",
+        "responsive",
+        "tasks",
+        "traceability",
+        "truth_states",
+        "workspace"
+      ],
+      "remediation_tasks": [
+        "PAGE::game-twelve-coins::MISSING::ACCESSIBILITY",
+        "PAGE::game-twelve-coins::MISSING::ASSET_REQUIREMENTS",
+        "PAGE::game-twelve-coins::MISSING::AUTHORIZATION",
+        "PAGE::game-twelve-coins::MISSING::DATA_SOURCES",
+        "PAGE::game-twelve-coins::MISSING::DOMAIN",
+        "PAGE::game-twelve-coins::MISSING::EVENTS",
+        "PAGE::game-twelve-coins::MISSING::FAILURE_PATHS",
+        "PAGE::game-twelve-coins::MISSING::PRIMARY_ROLE",
+        "PAGE::game-twelve-coins::MISSING::PURPOSE",
+        "PAGE::game-twelve-coins::MISSING::RESPONSIVE",
+        "PAGE::game-twelve-coins::MISSING::TASKS",
+        "PAGE::game-twelve-coins::MISSING::TRACEABILITY",
+        "PAGE::game-twelve-coins::MISSING::TRUTH_STATES",
+        "PAGE::game-twelve-coins::MISSING::WORKSPACE"
       ],
       "truth_rule": "SOURCE_EVIDENCE_ONLY"
     },
@@ -16303,8 +16370,8 @@
           "links": 0
         },
         "media_counts": {
-          "images": 3,
-          "video": 6,
+          "images": 4,
+          "video": 7,
           "audio": 0,
           "iframes": 0
         }

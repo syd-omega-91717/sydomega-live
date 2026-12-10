@@ -4,7 +4,7 @@
     "needs-fix": 0,
     "navigates-away": 10,
     "standalone-by-policy": 7,
-    "excluded-pending-review": 5,
+    "excluded-pending-review": 6,
     "unmeasured": 1
   },
   "generated_from": {
@@ -698,6 +698,11 @@
       },
       "sha": "c45f46983f77",
       "status": "hostable"
+    },
+    "game-twelve-coins": {
+      "status": "excluded-pending-review",
+      "reason": "added 2026-12-10; the panel census has not been run on this page, so it is not offered for in-place hosting until measured and reviewed",
+      "sha": "bb92cfdc883e"
     },
     "game-zodiac-wars": {
       "status": "hostable",

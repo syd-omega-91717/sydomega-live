@@ -9,7 +9,7 @@
     "source_content_audited": true,
     "production_complete_requires_authorization_and_evidence": true
   },
-  "page_count": 240,
+  "page_count": 241,
   "contracts": [
     {
       "page_id": "404",
@@ -3894,7 +3894,9 @@
             "owner_security_status"
           ]
         },
-        "capability_registry_matches": [],
+        "capability_registry_matches": [
+          "dashboard-workspace-navigation"
+        ],
         "domain_candidates": [],
         "style_evidence": [
           "/omega-genesis-command.css"
@@ -5807,6 +5809,66 @@
         "method": "direct HTML source inspection",
         "interactive_evidence": {
           "buttons": 0,
+          "forms": 0,
+          "inputs": 0,
+          "links": 0
+        },
+        "media_evidence": {
+          "images": 0,
+          "video": 0,
+          "audio": 0,
+          "iframes": 0
+        }
+      }
+    },
+    {
+      "page_id": "game-twelve-coins",
+      "path": "game-twelve-coins.html",
+      "contract_state": "EVIDENCE_CONTRACT",
+      "authority": "REPOSITORY_SOURCE_EVIDENCE_ONLY",
+      "workspace": "UNVERIFIED",
+      "domain": "UNVERIFIED",
+      "primary_role": "UNVERIFIED",
+      "purpose": "UNVERIFIED",
+      "data_sources": "UNVERIFIED",
+      "capabilities": [
+        "UNVERIFIED"
+      ],
+      "tasks": {
+        "state": "OPEN_TASK",
+        "ids": [
+          "PAGE::game-twelve-coins::REVIEW"
+        ]
+      },
+      "authorization": "UNVERIFIED",
+      "truth_states": [
+        "UNVERIFIED"
+      ],
+      "asset_requirements": "UNVERIFIED",
+      "events": "UNVERIFIED",
+      "failure_paths": "UNVERIFIED",
+      "accessibility": "UNVERIFIED",
+      "responsive": "UNVERIFIED",
+      "traceability": {
+        "page_source": "game-twelve-coins.html",
+        "source_content_audited": true,
+        "script_evidence": [
+          "/bg.js",
+          "/omega-esc.js",
+          "/omega-morph.js",
+          "/omega-twelve-coins.js"
+        ],
+        "data_evidence": "UNVERIFIED",
+        "capability_registry_matches": [],
+        "domain_candidates": []
+      },
+      "evidence": {
+        "filesystem_present": true,
+        "source_content_audited": true,
+        "source_audited_at": "CI_RUNTIME",
+        "method": "direct HTML source inspection",
+        "interactive_evidence": {
+          "buttons": 6,
           "forms": 0,
           "inputs": 0,
           "links": 0
@@ -9509,12 +9571,12 @@
         "interactive_evidence": {
           "buttons": 13,
           "forms": 0,
-          "inputs": 0,
-          "links": 5
+          "inputs": 1,
+          "links": 13
         },
         "media_evidence": {
-          "images": 0,
-          "video": 0,
+          "images": 12,
+          "video": 13,
           "audio": 0,
           "iframes": 0
         }
@@ -15739,8 +15801,8 @@
           "links": 0
         },
         "media_evidence": {
-          "images": 3,
-          "video": 6,
+          "images": 4,
+          "video": 7,
           "audio": 0,
           "iframes": 0
         }
@@ -16434,8 +16496,8 @@
     }
   ],
   "audit_summary": {
-    "page_count": 240,
-    "source_audited_pages": 240,
+    "page_count": 241,
+    "source_audited_pages": 241,
     "remaining_source_audit_pages": 0,
     "truth_and_authorization_still_unverified": true
   }

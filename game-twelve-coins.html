@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<!-- omega-morph:start --><style id="omega-vt">:where(html){background-color:#0A0A0F;color-scheme:dark}@view-transition{navigation:auto}::view-transition-group(omega-morph){animation-duration:.5s;animation-timing-function:cubic-bezier(.2,.8,.2,1)}::view-transition-old(omega-morph),::view-transition-new(omega-morph){height:100%;object-fit:contain}@media(prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}</style><script id="omega-vt-morph" src="/omega-morph.js"></script><!-- omega-morph:end -->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Twelve Coins, a memory-match game over the twelve signs: pair each sign with the voice and god that carries it. Names come from the platform's agent roster; the voice lines are synthetic speech. A small game, not a released product.">
+<title>&#937; SYD OMEGA 91717 &mdash; TWELVE COINS</title>
+<link rel="manifest" href="/manifest.json"><script src="/bg.js" defer></script>
+<style>
+.tc-wrap{max-width:980px;margin:0 auto;padding:20px 16px 40px}
+.tc-head{text-align:center;margin-bottom:14px}
+.tc-head h1{font-family:var(--D);font-size:clamp(26px,5vw,42px);margin:6px 0 2px;color:var(--solar);letter-spacing:2px;text-shadow:0 0 24px rgba(226,200,109,.35)}
+.tc-sub{font-family:var(--M);font-size:12px;letter-spacing:2px;color:var(--muted)}
+.tc-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center;margin:16px 0}
+.tc-stat{border:1px solid var(--line);background:rgba(0,0,0,.35);padding:8px 14px;min-width:92px;text-align:center}
+.tc-stat b{display:block;font-family:var(--D);font-size:20px;color:var(--solar);font-weight:700}
+.tc-stat span{font-family:var(--M);font-size:11px;letter-spacing:1.5px;color:var(--muted)}
+.tc-wrap button{font:inherit;cursor:pointer}
+.tc-btn{font-family:var(--M);letter-spacing:2px;font-size:13px;color:var(--gold);background:none;border:1px solid var(--gold);padding:10px 16px}
+.tc-btn:hover,.tc-btn:focus-visible{background:rgba(201,168,76,.14);outline:none}
+.tc-btn.on{background:var(--gold);color:var(--void)}
+.tc-board{display:grid;gap:10px;grid-template-columns:repeat(4,1fr);perspective:1000px}
+.tc-board.full{grid-template-columns:repeat(6,1fr)}
+@media(max-width:560px){.tc-board.full{grid-template-columns:repeat(4,1fr)}.tc-board{gap:7px}}
+.tc-card{position:relative;aspect-ratio:3/4;border:0;padding:0;background:none;color:inherit;transform-style:preserve-3d;transition:transform .45s}
+.tc-card.up,.tc-card.done{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border:1px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:6px;text-align:center}
+.back{background:linear-gradient(160deg,#1a1710,#0d0d12);color:var(--gold);font-family:var(--D);font-size:clamp(28px,6vw,46px);box-shadow:inset 0 0 0 3px #0A0A0F,inset 0 0 0 4px rgba(201,168,76,.35)}
+.tc-card:hover .back,.tc-card:focus-visible .back{box-shadow:inset 0 0 0 3px #0A0A0F,inset 0 0 0 4px var(--solar),0 0 18px rgba(226,200,109,.25)}
+.tc-card:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+.front{transform:rotateY(180deg);background:linear-gradient(160deg,rgba(255,255,255,.04),rgba(0,0,0,.5));border-color:var(--ec,var(--gold));box-shadow:inset 0 0 22px color-mix(in srgb,var(--ec,var(--gold)) 22%,transparent)}
+.glyph{font-size:clamp(34px,7vw,56px);line-height:1;color:var(--ec,var(--gold));font-family:'Segoe UI Symbol','DejaVu Sans','Noto Sans Symbols',sans-serif}
+.nm{font-family:var(--D);font-size:clamp(11px,2.2vw,16px);color:var(--solar)}
+.tag{font-family:var(--M);font-size:clamp(9px,1.7vw,12px);letter-spacing:1px;color:var(--ec,var(--muted))}
+.tc-card.done .front{box-shadow:0 0 22px color-mix(in srgb,var(--ec,var(--gold)) 60%,transparent),inset 0 0 22px color-mix(in srgb,var(--ec,var(--gold)) 30%,transparent)}
+.tc-card.miss .front{animation:shake .35s}
+@keyframes shake{25%{translate:-4px 0}75%{translate:4px 0}}
+#tcMsg{min-height:26px;text-align:center;font-family:var(--M);font-size:13px;letter-spacing:1px;color:var(--cyan);margin:12px 0 0}
+.tc-modal{position:fixed;inset:0;background:rgba(0,0,0,.78);display:none;align-items:center;justify-content:center;padding:20px;z-index:10}
+.tc-modal.show{display:flex}
+.tc-box{max-width:420px;width:100%;border:1px solid var(--gold);background:var(--void2);padding:26px;text-align:center}
+.tc-box h2{font-family:var(--D);color:var(--solar);margin:0 0 10px}
+.tc-box p{margin:6px 0;color:var(--ink)}
+.tc-legend{display:flex;flex-wrap:wrap;gap:8px 14px;justify-content:center;margin-top:22px;font-family:var(--M);font-size:11px;letter-spacing:1px;color:var(--muted)}
+.tc-legend i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;background:var(--c)}
+.tc-note{margin-top:18px;text-align:center;font-family:var(--M);font-size:11px;letter-spacing:1px;color:var(--muted)}
+@media(prefers-reduced-motion:reduce){.card,.tc-card.miss .front{transition:none;animation:none}}
+.tc-load{font-family:var(--M);font-size:13px;letter-spacing:1px;color:var(--muted);text-align:center;margin:30px 0}
+</style>
+</head>
+<body data-page="game-twelve-coins">
+<div class="shell">
+  <aside class="side" id="omega-side" data-page="game-twelve-coins" aria-label="Navigation"></aside>
+  <main class="main" role="main" id="main-content">
+    <div class="topbar"><div class="t">TWELVE COINS<small>MEMORY GAME &middot; THE TWELVE SIGNS</small></div></div>
+    <div class="tc-wrap">
+      <p class="tc-sub" data-no-clamp style="text-align:center">MATCH EACH SIGN TO ITS PATRON VOICE AND GOD</p>
+      <p class="tc-load" id="tcLoad" role="status">Loading the roster&hellip;</p>
+      <div id="tcGame" hidden>
+        <div class="tc-bar">
+          <button class="tc-btn on" id="tcM6" type="button">SHORT &middot; 6 PAIRS</button>
+          <button class="tc-btn" id="tcM12" type="button">FULL &middot; 12 PAIRS</button>
+          <button class="tc-btn" id="tcAgain" type="button">NEW GAME</button>
+          <button class="tc-btn on" id="tcSnd" type="button" aria-pressed="true">SOUND: ON</button>
+          <button class="tc-btn on" id="tcVoice" type="button" aria-pressed="true">VOICE: ON</button>
+        </div>
+        <div class="tc-bar">
+          <div class="tc-stat"><b id="tcMoves">0</b><span>MOVES</span></div>
+          <div class="tc-stat"><b id="tcTime">0:00</b><span>TIME</span></div>
+          <div class="tc-stat"><b id="tcScore">0</b><span>SCORE</span></div>
+          <div class="tc-stat"><b id="tcBest">&ndash;</b><span>BEST</span></div>
+        </div>
+        <div class="tc-board" id="tcBoard" role="group" aria-label="Coins"></div>
+        <div id="tcMsg" role="status" aria-live="polite"></div>
+        <div class="tc-legend" id="tcLegend"></div>
+        <div class="tc-note" data-no-clamp>A sign coin pairs with the voice that carries it: Aries &rarr; Sentinel &middot; Ares, from the platform&rsquo;s agent roster. The spoken lines are synthetic speech; the music and effects are synthesised in your browser. Your best score is saved in this browser only.</div>
+      </div>
+    </div>
+    <div class="tc-modal" id="tcModal"><div class="tc-box" role="dialog" aria-modal="true" aria-labelledby="tcModalTitle">
+      <h2 id="tcModalTitle">ALL COINS FOUND</h2>
+      <p id="tcModalBody"></p>
+      <p style="margin-top:16px"><button class="tc-btn on" id="tcModalAgain" type="button">PLAY AGAIN</button></p>
+    </div></div>
+  </main>
+</div>
+<script src="/omega-esc.js"></script>
+<script src="/omega-twelve-coins.js"></script>
+</body>
+</html>

@@ -1,7 +1,7 @@
 {
   "version": 1,
   "generated_by": "scripts/omega-page-census.py",
-  "page_count": 237,
+  "page_count": 241,
   "pages": [
     {
       "page_id": "404",
@@ -547,6 +547,7 @@
         "/bg.js",
         "/omega-analytics-init.js",
         "/omega-canvas-hidpi.js",
+        "/omega-certificate-console.js",
         "/omega-morph.js",
         "/omega-speed-insights-init.js"
       ],
@@ -558,6 +559,7 @@
         "/governance.html",
         "/omega-analytics-init.js",
         "/omega-canvas-hidpi.js",
+        "/omega-certificate-console.js",
         "/omega-morph.js",
         "/omega-speed-insights-init.js"
       ],
@@ -1319,6 +1321,8 @@
         "/omega-morph.js"
       ],
       "assets": [
+        "/assets/agents/ensemble-960.webp",
+        "/assets/large/agents/agents-showreel.mp4",
         "/bg.js",
         "/bloodline.html",
         "/character.html",
@@ -1337,8 +1341,8 @@
         "inputs": 0
       },
       "media": {
-        "images": 0,
-        "video": 0,
+        "images": 1,
+        "video": 1,
         "audio": 0,
         "iframes": 0
       },
@@ -2392,6 +2396,7 @@
         "/omega-analytics-init.js",
         "/omega-canvas-hidpi.js",
         "/omega-character-card.js",
+        "/omega-collapse.js",
         "/omega-command-dock.js",
         "/omega-command-wall.js",
         "/omega-constellation.js",
@@ -2427,6 +2432,7 @@
         "/omega-analytics-init.js",
         "/omega-canvas-hidpi.js",
         "/omega-character-card.js",
+        "/omega-collapse.js",
         "/omega-command-dock.js",
         "/omega-command-wall.js",
         "/omega-constellation.js",
@@ -2448,8 +2454,6 @@
         "activity_feed",
         "ai_memory",
         "enterprise_accounts",
-        "member_presence",
-        "platform_events",
         "profiles",
         "risk_register",
         "task_completions",
@@ -2460,6 +2464,7 @@
       ],
       "supabase_rpcs": [
         "get_analytics_summary",
+        "omega_dashboard_public_metrics",
         "owner_security_status"
       ],
       "interactive": {
@@ -2619,7 +2624,7 @@
       "supabase_tables": [],
       "supabase_rpcs": [],
       "interactive": {
-        "buttons": 3,
+        "buttons": 1,
         "forms": 0,
         "links": 0,
         "inputs": 0
@@ -2660,7 +2665,7 @@
       ],
       "supabase_rpcs": [],
       "interactive": {
-        "buttons": 7,
+        "buttons": 4,
         "forms": 0,
         "links": 1,
         "inputs": 0
@@ -2809,12 +2814,15 @@
       "path": "/home/user/sydomega-live/elements.html",
       "scripts": [
         "/bg.js",
+        "/elemental-resonance.js",
         "/omega-analytics-init.js",
         "/omega-morph.js",
         "/omega-speed-insights-init.js"
       ],
       "assets": [
+        "/assets/elemental-resonance.css",
         "/bg.js",
+        "/elemental-resonance.js",
         "/omega-analytics-init.js",
         "/omega-morph.js",
         "/omega-speed-insights-init.js"
@@ -2824,10 +2832,10 @@
       ],
       "supabase_rpcs": [],
       "interactive": {
-        "buttons": 4,
+        "buttons": 7,
         "forms": 0,
         "links": 0,
-        "inputs": 0
+        "inputs": 3
       },
       "media": {
         "images": 0,
@@ -3459,7 +3467,7 @@
         "uploads": false,
         "downloads": false,
         "events": false,
-        "truth_state": false
+        "truth_state": true
       }
     },
     {
@@ -3646,6 +3654,83 @@
         "buttons": 0,
         "forms": 0,
         "links": 0,
+        "inputs": 0
+      },
+      "media": {
+        "images": 0,
+        "video": 0,
+        "audio": 0,
+        "iframes": 0
+      },
+      "signals": {
+        "localStorage": false,
+        "uploads": false,
+        "downloads": false,
+        "events": false,
+        "truth_state": false
+      }
+    },
+    {
+      "page_id": "game-twelve-coins",
+      "path": "/home/user/sydomega-live/game-twelve-coins.html",
+      "scripts": [
+        "/bg.js",
+        "/omega-esc.js",
+        "/omega-morph.js",
+        "/omega-twelve-coins.js"
+      ],
+      "assets": [
+        "/bg.js",
+        "/manifest.json",
+        "/omega-esc.js",
+        "/omega-morph.js",
+        "/omega-twelve-coins.js"
+      ],
+      "supabase_tables": [],
+      "supabase_rpcs": [],
+      "interactive": {
+        "buttons": 6,
+        "forms": 0,
+        "links": 0,
+        "inputs": 0
+      },
+      "media": {
+        "images": 0,
+        "video": 0,
+        "audio": 0,
+        "iframes": 0
+      },
+      "signals": {
+        "localStorage": false,
+        "uploads": false,
+        "downloads": false,
+        "events": false,
+        "truth_state": false
+      }
+    },
+    {
+      "page_id": "game-zodiac-wars",
+      "path": "/home/user/sydomega-live/game-zodiac-wars.html",
+      "scripts": [
+        "/bg.js",
+        "/omega-morph.js",
+        "/omega-zw-game.js",
+        "/omega-zw-logic.js"
+      ],
+      "assets": [
+        "/bg.js",
+        "/guide.html",
+        "/manifest.json",
+        "/omega-morph.js",
+        "/omega-zw-game.js",
+        "/omega-zw-logic.js"
+      ],
+      "supabase_tables": [],
+      "supabase_rpcs": [],
+      "interactive": {
+        "buttons": 13,
+        "forms": 0,
+        "links": 1,
         "inputs": 0
       },
       "media": {
@@ -5725,6 +5810,42 @@
       }
     },
     {
+      "page_id": "manga",
+      "path": "/home/user/sydomega-live/manga.html",
+      "scripts": [
+        "/bg.js",
+        "/omega-manga.js",
+        "/omega-morph.js"
+      ],
+      "assets": [
+        "/bg.js",
+        "/omega-manga.js",
+        "/omega-morph.js",
+        "/saga.html"
+      ],
+      "supabase_tables": [],
+      "supabase_rpcs": [],
+      "interactive": {
+        "buttons": 3,
+        "forms": 0,
+        "links": 1,
+        "inputs": 0
+      },
+      "media": {
+        "images": 0,
+        "video": 0,
+        "audio": 0,
+        "iframes": 0
+      },
+      "signals": {
+        "localStorage": false,
+        "uploads": false,
+        "downloads": false,
+        "events": false,
+        "truth_state": false
+      }
+    },
+    {
       "page_id": "map",
       "path": "/home/user/sydomega-live/map.html",
       "scripts": [
@@ -5937,7 +6058,39 @@
         "#media-main",
         "${LINKS[i]}",
         "/account.html",
+        "/assets/movies/franchise-01-640.webp",
+        "/assets/movies/franchise-01.mp4",
+        "/assets/movies/franchise-02-640.webp",
+        "/assets/movies/franchise-02.mp4",
+        "/assets/movies/franchise-03-640.webp",
+        "/assets/movies/franchise-03.mp4",
+        "/assets/movies/franchise-04-640.webp",
+        "/assets/movies/franchise-04.mp4",
+        "/assets/movies/franchise-05-640.webp",
+        "/assets/movies/franchise-05.mp4",
+        "/assets/movies/franchise-06-640.webp",
+        "/assets/movies/franchise-06.mp4",
+        "/assets/movies/franchise-07-640.webp",
+        "/assets/movies/franchise-07.mp4",
+        "/assets/movies/franchise-08-640.webp",
+        "/assets/movies/franchise-08.mp4",
+        "/assets/movies/franchise-09-640.webp",
+        "/assets/movies/franchise-09.mp4",
+        "/assets/movies/franchise-10-640.webp",
+        "/assets/movies/franchise-10.mp4",
+        "/assets/movies/franchise-11-640.webp",
+        "/assets/movies/franchise-11.mp4",
+        "/assets/movies/franchise-12-640.webp",
+        "/assets/movies/franchise-12.mp4",
+        "/assets/series/houses-s1-ep01.jpg",
+        "/assets/series/houses-s1-ep01.mp4",
         "/bg.js",
+        "/game-last-galactic-empire.html",
+        "/game-omega-civilization.html",
+        "/game-origins-bridge.html",
+        "/game-origins.html",
+        "/game-zodiac-wars.html",
+        "/movies.html",
         "/nav.js",
         "/omega-analytics-init.js",
         "/omega-canvas-hidpi.js",
@@ -5950,6 +6103,7 @@
         "/omega-morph.js",
         "/omega-readable-layout-v2.css",
         "/omega-speed-insights-init.js",
+        "/series.html",
         "ascension.html",
         "heritage.html",
         "movies.html"
@@ -5957,14 +6111,14 @@
       "supabase_tables": [],
       "supabase_rpcs": [],
       "interactive": {
-        "buttons": 9,
+        "buttons": 13,
         "forms": 0,
-        "links": 5,
-        "inputs": 0
+        "links": 13,
+        "inputs": 1
       },
       "media": {
-        "images": 0,
-        "video": 0,
+        "images": 12,
+        "video": 13,
         "audio": 0,
         "iframes": 0
       },
@@ -5973,7 +6127,7 @@
         "uploads": false,
         "downloads": false,
         "events": false,
-        "truth_state": false
+        "truth_state": true
       }
     },
     {
@@ -7538,7 +7692,6 @@
         "my_subscription",
         "set_member_preferences",
         "set_profile_visibility",
-        "submit_kyc",
         "withdraw_kyc"
       ],
       "interactive": {
@@ -8351,6 +8504,45 @@
         "localStorage": false,
         "uploads": false,
         "downloads": true,
+        "events": false,
+        "truth_state": false
+      }
+    },
+    {
+      "page_id": "saga",
+      "path": "/home/user/sydomega-live/saga.html",
+      "scripts": [
+        "/bg.js",
+        "/omega-cinematic-system.js",
+        "/omega-gate-trial.js",
+        "/omega-morph.js",
+        "/omega-saga.js"
+      ],
+      "assets": [
+        "/bg.js",
+        "/omega-cinematic-system.js",
+        "/omega-gate-trial.js",
+        "/omega-morph.js",
+        "/omega-saga.js"
+      ],
+      "supabase_tables": [],
+      "supabase_rpcs": [],
+      "interactive": {
+        "buttons": 0,
+        "forms": 0,
+        "links": 0,
+        "inputs": 0
+      },
+      "media": {
+        "images": 0,
+        "video": 0,
+        "audio": 0,
+        "iframes": 0
+      },
+      "signals": {
+        "localStorage": false,
+        "uploads": false,
+        "downloads": false,
         "events": false,
         "truth_state": false
       }
@@ -9404,6 +9596,7 @@
         "/bg.js",
         "/omega-analytics-init.js",
         "/omega-morph.js",
+        "/omega-reels.js",
         "/omega-speed-insights-init.js"
       ],
       "assets": [
@@ -9412,6 +9605,7 @@
         "/manifest.json",
         "/omega-analytics-init.js",
         "/omega-morph.js",
+        "/omega-reels.js",
         "/omega-speed-insights-init.js",
         "/studio-library.html"
       ],
@@ -9420,7 +9614,7 @@
       ],
       "supabase_rpcs": [],
       "interactive": {
-        "buttons": 2,
+        "buttons": 3,
         "forms": 0,
         "links": 2,
         "inputs": 0
@@ -9799,12 +9993,14 @@
         "/assets/concept/board-01.jpg",
         "/assets/concept/board-02.jpg",
         "/assets/concept/board-03.jpg",
+        "/assets/concept/omega-signet-twelve-coins-1920.jpg",
         "/assets/concept/reel-01.mp4",
         "/assets/concept/reel-02.mp4",
         "/assets/concept/reel-03.mp4",
         "/assets/concept/reel-04.mp4",
         "/assets/concept/reel-05.mp4",
         "/assets/concept/reel-06.mp4",
+        "/assets/large/intro/omega-intro-film.mp4",
         "/bg.js",
         "/omega-analytics-init.js",
         "/omega-canvas-hidpi.js",
@@ -9822,8 +10018,8 @@
         "inputs": 5
       },
       "media": {
-        "images": 3,
-        "video": 6,
+        "images": 4,
+        "video": 7,
         "audio": 0,
         "iframes": 0
       },
@@ -10229,7 +10425,8 @@
         "/omega-morph.js",
         "/omega-world-engine.js",
         "/omega-world-progression.js",
-        "/omega-world-realtime.js"
+        "/omega-world-realtime.js",
+        "/world-realm-scan.js"
       ],
       "assets": [
         "/bg.js",
@@ -10248,15 +10445,17 @@
         "/omega-world-progression.js",
         "/omega-world-realtime.js",
         "/replay.html",
-        "/visual-atlas.html"
+        "/visual-atlas.html",
+        "/world-realm-scan.css",
+        "/world-realm-scan.js"
       ],
       "supabase_tables": [],
       "supabase_rpcs": [],
       "interactive": {
-        "buttons": 0,
+        "buttons": 1,
         "forms": 0,
-        "links": 6,
-        "inputs": 0
+        "links": 7,
+        "inputs": 1
       },
       "media": {
         "images": 0,

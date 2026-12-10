@@ -10001,6 +10001,7 @@
         "/assets/concept/reel-05.mp4",
         "/assets/concept/reel-06.mp4",
         "/assets/large/intro/omega-intro-film.mp4",
+        "/assets/large/intro/zodiac-wars-concept-trailer.mp4",
         "/bg.js",
         "/omega-analytics-init.js",
         "/omega-canvas-hidpi.js",
@@ -10019,7 +10020,7 @@
       },
       "media": {
         "images": 4,
-        "video": 7,
+        "video": 8,
         "audio": 0,
         "iframes": 0
       },

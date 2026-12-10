@@ -472,7 +472,7 @@ Production status is evidence-driven. Public documentation intentionally avoids 
 
 **Operating model:** One governed core, many domain projections
 
-**Web estate:** 240 pages under page-contract governance
+**Web estate:** 241 pages under page-contract governance
 
 **Backend model:** Supabase PostgreSQL + RLS + Edge Functions + Storage
 

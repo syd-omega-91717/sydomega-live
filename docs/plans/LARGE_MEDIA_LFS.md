@@ -44,6 +44,8 @@ Every checkout that fetches LFS counts against GitHub's LFS **bandwidth quota** 
 
 `assets/large/intro/omega-intro-film.mp4` (22.2 s, 1280x720, H.264 + AAC, 3,671,866 B, LFS oid `23d0f1bdc3...`) is shown in the CONCEPT ART tab of `vision.html` with `preload="none"` and a poster. Measured 2026-12-10: `scripts/vercel-build.sh` copies it to `public/assets/large/intro/` as a real MP4 (3,671,866 B, `ffprobe` duration 22.22 s) and `lfs-pointer-guard.py` passes. Whether production serves it as `video/mp4` is only known after `main` deploys, and `main` is not deploying while `production-migration-gate` blocks (migration `20261208204900`). `cloudflare-lfs-asset-smoke.py` still checks only the showreel.
 
+A third file, `assets/large/intro/zodiac-wars-concept-trailer.mp4` (66 s, 1280x720, H.264 + AAC, about 7.5 MB), is shown in the same tab with `preload="none"` and the existing poster `assets/agents/ensemble-1280.webp`. Like the intro film it is only known to serve as `video/mp4` once `main` deploys; `cloudflare-lfs-asset-smoke.py` still checks only the showreel.
+
 ## Adding a large file
 
 1. Once per machine: install the git-lfs client, then `git lfs install`.

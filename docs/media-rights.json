@@ -725,6 +725,14 @@
       "licence": "owner-generated",
       "evidence": "The source images' own records in this file, and the Git history of this file. The Canva and vidIQ terms pages or receipts are not attached here and must be retained by the owner.",
       "added": "2026-12-10"
+    },
+    {
+      "path": "assets/large/intro/zodiac-wars-concept-trailer.mp4",
+      "source": "66-second, 1280x720 H.264/AAC concept trailer rendered locally with ffmpeg 6.1 (zoompan, xfade) and numpy in the agent's scratchpad. Pictures: images already in this repository (assets/agents/ensemble-1280.webp, sovereign-leo, oracle-scorpio, auditor-virgo, sentinel-aries and proxy-libra -960.webp, assets/concept/omega-signet-twelve-coins-1920.jpg; see their own records), with captions set in DejaVu Serif Bold (free-to-embed Bitstream Vera licence). Script: written by the agent from docs/canon/zodiac-wars/BIBLE.md and omega-agents.json, which are PROPOSED draft canon, not approved. Voices: ten lines of synthetic text-to-speech made with the Cartesia sonic-3.6 model (voices Jameson, Blake, Jacqueline, Robyn) through the owner's Speko account; the Null's line is the Robyn voice pitched down and echoed in numpy. Score and effects: generated from scratch in numpy (additive sine pads, drone, heartbeat thumps, noise whooshes, impacts, chimes); no sample or third-party music. Speko's and Cartesia's terms, including any rules on commercial use or on labelling synthetic voices, were NOT reviewed by the agent that committed this file; the owner must read and confirm them, as for the Canva and vidIQ image terms. The film is labelled on screen as a concept trailer on draft canon, not a released film. Stored in Git LFS (assets/large/).",
+      "creator": "Derived work: ffmpeg render, numpy audio and script by Claude Code, commissioned by the owner; voices by Cartesia via Speko; pictures from the owner-commissioned AI-generated images named in source.",
+      "licence": "owner-generated",
+      "evidence": "The source images' own records in this file, the Speko synthesis ids (provider cartesia, model sonic-3.6, 2026-12-10, shown in the Speko account's credit ledger), and the Git history of this file. The Speko and Cartesia terms pages or receipts are not attached here and must be retained by the owner.",
+      "added": "2026-12-10"
     }
   ]
 }

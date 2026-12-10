@@ -717,6 +717,14 @@
       "licence": "owner-generated",
       "evidence": "Canva generated-image media id MAHdUwmni8s, exported from design DAHdU42yTjM in the owner's Canva account, and the Git history of this file. The Canva terms page or receipt is not attached here and must be retained by the owner.",
       "added": "2026-12-10"
+    },
+    {
+      "path": "assets/large/intro/omega-intro-film.mp4",
+      "source": "22-second, 1280x720 H.264/AAC film rendered locally with ffmpeg 6.1 (zoompan, xfade, drawtext) by scripts run in the agent's scratchpad from images already in this repository: assets/concept/omega-signet-twelve-coins-1920.jpg (Canva image generator, see its own record), assets/agents/ensemble-1280.webp and the six -960.webp portraits (sovereign-leo, sentinel-aries, oracle-scorpio, auditor-virgo, proxy-libra, beacon-sagittarius; vidIQ image generator, see their own records). On-screen titles are set in DejaVu Serif Bold (free-to-embed Bitstream Vera licence) and read from omega-agents.json (name, sign, element, god). The audio is a synthesised drone: four ffmpeg sine oscillators (55, 110, 164.8, 329.6 Hz) with tremolo and a low-pass filter, no sample or third-party music. No new image, footage or music was added. Canva's, vidIQ's and the model providers' terms were NOT reviewed by the agent that committed this file; the owner must read and confirm them. Stored in Git LFS (assets/large/).",
+      "creator": "Derived work: ffmpeg render and synthesised audio by Claude Code from the owner-commissioned AI-generated images named in source.",
+      "licence": "owner-generated",
+      "evidence": "The source images' own records in this file, and the Git history of this file. The Canva and vidIQ terms pages or receipts are not attached here and must be retained by the owner.",
+      "added": "2026-12-10"
     }
   ]
 }

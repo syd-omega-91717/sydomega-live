@@ -110,6 +110,30 @@ jobs:
               if present:
                   sys.exit(f"Destructive owner reservation migration operation detected: {present!r}")
               print(f"Validated owner-only, AAL2-protected, audited reservation decision migration: {file.name}")
+          elif version == "20261208204900":
+              low = sql.lower()
+              required = (
+                  "drop function if exists public.submit_kyc(text, boolean)",
+                  "drop function if exists private.submit_kyc(text, boolean)",
+                  "current_user <> 'service_role'",
+                  "p_aal2 is not true",
+                  "kyc_intake_enabled",
+                  "kyc_document_scan_enabled",
+                  "kyc_provider_approved",
+                  "revoke execute on function private.submit_kyc_from_ingest(uuid, text, boolean, boolean)",
+                  "revoke execute on function public.submit_kyc_from_ingest(uuid, text, boolean, boolean)",
+                  "to service_role",
+              )
+              missing = [marker for marker in required if marker not in low]
+              if missing:
+                  sys.exit(f"KYC ingest-only migration is missing required controls: {missing!r}")
+              if re.search(r"grant\s+[^;]*\bto\s+(public|anon|authenticated)\b", low):
+                  sys.exit("KYC ingest-only migration must not grant to public, anon or authenticated.")
+              if re.findall(r"drop\s+(?!function\s+if\s+exists\s+(?:public|private)\.submit_kyc\(text, boolean\))(table|column|policy|function|schema)", low):
+                  sys.exit("Unexpected destructive operation in the KYC ingest-only migration; refusing production migration.")
+              if "truncate" in low or "delete from" in low:
+                  sys.exit("Row-destroying operation detected in the KYC ingest-only migration; refusing production migration.")
+              print(f"Validated KYC ingest-only migration (two legacy-RPC drops, service-role-only bridge, intake flags unchanged): {file.name}")
           else:
               sys.exit("This controlled workflow is not authorized for the requested migration version.")
           PY

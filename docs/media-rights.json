@@ -709,6 +709,14 @@
       "licence": "owner-generated",
       "evidence": "The seven source records in this file, and the Git history of this file. The ffmpeg command is reproducible from the repository: same seven inputs, 3 s per shot, zoompan z=min(zoom+0.0012,1.12), crf 24. Copyright status of purely AI-generated imagery varies by jurisdiction and is not asserted; counsel should confirm before commercial use.",
       "added": "2026-11-29"
+    },
+    {
+      "path": "assets/concept/omega-signet-twelve-coins-1920.jpg",
+      "source": "AI-generated 16:9 concept art made with the Canva image generator (generate-image) under the owner's Canva account from a text prompt: a glowing gold Omega sigil ringed by twelve element-coloured zodiac coins on a near-black void. Exported from Canva at 1920x1080 JPEG (quality 85). Canva's terms and the underlying model provider's terms were NOT reviewed by the agent that committed this file; the owner must read and confirm them.",
+      "creator": "Canva image generator (AI-generated), commissioned by the owner through Anthropic Claude (Claude Code).",
+      "licence": "owner-generated",
+      "evidence": "Canva generated-image media id MAHdUwmni8s, exported from design DAHdU42yTjM in the owner's Canva account, and the Git history of this file. The Canva terms page or receipt is not attached here and must be retained by the owner.",
+      "added": "2026-12-10"
     }
   ]
 }

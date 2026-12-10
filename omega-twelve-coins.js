@@ -62,10 +62,10 @@ function build(){
   deck.forEach(function(c,i){
     var b=document.createElement('button');b.type='button';b.className='tc-card';b.dataset.i=i;
     b.style.setProperty('--ec',EL[c.s[4]]);
-    var fr=el('span','face front');
-    if(c.kind==='sign'){fr.appendChild(el('span','glyph',c.s[1]+'\uFE0E'));fr.appendChild(el('span','nm',c.s[0]));fr.appendChild(el('span','tag',c.s[4].toUpperCase()))}
-    else{var nm=el('span','nm',c.s[2]);nm.style.fontSize='clamp(13px,2.6vw,19px)';fr.appendChild(nm);fr.appendChild(el('span','tag',c.s[3].toUpperCase()));var pt=el('span','tag','PATRON');pt.style.opacity='.7';fr.appendChild(pt)}
-    var bk=el('span','face back','\u03A9');bk.setAttribute('aria-hidden','true');
+    var fr=el('span','tc-face tc-front');
+    if(c.kind==='sign'){fr.appendChild(el('span','tc-glyph',c.s[1]+'\uFE0E'));fr.appendChild(el('span','tc-nm',c.s[0]));fr.appendChild(el('span','tc-tag',c.s[4].toUpperCase()))}
+    else{var nm=el('span','tc-nm',c.s[2]);nm.style.fontSize='clamp(13px,2.6vw,19px)';fr.appendChild(nm);fr.appendChild(el('span','tc-tag',c.s[3].toUpperCase()));var pt=el('span','tc-tag','PATRON');pt.style.opacity='.7';fr.appendChild(pt)}
+    var bk=el('span','tc-face tc-back','\u03A9');bk.setAttribute('aria-hidden','true');
     b.appendChild(bk);b.appendChild(fr);
     b.setAttribute('aria-label','Coin '+(i+1)+', face down');
     b.addEventListener('click',function(){flip(i,b)});

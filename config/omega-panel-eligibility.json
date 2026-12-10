@@ -702,7 +702,7 @@
     "game-twelve-coins": {
       "status": "excluded-pending-review",
       "reason": "added 2026-12-10; the panel census has not been run on this page, so it is not offered for in-place hosting until measured and reviewed",
-      "sha": "67a393a28f71"
+      "sha": "5d255113fe05"
     },
     "game-zodiac-wars": {
       "status": "hostable",

@@ -130,6 +130,10 @@ class OmegaPlatformExperienceV6Contract(unittest.TestCase):
             for path in ROOT.rglob("*.html")
             if path.parent != ROOT
             and not generated_or_dependency_dirs.intersection(path.relative_to(ROOT).parts)
+            # public/ is the gitignored vercel-build.sh output: 250+ copies of
+            # the pages. Counting it made this test pass or fail depending on
+            # whether a build had run first.
+            and path.relative_to(ROOT).parts[0] != "public"
         }
         self.assertEqual(len(list(ROOT.glob("*.html"))), self.contracts["page_count"])
         self.assertEqual(len(nested), 10)

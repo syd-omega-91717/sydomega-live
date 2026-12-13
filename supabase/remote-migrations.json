@@ -1,6 +1,6 @@
 {
   "_captured": "2026-12-13",
-  "source": "Supabase provider migration ledger read on 2026-12-13 against project ydqhzvvoyufiiqvzcjns (ap-southeast-1) via the authorized connector confirms 444 applied versions, latest 20261208204900 (kyc_ingest_only_rpc). The ledger equals the 2026-11-26 snapshot plus that one entry. Applied state inspected directly: public.submit_kyc and private.submit_kyc are absent; public/private.submit_kyc_from_ingest(uuid,text,boolean,boolean) exist as SECURITY INVOKER with EXECUTE for service_role only (anon and authenticated denied). Security advisors show no finding attributable to this migration. How it was applied is not independently evidenced (likely the Supabase GitHub integration on merge of #1746).",
+  "source": "Supabase provider migration ledger read on 2026-12-13 of the canonical production project (ap-southeast-1) via the authorized connector confirms 444 applied versions, latest 20261208204900 (kyc_ingest_only_rpc). The ledger equals the 2026-11-26 snapshot plus that one entry. Applied state inspected directly: public.submit_kyc and private.submit_kyc are absent; public/private.submit_kyc_from_ingest(uuid,text,boolean,boolean) exist as SECURITY INVOKER with EXECUTE for service_role only (anon and authenticated denied). Security advisors show no finding attributable to this migration. How it was applied is not independently evidenced (likely the Supabase GitHub integration on merge of #1746).",
   "remoteMigrationCount": 444,
   "latestRemoteMigration": "20261208204900",
   "versions": [

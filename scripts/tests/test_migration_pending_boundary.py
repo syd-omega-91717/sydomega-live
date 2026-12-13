@@ -51,7 +51,8 @@ class MigrationPendingBoundaryTests(unittest.TestCase):
             self.assertIsNotNone(match, path.name)
             local_versions.add(match.group(1))
         self.assertEqual(pending_versions, local_versions - self.remote_versions)
-        self.assertEqual(pending_versions, {"20261208204900"}, "only the reviewed KYC ingest bridge may remain pending in this branch")
+        self.assertEqual(pending_versions, set(), "20261208204900 is applied on production (ledger read 2026-12-13); nothing is pending")
+        self.assertIn("20261208204900", self.remote_versions)
 
     def test_provider_confirmed_november_migrations_are_live_only(self) -> None:
         applied_versions = {
@@ -68,9 +69,9 @@ class MigrationPendingBoundaryTests(unittest.TestCase):
         self.assertEqual(self.remote.get("remoteMigrationCount"), len(self.remote_versions))
         self.assertEqual(len(self.remote.get("migrations", [])), len(self.remote_versions))
         self.assertEqual({str(m["version"]) for m in self.remote["migrations"]}, self.remote_versions)
-        self.assertEqual(self.remote.get("latestRemoteMigration"), "20261126202613")
+        self.assertEqual(self.remote.get("latestRemoteMigration"), "20261208204900")
         self.assertEqual(self.remote.get("latestRemoteMigration"), self.remote.get("versions", [])[-1])
-        self.assertEqual(self.remote.get("_captured"), "2026-11-26")
+        self.assertEqual(self.remote.get("_captured"), "2026-12-13")
         self.assertNotIn("ydqhzvvoyufiiqvzcjns", self.remote.get("source", ""))
 
     def test_media_catalog_select_migration_is_authenticated_only_and_provider_applied(self) -> None:
@@ -135,9 +136,9 @@ class MigrationPendingBoundaryTests(unittest.TestCase):
         self.assertNotIn("drop table", sql)
         self.assertNotIn("grant ", sql)
         self.assertEqual(self.remote.get("remoteMigrationCount"), len(self.remote_versions))
-        self.assertEqual(self.remote.get("latestRemoteMigration"), "20261126202613")
+        self.assertEqual(self.remote.get("latestRemoteMigration"), "20261208204900")
         self.assertEqual(self.remote.get("remoteMigrationCount"), len(self.remote_versions))
-        self.assertEqual(self.remote.get("latestRemoteMigration"), "20261126202613")
+        self.assertEqual(self.remote.get("latestRemoteMigration"), "20261208204900")
 
 
 
@@ -149,9 +150,9 @@ class MigrationPendingBoundaryTests(unittest.TestCase):
         self.assertIn("bucket_public is distinct from false", sql)
         self.assertIn("20261117004605", self.remote_versions)
         self.assertEqual(self.remote.get("remoteMigrationCount"), len(self.remote_versions))
-        self.assertEqual(self.remote.get("latestRemoteMigration"), "20261126202613")
+        self.assertEqual(self.remote.get("latestRemoteMigration"), "20261208204900")
         self.assertEqual(self.remote.get("remoteMigrationCount"), len(self.remote_versions))
-        self.assertEqual(self.remote.get("latestRemoteMigration"), "20261126202613")
+        self.assertEqual(self.remote.get("latestRemoteMigration"), "20261208204900")
 
     def test_ai_usage_telemetry_schema_and_exact_privileges_are_provider_applied(self) -> None:
         schema = (MIGRATIONS / "20261117002651_omega_ai_requests_service_role_insert_grant.sql").read_text(encoding="utf-8").lower()
@@ -171,9 +172,9 @@ class MigrationPendingBoundaryTests(unittest.TestCase):
         self.assertIn("omega_ai_requests_service_role_privilege_too_broad", privileges)
         self.assertIn("omega_ai_requests_client_privilege_must_remain_denied", privileges)
         self.assertEqual(self.remote.get("remoteMigrationCount"), len(self.remote_versions))
-        self.assertEqual(self.remote.get("latestRemoteMigration"), "20261126202613")
+        self.assertEqual(self.remote.get("latestRemoteMigration"), "20261208204900")
         self.assertEqual(self.remote.get("remoteMigrationCount"), len(self.remote_versions))
-        self.assertEqual(self.remote.get("latestRemoteMigration"), "20261126202613")
+        self.assertEqual(self.remote.get("latestRemoteMigration"), "20261208204900")
 
     def test_local_migration_versions_are_unique_and_inventory_matches_truth(self) -> None:
         versions: list[str] = []
@@ -192,14 +193,40 @@ class MigrationPendingBoundaryTests(unittest.TestCase):
         self.assertIn("pending versions are not asserted applied", result.stdout)
 
     def test_source_drift_passes_and_strict_release_drift_blocks_pending_migration(self) -> None:
-        source = run_script("scripts/migration-drift.py", "--source-only")
-        self.assertEqual(source.returncode, 0, source.stdout + source.stderr)
-        self.assertIn("MIGRATION DRIFT: SOURCE PASS", source.stdout)
-        self.assertIn("20261208204900", source.stdout)
-        strict = run_script("scripts/migration-drift.py")
-        self.assertNotEqual(strict.returncode, 0, "production release must block an unapplied KYC migration")
-        self.assertIn("MIGRATION DRIFT: BLOCKED", strict.stdout)
-        self.assertIn("20261208204900", strict.stdout)
+        # Real repo: 20261208204900 is applied on production, nothing is pending, both modes pass.
+        for args in (("--source-only",), ()):
+            result = run_script("scripts/migration-drift.py", *args)
+            self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+            self.assertIn("MIGRATION DRIFT: PASS", result.stdout)
+        # Blocking behaviour is still proven: a temp tree where the newest version is pending, not applied.
+        import shutil
+        import tempfile
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_root = Path(tmp)
+            (tmp_root / "scripts").mkdir()
+            (tmp_root / "supabase").mkdir()
+            shutil.copy(ROOT / "scripts" / "migration-drift.py", tmp_root / "scripts" / "migration-drift.py")
+            (tmp_root / "supabase" / "migrations").symlink_to(MIGRATIONS)
+            newest = "20261208204900"
+            remote = json.loads(REMOTE.read_text(encoding="utf-8"))
+            remote["versions"] = [v for v in remote["versions"] if v != newest]
+            remote["migrations"] = [m for m in remote["migrations"] if str(m["version"]) != newest]
+            remote["remoteMigrationCount"] = len(remote["versions"])
+            remote["latestRemoteMigration"] = remote["versions"][-1]
+            (tmp_root / "supabase" / "remote-migrations.json").write_text(json.dumps(remote), encoding="utf-8")
+            pending = json.loads(PENDING.read_text(encoding="utf-8"))
+            pending["pending"] = [{"version": newest, "file": next(p.name for p in MIGRATIONS.glob(newest + "_*.sql")),
+                                   "status": "PENDING_REVIEW", "liveStatus": "NOT_APPLIED", "blocksProduction": True}]
+            (tmp_root / "supabase" / "pending-migrations.json").write_text(json.dumps(pending), encoding="utf-8")
+            script = str(tmp_root / "scripts" / "migration-drift.py")
+            source = subprocess.run([sys.executable, script, "--source-only"], cwd=tmp_root, text=True, capture_output=True, check=False)
+            self.assertEqual(source.returncode, 0, source.stdout + source.stderr)
+            self.assertIn("MIGRATION DRIFT: SOURCE PASS", source.stdout)
+            self.assertIn(newest, source.stdout)
+            strict = subprocess.run([sys.executable, script], cwd=tmp_root, text=True, capture_output=True, check=False)
+            self.assertNotEqual(strict.returncode, 0, "production release must block an unapplied migration")
+            self.assertIn("MIGRATION DRIFT: BLOCKED", strict.stdout)
+            self.assertIn(newest, strict.stdout)
 
     def test_release_readiness_records_current_cloudflare_and_remaining_vercel_blocker(self) -> None:
         snapshot_path = ROOT / "config" / "omega-live-module-runtime-observations.json"

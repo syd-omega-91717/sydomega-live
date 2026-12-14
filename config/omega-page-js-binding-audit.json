@@ -3,9 +3,9 @@
   "name": "Ω Page JavaScript Binding Audit",
   "status": "STATIC_SOURCE_CORRELATION_ONLY",
   "page_count": 241,
-  "control_count": 2365,
+  "control_count": 2366,
   "direct_binding_count": 268,
-  "delegated_binding_count": 866,
+  "delegated_binding_count": 865,
   "missing_local_script_count": 0,
   "pages": [
     {
@@ -21358,11 +21358,12 @@
     },
     {
       "page": "ladder.html",
-      "control_count": 2,
+      "control_count": 3,
       "controls_with_static_direct_bindings": 0,
       "unmatched_controls": [
         1,
-        2
+        2,
+        3
       ],
       "controls": [
         {
@@ -21388,12 +21389,24 @@
           },
           "type": "button",
           "name": null
+        },
+        {
+          "control_id": 3,
+          "tag": "a",
+          "id": "access-load-retry",
+          "classes": [
+            "btn",
+            "btn-fill"
+          ],
+          "attributes": {},
+          "type": null,
+          "name": null
         }
       ],
       "scripts": [
         "bg.js",
         "omega-analytics-init.js",
-        "omega-ladder.js",
+        "omega-ladder-climb.js",
         "omega-morph.js",
         "omega-speed-insights-init.js"
       ],
@@ -21413,11 +21426,6 @@
         },
         {
           "source": "bg.js",
-          "target": "document",
-          "event": "click"
-        },
-        {
-          "source": "omega-ladder.js",
           "target": "document",
           "event": "click"
         }

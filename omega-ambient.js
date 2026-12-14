@@ -187,20 +187,35 @@ var _p=0;(function poll(){
   if(++_p<20) setTimeout(poll,800);
 })();
 
-/* Inject ambient toggle button into topbar on pages that have one */
-window.addEventListener('omega:user-loaded',function(){
-  var topbar=document.querySelector('.topbar');
-  if(!topbar||document.querySelector('[data-ambient-toggle]')) return;
-  var btn=document.createElement('button');
-  btn.setAttribute('data-ambient-toggle','1');
-  btn.setAttribute('aria-pressed','false');
-  btn.setAttribute('title','Enable ambient sound');
-  btn.setAttribute('aria-label','Toggle ambient sound');
-  btn.textContent='♪ SOUND OFF';
-  btn.style.cssText='font-family:var(--M,"Courier Prime",monospace);font-size:12px;letter-spacing:1.5px;padding:5px 10px;border:1px solid rgba(201,168,76,.3);color:var(--muted,#8a8676);background:none;cursor:pointer;border-radius:1px;flex-shrink:0;transition:.18s;';
-  btn.addEventListener('mouseenter',function(){this.style.borderColor='var(--solar,#E2C86D)';this.style.color='var(--solar,#E2C86D)';});
-  btn.addEventListener('mouseleave',function(){this.style.borderColor='rgba(201,168,76,.3)';this.style.color='var(--muted,#8a8676)';});
-  topbar.appendChild(btn);
-});
+/* Inject ambient toggle button into a visible topbar on pages that have one */
+/* The first .topbar in the document is not necessarily one a member can see: on a tabbed page it can sit inside a
+   display:none pane (measured: a 0x0, unclickable button on ~85 pages). Mount into the first topbar that is laid out,
+   keep the injected button there as tabs switch, and never touch a button a page supplied itself. omega:user-loaded
+   is published by one page only; omega:populated is what omega-user.js fires on every page. */
+function __audioDock(attr,auto,title,label,text,css){
+  function visibleTopbar(){
+    var l=document.querySelectorAll('.topbar');
+    for(var i=0;i<l.length;i++){ if(l[i].getClientRects().length&&l[i].offsetWidth>0) return l[i]; }
+    return null;
+  }
+  function mount(){
+    var bar=visibleTopbar(); if(!bar) return false;
+    var own=document.querySelector('['+attr+'="'+auto+'"]');
+    if(!own&&document.querySelector('['+attr+']')) return true;   /* a page-supplied control already exists */
+    if(own){ if(own.offsetWidth>0) return true; bar.appendChild(own); return true; }
+    var b=document.createElement('button');
+    b.setAttribute(attr,auto); b.setAttribute('aria-pressed','false');
+    b.setAttribute('title',title); b.setAttribute('aria-label',label);
+    b.textContent=text; b.style.cssText=css;
+    b.addEventListener('mouseenter',function(){this.style.borderColor='var(--solar,#E2C86D)';this.style.color='var(--solar,#E2C86D)';});
+    b.addEventListener('mouseleave',function(){this.style.borderColor='rgba(201,168,76,.3)';this.style.color='var(--muted,#8a8676)';});
+    bar.appendChild(b); return true;
+  }
+  /* The approval guard lifts with no event, so a topbar can be 0x0 at DOMContentLoaded: poll, then follow tab switches. */
+  var n=0;(function poll(){ if(mount()&&n>2) return; if(++n<30) setTimeout(poll,500); })();
+  document.addEventListener('omega:populated',mount);
+  document.addEventListener('click',function(){ setTimeout(mount,150); });
+}
+__audioDock('data-ambient-toggle','auto','Enable ambient sound','Toggle ambient sound','♪ SOUND OFF','font-family:var(--M,"Courier Prime",monospace);font-size:12px;letter-spacing:1.5px;padding:5px 10px;border:1px solid rgba(201,168,76,.3);color:var(--muted,#8a8676);background:none;cursor:pointer;border-radius:1px;flex-shrink:0;transition:.18s;');
 
 })();

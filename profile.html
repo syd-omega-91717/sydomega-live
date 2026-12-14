@@ -591,7 +591,9 @@ select.omega-select{font-family:var(--M);font-size:12px;color:var(--ink);backgro
   </div>
 <div data-page-emblem="profile" style="margin:20px auto 0"></div>
 </div>
-<script>(function(){var cv=document.getElementById('cv-matx');if(!cv||!cv.getContext)return;var ctx=(window.OmegaCanvas?OmegaCanvas.fitAttr(cv):cv.getContext('2d')),t=0;(function f(){ctx.clearRect(0,0,80,80);for(var i=0;i<6;i++){ctx.beginPath();ctx.arc(40,40,10+i*4+2*Math.sin(t*.03+i),t*.01*((i%2)?1:-1),t*.01*((i%2)?1:-1)+Math.PI*(.5+.25*Math.sin(t*.02+i)));ctx.strokeStyle='rgba(201,168,76,'+(0.08+0.1*(6-i)/6)+')';ctx.lineWidth=.7;ctx.stroke();}ctx.font='bold 14px serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle='rgba(201,168,76,'+(0.7+0.3*Math.sin(t*.04))+')';ctx.shadowColor=(getComputedStyle(document.documentElement).getPropertyValue('--gold').trim()||'#C9A84C');ctx.shadowBlur=7;ctx.fillText('\u03A9',40,40);ctx.shadowBlur=0;t++;requestAnimationFrame(f);})();})();</script><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:20px">
+<script>/* AUTH = sqrt(A^3+B^3+C^3) x phi/e is owned by OmegaCanon.authorityOf (omega-canon.js); the inline body is only the pre-load fallback. */
+function authOf(a,b,c){var C=window.OmegaCanon;if(C&&C.authorityOf)return C.authorityOf(a,b,c);return Math.sqrt(Math.pow(a,3)+Math.pow(b,3)+Math.pow(c,3))*1.6180339887/2.7182818285;}
+(function(){var cv=document.getElementById('cv-matx');if(!cv||!cv.getContext)return;var ctx=(window.OmegaCanvas?OmegaCanvas.fitAttr(cv):cv.getContext('2d')),t=0;(function f(){ctx.clearRect(0,0,80,80);for(var i=0;i<6;i++){ctx.beginPath();ctx.arc(40,40,10+i*4+2*Math.sin(t*.03+i),t*.01*((i%2)?1:-1),t*.01*((i%2)?1:-1)+Math.PI*(.5+.25*Math.sin(t*.02+i)));ctx.strokeStyle='rgba(201,168,76,'+(0.08+0.1*(6-i)/6)+')';ctx.lineWidth=.7;ctx.stroke();}ctx.font='bold 14px serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle='rgba(201,168,76,'+(0.7+0.3*Math.sin(t*.04))+')';ctx.shadowColor=(getComputedStyle(document.documentElement).getPropertyValue('--gold').trim()||'#C9A84C');ctx.shadowBlur=7;ctx.fillText('\u03A9',40,40);ctx.shadowBlur=0;t++;requestAnimationFrame(f);})();})();</script><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:20px">
   <div style="border:1px solid rgba(201,168,76,.15);padding:16px;border-radius:2px;background:rgba(10,10,15,.5);text-align:center">
     <div style="font-family:var(--D);font-size:20px;color:var(--gold)" id="mat-a-disp">--</div>
     <div style="font-family:var(--M);font-size:12px;letter-spacing:2px;color:var(--muted);margin-top:4px" data-i18n="profile_axis_a">AXIS A &middot; A&#179;=<span id="mat-a3">--</span></div>
@@ -1722,7 +1724,7 @@ async function boot(){
         if(bar)bar.style.width=Math.max(0.4,Number(lat.percent||0))+'%';
       }).catch(function(){});
     }catch(matErr){}
-  const realAuth=Math.sqrt(Math.pow(a,3)+Math.pow(b,3)+Math.pow(c,3))*1.6180339887/2.7182818285;
+  const realAuth=authOf(a,b,c);
   const APEX_AUTH=27.8367;
 
   /* Real top stats bar -- was hardcoded to fake absolute-apex values for every viewer */
@@ -2340,7 +2342,7 @@ async function bootPortfolioExtra(){
   const pr=await sb.from('profiles').select('axis_a,axis_b,axis_c,is_owner').eq('id',sess.user.id).maybeSingle();
   const d=pr.data||{};
   const a=Number(d.axis_a||0), b=Number(d.axis_b||0), c=Number(d.axis_c||0);
-  const auth=Math.sqrt(Math.pow(a,3)+Math.pow(b,3)+Math.pow(c,3))*1.6180339887/2.7182818285;
+  const auth=authOf(a,b,c);
   document.getElementById('port-coord').textContent = '('+a.toFixed(2)+', '+b.toFixed(2)+', '+c.toFixed(2)+')';
   document.getElementById('port-auth').textContent = (d.is_owner ? '\u25B2 Apex -- Authority 27.8367' : ('\u25B2 Authority '+auth.toFixed(2)+' / 27.8367'));
   try{
@@ -2511,7 +2513,7 @@ async function bootPassportExtra(){
 
   var d=pr.data, sign=d.sign;
   var a=Number(d.axis_a||1),b=Number(d.axis_b||1),c=Number(d.axis_c||1);
-  var auth=Math.sqrt(Math.pow(a,3)+Math.pow(b,3)+Math.pow(c,3))*1.6180339887/2.7182818285, tier=Math.max(1,Math.min(9,Math.floor(Math.min(a,b,c))));
+  var auth=authOf(a,b,c), tier=Math.max(1,Math.min(9,Math.floor(Math.min(a,b,c))));
   document.getElementById('pp-name').textContent=d.display_name || (sign+' Sovereign');
   document.getElementById('pp-sign').textContent=(PP_GLY[sign]||'')+' '+sign;
   document.getElementById('pp-rank').textContent=PP_RANKS[tier-1]+' \u00B7 '+PP_MAT[tier-1];

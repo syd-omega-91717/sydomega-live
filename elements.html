@@ -229,6 +229,8 @@
 </div><!-- end page-shell -->
 
 <script>
+/* AUTH = sqrt(A^3+B^3+C^3) x phi/e is owned by OmegaCanon.authorityOf (omega-canon.js); the inline body is only the pre-load fallback. */
+function authOf(a,b,c){var C=window.OmegaCanon;if(C&&C.authorityOf)return C.authorityOf(a,b,c);return Math.sqrt(Math.pow(a,3)+Math.pow(b,3)+Math.pow(c,3))*1.6180339887/2.7182818285;}
 function setTab(name){
   var tabs=['elements','gates','kings','science'];
   document.querySelectorAll('.tab-btn').forEach(function(b,i){b.classList.toggle('active',tabs[i]===name);});
@@ -349,7 +351,7 @@ function buildGrid(containerId,els,mySign,myAuth){
 
   var mySign=pr.sign||'';
   var a=parseFloat(pr.axis_a||1),b=parseFloat(pr.axis_b||1),c=parseFloat(pr.axis_c||1);
-  var myAuth=Math.sqrt(Math.pow(a,3)+Math.pow(b,3)+Math.pow(c,3))*1.6180339887/2.7182818285;
+  var myAuth=authOf(a,b,c);
 
   buildGrid('physical-grid',ELEMENTS.slice(0,5),mySign,myAuth);
   buildGrid('transcendent-grid',ELEMENTS.slice(5),mySign,myAuth);
@@ -386,7 +388,7 @@ function showNotice(boxId,noticeId,h,p){
 }
 
 function renderGates(a,b,c){
-  var auth=Math.sqrt(Math.pow(a,3)+Math.pow(b,3)+Math.pow(c,3))*1.6180339887/2.7182818285;
+  var auth=authOf(a,b,c);
   var open=0;for(var g=0;g<12;g++){if(auth>=threshold(g))open++;}
   var mstat=document.getElementById('mstat');
   if(mstat)mstat.innerHTML='STANDING ('+Math.round(a)+','+Math.round(b)+','+Math.round(c)+') · AUTHORITY <b>'+auth.toFixed(2)+'</b> / 27.8367 · GATES OPEN <b>'+open+'</b> / 12'+(open<12?' · next gate at authority '+threshold(open).toFixed(2):' · THE OMEGA GATE STANDS OPEN');
@@ -457,7 +459,7 @@ window.bootKings=async function(){
     var box=document.getElementById('kings');if(box)box.innerHTML='<div style="padding:24px;text-align:center;font-family:var(--M);font-size:12px;color:var(--muted)">Set your cosmology first to claim your Kings.</div>';return;
   }
   var a=Number(pr.data.axis_a||1),b=Number(pr.data.axis_b||1),c=Number(pr.data.axis_c||1);
-  var auth=Math.sqrt(Math.pow(a,3)+Math.pow(b,3)+Math.pow(c,3))*1.6180339887/2.7182818285;
+  var auth=authOf(a,b,c);
   var crowned=0;for(var k=0;k<28;k++){if(auth>=threshold(k))crowned++;}
   var kmstat=document.getElementById('k-mstat');
   if(kmstat)kmstat.innerHTML='AUTHORITY <b>'+auth.toFixed(2)+'</b> / 27.8367 · KINGS CROWNED <b>'+crowned+'</b> / 28'+(crowned<28?' · next King at authority '+threshold(crowned).toFixed(2):' · ALL KINGS CROWNED');

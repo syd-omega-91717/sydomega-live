@@ -103,6 +103,8 @@
 </div>
 
 <script>
+/* AUTH = sqrt(A^3+B^3+C^3) x phi/e is owned by OmegaCanon.authorityOf (omega-canon.js); the inline body is only the pre-load fallback. */
+function authOf(a,b,c){var C=window.OmegaCanon;if(C&&C.authorityOf)return C.authorityOf(a,b,c);return Math.sqrt(Math.pow(a,3)+Math.pow(b,3)+Math.pow(c,3))*1.6180339887/2.7182818285;}
 var EL_COLORS={fire:'#E25800',water:'#0088FF',wind:'#00E5FF',metal:'#8a8676',sand:'#E2C86D',soul:'#9B6BF0',space:'#00E5FF',void:'#3fb27f',ninth:'#C9A84C'};
 var SIGN_GLYPHS={Aries:'♈︎',Taurus:'♉︎',Gemini:'♊︎',Cancer:'♋︎',Leo:'♌︎',Virgo:'♍︎',Libra:'♎︎',Scorpio:'♏︎',Sagittarius:'♐︎',Capricorn:'♑︎',Aquarius:'♒︎',Pisces:'♓︎'};
 window._activeAgent=null;window._profile=null;
@@ -218,7 +220,7 @@ async function boot(){
   document.getElementById('app').style.display='flex';
   if(window.__omegaPopulate)window.__omegaPopulate(_profile,sess.user);
   var a=Number(_profile.is_owner?9:_profile.axis_a||0.001),b=Number(_profile.is_owner?9:_profile.axis_b||0.001),c=Number(_profile.is_owner?9:_profile.axis_c||0.001);
-  var auth=_profile.is_owner?27.8367:Math.sqrt(Math.pow(a,3)+Math.pow(b,3)+Math.pow(c,3))*PHI/EU;
+  var auth=_profile.is_owner?27.8367:authOf(a,b,c);
   sid('kpi-auth',auth.toFixed(4));
   sid('kpi-sign',(_profile.sign||'--').toUpperCase());
   try{

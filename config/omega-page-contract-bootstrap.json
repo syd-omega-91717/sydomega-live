@@ -9002,11 +9002,13 @@
       "authoritative_contract_present": false,
       "evidence": {
         "title": "&#937; SYD OMEGA 91717 &mdash; LADDER",
-        "h1": [],
+        "h1": [
+          "ACCESS VERIFICATION UNAVAILABLE"
+        ],
         "scripts": [
           "/bg.js",
           "/omega-analytics-init.js",
-          "/omega-ladder.js",
+          "/omega-ladder-climb.js",
           "/omega-morph.js",
           "/omega-speed-insights-init.js"
         ],
@@ -9018,7 +9020,7 @@
           "buttons": 1,
           "forms": 0,
           "inputs": 0,
-          "links": 1
+          "links": 2
         },
         "media_counts": {
           "images": 0,

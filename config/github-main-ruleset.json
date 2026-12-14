@@ -103,6 +103,9 @@
           },
           {
             "context": "Dedicated HiDPI Chromium regression suite"
+          },
+          {
+            "context": "Runtime sweep (all pages)"
           }
         ]
       }

@@ -116,7 +116,7 @@ async function loadMember(uid) {
   ]);
   if (!res[0].error) S.me = (res[0].data || [])[0] || null;
   [['medal', 'medal_num', res[1]], ['trophy', 'trophy_num', res[2]], ['certificate', 'cert_num', res[3]]].forEach(function (x) {
-    if (x[2].error) { S.ok[x[0]] = false; console.warn('[ladder] ' + x[0] + ' read failed', x[2].error); return; }
+    if (x[2].error) { S.ok[x[0]] = false; console.warn('[ladder] %s read failed', x[0], x[2].error); return; }
     (x[2].data || []).forEach(function (r) { if (r[x[1]] != null) S.won[x[0]][r[x[1]]] = true; });
   });
 }

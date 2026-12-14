@@ -32,7 +32,7 @@ export function createClient(){
     if(${JSON.stringify(mode)}==='honors-fail'&&t==='medals')return __done({data:null,error:{message:'denied'}});
     if(__rows[t])return __done({data:__rows[t],error:null});
     return from(t)};
-  c.rpc=(n)=>n==='my_matrix'?__done({data:[{authority:5.36,a:3,b:3,c:3}],error:null}):__done({data:[],error:null});
+  c.rpc=(n)=>n==='my_matrix'?(${JSON.stringify(mode)}==='matrix-fails'?__done({data:null,error:{message:'denied'}}):__done({data:[{authority:5.36,a:3,b:3,c:3}],error:null})):__done({data:[],error:null});
   return c}
 export default {createClient};`;
   /* the original module declares `export function createClient` and a default export: rename it so the wrapper can sit on top */
@@ -80,6 +80,12 @@ async function open(vw,mode){
 {const {ctx,pg,errs}=await open(1100,'honors-fail');
  const H=await pg.evaluate(()=>[...document.querySelectorAll('#lad-honors > div')].map(d=>d.firstChild.firstChild.textContent).join('|'));
  ck('failed medals read shows a dash, the other two still count',H==='–|1|3',H);
+ await ctx.close()}
+
+// 2b. my_matrix read fails: the rank is unknown, never "BELOW GATE 1"
+{const {ctx,pg}=await open(1100,'matrix-fails');
+ const G=await pg.evaluate(()=>({gate:document.getElementById('lad-gate').textContent,auth:document.getElementById('lad-auth').textContent}));
+ ck('failed my_matrix read does not claim a rank',/UNAVAILABLE/i.test(G.gate)&&!/BELOW GATE/i.test(G.gate)&&G.auth==='–',G);
  await ctx.close()}
 
 // 3. profile read fails: stay locked

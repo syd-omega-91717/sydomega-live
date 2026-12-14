@@ -19,6 +19,9 @@
    Falls back to keyword guide if Anthropic API unreachable.
    ========================================================================== */
 (function(){
+  /* AUTH = sqrt(A^3+B^3+C^3) x phi/e is owned by OmegaCanon.authorityOf (omega-canon.js). The inline body is only
+     the pre-load fallback; it is the single copy this file keeps. */
+  function authOf(a,b,c){var C=window.OmegaCanon;if(C&&C.authorityOf)return C.authorityOf(a,b,c);return Math.sqrt(Math.pow(a,3)+Math.pow(b,3)+Math.pow(c,3))*1.6180339887/2.7182818285;}
   if(window.__omegaCopilotActive) return;
   window.__omegaCopilotActive = true;
 
@@ -62,7 +65,7 @@
     if(_profile){
       var PHI=1.6180339887,EU=2.7182818285;
       var a=Number(_profile.axis_a||0.001),b=Number(_profile.axis_b||0.001),c=Number(_profile.axis_c||0.001);
-      var auth=_profile.is_owner?27.8367:Math.sqrt(Math.pow(a,3)+Math.pow(b,3)+Math.pow(c,3))*PHI/EU;
+      var auth=_profile.is_owner?27.8367:authOf(a,b,c);
       if(/my|rank|position|where am i|progress/.test(q)){
         var gate=nearestGate(auth);
         return 'Your current Authority is '+auth.toFixed(4)+'. You are approaching Gate '+gate.n+' ('+gate.name+') — '+gate.delta+' away at threshold '+gate.threshold+'. Axis A: '+a.toFixed(3)+', B: '+b.toFixed(3)+', C: '+c.toFixed(3)+'.';
@@ -151,7 +154,7 @@
   }
   async function invokeConcierge(message,override){
     var a=Number(_profile.axis_a||0.001),b=Number(_profile.axis_b||0.001),c=Number(_profile.axis_c||0.001);
-    var auth=_profile.is_owner?27.8367:Math.sqrt(Math.pow(a,3)+Math.pow(b,3)+Math.pow(c,3))*1.6180339887/2.7182818285;
+    var auth=_profile.is_owner?27.8367:authOf(a,b,c);
     var body={message:message,context:{sign:_profile.sign||'?',a:a.toFixed(3),b:b.toFixed(3),c:c.toFixed(3),auth:auth.toFixed(4),tier:_profile.subscription_tier||'free',rank:_profile.rank||'--'}};
     if(override) body.system_override=override;
     var r=await window.__omegaSb.functions.invoke('concierge',{body:body});
@@ -164,7 +167,7 @@
     var ctx='';
     if(_profile){
       var a=Number(_profile.axis_a||0.001),b=Number(_profile.axis_b||0.001),c=Number(_profile.axis_c||0.001);
-      var auth=_profile.is_owner?27.8367:Math.sqrt(Math.pow(a,3)+Math.pow(b,3)+Math.pow(c,3))*PHI/EU;
+      var auth=_profile.is_owner?27.8367:authOf(a,b,c);
       var gate=nearestGate(auth);
       ctx='\nMEMBER: '+(_profile.display_name||'Sovereign')+' | AUTH='+auth.toFixed(4)+' | A='+a.toFixed(3)+' B='+b.toFixed(3)+' C='+c.toFixed(3)+' | ELEMENT='+(_profile.element||'?')+' | PAGE='+location.pathname+' | NEXT GATE: '+gate.name+' ('+gate.delta+' away)';
     }
@@ -410,7 +413,7 @@
       if(!_profile) return '0.0000';
       var PHI=1.6180339887,EU=2.7182818285;
       var a=Number(_profile.axis_a||0.001),b=Number(_profile.axis_b||0.001),c=Number(_profile.axis_c||0.001);
-      return (_profile.is_owner?27.8367:Math.sqrt(Math.pow(a,3)+Math.pow(b,3)+Math.pow(c,3))*PHI/EU).toFixed(4);
+      return (_profile.is_owner?27.8367:authOf(a,b,c)).toFixed(4);
     },
     send:async function(){
       var inp=document.getElementById('cp-input');

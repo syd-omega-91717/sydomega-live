@@ -20,6 +20,9 @@
    F. RESPONSE PIPELINE  — Format, validate, stream to UI
    ========================================================================== */
 (function(){
+  /* AUTH = sqrt(A^3+B^3+C^3) x phi/e is owned by OmegaCanon.authorityOf (omega-canon.js). The inline body is only
+     the pre-load fallback; it is the single copy this file keeps. */
+  function authOf(a,b,c){var C=window.OmegaCanon;if(C&&C.authorityOf)return C.authorityOf(a,b,c);return Math.sqrt(Math.pow(a,3)+Math.pow(b,3)+Math.pow(c,3))*1.6180339887/2.7182818285;}
   if(window.__omegaIntelligenceActive) return;
   window.__omegaIntelligenceActive = true;
 
@@ -38,7 +41,7 @@
         var a=Number(pr.is_owner?9:pr.axis_a||0.001);
         var b=Number(pr.is_owner?9:pr.axis_b||0.001);
         var c=Number(pr.is_owner?9:pr.axis_c||0.001);
-        var auth=pr.is_owner?APEX:Math.sqrt(Math.pow(a,3)+Math.pow(b,3)+Math.pow(c,3))*PHI/EU;
+        var auth=pr.is_owner?APEX:authOf(a,b,c);
         var GATES=[2.3197,4.6394,6.9592,9.2789,11.5986,13.9183,16.2381,18.5578,20.8775,23.1972,25.517,APEX];
         var GNAMES=['INITIATE','ACOLYTE','SCHOLAR','KEEPER','GUARDIAN','ARCHITECT','SOVEREIGN','VANGUARD','HERALD','ORACLE','PRIME','APEX'];
         var gi=GATES.findIndex(function(g){return auth<g;});
@@ -75,7 +78,7 @@
       desc: 'Calculate authority score for given axis values',
       execute: async function(args){
         var a=Number(args.a||0),b=Number(args.b||0),c=Number(args.c||0);
-        return {auth:(Math.sqrt(Math.pow(a,3)+Math.pow(b,3)+Math.pow(c,3))*PHI/EU).toFixed(4),
+        return {auth:(authOf(a,b,c)).toFixed(4),
           formula:'sqrt('+a+'^3+'+b+'^3+'+c+'^3)×'+PHI+'/'+EU};
       }
     },
@@ -128,7 +131,7 @@
     if(!window.__omegaSb) return null;
     var pr=window.__omegaCurrentProfile||{};
     var a=Number(pr.axis_a||0.001),b=Number(pr.axis_b||0.001),c=Number(pr.axis_c||0.001);
-    var auth=pr.is_owner?APEX:Math.sqrt(Math.pow(a,3)+Math.pow(b,3)+Math.pow(c,3))*PHI/EU;
+    var auth=pr.is_owner?APEX:authOf(a,b,c);
     /* Encode multi-turn context into a single message for the concierge endpoint */
     var lastMsg=messages[messages.length-1];
     var userMsg=lastMsg&&lastMsg.role==='user'?lastMsg.content:'query';

@@ -5,6 +5,9 @@
    Implements ReAct pattern: Reason → Act (retrieve) → Observe → Respond.
    ========================================================================== */
 (function(){
+  /* AUTH = sqrt(A^3+B^3+C^3) x phi/e is owned by OmegaCanon.authorityOf (omega-canon.js). The inline body is only
+     the pre-load fallback; it is the single copy this file keeps. */
+  function authOf(a,b,c){var C=window.OmegaCanon;if(C&&C.authorityOf)return C.authorityOf(a,b,c);return Math.sqrt(Math.pow(a,3)+Math.pow(b,3)+Math.pow(c,3))*1.6180339887/2.7182818285;}
   if(window.__omegaAIActive) return;
   window.__omegaAIActive=true;
 
@@ -31,7 +34,7 @@
     if(!profile) return '';
     var PHI=1.6180339887,EU=2.7182818285;
     var a=Number(profile.axis_a||0.001),b=Number(profile.axis_b||0.001),c=Number(profile.axis_c||0.001);
-    var auth=profile.is_owner?27.8367:Math.sqrt(Math.pow(a,3)+Math.pow(b,3)+Math.pow(c,3))*PHI/EU;
+    var auth=profile.is_owner?27.8367:authOf(a,b,c);
     return '\n\nCURRENT MEMBER CONTEXT:\n'
       +'Name: '+(profile.display_name||'Member')+'\n'
       +'Authority: '+auth.toFixed(4)+'\n'
@@ -49,7 +52,7 @@
     var pr=profile||{};
     var PHI=1.6180339887,EU=2.7182818285;
     var a=Number(pr.axis_a||0.001),b=Number(pr.axis_b||0.001),c=Number(pr.axis_c||0.001);
-    var auth=pr.is_owner?27.8367:Math.sqrt(Math.pow(a,3)+Math.pow(b,3)+Math.pow(c,3))*PHI/EU;
+    var auth=pr.is_owner?27.8367:authOf(a,b,c);
     /* Encode multi-turn history into a single message */
     var lastMsg=messages&&messages[messages.length-1];
     var userMsg=lastMsg&&lastMsg.role==='user'?lastMsg.content:'query';

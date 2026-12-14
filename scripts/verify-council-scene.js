@@ -104,7 +104,7 @@ const results = []; const check = (n, ok, d) => results.push({ name: n, ok: !!ok
        Broad coordinate sweeps can hit unrelated fixed page navigation and
        cause false positives or an aborted second navigation. */
     const box = await pg.evaluate((sel) => { const r = document.querySelector(sel).getBoundingClientRect(); return { x: r.left, y: r.top, w: r.width, h: r.height }; }, SEL);
-    let went = null, hovered = null;
+    let went = null, hovered = null, misses = 0;
     outer: for (let fy = 0.30; fy <= 0.88; fy += 0.025) for (let fx = 0.12; fx <= 0.88; fx += 0.025) {
       const x = box.x + box.w * fx, y = box.y + box.h * fy;
       await pg.mouse.move(x, y);
@@ -117,8 +117,10 @@ const results = []; const check = (n, ok, d) => results.push({ name: n, ok: !!ok
       const before = pg.url();
       await pg.mouse.click(x, y);
       await pg.waitForURL(u => u.toString() !== before, { timeout: 3000 }).catch(() => null);
-      if (pg.url() !== before) went = new URL(pg.url());
-      break outer;
+      if (pg.url() !== before) { went = new URL(pg.url()); break outer; }
+      /* the coins keep turning between the hover read and the click, so one miss is the scene moving,
+         not a dead door: keep scanning, bounded, and still require a confirmed-coin click to travel */
+      if (++misses >= 6) break outer;
     }
     check('chamber: clicking a raycast-confirmed executor coin travels to that executor page',
       !!went && AGENTS.some(a => a.name === hovered && (new URL(a.href, ORIGIN)).pathname === went.pathname),

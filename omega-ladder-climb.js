@@ -23,7 +23,7 @@ import { createClient } from '/vendor/supabase-js.js';
 var sb = window.__omegaSb || (window.__omegaSb = createClient(
   'https://ydqhzvvoyufiiqvzcjns.supabase.co', 'sb_publishable_9KlhhnvRs4OKgw6nxXHmYw_GxszJ46q'));
 
-var S = { ok: { medal: true, trophy: true, certificate: true }, th: [], names: [], tracks: [], phi: 0, e: 0, apex: 0, axes: [], me: null, sim: null, sel: 0, won: { medal: {}, trophy: {}, certificate: {} } };
+var S = { ok: { medal: true, trophy: true, certificate: true }, th: [], names: [], tracks: [], phi: 0, e: 0, apex: 0, axes: [], me: null, meFailed: false, sim: null, sel: 0, won: { medal: {}, trophy: {}, certificate: {} } };
 var $ = function (id) { return document.getElementById(id); };
 /* looked up at call time, never bound at load (test_omega_esc); '' when the helper is missing */
 function esc(v) { return window.OmegaEsc ? OmegaEsc.esc(v) : ''; }
@@ -52,7 +52,7 @@ function paintNow() {
   var a = S.me ? Number(S.me.authority) : null;
   var g = a == null ? -1 : gateOf(a);
   $('lad-auth').textContent = a == null ? '–' : a.toFixed(4);
-  $('lad-gate').textContent = g < 0 ? 'BELOW GATE 1' : 'GATE ' + (g + 1) + ' · ' + S.names[g];
+  $('lad-gate').textContent = S.meFailed ? 'UNAVAILABLE' : g < 0 ? 'BELOW GATE 1' : 'GATE ' + (g + 1) + ' · ' + S.names[g];
   if (a != null && g < S.th.length - 1) {
     var lo = g < 0 ? 0 : S.th[g], hi = S.th[g + 1];
     $('lad-next').textContent = (hi - a).toFixed(4) + ' TO ' + S.names[g + 1];
@@ -114,7 +114,8 @@ async function loadMember(uid) {
     sb.from('trophies').select('trophy_num').eq('user_id', uid),
     sb.from('certificates').select('cert_num').eq('user_id', uid)
   ]);
-  if (!res[0].error) S.me = (res[0].data || [])[0] || null;
+  if (res[0].error) { S.meFailed = true; console.warn('[ladder] my_matrix read failed', res[0].error); }
+  else S.me = (res[0].data || [])[0] || null;
   [['medal', 'medal_num', res[1]], ['trophy', 'trophy_num', res[2]], ['certificate', 'cert_num', res[3]]].forEach(function (x) {
     if (x[2].error) { S.ok[x[0]] = false; console.warn('[ladder] %s read failed', x[0], x[2].error); return; }
     (x[2].data || []).forEach(function (r) { if (r[x[1]] != null) S.won[x[0]][r[x[1]]] = true; });

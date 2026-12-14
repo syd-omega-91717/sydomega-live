@@ -22,6 +22,13 @@
       }
       return null;
     },
+    /* The one implementation of AUTH = sqrt(A^3+B^3+C^3) x phi/e. Synchronous, so it works before the canon JSON
+       has loaded (the constants are the canon's own authority_phi / authority_e; scripts/authority-formula-ratchet.py
+       proves they match omega-canon.json). New code calls this; it never hand-rolls the formula. */
+    authorityOf: function (a, b, c) {
+      var s = this.structure || {}, phi = Number(s.authority_phi) || 1.6180339887, e = Number(s.authority_e) || 2.7182818285;
+      return Math.sqrt(Math.pow(Number(a), 3) + Math.pow(Number(b), 3) + Math.pow(Number(c), 3)) * phi / e;
+    },
     medal: function (n) { var t = this.track(n); return t ? t.medal : null; },
     trophy: function (n) { var t = this.track(n); return t ? t.trophy : null; },
     certificate: function (n) { var t = this.track(n); return t ? t.certificate : null; },

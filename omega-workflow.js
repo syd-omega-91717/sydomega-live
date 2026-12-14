@@ -19,6 +19,9 @@
     W8. REPORT_GENERATE   — Generate member progress report: query→build→cache
     ========================================================================== */
 (function(){
+  /* AUTH = sqrt(A^3+B^3+C^3) x phi/e is owned by OmegaCanon.authorityOf (omega-canon.js). The inline body is only
+     the pre-load fallback; it is the single copy this file keeps. */
+  function authOf(a,b,c){var C=window.OmegaCanon;if(C&&C.authorityOf)return C.authorityOf(a,b,c);return Math.sqrt(Math.pow(a,3)+Math.pow(b,3)+Math.pow(c,3))*1.6180339887/2.7182818285;}
   if(window.__omegaWorkflowActive) return;
   window.__omegaWorkflowActive = true;
 
@@ -61,7 +64,7 @@
       if(!pr) return {ok:false,error:'no_session'};
       var PHI=1.6180339887,EU=2.7182818285;
       var a=Number(pr.axis_a||0.001),b=Number(pr.axis_b||0.001),c=Number(pr.axis_c||0.001);
-      var auth=pr.is_owner?27.8367:Math.sqrt(Math.pow(a,3)+Math.pow(b,3)+Math.pow(c,3))*PHI/EU;
+      var auth=pr.is_owner?27.8367:authOf(a,b,c);
       return {ok:true,auth:auth,profile:pr};
     },
     compute_gate: async function(ctx){
@@ -153,7 +156,7 @@
       /* If axis was incremented, pull fresh values from server result */
       var ar=ctx.axis_result||{};
       var a=Number(ar.axis_a!=null?ar.axis_a:pr.axis_a||0.001),b=Number(ar.axis_b!=null?ar.axis_b:pr.axis_b||0.001),c=Number(ar.axis_c!=null?ar.axis_c:pr.axis_c||0.001);
-      var auth=pr.is_owner?27.8367:Math.sqrt(Math.pow(a,3)+Math.pow(b,3)+Math.pow(c,3))*PHI/EU;
+      var auth=pr.is_owner?27.8367:authOf(a,b,c);
       return {ok:true,auth:auth,a:a,b:b,c:c};
     },
     build_report: async function(ctx){
@@ -161,7 +164,7 @@
       if(!pr) return {ok:false};
       var PHI=1.6180339887,EU=2.7182818285;
       var a=Number(pr.axis_a||0.001),b=Number(pr.axis_b||0.001),c=Number(pr.axis_c||0.001);
-      var auth=pr.is_owner?27.8367:Math.sqrt(Math.pow(a,3)+Math.pow(b,3)+Math.pow(c,3))*PHI/EU;
+      var auth=pr.is_owner?27.8367:authOf(a,b,c);
       var report={
         generated:new Date().toISOString(),
         member:pr.display_name,

@@ -12,10 +12,10 @@ production serves it.
 |---|---|
 | NEEDS_DECISION | 16 |
 | PROPOSED | 15 |
-| PARTIAL | 62 |
+| PARTIAL | 61 |
 | OPEN_GAP | 39 |
 | DORMANT | 1 |
-| SHIPPED | 45 |
+| SHIPPED | 46 |
 | DECIDED | 42 |
 | CLOSED | 27 |
 | SUPERSEDED | 1 |
@@ -68,7 +68,7 @@ works this list top-down: it builds one LOW-RISK `PROPOSED` item per run and re-
 | N238 | 999 blueprint [APPENDIX_NODE] | The Mastery Promotion Trigger (stage -> sticker + certificate) | on a stage promotion, award the honors.html badge and issue the certificate via the already-callable private.omega_issue_certificate |
 | I18 | IDEA_INTAKE.md | Review scheduling that predicts recall (FSRS) instead of a fixed ease factor | one scheduler decides every flashcard and word review: omega-srs.js:45-68 sets the next interval as interval × a per-item ease (starting 2.… |
 
-### PARTIAL (62)
+### PARTIAL (61)
 
 | id | source | idea | evidence |
 |---|---|---|---|
@@ -133,7 +133,6 @@ works this list top-down: it builds one LOW-RISK `PROPOSED` item per run and re-
 | N788 | 999 blueprint [APPENDIX_NODE] | The 10-Step Foresight Engine | web-trend-scout + the weekly idea routine scan for ideas; nothing auto-releases |
 | I17 | IDEA_INTAKE.md | Let text areas grow with what the member writes (field-sizing: content) | opt-in shipped, not global. The global form in the original plan was built and measured on 2026-11-16 and rejected: across the 37 pages wit… |
 | I19 | IDEA_INTAKE.md | Member-collapsible panels as the real density control | built 2026-11-30 on the dashboard only: omega-collapse.js (:65 enhance adds a labelled aria-expanded button to a panel heading; :36 hides e… |
-| I20 | IDEA_INTAKE.md | One member-controlled pause for every in-app nudge | built 2026-12-07: omega-nudge-pause.js (:29 state, :37 paused, :62 render) holds one `omega_nudge_pause_until` value the member sets with a… |
 
 ### OPEN_GAP (39)
 
@@ -185,7 +184,7 @@ works this list top-down: it builds one LOW-RISK `PROPOSED` item per run and re-
 |---|---|---|---|
 | F37 | FEATURE_IDEAS.md | LMS courses — the first real slice of the dormant academy_* scaffold, shipped dormant | FEATURE_IDEAS.md title |
 
-### SHIPPED (45)
+### SHIPPED (46)
 
 | id | source | idea | evidence |
 |---|---|---|---|
@@ -234,6 +233,7 @@ works this list top-down: it builds one LOW-RISK `PROPOSED` item per run and re-
 | I14 | IDEA_INTAKE.md | Rendered-image alt-text check | built 2026-10-26: scripts/verify-runtime.js:203 collects painted <img> with no alt attribute and :547 fails the page; 0 across all 237 page… |
 | I15 | IDEA_INTAKE.md | Honour prefers-reduced-transparency on the glass layers | built 2026-11-02: css/omega-system.css:1284 removes every backdrop-filter and gives the shared glass surfaces an opaque base colour when th… |
 | I16 | IDEA_INTAKE.md | Replace max-height expand/collapse hacks with interpolate-size | built 2026-11-09: media.html:214 and publishing.html:22 animate height:0→auto under @supports (interpolate-size:allow-keywords), keeping th… |
+| I20 | IDEA_INTAKE.md | One member-controlled pause for every in-app nudge | built 2026-12-07: omega-nudge-pause.js (:29 state, :37 paused, :62 render) holds one `omega_nudge_pause_until` value the member sets with a… |
 
 ### DECIDED (42)
 

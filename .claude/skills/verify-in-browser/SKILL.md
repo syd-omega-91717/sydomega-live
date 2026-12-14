@@ -28,7 +28,7 @@ export OMEGA_SCRATCHPAD=/path/to/scratchpad     # session.js resolves playwright
 node .claude/skills/verify-in-browser/harness/serve.js &   # static server on :8765
 ```
 
-Chromium is already at `/opt/pw-browsers/chromium-1194/chrome-linux/chrome`.
+Chromium is already installed under `/opt/pw-browsers`; the harness finds the installed revision itself (the path moves with the container image: `chromium-1194/chrome-linux` once, `chromium-1243/chrome-linux64` later), or use `OMEGA_CHROME=/path/to/chrome`.
 Never run `playwright install`.
 
 ### On a Windows checkout (self-hosted runner, local dev)

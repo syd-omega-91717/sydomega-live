@@ -11,7 +11,24 @@ const { execSync, execFileSync } = require('child_process');
 
 const ROOT = '/home/user/sydomega-live';
 const ORIGIN = 'http://localhost:8765';
-const CHROME = '/opt/pw-browsers/chromium-1194/chrome-linux/chrome';
+/* The Chromium revision moves with the container image (1194 once, 1243 later), so a path typed for one revision fails on the next with
+   "executable doesn't exist" and every render in the harness dies. Resolve what is installed instead: OMEGA_CHROME, then the legacy
+   path, then the highest chromium-<rev> directory under /opt/pw-browsers (chrome-linux64 or chrome-linux). undefined lets Playwright use its own default. */
+function findChrome() {
+  const fs = require('fs'), path = require('path');
+  if (process.env.OMEGA_CHROME) return process.env.OMEGA_CHROME;
+  const legacy = '/opt/pw-browsers/chromium-1194/chrome-linux/chrome';
+  if (fs.existsSync(legacy)) return legacy;
+  try {
+    const revs = fs.readdirSync('/opt/pw-browsers').map(d => /^chromium-(\d+)$/.exec(d)).filter(Boolean).map(m => +m[1]).sort((a, b) => b - a);
+    for (const r of revs) for (const dir of ['chrome-linux64', 'chrome-linux']) {
+      const c = path.join('/opt/pw-browsers', 'chromium-' + r, dir, 'chrome');
+      if (fs.existsSync(c)) return c;
+    }
+  } catch (e) { /* no /opt/pw-browsers: fall through to Playwright's own default */ }
+  return undefined;
+}
+const CHROME = findChrome();
 
 /* Playwright is not a dependency of this repo (no build step, no
    package.json deps) -- it is installed into the agent's scratchpad. Resolve
@@ -65,7 +82,7 @@ async function launch(opts = {}) {
     timezoneId = undefined
   } = opts;
   const { chromium } = loadPlaywright(scratchpad);
-  const browser = await chromium.launch({ executablePath: CHROME });
+  const browser = await chromium.launch(CHROME ? { executablePath: CHROME } : {});
   const ctx = await browser.newContext({
     /* sw.js proxies fetches and slips straight past ctx.route(), so a stubbed
        esm.sh silently is not stubbed and every module import fails. */

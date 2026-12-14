@@ -11,6 +11,7 @@
  *   node scripts/verify-runtime.js                 # curated capability set
  *   node scripts/verify-runtime.js --pages a.html,b.html
  *   node scripts/verify-runtime.js --all
+ *   node scripts/verify-runtime.js --all --shard 2/4   # every 4th page, starting at the 2nd (CI runs 4 in parallel)
  *   node scripts/verify-runtime.js --json
  *
  * Playwright is NOT a repo dependency (no build step - keep it that way).
@@ -24,6 +25,12 @@
  *   SKIPPED exits 1: on GitHub-hosted runners this script printed SKIPPED on
  *   every run while its job reported green (found 2026-10-12, FIXES_LOG.md).
  *   Exit 2 = the harness itself could not run.
+ *
+ *   A long sweep recycles its browser every RECYCLE_EVERY pages and, if the browser itself dies
+ *   ("Target page, context or browser has been closed", "Target.createTarget") or a page.goto load
+ *   times out (a WebGL page on a loaded runner), relaunches it and retries
+ *   that one page once. Only those infrastructure errors are retried: a real page failure is never
+ *   retried, so flakiness in a page is not hidden. A page whose retry also dies is reported as failed.
  */
 'use strict';
 const http = require('http');
@@ -38,6 +45,21 @@ const ARGV = process.argv.slice(2);
 const CONTRAST_DETAIL = ARGV.includes('--contrast-detail');
 const JSON_OUT = ARGV.includes('--json');
 const SELF_TEST = ARGV.includes('--self-test');
+const shardFlag = ARGV.indexOf('--shard');
+const SHARD_ARG = shardFlag >= 0 && ARGV[shardFlag + 1] ? ARGV[shardFlag + 1]
+  : (ARGV.find(a => a.startsWith('--shard=')) || '').split('=')[1] || '';
+const SHARD = (() => {
+  if (!SHARD_ARG) return null;
+  const m = /^(\d+)\/(\d+)$/.exec(SHARD_ARG);
+  if (!m || +m[1] < 1 || +m[2] < 1 || +m[1] > +m[2]) {
+    console.error('--shard must be i/n with 1 <= i <= n, got ' + JSON.stringify(SHARD_ARG)); process.exit(2);
+  }
+  return { i: +m[1], n: +m[2] };
+})();
+/* Recycle the browser this often during a long sweep: one browser rendering 249 pages died once mid-run
+   (Protocol error (Target.createTarget): Not supported), and a fresh one is cheap. */
+const RECYCLE_EVERY = 40;
+const INFRA_ERR = /Target page, context or browser has been closed|Target\.createTarget|Browser has been closed|browser has been closed|Protocol error|Target closed|page\.goto: Timeout/i;
 const pagesFlag = ARGV.indexOf('--pages');
 const PAGES_ARG = pagesFlag >= 0 && ARGV[pagesFlag + 1] ? ARGV[pagesFlag + 1]
   : (ARGV.find(a => a.startsWith('--pages=')) || '').split('=')[1] || '';
@@ -527,51 +549,72 @@ async function main() {
     return 2;
   }
   const { chromium } = pw;
-  const pages = PAGES_ARG ? PAGES_ARG.split(',').map(s => s.trim()).filter(Boolean)
+  let pages = PAGES_ARG ? PAGES_ARG.split(',').map(s => s.trim()).filter(Boolean)
     : ARGV.includes('--all') ? fs.readdirSync(ROOT).filter(f => f.endsWith('.html')).sort()
     : DEFAULT_PAGES;
+  /* Shard by position in the sorted list, so the n shards are disjoint and together are exactly the whole set. */
+  if (SHARD) pages = pages.filter((_, idx) => idx % SHARD.n === SHARD.i - 1);
   const STUB = require(path.join(ROOT, '.claude/skills/verify-in-browser/harness/sbstub.js')).STUB;
 
   const { srv, port } = await startServer();
-  let browser, results = [], code = 0;
+  let browser, results = [], code = 0, relaunchCount = 0;
   try {
+    async function openSession() {
+      const b = await chromium.launch(channel ? { channel, headless: true } : { headless: true });
+      const c = await b.newContext({ serviceWorkers: 'block', viewport: { width: 1280, height: 900 } });
+      await c.route('**/vendor/supabase-js.js', r => r.fulfill({ status: 200, contentType: 'text/javascript', body: STUB }));
+      await c.route('https://esm.sh/**', r => r.fulfill({ status: 200, contentType: 'text/javascript', body: STUB }));
+      await c.route('https://fonts.googleapis.com/**', r => r.fulfill({ status: 200, contentType: 'text/css', body: '' }));
+      await c.route('https://fonts.gstatic.com/**', r => r.fulfill({ status: 200, body: '' }));
+      await c.addInitScript(() => { try {
+        localStorage.setItem('omega_demo_watched_at', '2026-01-01T00:00:00Z');
+        localStorage.setItem('omega_consent_v1', 'all');
+        localStorage.setItem('omega_last_gate', '99');
+        localStorage.setItem('terms_accepted', 'true');
+      } catch (e) {} });
+      browser = b;
+      return c;
+    }
+    let ctx;
     try {
-      browser = await chromium.launch(channel ? { channel, headless: true } : { headless: true });
+      ctx = await openSession();
     } catch (e) {
       srv.close();
       console.log('SKIPPED: could not launch a browser (' + e.message.split('\n')[0].slice(0, 120) +
         '). Install Chrome/Edge, or `npx playwright-core install chromium`.');
       return process.env.OMEGA_REQUIRE_BROWSER ? 1 : 0;
     }
-    const ctx = await browser.newContext({ serviceWorkers: 'block', viewport: { width: 1280, height: 900 } });
-    await ctx.route('**/vendor/supabase-js.js', r => r.fulfill({ status: 200, contentType: 'text/javascript', body: STUB }));
-    await ctx.route('https://esm.sh/**', r => r.fulfill({ status: 200, contentType: 'text/javascript', body: STUB }));
-    await ctx.route('https://fonts.googleapis.com/**', r => r.fulfill({ status: 200, contentType: 'text/css', body: '' }));
-    await ctx.route('https://fonts.gstatic.com/**', r => r.fulfill({ status: 200, body: '' }));
-    await ctx.addInitScript(() => { try {
-      localStorage.setItem('omega_demo_watched_at', '2026-01-01T00:00:00Z');
-      localStorage.setItem('omega_consent_v1', 'all');
-      localStorage.setItem('omega_last_gate', '99');
-      localStorage.setItem('terms_accepted', 'true');
-    } catch (e) {} });
-
-    for (const pg of pages) {
-      const page = await ctx.newPage();
+    async function renderOne(pg) {
       const errs = [];
-      page.on('console', m => { if (m.type() === 'error') errs.push('CONSOLE ' + m.text().slice(0, 240)); });
-      page.on('pageerror', e => {
-        const detail = String(e.stack || e.message || e).replace(/\\s+/g, ' ').slice(0, 600);
-        errs.push('EXC ' + detail);
-      });
       let info = {};
+      let page;
       try {
+        page = await ctx.newPage();
+        page.on('console', m => { if (m.type() === 'error') errs.push('CONSOLE ' + m.text().slice(0, 240)); });
+        page.on('pageerror', e => {
+          const detail = String(e.stack || e.message || e).replace(/\\s+/g, ' ').slice(0, 600);
+          errs.push('EXC ' + detail);
+        });
         await page.goto('http://127.0.0.1:' + port + '/' + pg, { waitUntil: 'load', timeout: 30000 });
         await page.waitForTimeout(2600);
         await page.evaluate(() => ['omega-genesis', 'omg-demo-overlay', 'omega-gate-celebrate', 'omega-consent']
           .forEach(id => { const e = document.getElementById(id); if (e) e.remove(); })).catch(() => {});
         info = await page.evaluate(CHECK_JS);
       } catch (e) { errs.push('HARNESS ' + e.message.slice(0, 160)); }
-      await page.close();
+      try { page && await page.close(); } catch (e) {}
+      return { errs, info, infra: errs.some(e => e.startsWith('HARNESS ') && INFRA_ERR.test(e)) };
+    }
+    let sinceOpen = 0;
+    async function recycle() {
+      try { browser && await browser.close(); } catch (e) {}
+      ctx = await openSession(); sinceOpen = 0; relaunchCount++;
+    }
+
+    for (const pg of pages) {
+      if (sinceOpen >= RECYCLE_EVERY) await recycle();
+      let r = await renderOne(pg); sinceOpen++;
+      if (r.infra) { await recycle(); r = await renderOne(pg); sinceOpen++; }   // the browser died, not the page: once
+      const { errs, info } = r;
 
       const realErrs = errs.filter(e => !BENIGN.some(rx => rx.test(e)));
       const problems = [], advisories = [];
@@ -621,7 +664,8 @@ async function main() {
 
   if (JSON_OUT) console.log(JSON.stringify(results, null, 2));
   else {
-    console.log('RUNTIME VERIFICATION - ' + results.length + ' page(s), ' + (channel || 'chromium'));
+    console.log('RUNTIME VERIFICATION - ' + results.length + ' page(s), ' + (channel || 'chromium') +
+      (SHARD ? ', shard ' + SHARD.i + '/' + SHARD.n : '') + (relaunchCount ? ', browser relaunched ' + relaunchCount + 'x' : ''));
     for (const r of results) {
       const tag = r.landedOn && r.landedOn !== '/' + r.page ? ' (-> ' + r.landedOn + ')' : '';
       console.log((r.problems.length ? '  FAIL ' : '  ok   ') + r.page + tag +

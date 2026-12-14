@@ -3,7 +3,7 @@
 WHY: ladder.html shipped `<div class="shell" id="app" style="display:none">` and, from 2026-10-17, nothing that ever cleared it: commit
 ce6e67275 rewrote its renderer for levels.html. Members saw a blank page behind a working menu link. bg.js's approval guard only removes
 its own `!important` rule; it cannot beat an inline style, so every page needs its own lifter. Nothing static noticed, and the full browser
-sweep (verify-runtime.js --all) is not in CI.
+sweep (verify-runtime.js --all) was not in CI; it now is (capability-evidence.yml, runtime-sweep). This static check stays as the fast pre-browser guard.
 
 The check reads the page plus the local scripts it loads (src= or an inline `import "/x.js"`), and deliberately NOT the global ones: bg.js
 contains an unrelated `style.display='flex'`, so counting it makes every page look fine (measured: the broken ladder.html passed that way).

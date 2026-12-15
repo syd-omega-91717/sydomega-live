@@ -209,7 +209,7 @@ function toggle(){
 function _updateButtons(){
   document.querySelectorAll('[data-music-toggle]').forEach(function(el){
     el.setAttribute('aria-pressed',String(_playing));
-    el.textContent=_playing?'♬ MUSIC ON':'♬ MUSIC OFF';
+    el.textContent=el.getAttribute('data-music-toggle')==='side'?(_playing?'♬ ON':'♬ OFF'):(_playing?'♬ MUSIC ON':'♬ MUSIC OFF');
     el.setAttribute('title',_playing?'Stop generative music':'Play generative music');
   });
 }
@@ -250,10 +250,18 @@ function __audioDock(attr,auto,title,label,text,css){
     for(var i=0;i<l.length;i++){ if(l[i].getClientRects().length&&l[i].offsetWidth>0) return l[i]; }
     return null;
   }
+  function syncDock(){
+    var d=document.querySelector('.on-music-wrap'); if(!d) return;
+    var supplied=document.querySelector('[data-music-toggle]:not([data-music-toggle="side"])');
+    d.style.display=((supplied&&supplied.offsetWidth>0)||visibleTopbar())?'none':'';
+  }
   function mount(){
+    var r=mount0(); syncDock(); return r;
+  }
+  function mount0(){
     var bar=visibleTopbar(); if(!bar) return false;
     var own=document.querySelector('['+attr+'="'+auto+'"]');
-    if(!own&&document.querySelector('['+attr+']')) return true;   /* a page-supplied control already exists */
+    if(!own&&document.querySelector('['+attr+']:not([data-music-toggle="side"])')) return true;   /* a page-supplied control already exists */
     if(own){ if(own.offsetWidth>0) return true; bar.appendChild(own); return true; }
     var b=document.createElement('button');
     b.setAttribute(attr,auto); b.setAttribute('aria-pressed','false');

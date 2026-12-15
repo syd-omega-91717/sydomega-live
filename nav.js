@@ -181,6 +181,8 @@
       '.on-sections{display:flex;flex-direction:column;gap:2px;align-items:center;width:100%;flex:1;overflow-y:auto;scrollbar-width:none}',
       '#omega-side:not(.on-all) .on-item.on-more-item{display:none!important}',
       '#omega-side .on-more{background:none;font:inherit;color:inherit;cursor:pointer;width:68px}',
+      '#omega-side .on-music{background:none;font-family:"Courier Prime",monospace;font-size:12px;letter-spacing:1px;color:var(--muted,#8a8676);cursor:pointer;width:68px;min-height:32px;border:1px solid rgba(201,168,76,.2);border-radius:6px}',
+      '#omega-side .on-music[aria-pressed="true"]{color:var(--solar,#E2C86D);border-color:rgba(226,200,109,.6)}',
       '#omega-side .on-more-wrap{display:flex;justify-content:center;width:100%;flex-shrink:0;margin-top:2px}',
       /* A short window (<=760px tall) cannot hold the header, seven sections, MORE and LOG OUT: the section list is 57px short at
          700px and the seventh section sat behind a hidden scrollbar. The brand emblem duplicates Home just above it, so it goes here. */
@@ -587,6 +589,10 @@
      an <a> inside an <a> is rewritten by the parser (CLAUDE.md 8.1 class 10). */
   h+='<div class="on-item on-wait" style="display:none"><a class="on-icon" href="/approvals.html" style="--col:#E0736B">';
   h+='<span class="on-glyph on-wait-n" style="color:#E0736B"></span><span class="on-lbl">WAITING</span></a></div>';
+  /* Generative-music fallback for pages with no visible .topbar (calm mode hides the controls dock, so the dock cannot carry it;
+     the sidebar survives calm). Hidden until omega-music.js finds no topbar control; its click delegate and label sync cover it.
+     A sibling button, never an <a> inside an <a>. */
+  h+='<div class="on-item on-music-wrap" style="display:none"><button type="button" class="on-icon on-music" data-music-toggle="side" aria-pressed="false" aria-label="Toggle generative music" title="Play generative music">\u266C OFF</button></div>';
   h+='<div class="on-logout" id="on-logout">LOG OUT</div>';
 
   injectWorkspaceRail();

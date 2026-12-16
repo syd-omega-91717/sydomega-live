@@ -209,7 +209,7 @@ function toggle(){
 function _updateButtons(){
   document.querySelectorAll('[data-music-toggle]').forEach(function(el){
     el.setAttribute('aria-pressed',String(_playing));
-    el.textContent=el.getAttribute('data-music-toggle')==='side'?(_playing?'♬ ON':'♬ OFF'):(_playing?'♬ MUSIC ON':'♬ MUSIC OFF');
+    el.textContent=/^(side|drawer)$/.test(el.getAttribute('data-music-toggle'))?(_playing?'♬ ON':'♬ OFF'):(_playing?'♬ MUSIC ON':'♬ MUSIC OFF');
     el.setAttribute('title',_playing?'Stop generative music':'Play generative music');
   });
 }
@@ -252,7 +252,7 @@ function __audioDock(attr,auto,title,label,text,css){
   }
   function syncDock(){
     var d=document.querySelector('.on-music-wrap'); if(!d) return;
-    var supplied=document.querySelector('[data-music-toggle]:not([data-music-toggle="side"])');
+    var supplied=document.querySelector('[data-music-toggle]:not([data-music-toggle="side"]):not([data-music-toggle="drawer"])');
     d.style.display=((supplied&&supplied.offsetWidth>0)||visibleTopbar())?'none':'';
   }
   function mount(){
@@ -261,7 +261,7 @@ function __audioDock(attr,auto,title,label,text,css){
   function mount0(){
     var bar=visibleTopbar(); if(!bar) return false;
     var own=document.querySelector('['+attr+'="'+auto+'"]');
-    if(!own&&document.querySelector('['+attr+']:not([data-music-toggle="side"])')) return true;   /* a page-supplied control already exists */
+    if(!own&&document.querySelector('['+attr+']:not([data-music-toggle="side"]):not([data-music-toggle="drawer"])')) return true;   /* a page-supplied control already exists */
     if(own){ if(own.offsetWidth>0) return true; bar.appendChild(own); return true; }
     var b=document.createElement('button');
     b.setAttribute(attr,auto); b.setAttribute('aria-pressed','false');

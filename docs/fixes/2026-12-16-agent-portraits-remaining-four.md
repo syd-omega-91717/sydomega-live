@@ -1,0 +1,9 @@
+### Painted the last four agent portraits (2026-12-16)
+
+**Why.** After the Tutor and Historian entry, Merchant, Scout, Warden and Analyst were still drawn in code (`omega-agent-characters.js` `ART` held 8 of 12). `vidiq_balance` read 126 credits before this work.
+
+**What.** One `vidiq_image_generate` call, four 16:9 images, model left to vidIQ's default (it chose `gpt_image_2_6`), text prompts only, no reference image, no artist or brand named. Jobs `job_9f8ee688-39a0-4939-a199-6aa8c32f994f` (Merchant, Taurus, Metal, Aphrodite), `job_4e9b648e-399e-44f0-96db-0ec72c3e3b4a` (Scout, Gemini, Wind, Hermes), `job_60d14f70-5aa8-40fe-8731-57527ca868d0` (Warden, Cancer, Water, Artemis), `job_c9abd529-c1e8-4d4f-b8ae-78470181e54c` (Analyst, Capricorn, Metal, Hestia). 48 credits. Originals (2048x1152) resized with Pillow to 640 and 960 wide, WebP quality 80, 36-95 KB each. `ART` now maps all 12 agents. Eight `docs/media-rights.json` records (`owner-generated`, vidIQ and model terms NOT reviewed).
+
+**Verified.** Real render of `characters.html` (signed-in stub, 1280px): 12 `[data-omega-agent-art] img` elements, every one HTTP 200 with a decoded 480x270 size, 0 page errors. `scripts.tests.test_media_rights_gate` and `test_agent_art_assets_exist`: 24 tests OK. I looked at each generated image before committing: each is a hooded faceless figure with the sign glyph on the chest and the palette of its element.
+
+**Not done / not verified.** No `characters.html` screenshot was inspected after the change (the numeric render check only). AI-generated: copyright protection varies by jurisdiction, no check that an image does not resemble a third-party work, and the owner must read the vidIQ and model terms before commercial use. The Scout figure's armour is more ornate than the others; that is the model's reading of the prompt, not the owner's approval.

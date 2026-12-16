@@ -845,6 +845,38 @@
       "licence": "owner-generated",
       "evidence": "Speko synthesis records (provider cartesia, model sonic-3.6, 2026-12-10) in the owner's Speko account credit ledger, and the Git history of this file. The Speko and Cartesia terms pages or receipts are not attached here and must be retained by the owner.",
       "added": "2026-12-10"
+    },
+    {
+      "path": "assets/agents/tutor-aquarius-640.webp",
+      "source": "AI-generated 16:9 concept art, subject: a hooded, faceless wind guardian inspired by the zodiac sign Aquarius and the Greek god Hephaestus, at a glowing forge-anvil holding a lantern. Made with the vidIQ image generator (model gpt_image_2_6) under the owner's vidIQ account, vidIQ job job_c891e616-4db0-46af-9a79-19101139ca2f, from a text prompt only: no reference image was supplied and the prompt named no existing character, brand or artist. The 2048x1152 JPEG original was resized locally to 640 px wide and saved as WebP (Pillow, quality 80); no other editing. vidIQ's terms and the model provider's terms were NOT reviewed by the agent that committed this file; the owner must read and confirm them.",
+      "creator": "vidIQ image generator, model gpt_image_2_6 (AI-generated), commissioned by the owner through Anthropic Claude (Claude Code); resized with Pillow.",
+      "licence": "owner-generated",
+      "evidence": "vidIQ job job_c891e616-4db0-46af-9a79-19101139ca2f and the Git history of this file. The vidIQ terms page or receipt is not attached here and must be retained by the owner. Whether purely AI-generated imagery is protected by copyright varies by jurisdiction and is not asserted here. No check was made that the image does not resemble a third-party work; the owner's counsel should confirm before any commercial use.",
+      "added": "2026-12-16"
+    },
+    {
+      "path": "assets/agents/tutor-aquarius-960.webp",
+      "source": "AI-generated 16:9 concept art, subject: a hooded, faceless wind guardian inspired by the zodiac sign Aquarius and the Greek god Hephaestus, at a glowing forge-anvil holding a lantern. Made with the vidIQ image generator (model gpt_image_2_6) under the owner's vidIQ account, vidIQ job job_c891e616-4db0-46af-9a79-19101139ca2f, from a text prompt only: no reference image was supplied and the prompt named no existing character, brand or artist. The 2048x1152 JPEG original was resized locally to 960 px wide and saved as WebP (Pillow, quality 80); no other editing. vidIQ's terms and the model provider's terms were NOT reviewed by the agent that committed this file; the owner must read and confirm them.",
+      "creator": "vidIQ image generator, model gpt_image_2_6 (AI-generated), commissioned by the owner through Anthropic Claude (Claude Code); resized with Pillow.",
+      "licence": "owner-generated",
+      "evidence": "vidIQ job job_c891e616-4db0-46af-9a79-19101139ca2f and the Git history of this file. The vidIQ terms page or receipt is not attached here and must be retained by the owner. Whether purely AI-generated imagery is protected by copyright varies by jurisdiction and is not asserted here. No check was made that the image does not resemble a third-party work; the owner's counsel should confirm before any commercial use.",
+      "added": "2026-12-16"
+    },
+    {
+      "path": "assets/agents/historian-pisces-640.webp",
+      "source": "AI-generated 16:9 concept art, subject: a hooded, faceless water guardian inspired by the zodiac sign Pisces and the Greek god Poseidon, waist-deep in a dark sea holding a trident-staff among floating scrolls and pearls. Made with the vidIQ image generator (model gpt_image_2_6) under the owner's vidIQ account, vidIQ job job_c564f78d-61a5-490a-bdc6-8fc9a4fddf02, from a text prompt only: no reference image was supplied and the prompt named no existing character, brand or artist. The 2048x1152 JPEG original was resized locally to 640 px wide and saved as WebP (Pillow, quality 80); no other editing. vidIQ's terms and the model provider's terms were NOT reviewed by the agent that committed this file; the owner must read and confirm them.",
+      "creator": "vidIQ image generator, model gpt_image_2_6 (AI-generated), commissioned by the owner through Anthropic Claude (Claude Code); resized with Pillow.",
+      "licence": "owner-generated",
+      "evidence": "vidIQ job job_c564f78d-61a5-490a-bdc6-8fc9a4fddf02 and the Git history of this file. The vidIQ terms page or receipt is not attached here and must be retained by the owner. Whether purely AI-generated imagery is protected by copyright varies by jurisdiction and is not asserted here. No check was made that the image does not resemble a third-party work; the owner's counsel should confirm before any commercial use.",
+      "added": "2026-12-16"
+    },
+    {
+      "path": "assets/agents/historian-pisces-960.webp",
+      "source": "AI-generated 16:9 concept art, subject: a hooded, faceless water guardian inspired by the zodiac sign Pisces and the Greek god Poseidon, waist-deep in a dark sea holding a trident-staff among floating scrolls and pearls. Made with the vidIQ image generator (model gpt_image_2_6) under the owner's vidIQ account, vidIQ job job_c564f78d-61a5-490a-bdc6-8fc9a4fddf02, from a text prompt only: no reference image was supplied and the prompt named no existing character, brand or artist. The 2048x1152 JPEG original was resized locally to 960 px wide and saved as WebP (Pillow, quality 80); no other editing. vidIQ's terms and the model provider's terms were NOT reviewed by the agent that committed this file; the owner must read and confirm them.",
+      "creator": "vidIQ image generator, model gpt_image_2_6 (AI-generated), commissioned by the owner through Anthropic Claude (Claude Code); resized with Pillow.",
+      "licence": "owner-generated",
+      "evidence": "vidIQ job job_c564f78d-61a5-490a-bdc6-8fc9a4fddf02 and the Git history of this file. The vidIQ terms page or receipt is not attached here and must be retained by the owner. Whether purely AI-generated imagery is protected by copyright varies by jurisdiction and is not asserted here. No check was made that the image does not resemble a third-party work; the owner's counsel should confirm before any commercial use.",
+      "added": "2026-12-16"
     }
   ]
 }

@@ -845,6 +845,15 @@
       if(q[0])el.href=q[0];else{el.type='button';el.addEventListener('click',function(){closeDrawer();if(window.OmegaCommandPalette)window.OmegaCommandPalette.open();});}
       dq.appendChild(el);
     });
+    /* Generative music: the sidebar fallback does not exist on a phone (the aside is display:none below 761px), so the
+       opened menu carries it. Always present here (the drawer is only seen when opened); omega-music.js's click delegate
+       and label sync already cover [data-music-toggle], and it never closes the drawer so the new state is visible. */
+    var dMus=document.createElement('button');dMus.type='button';dMus.className='ds-link drawer-quick-item';
+    dMus.setAttribute('data-music-toggle','drawer');dMus.setAttribute('aria-pressed','false');
+    dMus.setAttribute('aria-label','Toggle generative music');dMus.title='Play generative music';
+    dMus.textContent='\u266C OFF';
+    dMus.style.cssText=dq.lastChild.style.cssText;
+    dq.appendChild(dMus);
     drawer.appendChild(dq);
     /* ALL PAGES — omega-menu.js's searchable launcher. Its own hamburger button
        is hidden on a phone (bg.js, "Phone chrome budget"), so without this row the
@@ -904,7 +913,7 @@
     }
     window.__closeOmegaDrawer=closeDrawer;
     /* Close drawer on navigation */
-    document.querySelectorAll('.ds-link,.dss-head').forEach(function(a){
+    document.querySelectorAll('.ds-link:not([data-music-toggle]),.dss-head').forEach(function(a){
       a.addEventListener('click',function(){setTimeout(closeDrawer,100);});
     });
   }

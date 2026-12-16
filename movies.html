@@ -70,10 +70,22 @@
 .mh-h{font-family:var(--M);font-size:12px;letter-spacing:4px;color:var(--muted);margin:18px 0 0;font-weight:400}
 @media (max-width:560px){#mh3d .mh-em{width:40px;height:40px}}
 @media (prefers-reduced-motion:reduce){.omv-hit img,.omv-hit video,.omv-play{transition:none}.omv-tile:hover .omv-hit img{transform:none}}
+#omv-scripts{align-items:start}
+.omv-sc{border:1px solid var(--line);border-top:2px solid var(--omv-c,var(--gold));background:rgba(10,10,15,.5);padding:12px}
+.omv-sc summary{cursor:pointer;font-family:var(--D);font-size:12px;letter-spacing:1px;color:var(--gold);min-height:44px;display:flex;align-items:center}
+.omv-sc summary:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+.omv-sc h3{margin:12px 0 4px;font-family:var(--M);font-size:12px;letter-spacing:3px;font-weight:400;color:var(--muted)}
+.omv-sc p,.omv-sc li{font-family:var(--R);font-size:14px;line-height:1.55;color:#B8B6AE;margin:0}
+.omv-sc ol,.omv-sc ul{margin:0;padding-left:18px}
+.omv-sc .sl li{font-family:var(--M);font-size:12px;letter-spacing:1px;color:var(--ink)}
+.omv-sc .cue{text-align:center;font-family:var(--M);font-size:12px;letter-spacing:2px;color:var(--ink);margin-top:8px}
+.omv-sc .dl{text-align:center;font-size:14px;color:var(--ink)}
+.omv-sc .fic{font-family:var(--M);font-size:12px;letter-spacing:2px;color:var(--muted);margin-top:10px}
 </style>
 <script src="/omega-spatial-realms.js" data-omega-spatial-realms-js defer></script>
 <script src="/omega-cinematic-audio.js" defer></script>
 <script src="/omega-watch-extras.js" defer></script>
+<script src="/omega-film-scripts.js" defer></script>
 </head>
 <body>
 <aside id="omega-side" data-page="movies"></aside>
@@ -220,6 +232,11 @@
   <h2 class="mh-h">FILMS BY ELEMENT</h2>
   <p class="omv-sub">The same twelve concept reels grouped by the element tag each tile carries. Soul, Space, Void and The All are metaphysical elements, class-based and not tied to a single sign or reel, per the platform's own nine-element structure.</p>
   <div class="omv-grid" id="omv-elements"></div>
+</section>
+<section id="scripts" aria-label="Script bible for the twelve concept reels">
+  <h2 class="mh-h">SCRIPT BIBLE &middot; INVENTED FICTION</h2>
+  <p class="omv-sub">A treatment for each concept reel: logline, three acts, scene list, a cold-open page and a shot list. Written for this platform's own lore and labelled as fiction. These are proposals for a production, not scripts of films that exist, and nothing here is a real person, product or event.</p>
+  <div class="omv-grid" id="omv-scripts"></div>
 </section>
 <section id="olympians" aria-label="The real Olympians">
   <h2 class="mh-h">THE REAL OLYMPIANS</h2>

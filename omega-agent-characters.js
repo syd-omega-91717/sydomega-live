@@ -189,7 +189,8 @@
   var ART_DIR = '/assets/agents/';
   var ART = {
     Sovereign: 'sovereign-leo', Oracle: 'oracle-scorpio', Sentinel: 'sentinel-aries',
-    Auditor: 'auditor-virgo', Proxy: 'proxy-libra', Beacon: 'beacon-sagittarius'
+    Auditor: 'auditor-virgo', Proxy: 'proxy-libra', Beacon: 'beacon-sagittarius',
+    Tutor: 'tutor-aquarius', Historian: 'historian-pisces'
   };
 
   /* ---- a 16:9 portrait drawn in code, for every agent without a painted file ----

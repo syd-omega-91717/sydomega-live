@@ -190,7 +190,8 @@
   var ART = {
     Sovereign: 'sovereign-leo', Oracle: 'oracle-scorpio', Sentinel: 'sentinel-aries',
     Auditor: 'auditor-virgo', Proxy: 'proxy-libra', Beacon: 'beacon-sagittarius',
-    Tutor: 'tutor-aquarius', Historian: 'historian-pisces'
+    Tutor: 'tutor-aquarius', Historian: 'historian-pisces',
+    Merchant: 'merchant-taurus', Scout: 'scout-gemini', Warden: 'warden-cancer', Analyst: 'analyst-capricorn'
   };
 
   /* ---- a 16:9 portrait drawn in code, for every agent without a painted file ----

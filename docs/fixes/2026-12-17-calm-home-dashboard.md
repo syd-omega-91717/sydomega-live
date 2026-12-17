@@ -25,3 +25,25 @@ warnings (baseline); `module-contract.py` PASSED; `omega-registry.py --check` OK
 needs `!important` to answer it.
 
 **Not done.** Other 13 hub pages still carry their own header band; `Show more` placement relies on `.intent-box`.
+
+## Follow-up: the same treatment on the 13 hub pages (`omega-calm-hubs.js`)
+
+Hubs (profile, ascend, cosmos, vault, order, life, services, intel, sovereign-ai, govern, invest, achieve, media) opened
+with up to four stacked bands — the "Unified Workspace" console, a module-chip row, a 20-chip `#hub-tools` wall, and the
+section sub-nav (Grow: 4 bands, ~330px before any content). One strip of up to 8 tiles now replaces them, built from the
+links those bands already hold (`#omega-workspace`, `.omega-module-picker`, `#hub-tools` buttons) with the accent from
+`OmegaAxis`; "All N modules" restores the originals (search included). Loaded from `bg.js` `loadHubScript`, skipped on the
+dashboard and in embedded frames. Scoped to `html[data-omega-calm]` like the dashboard half.
+
+**Evidence (headless Chromium, 13 hubs × desktop/phone/Calm-off).** 0 page errors, 0 horizontal overflow; Calm off ⇒
+bands visible, strip hidden; "All modules" opens the console; a `#hub-tools` tile click proxies to the original button
+and loads the module frame (0 errors). `esc-copy`/`xss-sink` ratchets, `module-contract`, `audit.py` 0 critical, the
+domain-hub unit tests and `omega-registry --check` pass.
+
+**Two bugs found by the check, fixed before commit.** (1) `sovereign-ai` and `media` expose no module links, so no strip
+is built — but the CSS hid their bands anyway, removing their only module list. The hide rule now requires
+`.calm-hub-ready`, set only when a strip exists. (2) Grow showed 5 tiles on one run and 8 on another: `#hub-tools` fills
+in after the first build. `sync()` now re-renders while the observer's 12 s window is open.
+
+**Known limit.** On `order`/`cosmos` the page's own card grid already lists the same modules, so the strip repeats it;
+the net is still fewer bands, but the duplication is real.

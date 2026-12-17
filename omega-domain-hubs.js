@@ -143,6 +143,11 @@
 
     root.classList.add('omega-domain-hub-root');
     var shell=make('section','omega-domain-hub-console');
+    /* CALM BY DEFAULT: the panel opens as a title, a search box and one Browse button. The module tiles open on
+       demand (Browse, or typing in the search), so a member's first screen is the page, not a 25-item index.
+       A deep link to a module (?omega_module=) opens it expanded. To undo: delete the is-collapsed lines. */
+    var startOpen=!!(params&&params.get('omega_module'));
+    if(!startOpen) shell.classList.add('is-collapsed');
     shell.setAttribute('aria-label',humanize(hub.section)+' domain workspace');
     var head=make('div','omega-domain-hub-head');
     var heading=make('div','');
@@ -159,9 +164,18 @@
     search.type='search';search.placeholder='Search this workspace…';search.setAttribute('aria-label','Search domain modules');
     var overview=make('button','omega-domain-hub-action','OVERVIEW');
     overview.type='button';overview.hidden=true;
-    var showAll=make('button','omega-domain-hub-action','SHOW ALL');
+    var showAll=make('button','omega-domain-hub-action omega-domain-hub-showall','SHOW ALL');
     showAll.type='button';
-    controls.appendChild(search);controls.appendChild(overview);controls.appendChild(showAll);
+    var browse=make('button','omega-domain-hub-action omega-domain-hub-browse','BROWSE '+rows.length+' MODULES');
+    browse.type='button';browse.setAttribute('aria-expanded',startOpen?'true':'false');
+    function setCollapsed(on){
+      shell.classList.toggle('is-collapsed',on);
+      browse.setAttribute('aria-expanded',on?'false':'true');
+      browse.textContent=on?('BROWSE '+rows.length+' MODULES'):'HIDE MODULES';
+    }
+    if(startOpen) browse.textContent='HIDE MODULES';
+    browse.addEventListener('click',function(){setCollapsed(!shell.classList.contains('is-collapsed'));});
+    controls.appendChild(search);controls.appendChild(overview);controls.appendChild(browse);controls.appendChild(showAll);
     controls.hidden=!rows.length;
     shell.appendChild(controls);
 
@@ -210,6 +224,7 @@
 
     var showAllState=false,activePath='';
     function openModule(row,moduleQuery,moduleHash){
+      setCollapsed(false);
       if(!row) return;
       activePath=row.path;
       viewTitle.textContent=humanize(row.page_id);
@@ -259,7 +274,7 @@
       var visible=query||showAllState?matches:matches.slice(0,8);
       visible.forEach(function(row){
         var button=make('button','omega-domain-hub-module');
-        button.type='button';button.setAttribute('data-module-path',row.path);
+        button.type='button';button.setAttribute('data-module-path',row.path);button.title='/'+row.path;
         button.setAttribute('aria-pressed',row.path===activePath?'true':'false');
         var text=make('span','');
         text.appendChild(make('span','omega-domain-hub-module-name',humanize(row.page_id)));
@@ -274,7 +289,7 @@
       showAll.hidden=!!query || rows.length<=8;
       showAll.textContent=showAllState?'SHOW LESS':'SHOW ALL';
     }
-    search.addEventListener('input',function(){showAllState=false;renderResults();});
+    search.addEventListener('input',function(){if(search.value.trim()&&shell.classList.contains('is-collapsed'))setCollapsed(false);showAllState=false;renderResults();});
     showAll.addEventListener('click',function(){showAllState=!showAllState;renderResults();});
     overview.addEventListener('click',closeModule);
     window.addEventListener('message',function(event){

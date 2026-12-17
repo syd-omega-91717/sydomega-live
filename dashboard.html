@@ -15,6 +15,8 @@
 <script src="/omega-daily.js" defer></script>
 <script src="/omega-weather.js" defer></script>
 <script src="/omega-genesis-command.js" defer></script>
+<link rel="stylesheet" href="/css/omega-calm.css">
+<script src="/omega-calm-home.js" defer></script>
 <style>
 :root{--pad:clamp(14px,3vw,36px)}
 *{box-sizing:border-box;margin:0;padding:0}body{background:var(--void);color:var(--ink);font-family:var(--R);min-height:100vh}
@@ -197,7 +199,7 @@
 <h1 class="omega-domain-page-title">COMMAND</h1>
 
     <!-- MISSION BAR -->
-    <div class="mission-bar omega-signal-sweep">
+    <div class="mission-bar omega-signal-sweep calm-chrome">
       <div style="display:flex;align-items:center;gap:10px"><div class="mb-title" data-i18n="cmd_bridge">&#937; HOME &middot; COMMAND BRIDGE</div><canvas id="db-ring-auth" data-omega-ring data-ring-size="36" data-ring-color="gold" data-ring-value="0" data-ring-live style="flex-shrink:0" aria-label="Authority ring" role="img" data-tooltip="Your sovereign authority score — visualised as a living ring. Apex = 27.8367" data-tooltip-placement="bottom"></canvas><div id="dash-sigil" class="sigil-mount" data-sigil-mount style="width:36px;height:36px;flex-shrink:0" role="img" aria-label="Sovereign sigil — procedurally generated from your element, axis values, and gate"></div></div>
       <div class="mb-meta">
         <div class="mb-item"><div class="mb-dot" id="health-dot" style="background:var(--green)"></div><span id="health-label" data-i18n="operational">OPERATIONAL</span></div>
@@ -208,7 +210,7 @@
     </div>
 
     <!-- STATUS STRIP -->
-    <div class="status-strip" role="status" aria-label="Platform status">
+    <div class="status-strip calm-chrome" role="status" aria-label="Platform status">
       <div class="ss-item"><div class="ss-label" data-i18n="active_members">MEMBERS</div><div class="ss-val" id="ss-members" data-live-members>--</div></div>
       <div class="ss-item" data-tooltip="Your gate is the level you have reached. There are 12, from INITIATE to APEX, and each one unlocks more of the platform." data-i18n-tooltip="tip_gate" data-tooltip-placement="bottom" tabindex="0"><div class="ss-label" data-i18n="my_gate">MY GATE</div><div class="ss-val" id="ss-gate" style="--vc:var(--gold)">--</div></div>
       <div class="ss-item" data-tooltip="Your element comes from your birth sign. It tints the platform to you." data-i18n-tooltip="tip_element" data-tooltip-placement="bottom" tabindex="0"><div class="ss-label" data-i18n="my_element">MY ELEMENT</div><div class="ss-val" id="ss-element">--</div></div>
@@ -216,16 +218,16 @@
 
 
     <!-- PLATFORM HEALTH BAR -->
-    <div class="health-bar-wrap"><div class="health-bar-fill" id="omega-health-bar" style="width:100%;background:var(--line,rgba(201,168,76,.15))"></div></div>
+    <div class="health-bar-wrap calm-chrome"><div class="health-bar-fill" id="omega-health-bar" style="width:100%;background:var(--line,rgba(201,168,76,.15))"></div></div>
 
     <!-- 6-TAB COMMAND WORKSPACE -->
-    <div class="layer-tabs" role="tablist" aria-label="Command workspaces" aria-orientation="horizontal">
+    <div class="layer-tabs calm-tabs" role="tablist" aria-label="Command workspaces" aria-orientation="horizontal">
       <button id="tab-today" class="ltab active" role="tab" aria-selected="true" aria-controls="l-today" data-tab-action="today" data-omega-capability-id="dashboard-workspace-navigation" data-i18n="tab_today" tabindex="0">&#9670; TODAY</button>
-      <button id="tab-genesis" class="ltab" role="tab" aria-selected="false" aria-controls="l-genesis" data-tab-action="genesis" data-omega-capability-id="dashboard-workspace-navigation" tabindex="-1">Ω GENESIS</button>
+      <button id="tab-genesis" class="ltab calm-sec" role="tab" aria-selected="false" aria-controls="l-genesis" data-tab-action="genesis" data-omega-capability-id="dashboard-workspace-navigation" tabindex="-1">Ω GENESIS</button>
       <button id="tab-overview" class="ltab" role="tab" aria-selected="false" aria-controls="l-overview" data-tab-action="overview" data-omega-capability-id="dashboard-workspace-navigation" data-i18n="tab_overview" tabindex="-1">&#9650; OVERVIEW</button>
-      <button id="tab-personal" class="ltab" role="tab" aria-selected="false" aria-controls="l-personal" data-tab-action="personal" data-omega-capability-id="dashboard-workspace-navigation" data-i18n="tab_personal" tabindex="-1">&#9670; PERSONAL</button>
-      <button id="tab-platform" class="ltab" role="tab" aria-selected="false" aria-controls="l-platform" data-tab-action="platform" data-omega-capability-id="dashboard-workspace-navigation" data-i18n="tab_platform" tabindex="-1">&#9654; PLATFORM</button>
-      <button id="tab-science" class="ltab" role="tab" aria-selected="false" aria-controls="l-science" data-tab-action="science" data-omega-capability-id="dashboard-workspace-navigation" data-i18n="tab_science" tabindex="-1">&#8982; SCIENCE</button>
+      <button id="tab-personal" class="ltab calm-sec" role="tab" aria-selected="false" aria-controls="l-personal" data-tab-action="personal" data-omega-capability-id="dashboard-workspace-navigation" data-i18n="tab_personal" tabindex="-1">&#9670; PERSONAL</button>
+      <button id="tab-platform" class="ltab calm-sec" role="tab" aria-selected="false" aria-controls="l-platform" data-tab-action="platform" data-omega-capability-id="dashboard-workspace-navigation" data-i18n="tab_platform" tabindex="-1">&#9654; PLATFORM</button>
+      <button id="tab-science" class="ltab calm-sec" role="tab" aria-selected="false" aria-controls="l-science" data-tab-action="science" data-omega-capability-id="dashboard-workspace-navigation" data-i18n="tab_science" tabindex="-1">&#8982; SCIENCE</button>
     </div>
 
     <!-- LAYER: GENESIS / COMMAND -->
@@ -391,8 +393,8 @@
     <!-- DAILY THREE: the member's daily loop (omega-daily.js). It sits directly under the ecosystem surface, inside TODAY; the hero links here. -->
     <div class="pad" id="oeh-today-loop" style="padding:0 0 12px"><div data-omega-daily></div></div>
     <!-- COMMAND DOCK: concierge, points and inbox folded in (omega-command-dock.js) -->
-    <div class="pad" style="padding:0 0 12px"><section data-omega-command-dock aria-label="Command dock"></section></div>
-<div class="cmd-hero">
+    <div class="pad calm-extra" style="padding:0 0 12px"><section data-omega-command-dock aria-label="Command dock"></section></div>
+<div class="cmd-hero calm-extra">
       <div class="cmd-clock">
         <div class="clock-time" id="clockTime">00:00:00</div>
         <div class="clock-date" id="clockDate">—</div>
@@ -430,6 +432,7 @@
       <textarea class="intent-text" id="intentText" rows="2" placeholder="Set your sovereign intent for today…"></textarea>
     </div>
 
+    <div class="calm-extra" data-calm-brief>
     <div class="layer-tabs">
       <button class="tab-btn active" data-brief-tab="priorities">&#9670; PRIORITIES</button>
       <button class="tab-btn" data-brief-tab="schedule">&#9670; SCHEDULE</button>
@@ -517,6 +520,7 @@
         </div>
       </div>
     </div>
+    </div><!-- /calm-extra -->
 
   </div>
   <div data-page-emblem="command" style="margin:20px auto 0"></div>
@@ -1284,7 +1288,7 @@ window.setTab=setTab;
     tablist.addEventListener('keydown',function(event){
       var keys=['ArrowLeft','ArrowRight','Home','End'];
       if(keys.indexOf(event.key)===-1)return;
-      var buttons=Array.prototype.slice.call(tablist.querySelectorAll('.ltab'));
+      var buttons=Array.prototype.slice.call(tablist.querySelectorAll('.ltab')).filter(function(b){return b.offsetParent!==null;});
       var index=buttons.indexOf(document.activeElement);
       if(index<0)return;
       var next=index;

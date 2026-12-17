@@ -62,6 +62,9 @@
     var today = document.getElementById('l-today');
     var oeh = today && today.querySelector('.oeh');
     if (!today || !oeh || today.hasAttribute('data-calm-built')) return;
+    /* Calm is a per-viewer switch (bg.js, set synchronously before this runs). With it off the legacy dashboard must stay
+       untouched, so no copy is rewritten and no control is added. */
+    if (!root.hasAttribute('data-omega-calm')) return;
     today.setAttribute('data-calm-built', '1');
 
     /* Hero: greeting + name + two actions. */

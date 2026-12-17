@@ -47,3 +47,15 @@ in after the first build. `sync()` now re-renders while the observer's 12 s wind
 
 **Known limit.** On `order`/`cosmos` the page's own card grid already lists the same modules, so the strip repeats it;
 the net is still fewer bands, but the duplication is real.
+
+
+## Follow-up: review findings on 65383fd (both verified in a render before fixing)
+
+- **Hub tile hid its own panel.** A tile built from a `#hub-tools` button only clicked the original button; the module
+  panel renders into `#hub-tools`, which the strip hides until "All modules". Measured before: host not visible after
+  the click. Now the tile opens the hub first, and the hide rule also yields while `.omega-domain-hub-view-active` is
+  set (a deep link `?omega_module=` was affected too). After: host visible (1555px), deep-link view visible.
+- **Calm off still rewrote the hero.** Only the CSS was gated, so with `omega_calm=0` the eyebrow, title, sub and
+  buttons were replaced. The earlier "Calm off restores the old dashboard" line was wrong for that text. `build()` now
+  returns before touching anything unless `html[data-omega-calm]` is set. Measured with `omega_calm=0`: title
+  "Omega Ecosystem", original three buttons, no doors, no `data-calm-built`.

@@ -3,10 +3,10 @@
    omega-domain-hub.css so equal-specificity ties go to this file; selectors carry the html[...] prefix regardless. */
 
 /* The four stacked bands collapse behind one control; "All N modules" adds .calm-hub-open to the hub root. */
-html[data-omega-calm] .omega-domain-hub-root.calm-hub-ready:not(.calm-hub-open) .omega-domain-hub-console,
-html[data-omega-calm] .omega-domain-hub-root.calm-hub-ready:not(.calm-hub-open) .omega-module-picker,
-html[data-omega-calm] .omega-domain-hub-root.calm-hub-ready:not(.calm-hub-open) #hub-tools,
-html[data-omega-calm] .omega-domain-hub-root.calm-hub-ready:not(.calm-hub-open) #omega-workspace{display:none!important}
+html[data-omega-calm] .omega-domain-hub-root.calm-hub-ready:not(.calm-hub-open):not(.omega-domain-hub-view-active) .omega-domain-hub-console,
+html[data-omega-calm] .omega-domain-hub-root.calm-hub-ready:not(.calm-hub-open):not(.omega-domain-hub-view-active) .omega-module-picker,
+html[data-omega-calm] .omega-domain-hub-root.calm-hub-ready:not(.calm-hub-open):not(.omega-domain-hub-view-active) #hub-tools,
+html[data-omega-calm] .omega-domain-hub-root.calm-hub-ready:not(.calm-hub-open):not(.omega-domain-hub-view-active) #omega-workspace{display:none!important}
 
 html:not([data-omega-calm]) .calm-hub{display:none!important}
 

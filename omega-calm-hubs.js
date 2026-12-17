@@ -69,6 +69,14 @@
 
   var wrap = null, grid = null, allBtn = null, hubRoot = null, total = 0, sig = '', closedLabel = '';
 
+  /* A button tile renders its module panel into the hub's own host, which the strip hides, so open the hub first. */
+  function openAll() {
+    if (!hubRoot || hubRoot.classList.contains('calm-hub-open')) return;
+    hubRoot.classList.add('calm-hub-open');
+    allBtn.setAttribute('aria-expanded', 'true');
+    allBtn.firstChild.nodeValue = 'Fewer modules';
+  }
+
   function fill(links) {
     var shown = Math.min(links.length, MAX_TILES);
     var con = document.querySelector('.omega-domain-hub-console');
@@ -80,7 +88,7 @@
     while (grid.firstChild) grid.removeChild(grid.firstChild);
     links.slice(0, MAX_TILES).forEach(function (l) {
       var a = l.btn ? el('button', 'calm-hub-tile') : el('a', 'calm-hub-tile');
-      if (l.btn) { a.type = 'button'; a.addEventListener('click', function () { l.btn.click(); }); }
+      if (l.btn) { a.type = 'button'; a.addEventListener('click', function () { openAll(); l.btn.click(); }); }
       else a.href = l.href;
       var mono = el('span', 'calm-hub-mono', l.name.charAt(0).toUpperCase()); mono.setAttribute('aria-hidden', 'true');
       var arrow = el('span', 'calm-hub-go', '\u2192'); arrow.setAttribute('aria-hidden', 'true');

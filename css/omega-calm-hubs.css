@@ -35,3 +35,8 @@ html:not([data-omega-calm]) .calm-hub{display:none!important}
 @media (max-width:1100px){.calm-hub-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:480px){.calm-hub-grid{gap:8px}.calm-hub-tile{padding:12px 36px 12px 12px;gap:10px;min-height:64px}.calm-hub-name{font-size:12.5px}.calm-hub-mono{width:34px;height:34px}}
 @media (prefers-reduced-motion:reduce){.calm-hub-tile,.calm-hub-go,.calm-hub-all,.calm-hub-all::after{transition:none}.calm-hub-tile:hover{transform:none}}
+
+/* Lean: the page's own cards already name these modules; keep only the "All modules" control. */
+.calm-hub.calm-hub-lean .calm-hub-grid,.calm-hub.calm-hub-lean .calm-hub-head h2{display:none}
+.calm-hub.calm-hub-lean{margin-bottom:10px}
+.calm-hub.calm-hub-lean .calm-hub-head{justify-content:flex-end}

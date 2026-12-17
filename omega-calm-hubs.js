@@ -67,6 +67,21 @@
     return '#C9A84C';
   }
 
+  function norm(t) { return (t || '').toLowerCase().replace(/[^a-z0-9]/g, ''); }
+
+  /* Some hubs (order.html) are themselves a grid of titled cards that already name the same modules. A strip of the same
+     names above them is the duplication Calm exists to remove, so the strip collapses to its "All modules" control and the
+     page's own cards stay (they carry the descriptions). Names are compared, not hrefs: the strip proxies ?omega_module=. */
+  function ownCardNames() {
+    var set = {};
+    [].forEach.call(document.querySelectorAll('main a[href], [role=main] a[href]'), function (a) {
+      if (a.closest('#calm-hub, .omega-domain-hub-console, .omega-module-picker, #omega-workspace, #hub-tools, #omega-side')) return;
+      var h = a.querySelector('h1,h2,h3,h4');
+      if (h && a.offsetParent) set[norm(h.textContent)] = 1;
+    });
+    return set;
+  }
+
   var wrap = null, grid = null, allBtn = null, hubRoot = null, total = 0, sig = '', closedLabel = '';
 
   /* A button tile renders its module panel into the hub's own host, which the strip hides, so open the hub first. */
@@ -133,6 +148,9 @@
       hubRoot.classList.add('calm-hub-ready');
     }
     fill(links);
+    var own = ownCardNames(), shown = links.slice(0, MAX_TILES), hit = 0;
+    shown.forEach(function (l) { if (own[norm(l.name)]) hit++; });
+    wrap.classList.toggle('calm-hub-lean', shown.length > 0 && hit >= 6 && hit * 10 >= shown.length * 7);
   }
 
   function start() {

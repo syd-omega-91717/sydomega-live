@@ -532,7 +532,7 @@
     "dreams": {
       "status": "excluded-pending-review",
       "reason": "added 2026-12-17; not measured with scripts/panel-census.js. Private personal-data page (member goals and dreams), dormant behind platform_settings.life_profile_enabled; kept out of in-place hosting until the owner reviews it (docs/life-profile/PLAN.md)",
-      "sha": "e9afcfba1073"
+      "sha": "e993109f84b1"
     },
     "ecosystem": {
       "measured": {

@@ -33,3 +33,10 @@ expect exactly this one pending migration; they still assert the strict mode blo
 
 **Gate registrations this needed:** omega-morph head block, archetype (`identity`), page core, panel eligibility
 (`excluded-pending-review`), erasure policy (`delete`, `reviewed:false`), regenerated page contracts and registry.
+
+## Follow-up: Codex P1 on 21c4e8d (verified, fixed)
+
+The flag gate wrapped the whole page, so with `life_profile_enabled` off a member could not reach export or erase,
+although the DELETE policy is deliberately open then. Correct. The gate now wraps only the add form; the list, export and
+erase sit outside it. Measured with the flag off: export and erase visible, form hidden, dormancy notice shown, 0 page
+errors. The status message moved out of the form so it still shows when the form is hidden.

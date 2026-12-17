@@ -1,0 +1,101 @@
+/* Ω CALM HOME — the dashboard half of the platform's existing Calm mode (bg.js: html[data-omega-calm], default ON,
+   per-viewer toggle in Settings). Every rule is scoped to html[data-omega-calm], so a member who turns Calm off gets
+   the full dashboard back unchanged. The dashboard's "less, but better" layer.
+   Scope: dashboard only. Nothing is deleted from the page: every band, panel and module
+   below is still in the DOM and one tap away (the "Show more" control and the "More views" control). This file
+   only changes what is shown FIRST. To undo: remove the <link> and the omega-calm-home.js <script> from
+   dashboard.html.
+
+   Cascade note (CLAUDE.md §4): later sheets beat earlier ones at equal specificity, and omega-visual-evolution.css
+   restyles [class*="card"]/.topbar. Every rule here carries the body[data-omega-page] prefix for that reason. */
+
+html[data-omega-calm] body[data-omega-page="dashboard"]{--calm-gold:#E2C86D;--calm-line:rgba(201,168,76,.18);--calm-glass:rgba(14,16,24,.62)}
+
+/* ── 1. Chrome that said the same thing three times ─────────────────────────────────────────────────────────── */
+html[data-omega-calm] body[data-omega-page="dashboard"] .calm-chrome,
+html[data-omega-calm] body[data-omega-page="dashboard"] h1.omega-domain-page-title,
+html[data-omega-calm] body[data-omega-page="dashboard"] .omega-domain-hub-console,
+html[data-omega-calm] body[data-omega-page="dashboard"] .oid-hero{display:none!important}
+html[data-omega-calm] body[data-omega-page="dashboard"] [data-calm-tabs]{top:0}
+
+/* ── 2. Workspace tabs: two shown, four behind one control ──────────────────────────────────────────────────── */
+html[data-omega-calm] body[data-omega-page="dashboard"] [data-calm-tabs]{gap:4px;padding:10px var(--pad,18px) 0;background:linear-gradient(180deg,rgba(6,8,14,.92),rgba(6,8,14,.6));backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--calm-line)}
+html[data-omega-calm] body[data-omega-page="dashboard"] [data-calm-tabs]:not(.calm-views-open) .ltab[data-calm-sec]:not(.active){display:none}
+html[data-omega-calm] body[data-omega-page="dashboard"] .calm-toggle-views{font:inherit;font-family:var(--M);font-size:var(--fs-1,12px);letter-spacing:2px;padding:11px 16px;margin-left:auto;cursor:pointer;color:var(--muted);background:none;border:0;border-bottom:3px solid transparent;white-space:nowrap;transition:color .2s}
+html[data-omega-calm] body[data-omega-page="dashboard"] .calm-toggle-views:hover,
+html[data-omega-calm] body[data-omega-page="dashboard"] .calm-toggle-views:focus-visible{color:var(--calm-gold);outline:none}
+html[data-omega-calm] body[data-omega-page="dashboard"] .calm-toggle-views::after{content:" \25BE";display:inline-block;transition:transform .25s}
+html[data-omega-calm] body[data-omega-page="dashboard"] .calm-views-open .calm-toggle-views::after{transform:rotate(180deg)}
+
+/* ── 3. The hero: the existing ecosystem hero, re-voiced as a greeting ──────────────────────────────────────── */
+html[data-omega-calm] body[data-omega-page="dashboard"] #l-today:not(.calm-open) .oeh{display:block;margin-bottom:18px}
+html[data-omega-calm] body[data-omega-page="dashboard"] #l-today:not(.calm-open) .oeh-left,
+html[data-omega-calm] body[data-omega-page="dashboard"] #l-today:not(.calm-open) .oeh-right,
+html[data-omega-calm] body[data-omega-page="dashboard"] #l-today:not(.calm-open) .oeh-mid>.oeh-box:not(.oeh-hero),
+html[data-omega-calm] body[data-omega-page="dashboard"] #l-today:not(.calm-open) .oeh-trio{display:none}
+html[data-omega-calm] body[data-omega-page="dashboard"] #l-today:not(.calm-open) .oeh-facts{display:none}
+
+html[data-omega-calm] body[data-omega-page="dashboard"] .oeh-hero{position:relative;isolation:isolate;min-height:clamp(260px,34vh,340px);padding:clamp(22px,3.4vw,40px) clamp(18px,3vw,40px);
+  border:1px solid var(--calm-line);border-radius:20px;
+  background:
+    radial-gradient(120% 140% at 82% 40%,rgba(201,168,76,.16),transparent 58%),
+    radial-gradient(90% 120% at 0% 0%,rgba(0,229,255,.07),transparent 55%),
+    linear-gradient(160deg,rgba(18,20,30,.92),rgba(8,10,16,.88));
+  box-shadow:0 1px 0 rgba(255,255,255,.04) inset,0 30px 80px -40px rgba(0,0,0,.9)}
+html[data-omega-calm] body[data-omega-page="dashboard"] .oeh-hero::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;
+  background:linear-gradient(135deg,rgba(226,200,109,.55),rgba(226,200,109,0) 38%,rgba(0,229,255,.25) 100%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;z-index:-1}
+html[data-omega-calm] body[data-omega-page="dashboard"] .oeh-eyebrow{font-family:var(--M);font-size:var(--fs-1,12px);letter-spacing:.28em;text-transform:uppercase;color:var(--muted)}
+html[data-omega-calm] body[data-omega-page="dashboard"] .oeh-title{font-family:var(--D);font-size:clamp(32px,4.6vw,56px)!important;line-height:1.05!important;font-weight:900;letter-spacing:.01em;margin:.25em 0 .3em;
+  background:linear-gradient(180deg,#F5E7B0,#C9A84C 70%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
+html[data-omega-calm] body[data-omega-page="dashboard"] .oeh-sub{font-family:var(--R);font-size:clamp(16px,1.5vw,19px);color:rgba(236,232,220,.72);max-width:34ch;margin:0 0 14px}
+
+.calm-chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px;padding:0;list-style:none}
+.calm-chip{display:inline-flex;align-items:baseline;gap:8px;padding:6px 12px;border-radius:999px;border:1px solid var(--calm-line);background:rgba(255,255,255,.03);font-family:var(--M);font-size:12px;letter-spacing:.14em;color:var(--muted);text-transform:uppercase}
+.calm-chip b{font-weight:600;color:var(--calm-gold);letter-spacing:.1em}
+
+/* ── 4. The six doors ───────────────────────────────────────────────────────────────────────────────────────── */
+.calm-doors-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:26px 2px 12px}
+.calm-doors-head h2{margin:0;font-family:var(--D);font-size:clamp(15px,1.5vw,18px);letter-spacing:.12em;font-weight:600;color:#ECE8DC}
+.calm-doors-head span{font-family:var(--M);font-size:12px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase}
+.calm-doors{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px;margin:0 0 26px}
+@media (max-width:1180px){.calm-doors{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.calm-door{--c:#C9A84C;position:relative;display:flex;flex-direction:column;gap:14px;min-height:150px;padding:20px 20px 18px;border-radius:18px;text-decoration:none;color:inherit;overflow:hidden;
+  border:1px solid color-mix(in srgb,var(--c) 26%,transparent);
+  background:radial-gradient(130% 120% at 100% 0%,color-mix(in srgb,var(--c) 15%,transparent),transparent 62%),linear-gradient(170deg,rgba(18,20,30,.9),rgba(9,11,18,.9));
+  transition:transform .28s cubic-bezier(.2,.8,.2,1),border-color .28s,box-shadow .28s}
+.calm-door:hover,.calm-door:focus-visible{transform:translateY(-4px);border-color:color-mix(in srgb,var(--c) 70%,transparent);box-shadow:0 22px 50px -26px var(--c),0 0 0 1px color-mix(in srgb,var(--c) 30%,transparent) inset;outline:none}
+.calm-door:focus-visible{outline:2px solid var(--c);outline-offset:3px}
+.calm-door-ico{display:grid;place-items:center;width:46px;height:46px;border-radius:14px;color:var(--c);background:color-mix(in srgb,var(--c) 12%,transparent);border:1px solid color-mix(in srgb,var(--c) 38%,transparent)}
+.calm-door-ico svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.calm-door-t{font-family:var(--D);font-size:17px;letter-spacing:.1em;font-weight:700;color:#F3EEDD}
+.calm-door-d{font-family:var(--R);font-size:15px;line-height:1.4;color:rgba(236,232,220,.66);margin-top:-8px}
+.calm-door-go{position:absolute;right:18px;bottom:16px;font-size:18px;color:var(--c);opacity:0;transform:translateX(-6px);transition:opacity .25s,transform .25s}
+.calm-door:hover .calm-door-go,.calm-door:focus-visible .calm-door-go{opacity:1;transform:none}
+
+/* ── 5. Today's three gets room ─────────────────────────────────────────────────────────────────────────────── */
+html[data-omega-calm] body[data-omega-page="dashboard"] #oeh-today-loop{scroll-margin-top:72px}
+
+/* ── 6. "Show more": everything that used to load at once, one tap away ─────────────────────────────────────── */
+html[data-omega-calm] body[data-omega-page="dashboard"] #l-today:not(.calm-open) .calm-extra{display:none}
+.calm-more-wrap{display:flex;justify-content:center;margin:8px 0 28px}
+.calm-more{font-family:var(--M);font-size:13px;letter-spacing:.18em;text-transform:uppercase;padding:13px 26px;border-radius:999px;cursor:pointer;color:var(--calm-gold);background:rgba(201,168,76,.06);border:1px solid rgba(201,168,76,.35);transition:background .25s,border-color .25s,transform .25s}
+.calm-more:hover,.calm-more:focus-visible{background:rgba(201,168,76,.14);border-color:rgba(226,200,109,.7);transform:translateY(-1px);outline:none}
+.calm-more::after{content:" \25BE";display:inline-block;transition:transform .25s}
+.calm-more[aria-expanded="true"]::after{transform:rotate(180deg)}
+
+@media (max-width:700px){
+  .calm-doors{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .calm-door{min-height:132px;padding:16px 14px 14px;border-radius:16px}
+  .calm-door-d{font-size:14px}
+  html[data-omega-calm] body[data-omega-page="dashboard"] .oeh-hero{min-height:0}
+}
+@media (prefers-reduced-motion:reduce){
+  .calm-door,.calm-door-go,.calm-more,.calm-toggle-views::after{transition:none}
+  .calm-door:hover{transform:none}
+}
+
+/* Elements this layer adds are invisible when Calm is off. */
+html:not([data-omega-calm]) .calm-doors-wrap,html:not([data-omega-calm]) .calm-more-wrap,
+html:not([data-omega-calm]) .calm-toggle-views,html:not([data-omega-calm]) .calm-chips{display:none!important}
+@media (max-width:700px){.calm-doors-head span{display:none}}

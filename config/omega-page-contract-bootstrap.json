@@ -3978,6 +3978,7 @@
         "scripts": [
           "/bg.js",
           "/omega-analytics-init.js",
+          "/omega-calm-home.js",
           "/omega-canvas-hidpi.js",
           "/omega-character-card.js",
           "/omega-collapse.js",
@@ -10440,6 +10441,7 @@
           "/bg.js",
           "/omega-analytics-init.js",
           "/omega-cinematic-audio.js",
+          "/omega-film-scripts.js",
           "/omega-morph.js",
           "/omega-spatial-realms.js",
           "/omega-speed-insights-init.js",

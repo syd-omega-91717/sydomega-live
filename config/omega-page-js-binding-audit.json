@@ -9016,6 +9016,7 @@
             "ltab"
           ],
           "attributes": {
+            "data-calm-sec": null,
             "data-tab-action": "genesis",
             "data-omega-capability-id": "dashboard-workspace-navigation"
           },
@@ -9045,6 +9046,7 @@
             "ltab"
           ],
           "attributes": {
+            "data-calm-sec": null,
             "data-tab-action": "personal",
             "data-omega-capability-id": "dashboard-workspace-navigation",
             "data-i18n": "tab_personal"
@@ -9060,6 +9062,7 @@
             "ltab"
           ],
           "attributes": {
+            "data-calm-sec": null,
             "data-tab-action": "platform",
             "data-omega-capability-id": "dashboard-workspace-navigation",
             "data-i18n": "tab_platform"
@@ -9075,6 +9078,7 @@
             "ltab"
           ],
           "attributes": {
+            "data-calm-sec": null,
             "data-tab-action": "science",
             "data-omega-capability-id": "dashboard-workspace-navigation",
             "data-i18n": "tab_science"
@@ -9678,6 +9682,7 @@
       "scripts": [
         "bg.js",
         "omega-analytics-init.js",
+        "omega-calm-home.js",
         "omega-canvas-hidpi.js",
         "omega-character-card.js",
         "omega-collapse.js",
@@ -25021,6 +25026,7 @@
         "bg.js",
         "omega-analytics-init.js",
         "omega-cinematic-audio.js",
+        "omega-film-scripts.js",
         "omega-morph.js",
         "omega-spatial-realms.js",
         "omega-speed-insights-init.js",

@@ -3,7 +3,8 @@
 html:not([data-omega-calm]) .calm-fold-meta,html:not([data-omega-calm]) .calm-fold-chev{display:none!important}
 
 html[data-omega-calm] .agent-section .agent-header[data-calm-fold]{cursor:pointer;align-items:center;gap:14px;margin-bottom:0;padding-bottom:0;border-bottom:0}
-html[data-omega-calm] .agent-section .agent-header[data-calm-fold]:focus-visible{outline:2px solid var(--gold,#C9A84C);outline-offset:4px;border-radius:12px}
+html[data-omega-calm] .calm-fold-btn{font:inherit;color:inherit;letter-spacing:inherit;text-transform:inherit;background:none;border:0;padding:0;margin:0;text-align:left;cursor:pointer;-webkit-text-fill-color:currentColor}
+html[data-omega-calm] .calm-fold-btn:focus-visible{outline:2px solid var(--gold,#C9A84C);outline-offset:4px;border-radius:6px}
 html[data-omega-calm] .agent-section.calm-open .agent-header[data-calm-fold]{margin-bottom:1.5rem}
 html[data-omega-calm] .calm-fold-meta{margin-left:auto;font-family:var(--M,'Courier Prime',monospace);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted,#8b93a1)}
 html[data-omega-calm] .calm-fold-chev{flex:0 0 auto;width:9px;height:9px;border-right:2px solid var(--gold,#C9A84C);border-bottom:2px solid var(--gold,#C9A84C);transform:rotate(45deg);transition:transform .25s;margin:0 4px 4px 2px}

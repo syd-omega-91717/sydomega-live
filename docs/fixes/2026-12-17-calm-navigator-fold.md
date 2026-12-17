@@ -6,7 +6,7 @@ cards, plus pricing tiers. With Calm off it is **30,129px** tall; with the fold,
 
 **Fix:** `omega-calm-navigator.js` + `css/omega-calm-navigator.css`, loaded by the page itself. Under
 `html[data-omega-calm]` each `.agent-section` shows its header (name, domain, "N concepts", chevron) and opens on click or
-Enter/Space (`role=button`, `aria-expanded`). The page's own filter buttons keep working: choosing an agent opens it,
+Enter/Space. The page's own filter buttons keep working: choosing an agent opens it,
 "All Products" folds everything. Nothing is deleted or rewritten; the module returns before touching anything when Calm
 is off. DOM calls only (no innerHTML). A page-level `[class*=header]` rule made `.agent-header` inline-flex with 15px
 padding, so the fold needed `display:flex!important` to reach 92px per section (first attempt measured 176px).
@@ -19,3 +19,11 @@ payments-adjacent claim and is not mine to restyle. Mobile (390px) measures 8,84
 
 **Pre-existing, not from this change:** `scripts/omega-production-surface-contract.py` (ci-local step 9b) fails with
 242 "missing unified background" lines identically on clean `origin/main`.
+
+## Follow-up: review finding on 65f71af (verified, then fixed)
+
+Codex noted that `role="button"` on `.agent-header` flattens its descendants for assistive technology, so the `<h2>`
+domain titles stop being headings. Correct: a button's children are presentational. The header no longer has a role; each
+`h2.agent-title` now holds a real `<button class="calm-fold-btn" aria-expanded>` (the accordion pattern). Measured: 12 h2,
+12 buttons inside them, 0 `[role]` on headers; Enter toggles, a header click still toggles; filters and Calm-off (36
+cards, 30,129px) unchanged; 0 page errors.

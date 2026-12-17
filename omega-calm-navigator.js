@@ -17,16 +17,24 @@
 
     function setOpen(sec, on) {
       sec.classList.toggle('calm-open', on);
-      var h = sec.querySelector('.agent-header');
-      if (h) h.setAttribute('aria-expanded', on ? 'true' : 'false');
+      var b = sec.querySelector('.calm-fold-btn');
+      if (b) b.setAttribute('aria-expanded', on ? 'true' : 'false');
     }
 
     sections.forEach(function (sec) {
       var h = sec.querySelector('.agent-header');
       if (!h || h.hasAttribute('data-calm-fold')) return;
       h.setAttribute('data-calm-fold', '1');
-      h.setAttribute('role', 'button');
-      h.setAttribute('tabindex', '0');
+      /* Accordion pattern: the heading stays a heading and holds a real <button>, so the section is still reachable by
+         heading and the control is keyboard-operable natively (a role=button on the header would flatten the h2). */
+      var title = h.querySelector('.agent-title');
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'calm-fold-btn';
+      if (title) {
+        while (title.firstChild) btn.appendChild(title.firstChild);
+        title.appendChild(btn);
+      }
       var n = sec.querySelectorAll('.product-card').length;
       var meta = document.createElement('span');
       meta.className = 'calm-fold-meta';
@@ -37,10 +45,8 @@
       h.appendChild(meta);
       h.appendChild(chev);
       function toggle() { setOpen(sec, !sec.classList.contains('calm-open')); }
-      h.addEventListener('click', toggle);
-      h.addEventListener('keydown', function (e) {
-        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); }
-      });
+      h.addEventListener('click', function (e) { if (!e.target.closest('.calm-fold-btn')) toggle(); });
+      btn.addEventListener('click', toggle);
       setOpen(sec, false);
     });
 

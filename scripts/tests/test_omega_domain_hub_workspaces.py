@@ -170,7 +170,7 @@ class OmegaDomainHubWorkspaces(unittest.TestCase):
         self.assertIn(gate, self.bootstrap)
         self.assertLess(
             self.bootstrap.index(gate),
-            self.bootstrap.index("omega-domain-hub.css?v=20261118-hubs-v1"),
+            self.bootstrap.index("omega-domain-hub.css?v=20261217-hubs-v2"),
         )
 
     def test_embedded_routes_keep_same_origin_session_and_permission_runtime(self):
@@ -185,7 +185,7 @@ class OmegaDomainHubWorkspaces(unittest.TestCase):
         self.assertIn("hubParentPaths.indexOf(window.parent.location.pathname)!==-1", self.nav)
         self.assertIn("window.parent.location.origin===window.location.origin", self.runtime)
         self.assertIn("HUB_PATHS.indexOf(parentPath)!==-1", self.runtime)
-        self.assertIn("omega-domain-hubs.js?v=20261118-hubs-v1", self.bootstrap)
+        self.assertIn("omega-domain-hubs.js?v=20261217-hubs-v2", self.bootstrap)
 
     def test_embedded_navigation_keeps_same_origin_routes_inside_the_frame(self):
         self.assertIn("preserveEmbeddedNavigation", self.runtime)

@@ -96,8 +96,8 @@ Counted at generation time. These are the numbers that kept going stale in prose
 |---|---|
 | `.html` pages | 241 |
 | pages loading `bg.js` | 241 of 241 |
-| `omega-*.js` modules | 310 (3242 KB) |
-| root `.js` files | 329 |
+| `omega-*.js` modules | 311 (3246 KB) |
+| root `.js` files | 330 |
 | `supabase/*.sql` (flat bag) | 127 |
 | `supabase/migrations/*.sql` | 444 (107 numbered `NNNN_`, 337 timestamped) |
 | Edge Functions | 28 |

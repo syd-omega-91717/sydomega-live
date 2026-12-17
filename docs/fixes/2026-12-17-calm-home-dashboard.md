@@ -14,7 +14,7 @@ then one "Show more on this page" control. Four of six workspace tabs sit behind
 hidden bands, ecosystem board, dock, weather and brief remain in the DOM (modules that fill them are unaffected).
 
 **Scope and switch.** Every rule is under `html[data-omega-calm]` — the existing per-viewer Calm mode in `bg.js`
-(default ON, Settings toggle). Calm off ⇒ the old dashboard, measured 8,156px with doors/more hidden.
+(default ON, Settings toggle). Calm off ⇒ the old dashboard, measured about 8,100px with doors/more hidden.
 
 **Evidence (headless Chromium, stubbed Supabase, real webfonts).** 0 page errors at 1440 and 390; no horizontal
 overflow; Show more reveals `.oeh-left` and the command dock; "Platform" tab still activates; `audit.py` 0 critical/8

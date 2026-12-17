@@ -16,11 +16,11 @@ html[data-omega-calm] body[data-omega-page="dashboard"] .calm-chrome,
 html[data-omega-calm] body[data-omega-page="dashboard"] h1.omega-domain-page-title,
 html[data-omega-calm] body[data-omega-page="dashboard"] .omega-domain-hub-console,
 html[data-omega-calm] body[data-omega-page="dashboard"] .oid-hero{display:none!important}
-html[data-omega-calm] body[data-omega-page="dashboard"] .calm-tabs{top:0}
+html[data-omega-calm] body[data-omega-page="dashboard"] [data-calm-tabs]{top:0}
 
 /* ── 2. Workspace tabs: two shown, four behind one control ──────────────────────────────────────────────────── */
-html[data-omega-calm] body[data-omega-page="dashboard"] .calm-tabs{gap:4px;padding:10px var(--pad,18px) 0;background:linear-gradient(180deg,rgba(6,8,14,.92),rgba(6,8,14,.6));backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--calm-line)}
-html[data-omega-calm] body[data-omega-page="dashboard"] .calm-tabs:not(.calm-views-open) .ltab.calm-sec:not(.active){display:none}
+html[data-omega-calm] body[data-omega-page="dashboard"] [data-calm-tabs]{gap:4px;padding:10px var(--pad,18px) 0;background:linear-gradient(180deg,rgba(6,8,14,.92),rgba(6,8,14,.6));backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--calm-line)}
+html[data-omega-calm] body[data-omega-page="dashboard"] [data-calm-tabs]:not(.calm-views-open) .ltab[data-calm-sec]:not(.active){display:none}
 html[data-omega-calm] body[data-omega-page="dashboard"] .calm-toggle-views{font:inherit;font-family:var(--M);font-size:var(--fs-1,12px);letter-spacing:2px;padding:11px 16px;margin-left:auto;cursor:pointer;color:var(--muted);background:none;border:0;border-bottom:3px solid transparent;white-space:nowrap;transition:color .2s}
 html[data-omega-calm] body[data-omega-page="dashboard"] .calm-toggle-views:hover,
 html[data-omega-calm] body[data-omega-page="dashboard"] .calm-toggle-views:focus-visible{color:var(--calm-gold);outline:none}
@@ -89,7 +89,6 @@ html[data-omega-calm] body[data-omega-page="dashboard"] #l-today:not(.calm-open)
   .calm-door{min-height:132px;padding:16px 14px 14px;border-radius:16px}
   .calm-door-d{font-size:14px}
   html[data-omega-calm] body[data-omega-page="dashboard"] .oeh-hero{min-height:0}
-  html[data-omega-calm] body[data-omega-page="dashboard"] .oeh-art{display:none}
 }
 @media (prefers-reduced-motion:reduce){
   .calm-door,.calm-door-go,.calm-more,.calm-toggle-views::after{transition:none}

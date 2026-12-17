@@ -97,3 +97,19 @@ body.omega-embedded main>*{max-width:100%}
 .omega-domain-hub-console.is-collapsed .omega-domain-hub-showall{display:none}
 .omega-domain-hub-console.is-collapsed .omega-domain-hub-title{margin:0;font-size:clamp(16px,2vw,20px)}
 .omega-domain-hub-console.is-collapsed .omega-domain-hub-controls{margin:10px 0 0}
+
+/* ONE NAME PER PLACE (2026-12-17) -------------------------------------------
+   On a hub page the first screen named the same place three times: the page
+   <h1> ("COMMAND"), the mission bar ("HOME · COMMAND BRIDGE") and this panel's
+   own title. The <h1> was also flush against the sidebar rail on pages whose
+   <main> has no left padding. When the panel is present it already names the
+   place, so the <h1> stays in the DOM for screen readers and document outline
+   but is not painted. Not display:none -- that would drop it from the
+   accessibility tree. Listed pages only: the panel title matches the heading on
+   these five; on sovereign-ai the panel says "Arena" and the heading is the
+   only place the member sees "Sovereign AI". Without :has() support the
+   heading simply stays visible. */
+.shell:has(#omega-side:is([data-page=dashboard],[data-page=profile],[data-page=cosmos],[data-page=vault],[data-page=services])) .omega-domain-hub-root > h1.omega-domain-page-title{
+  position:absolute!important;width:1px!important;height:1px!important;margin:-1px!important;
+  padding:0!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important;
+}

@@ -1,0 +1,17 @@
+/* Ω CALM NAVIGATOR — see omega-calm-navigator.js. Every rule is scoped to the per-viewer Calm switch (bg.js sets
+   html[data-omega-calm], default on); with Calm off the added count/chevron are hidden and nothing else changes. */
+html:not([data-omega-calm]) .calm-fold-meta,html:not([data-omega-calm]) .calm-fold-chev{display:none!important}
+
+html[data-omega-calm] .agent-section .agent-header[data-calm-fold]{cursor:pointer;align-items:center;gap:14px;margin-bottom:0;padding-bottom:0;border-bottom:0}
+html[data-omega-calm] .agent-section .agent-header[data-calm-fold]:focus-visible{outline:2px solid var(--gold,#C9A84C);outline-offset:4px;border-radius:12px}
+html[data-omega-calm] .agent-section.calm-open .agent-header[data-calm-fold]{margin-bottom:1.5rem}
+html[data-omega-calm] .calm-fold-meta{margin-left:auto;font-family:var(--M,'Courier Prime',monospace);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted,#8b93a1)}
+html[data-omega-calm] .calm-fold-chev{flex:0 0 auto;width:9px;height:9px;border-right:2px solid var(--gold,#C9A84C);border-bottom:2px solid var(--gold,#C9A84C);transform:rotate(45deg);transition:transform .25s;margin:0 4px 4px 2px}
+html[data-omega-calm] .agent-section.calm-open .calm-fold-chev{transform:rotate(-135deg);margin-bottom:-2px}
+html[data-omega-calm] .agent-section:not(.calm-open) .products-grid{display:none}
+html[data-omega-calm] .agent-section:not(.calm-open){margin:.6rem 0;padding:1rem 1.5rem}
+html[data-omega-calm] .agent-section .agent-header[data-calm-fold]{flex-wrap:nowrap;display:flex!important;width:100%;padding:0!important;min-height:0}
+html[data-omega-calm] .agent-section:not(.calm-open) .agent-domain{margin:0}
+html[data-omega-calm] .agent-section .agent-header[data-calm-fold] .agent-title{margin:0}
+html[data-omega-calm] .agent-section .agent-header[data-calm-fold]>div:not(.agent-icon):not(.calm-fold-meta){flex:1 1 auto;min-width:0}
+@media (prefers-reduced-motion:reduce){html[data-omega-calm] .calm-fold-chev{transition:none}}

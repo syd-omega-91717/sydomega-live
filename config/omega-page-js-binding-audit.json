@@ -4,7 +4,7 @@
   "status": "STATIC_SOURCE_CORRELATION_ONLY",
   "page_count": 241,
   "control_count": 2366,
-  "direct_binding_count": 268,
+  "direct_binding_count": 269,
   "delegated_binding_count": 865,
   "missing_local_script_count": 0,
   "pages": [
@@ -27317,6 +27317,7 @@
       "scripts": [
         "bg.js",
         "nav.js",
+        "omega-calm-navigator.js",
         "omega-morph.js",
         "omega-platform-filters.js"
       ],
@@ -27349,6 +27350,14 @@
         },
         {
           "source": "omega-platform-filters.js",
+          "event": "click",
+          "selector": ".nav-bar",
+          "selector_method": "querySelector",
+          "control_ids": [],
+          "binding_kind": "direct_variable"
+        },
+        {
+          "source": "omega-calm-navigator.js",
           "event": "click",
           "selector": ".nav-bar",
           "selector_method": "querySelector",

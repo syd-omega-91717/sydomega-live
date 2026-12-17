@@ -1,8 +1,8 @@
 {
-  "_captured": "2026-12-13",
-  "source": "Supabase provider migration ledger read on 2026-12-13 of the canonical production project (ap-southeast-1) via the authorized connector confirms 444 applied versions, latest 20261208204900 (kyc_ingest_only_rpc). The ledger equals the 2026-11-26 snapshot plus that one entry. Applied state inspected directly: public.submit_kyc and private.submit_kyc are absent; public/private.submit_kyc_from_ingest(uuid,text,boolean,boolean) exist as SECURITY INVOKER with EXECUTE for service_role only (anon and authenticated denied). Security advisors show no finding attributable to this migration. How it was applied is not independently evidenced (likely the Supabase GitHub integration on merge of #1746).",
-  "remoteMigrationCount": 444,
-  "latestRemoteMigration": "20261208204900",
+  "_captured": "2026-12-17",
+  "source": "Supabase provider migration ledger read on 2026-12-17 of the canonical production project (ap-southeast-1) via the authorized connector. 20261217222340 (member_goals_dormant) was applied that day by apply_migration from a Claude Code session at the owner's instruction (\"You do all needs on behalf of me\") and read back from supabase_migrations.schema_migrations. Applied state inspected directly: public.member_goals has RLS on and four own-row policies; anon has no privilege; authenticated cannot insert or update user_id; platform_settings.life_profile_enabled = false. A rolled-back probe as an impersonated authenticated user was refused with 42501 while the flag is false and saw 0 rows. Earlier history: ledger read on 2026-12-13 confirmed 444 applied versions, latest 20261208204900 (kyc_ingest_only_rpc).",
+  "remoteMigrationCount": 445,
+  "latestRemoteMigration": "20261217222340",
   "versions": [
     "0001",
     "0002",
@@ -447,7 +447,8 @@
     "20261122105012",
     "20261126195000",
     "20261126202613",
-    "20261208204900"
+    "20261208204900",
+    "20261217222340"
   ],
   "migrations": [
     {
@@ -2222,6 +2223,10 @@
     {
       "version": "20261208204900",
       "name": "kyc_ingest_only_rpc"
+    },
+    {
+      "version": "20261217222340",
+      "name": "member_goals_dormant"
     }
   ]
 }

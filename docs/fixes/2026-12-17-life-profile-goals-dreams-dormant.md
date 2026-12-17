@@ -5,7 +5,7 @@ other people stored as first name plus a relationship label (later phases, none 
 (Phase 1 sends nothing to any AI); everything dormant behind a flag until the owner flips it.
 
 **Added:** `dreams.html` + `omega-dreams.js` (no inline script, CSP-clean), a `nav.js` entry under Identity,
-`supabase/migrations/20261217200000_member_goals_dormant.sql` (table `member_goals`, flag
+`supabase/migrations/20261217222340_member_goals_dormant.sql` (table `member_goals`, flag
 `platform_settings.life_profile_enabled` = false), and the decision record `docs/life-profile/PLAN.md`
 (`Status: AWAITING-HUMAN-REVIEW`; no Codex reviewer could be invoked in-session).
 
@@ -40,3 +40,13 @@ The flag gate wrapped the whole page, so with `life_profile_enabled` off a membe
 although the DELETE policy is deliberately open then. Correct. The gate now wraps only the add form; the list, export and
 erase sit outside it. Measured with the flag off: export and erase visible, form hidden, dormancy notice shown, 0 page
 errors. The status message moved out of the form so it still shows when the form is hidden.
+
+## Applied to production (2026-12-17, at the owner's instruction)
+
+Applied with `apply_migration` to the canonical project; the live ledger recorded it as `20261217222340`, so the file was
+renamed to match (a version mismatch would make the merge integration or the replay gate see an unapplied file). Read back
+live: flag `life_profile_enabled` = false; RLS on; four own-row policies; `anon` has no privilege; `authenticated` cannot
+insert or update `user_id`. A rolled-back probe as an impersonated authenticated user was refused with `42501` while the
+flag is false and saw 0 rows. Not tested live: the flag-on path (it stays false), and cross-member isolation with real
+rows (no test rows were written). `pending-migrations.json` is empty again and the two pending-boundary tests are back to
+their original "nothing pending" form with the new latest version.

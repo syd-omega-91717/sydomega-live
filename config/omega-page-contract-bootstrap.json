@@ -2,8 +2,8 @@
   "version": 1,
   "generated_by": "scripts/omega-page-contract-bootstrap.py",
   "authority": "evidence-only; does not populate config/omega-page-contracts.json",
-  "page_count": 241,
-  "open_task_count": 3259,
+  "page_count": 242,
+  "open_task_count": 3273,
   "pages": [
     {
       "page_id": "404",
@@ -4551,6 +4551,74 @@
         "PAGE::domain-mastery::MISSING::TRACEABILITY",
         "PAGE::domain-mastery::MISSING::TRUTH_STATES",
         "PAGE::domain-mastery::MISSING::WORKSPACE"
+      ],
+      "truth_rule": "SOURCE_EVIDENCE_ONLY"
+    },
+    {
+      "page_id": "dreams",
+      "path": "dreams.html",
+      "contract_state": "BOOTSTRAP_OPEN",
+      "authoritative_contract_present": false,
+      "evidence": {
+        "title": "&#937; SYD OMEGA 91717 &mdash; Goals &amp; Dreams",
+        "h1": [
+          "What do you want, and by when?"
+        ],
+        "scripts": [
+          "/bg.js",
+          "/omega-dreams.js",
+          "/omega-morph.js"
+        ],
+        "supabase_tables": [],
+        "supabase_rpcs": [],
+        "capability_candidates": [],
+        "domain_candidates": [],
+        "interactive_counts": {
+          "buttons": 3,
+          "forms": 1,
+          "inputs": 4,
+          "links": 0
+        },
+        "media_counts": {
+          "images": 0,
+          "video": 0,
+          "audio": 0,
+          "iframes": 0
+        }
+      },
+      "candidate_capabilities": [],
+      "candidate_domains": [],
+      "missing_contract_fields": [
+        "accessibility",
+        "asset_requirements",
+        "authorization",
+        "data_sources",
+        "domain",
+        "events",
+        "failure_paths",
+        "primary_role",
+        "purpose",
+        "responsive",
+        "tasks",
+        "traceability",
+        "truth_states",
+        "workspace"
+      ],
+      "remediation_tasks": [
+        "PAGE::dreams::MISSING::ACCESSIBILITY",
+        "PAGE::dreams::MISSING::ASSET_REQUIREMENTS",
+        "PAGE::dreams::MISSING::AUTHORIZATION",
+        "PAGE::dreams::MISSING::DATA_SOURCES",
+        "PAGE::dreams::MISSING::DOMAIN",
+        "PAGE::dreams::MISSING::EVENTS",
+        "PAGE::dreams::MISSING::FAILURE_PATHS",
+        "PAGE::dreams::MISSING::PRIMARY_ROLE",
+        "PAGE::dreams::MISSING::PURPOSE",
+        "PAGE::dreams::MISSING::RESPONSIVE",
+        "PAGE::dreams::MISSING::TASKS",
+        "PAGE::dreams::MISSING::TRACEABILITY",
+        "PAGE::dreams::MISSING::TRUTH_STATES",
+        "PAGE::dreams::MISSING::WORKSPACE"
       ],
       "truth_rule": "SOURCE_EVIDENCE_ONLY"
     },

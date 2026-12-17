@@ -2,10 +2,10 @@
   "schema_version": 1,
   "name": "Ω Page JavaScript Binding Audit",
   "status": "STATIC_SOURCE_CORRELATION_ONLY",
-  "page_count": 241,
-  "control_count": 2366,
+  "page_count": 242,
+  "control_count": 2374,
   "direct_binding_count": 269,
-  "delegated_binding_count": 865,
+  "delegated_binding_count": 868,
   "missing_local_script_count": 0,
   "pages": [
     {
@@ -10473,6 +10473,136 @@
           "source": "nav.js",
           "target": "document",
           "event": "keydown"
+        }
+      ],
+      "truth_boundary": "Static source correlation only; does not prove callback execution, backend authorization, success, or production deployment."
+    },
+    {
+      "page": "dreams.html",
+      "control_count": 8,
+      "controls_with_static_direct_bindings": 0,
+      "unmatched_controls": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "controls": [
+        {
+          "control_id": 1,
+          "tag": "form",
+          "id": "gd-form",
+          "classes": [
+            "gd-form"
+          ],
+          "attributes": {},
+          "type": null,
+          "name": null
+        },
+        {
+          "control_id": 2,
+          "tag": "select",
+          "id": "gd-kind",
+          "classes": [],
+          "attributes": {},
+          "type": null,
+          "name": null
+        },
+        {
+          "control_id": 3,
+          "tag": "select",
+          "id": "gd-horizon",
+          "classes": [],
+          "attributes": {},
+          "type": null,
+          "name": null
+        },
+        {
+          "control_id": 4,
+          "tag": "input",
+          "id": "gd-title",
+          "classes": [],
+          "attributes": {},
+          "type": "text",
+          "name": null
+        },
+        {
+          "control_id": 5,
+          "tag": "textarea",
+          "id": "gd-note",
+          "classes": [],
+          "attributes": {},
+          "type": null,
+          "name": null
+        },
+        {
+          "control_id": 6,
+          "tag": "button",
+          "id": "gd-add",
+          "classes": [
+            "btn",
+            "btn-fill"
+          ],
+          "attributes": {
+            "data-omega-task-id": "dreams.goal.add"
+          },
+          "type": "submit",
+          "name": null
+        },
+        {
+          "control_id": 7,
+          "tag": "button",
+          "id": "gd-export",
+          "classes": [
+            "btn"
+          ],
+          "attributes": {
+            "data-omega-task-id": "dreams.data.export"
+          },
+          "type": "button",
+          "name": null
+        },
+        {
+          "control_id": 8,
+          "tag": "button",
+          "id": "gd-erase",
+          "classes": [
+            "btn"
+          ],
+          "attributes": {
+            "data-omega-task-id": "dreams.data.erase"
+          },
+          "type": "button",
+          "name": null
+        }
+      ],
+      "scripts": [
+        "bg.js",
+        "omega-dreams.js",
+        "omega-morph.js"
+      ],
+      "external_scripts": [],
+      "missing_local_scripts": [],
+      "direct_bindings": [],
+      "delegated_bindings": [
+        {
+          "source": "bg.js",
+          "target": "document",
+          "event": "click"
+        },
+        {
+          "source": "bg.js",
+          "target": "document",
+          "event": "click"
+        },
+        {
+          "source": "bg.js",
+          "target": "document",
+          "event": "click"
         }
       ],
       "truth_boundary": "Static source correlation only; does not prove callback execution, backend authorization, success, or production deployment."

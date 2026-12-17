@@ -222,7 +222,8 @@
         "mood",
         "habits",
         "affirmations",
-        "journal"
+        "journal",
+        "dreams"
       ],
       "actions": [
         "track",

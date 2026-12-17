@@ -2,5 +2,15 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "schemaVersion": "1.0.0",
   "policy": "All source migrations are recorded in the authenticated provider migration ledger. A source migration absent from provider history must be explicitly added here as pending and must block production until reviewed and applied. Provider-applied versions belong in remote-migrations.json; a ledger entry alone does not prove the migration's intended behavior has been independently verified.",
-  "pending": []
+  "pending": [
+    {
+      "version": "20261217200000",
+      "file": "20261217200000_member_goals_dormant.sql",
+      "status": "PENDING_REVIEW",
+      "liveStatus": "NOT_APPLIED",
+      "blocksProduction": true,
+      "reason": "Adds public.member_goals (private goals and dreams) and the platform_settings flag life_profile_enabled=false. Dormant: inserts and updates are refused by RLS while the flag is false. Review the migration as live before merging; merging to main applies it.",
+      "rationale": "Owner-only RLS (user_id = auth.uid()), no owner or admin read policy by design, column-level grants that exclude user_id, select and delete always allowed so erasure works with the flag off. Tested only on a stub Postgres, never on the live project. See docs/life-profile/PLAN.md."
+    }
+  ]
 }

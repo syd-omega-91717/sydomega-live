@@ -1,0 +1,35 @@
+# Life profile phase 1: private Goals & Dreams, dormant
+
+**Request (owner, "Go with defaults"):** start the member life profile with the first section, Goals and Dreams;
+other people stored as first name plus a relationship label (later phases, none here); AI opt-in per section
+(Phase 1 sends nothing to any AI); everything dormant behind a flag until the owner flips it.
+
+**Added:** `dreams.html` + `omega-dreams.js` (no inline script, CSP-clean), a `nav.js` entry under Identity,
+`supabase/migrations/20261217200000_member_goals_dormant.sql` (table `member_goals`, flag
+`platform_settings.life_profile_enabled` = false), and the decision record `docs/life-profile/PLAN.md`
+(`Status: AWAITING-HUMAN-REVIEW`; no Codex reviewer could be invoked in-session).
+
+**Design facts that matter:**
+- RLS is `user_id = auth.uid()` on all four policies. INSERT and UPDATE additionally require
+  `get_platform_flag('life_profile_enabled')`. SELECT and DELETE stay open with the flag off, so erasure always works.
+- **No owner or admin read policy, on purpose.** This departs from the repo's usual `is_platform_owner()` pattern. The
+  owner can reverse it, but it should be a decision, not a default.
+- Column grants exclude `user_id`, `id`, `created_at`: ownership cannot be spoofed or reassigned.
+- Every write in the page checks `.error` and an empty result before reporting success; DOM built with
+  `createElement`/`textContent` only.
+- No statistics and no cross-user aggregates (about 9 accounts, 4 approved: there is no population to compute from).
+
+**Verified:** RLS exercised in a throwaway local Postgres 16 with stubbed `auth.uid()`, `platform_settings` and
+`get_platform_flag` (11 cases: flag off blocks writes, spoofed `user_id` refused, other members see 0 rows, cross-member
+update/delete affect 0 rows, bad `kind` and 141-char title rejected, erasure works with flag off, migration idempotent).
+Page exercised in headless Chromium against an in-memory fake client (add, done, export, erase-all, XSS payload rendered
+as text, forced write failure shows an error and adds nothing).
+
+**NOT verified:** the migration has never run against the real Supabase project; the stub is not the real schema.
+Merging to `main` applies it (about a minute). It is registered in `supabase/pending-migrations.json` as
+`PENDING_REVIEW`, so `migration-drift.py` strict mode and the release gate report BLOCKED until the owner applies it and
+records provider evidence in `remote-migrations.json`. Two tests that hard-coded "nothing is pending" were changed to
+expect exactly this one pending migration; they still assert the strict mode blocks.
+
+**Gate registrations this needed:** omega-morph head block, archetype (`identity`), page core, panel eligibility
+(`excluded-pending-review`), erasure policy (`delete`, `reviewed:false`), regenerated page contracts and registry.

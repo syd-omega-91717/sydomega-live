@@ -1,8 +1,8 @@
 {
-  "_captured": "2026-12-17",
-  "source": "Supabase provider migration ledger read on 2026-12-17 of the canonical production project (ap-southeast-1) via the authorized connector. 20261217222340 (member_goals_dormant) was applied that day by apply_migration from a Claude Code session at the owner's instruction (\"You do all needs on behalf of me\") and read back from supabase_migrations.schema_migrations. Applied state inspected directly: public.member_goals has RLS on and four own-row policies; anon has no privilege; authenticated cannot insert or update user_id; platform_settings.life_profile_enabled = false. A rolled-back probe as an impersonated authenticated user was refused with 42501 while the flag is false and saw 0 rows. Earlier history: ledger read on 2026-12-13 confirmed 444 applied versions, latest 20261208204900 (kyc_ingest_only_rpc).",
-  "remoteMigrationCount": 445,
-  "latestRemoteMigration": "20261217222340",
+  "_captured": "2026-12-18",
+  "source": "Supabase provider migration ledger read on 2026-12-18 of the canonical production project (ap-southeast-1) via the authorized connector. 20261218092600 (member_profile_items_dormant) was applied that day by apply_migration from a Claude Code session after the owner approved that exact call, and read back from supabase_migrations.schema_migrations. Applied state inspected directly: public.member_profile_items has RLS on and four own-row policies; anon has no privilege; authenticated cannot insert or update user_id; platform_settings.life_profile_items_enabled = false; 0 rows. A rolled-back probe as an impersonated authenticated user was refused with 42501 while the flag is false and saw 0 rows. Earlier: 20261217222340 (member_goals_dormant) applied 2026-12-17 the same way; ledger read 2026-12-13 confirmed 444 versions, latest 20261208204900 (kyc_ingest_only_rpc).",
+  "remoteMigrationCount": 446,
+  "latestRemoteMigration": "20261218092600",
   "versions": [
     "0001",
     "0002",
@@ -448,7 +448,8 @@
     "20261126195000",
     "20261126202613",
     "20261208204900",
-    "20261217222340"
+    "20261217222340",
+    "20261218092600"
   ],
   "migrations": [
     {
@@ -2227,6 +2228,10 @@
     {
       "version": "20261217222340",
       "name": "member_goals_dormant"
+    },
+    {
+      "version": "20261218092600",
+      "name": "member_profile_items_dormant"
     }
   ]
 }

@@ -2,11 +2,11 @@
   "schema_version": 1,
   "name": "Ω Page Action / Task Audit",
   "status": "SOURCE_EVIDENCE_ONLY",
-  "page_count": 242,
-  "action_count": 1339,
+  "page_count": 243,
+  "action_count": 1343,
   "counts": {
-    "AVAILABLE_WITHOUT_MUTATION": 238,
-    "GOVERNED": 80,
+    "AVAILABLE_WITHOUT_MUTATION": 239,
+    "GOVERNED": 83,
     "UNAVAILABLE": 0,
     "UNMAPPED": 1021
   },
@@ -21248,6 +21248,115 @@
       },
       "page": "my-quests",
       "path": "my-quests.html"
+    },
+    {
+      "action_id": 1,
+      "kind": "form",
+      "state": "AVAILABLE_WITHOUT_MUTATION",
+      "task_id": null,
+      "capability_id": null,
+      "explicit_unavailable_reason": null,
+      "identity": {
+        "id": "ml-form"
+      },
+      "evidence": {
+        "disabled": false,
+        "onclick": false,
+        "onsubmit": false,
+        "javascript_href": false,
+        "navigation_target": null,
+        "non_mutating_handler": null,
+        "download": false,
+        "data_task_marker": false,
+        "data_capability_marker": false,
+        "capability_registered": false
+      },
+      "page": "mylife",
+      "path": "mylife.html"
+    },
+    {
+      "action_id": 2,
+      "kind": "button",
+      "state": "GOVERNED",
+      "task_id": "mylife.item.add",
+      "capability_id": null,
+      "explicit_unavailable_reason": null,
+      "identity": {
+        "id": "ml-add",
+        "type": "submit",
+        "data-omega-task-id": "mylife.item.add",
+        "text": "Add"
+      },
+      "evidence": {
+        "disabled": false,
+        "onclick": false,
+        "onsubmit": false,
+        "javascript_href": false,
+        "navigation_target": null,
+        "non_mutating_handler": null,
+        "download": false,
+        "data_task_marker": true,
+        "data_capability_marker": false,
+        "capability_registered": false
+      },
+      "page": "mylife",
+      "path": "mylife.html"
+    },
+    {
+      "action_id": 3,
+      "kind": "button",
+      "state": "GOVERNED",
+      "task_id": "mylife.data.export",
+      "capability_id": null,
+      "explicit_unavailable_reason": null,
+      "identity": {
+        "id": "ml-export",
+        "type": "button",
+        "data-omega-task-id": "mylife.data.export",
+        "text": "Export my data"
+      },
+      "evidence": {
+        "disabled": false,
+        "onclick": false,
+        "onsubmit": false,
+        "javascript_href": false,
+        "navigation_target": null,
+        "non_mutating_handler": null,
+        "download": false,
+        "data_task_marker": true,
+        "data_capability_marker": false,
+        "capability_registered": false
+      },
+      "page": "mylife",
+      "path": "mylife.html"
+    },
+    {
+      "action_id": 4,
+      "kind": "button",
+      "state": "GOVERNED",
+      "task_id": "mylife.data.erase",
+      "capability_id": null,
+      "explicit_unavailable_reason": null,
+      "identity": {
+        "id": "ml-erase",
+        "type": "button",
+        "data-omega-task-id": "mylife.data.erase",
+        "text": "Erase everything"
+      },
+      "evidence": {
+        "disabled": false,
+        "onclick": false,
+        "onsubmit": false,
+        "javascript_href": false,
+        "navigation_target": null,
+        "non_mutating_handler": null,
+        "download": false,
+        "data_task_marker": true,
+        "data_capability_marker": false,
+        "capability_registered": false
+      },
+      "page": "mylife",
+      "path": "mylife.html"
     },
     {
       "action_id": 1,

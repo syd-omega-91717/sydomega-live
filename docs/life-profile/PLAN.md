@@ -57,3 +57,35 @@ impersonation, per CLAUDE.md §8.4). All repo gates green except the pre-existin
 - Reverse decision 5 (owner read access)? Default: no.
 - Applying the migration: merging to `main` applies it to production (§8.2). The table is empty and write-blocked while the
   flag is false, but review the migration as live before merging.
+
+---
+
+# Phase 2 addendum (2026-12-18): "My Life" - work, interests, concerns, needs
+
+Risk class: HIGH (new personal-data collection, new table, RLS). Status for this addendum: AWAITING-HUMAN-REVIEW, same reason as above.
+Requested by the owner ("Continue and start with heavy work") after Phase 1 merged.
+
+## What is in, and what is deliberately not
+In: four self-only sections on one table `member_profile_items` (`section` in work, interest, concern, need), each entry a title,
+an optional note, a status (active, resolved, dropped) and an optional "look at this again on" date. One page, `mylife.html`.
+Out, and why:
+- **Family, contacts, friends, any other person:** `docs/COUNSEL_BRIEF.md` blocks family until counsel answers in writing, and
+  other people's details are third-party data the member cannot consent for. The page tells members to write about themselves only.
+- **Money and finances:** blocked by the same brief.
+- **Health fields:** no health columns. `health_logs` already exists for that. A free-text concern can still mention health;
+  the page says not to, the data is never sent to an AI and never readable by anyone but the member, but this is a notice, not
+  a control, and counsel should say whether it is enough.
+- **Alerts, statistics, advisor, any AI:** not here. `review_on` is stored so a later alert phase has something real to read.
+
+## Decisions carried over unchanged
+Own flag, `life_profile_items_enabled` = false, separate from Phase 1's so each section can be switched on alone. INSERT and
+UPDATE need the flag; SELECT and DELETE never do. The flag gate wraps only the add form, so export and erase stay reachable
+(the lesson of Phase 1's Codex P1). No owner read policy. Column grants exclude `user_id`, `id`, `created_at`. No inline
+script (CSP ratchet). Every write checks `.error` and an empty result.
+
+## Verified before merge
+Local stub Postgres 16: flag off blocks writes; flag on lets a member insert their own row; spoofed `user_id` refused; other
+members see 0 rows; cross-member update/delete affect 0 rows; bad section and 141-char title rejected by CHECK; anon denied;
+with the flag off, update blocked, select works, erasure works. Headless Chromium on a fake client: flag off shows only the
+dormancy notice with export and erase visible; add, resolve, export, erase-all work; an XSS payload renders as text; forced
+write failure shows an error and adds nothing. NOT verified: anything on the real project until the migration is applied.

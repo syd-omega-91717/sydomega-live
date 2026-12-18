@@ -4,7 +4,7 @@
     "needs-fix": 0,
     "navigates-away": 10,
     "standalone-by-policy": 7,
-    "excluded-pending-review": 7,
+    "excluded-pending-review": 8,
     "unmeasured": 1
   },
   "generated_from": {
@@ -1209,6 +1209,11 @@
       },
       "sha": "55be96182071",
       "status": "hostable"
+    },
+    "mylife": {
+      "status": "excluded-pending-review",
+      "reason": "added 2026-12-18; not measured with scripts/panel-census.js. Private personal-data page (member work, interests, concerns, needs), dormant behind platform_settings.life_profile_items_enabled; kept out of in-place hosting until the owner reviews it (docs/life-profile/PLAN.md)",
+      "sha": "0eeb8ec9d687"
     },
     "network": {
       "measured": {

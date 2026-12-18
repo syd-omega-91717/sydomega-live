@@ -4,7 +4,7 @@
     "needs-fix": 0,
     "navigates-away": 10,
     "standalone-by-policy": 7,
-    "excluded-pending-review": 6,
+    "excluded-pending-review": 7,
     "unmeasured": 1
   },
   "generated_from": {
@@ -528,6 +528,11 @@
       },
       "sha": "34224ed1e2e0",
       "status": "hostable"
+    },
+    "dreams": {
+      "status": "excluded-pending-review",
+      "reason": "added 2026-12-17; not measured with scripts/panel-census.js. Private personal-data page (member goals and dreams), dormant behind platform_settings.life_profile_enabled; kept out of in-place hosting until the owner reviews it (docs/life-profile/PLAN.md)",
+      "sha": "e993109f84b1"
     },
     "ecosystem": {
       "measured": {

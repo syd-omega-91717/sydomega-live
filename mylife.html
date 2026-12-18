@@ -6,6 +6,13 @@
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
 <title>&#937; SYD OMEGA 91717 &mdash; My Life</title>
 <style>
+.mo{margin:0 0 20px;padding:14px 16px;border:1px solid rgba(201,168,76,.22);border-radius:12px;background:rgba(255,255,255,.02)}
+.mo h2{font-family:var(--M);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold,#C9A84C);margin:0 0 10px}
+.mo-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.mo-line{font-family:var(--R);font-size:15px;line-height:1.5;color:var(--ink,#ddd);padding-left:12px;border-left:3px solid rgba(139,147,161,.5)}
+.mo-warn{border-left-color:var(--crim,#e5484d)}.mo-good{border-left-color:var(--green,#3fb68b)}.mo-tip{border-left-color:var(--cyan,#4cc3d9)}
+.mo-empty{font-family:var(--R);font-size:15px;line-height:1.5;color:var(--muted,#8b93a1);margin:0}
+.mo-note{font-family:var(--R);font-size:13px;color:var(--muted,#8b93a1);margin:10px 0 0}
 .ml-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
 .ml-sec{font-family:var(--M);font-size:12px;letter-spacing:.14em;text-transform:uppercase;padding:9px 14px;border-radius:999px;border:1px solid rgba(201,168,76,.25);background:none;color:var(--muted,#8b93a1);cursor:pointer}
 .ml-sec[aria-pressed="true"]{color:#0A0A0F;background:var(--gold,#C9A84C);border-color:var(--gold,#C9A84C)}
@@ -25,6 +32,12 @@
       <h1 id="ml-h" class="ml-lede" style="font-family:var(--D)">Your work, your interests, what weighs on you</h1>
       <p class="ml-lede">Keep what you do, what you care about, what worries you and what you need, in your own words. Short is fine.</p>
       <p class="ml-privacy">Only you can read this. It is not shown to other members or to the platform owner, and it is not sent to any AI. Write about yourself only: leave out other people's names and details, health records, and account or card numbers. You can export or erase everything at any time below.</p>
+
+      <section class="mo" aria-labelledby="mo-h">
+        <h2 id="mo-h">Your overview</h2>
+        <div id="mo-body" aria-live="polite"><p class="mo-empty">Loading your overview.</p></div>
+        <p class="mo-note">Worked out on this page from your own entries only. Nothing is sent anywhere, and no other member's data is used.</p>
+      </section>
 
       <div class="ml-tabs" id="ml-tabs" role="group" aria-label="Section"></div>
       <p class="ml-hint" id="ml-hint"></p>
@@ -58,5 +71,6 @@
 </div>
 
 <script src="/omega-mylife.js" defer></script>
+<script src="/omega-mylife-overview.js" defer></script>
 </body>
 </html>

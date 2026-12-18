@@ -69,3 +69,12 @@ against the personal context graph, which has item kinds for goals, work, relati
 - **C: leave them separate, never AI.** Simplest; the advisor never sees the life file.
 Until the owner picks, nothing is built. All flags stay false.
 
+### Decision (2026-12-18): option A chosen and built
+Owner: "Go with A". Built as client code only: no migration, no flag, no Edge Function. `omega-life-core.js` `share(key, row)` copies ONE goal or
+ONE My Life entry into `omega_personal_context_items` as a dated snapshot. Rules: the copy starts with `ai_processing_allowed = false` (consent
+stays in the Personal Context control, where the database trigger `omega_personal_context_guard_item` requires the account opt-in, plus the
+separate sensitive-data opt-in for `highly_sensitive`); re-copying updates the same item and switches AI permission off again because the content
+changed; concerns and needs are copied as `highly_sensitive`; check-ins and people are never copyable; the button shows only while the section's
+own flag is on; whole-file erase also removes copies (items whose metadata has `origin: my-life`). Deleting an original does not delete its copy
+(stated in the on-screen message).
+

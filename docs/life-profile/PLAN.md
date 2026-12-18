@@ -162,3 +162,10 @@ The Phase 4-7 addenda above say the AI advisor would need a new per-section opt-
 `docs/life-profile/ADVISOR_PLAN.md` (which also lists options A/B/C and a recommendation). Lesson recorded: ground against the
 existing personal context graph before adding any personal-data table (CLAUDE.md 9, "ground it against what is real here first").
 
+## Phase 9 addendum (2026-12-18): option A built, copy to Personal Context
+
+Owner chose A in `ADVISOR_PLAN.md`. See its Decision section. Client code only (`omega-life-core.js`, a button in `dreams.html` and `mylife.html`);
+no schema, flag, migration or Edge Function. The AI-facing store stays the existing personal context graph; My Life tables are still never read by any AI.
+Open for the owner: whether a stale snapshot is acceptable (the copy does not follow later edits to the original; re-copying refreshes it), and the
+sensitivity mapping (concern, need = highly_sensitive; goal, work, interest = sensitive).
+

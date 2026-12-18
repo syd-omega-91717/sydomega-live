@@ -2,10 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<script>/* Signed-in members land on Today. Reads only the existing supabase session key (expiry checked); a member who wants the
-   public page can open /?landing. A signed-out, expired or unreadable session leaves this page exactly as it was. */
-(function(){try{if(/[?&]landing\b/.test(location.search))return;var t=JSON.parse(localStorage.getItem('sb-ydqhzvvoyufiiqvzcjns-auth-token')||'null');
-var e=t&&(t.expires_at||(t.currentSession&&t.currentSession.expires_at));if(t&&(t.access_token||t.currentSession)&&e&&e*1000>Date.now()+60000)location.replace('/dashboard.html#today');}catch(x){}})();</script>
+<script src="/omega-landing.js"></script>
 <!-- omega-morph:start --><style id="omega-vt">:where(html){background-color:#0A0A0F;color-scheme:dark}@view-transition{navigation:auto}::view-transition-group(omega-morph){animation-duration:.5s;animation-timing-function:cubic-bezier(.2,.8,.2,1)}::view-transition-old(omega-morph),::view-transition-new(omega-morph){height:100%;object-fit:contain}@media(prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}</style><script id="omega-vt-morph" src="/omega-morph.js"></script><!-- omega-morph:end -->
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#05060a">

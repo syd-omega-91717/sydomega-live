@@ -99,3 +99,16 @@ already owns). `Status: AWAITING-HUMAN-REVIEW` is inherited from the plan above;
 - **Not done, deliberately:** an AI advisor (needs per-section opt-in through `omega_personal_context_consent_events` and an
   on-screen "what is sent" note), alerts/notifications (needs a delivery channel decision), and family/contacts/money (counsel).
 - **Open for the owner:** thresholds (30 days stale, 7 days soon, 3 entries minimum) are defaults; say if you want different ones.
+
+## Phase 4 addendum (2026-12-18): daily check-in, dormant
+
+Owner: "We should build all phases." Risk class: HIGH (new personal-data table, RLS). `Status: AWAITING-HUMAN-REVIEW` inherited.
+- **What:** `member_daily_entries`, flag `life_profile_daily_enabled` = false; a section in `mylife.html`; overview lines.
+- **Same controls as Phases 1-2:** own-row RLS, writes also need the flag, SELECT/DELETE always open, column grants exclude
+  `user_id`, no owner read policy, no AI, DOM by `textContent`, every write checks `.error`.
+- **New decision:** mood/energy are 1-5 self-ratings. No medical fields, no diagnosis language, no advice about mood. The
+  overview shows a bare average only with 3+ rated days.
+- **Open for the owner and counsel:** whether free-text "struggle" entries need a stronger notice before the flag flips.
+- **Sequencing (owner asked for all phases):** people (first name + relationship label only), then money (the member's own
+  figures only, no money movement), then the AI advisor last. People and money stay dormant and counsel-gated per
+  `docs/COUNSEL_BRIEF.md`; nothing here changes any flag in that brief.

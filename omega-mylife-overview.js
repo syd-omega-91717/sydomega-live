@@ -21,11 +21,11 @@ function dayNumber(v) { // 'YYYY-MM-DD' or ISO timestamp -> whole days since epo
 function plural(n, one, many) { return n + ' ' + (n === 1 ? one : many); }
 
 /* compute(goals, items, now) -> { total, enough, lines:[{tone,text}] } ; pure, no DOM. */
-function compute(goals, items, now) {
-  goals = Array.isArray(goals) ? goals : []; items = Array.isArray(items) ? items : [];
+function compute(goals, items, now, daily) {
+  goals = Array.isArray(goals) ? goals : []; items = Array.isArray(items) ? items : []; daily = Array.isArray(daily) ? daily : [];
   const t = now instanceof Date ? now : new Date();
   const today = Math.floor(Date.UTC(t.getFullYear(), t.getMonth(), t.getDate()) / DAY);
-  const total = goals.length + items.length;
+  const total = goals.length + items.length + daily.length;
   const out = { total: total, enough: total >= MIN_ENTRIES, lines: [] };
   const add = (tone, text) => out.lines.push({ tone: tone, text: text });
   if (!out.enough) return out;
@@ -58,6 +58,18 @@ function compute(goals, items, now) {
   const resolved = items.filter((i) => i.status === 'resolved').length;
   if (resolved) add('good', 'You have resolved ' + plural(resolved, 'entry', 'entries') + ' in My Life.');
 
+  // daily check-ins: plain counts of what the member logged. Mood only with 3+ rated days in the last 7, and as a bare average.
+  if (daily.length) {
+    const days = {}; daily.forEach((d) => { const n = dayNumber(d.entry_date); if (n != null) days[n] = d; });
+    const last7 = Object.keys(days).map(Number).filter((n) => n <= today && today - n < 7);
+    if (last7.length) add('info', 'You checked in on ' + last7.length + ' of the last 7 days.');
+    let streak = 0; for (let n = today; days[n]; n--) streak++;
+    if (!days[today] && days[today - 1]) { streak = 0; for (let n = today - 1; days[n]; n--) streak++; }
+    if (streak >= 2) add('good', 'Check-in streak: ' + plural(streak, 'day', 'days') + ' in a row.');
+    const moods = last7.map((n) => days[n].mood).filter((m) => m >= 1 && m <= 5);
+    if (moods.length >= 3) add('info', 'Average mood over your last ' + plural(moods.length, 'rated day', 'rated days') + ': ' + (moods.reduce((a, b) => a + b, 0) / moods.length).toFixed(1) + ' of 5.');
+  }
+
   // a gentle prompt, labelled as one: concerns written down but nothing said about what would help
   if (bySec('concern') > 0 && bySec('need') === 0) add('tip', 'Suggestion: you listed concerns but no needs. Adding what would help makes the next step easier to see.');
   if (!openGoals.length && !out.lines.some((l) => l.tone === 'good')) add('tip', 'Suggestion: you have no open goals or dreams yet. The Goals page is where they go.');
@@ -86,12 +98,14 @@ async function run() {
   if (!c || typeof c.from !== 'function') return show('Could not reach your account. Reload the page to try again.');
   const { data: sess } = await c.auth.getSession();
   if (!sess || !sess.session) return show('Sign in to see your overview.');
-  const [g, i] = await Promise.all([
+  const [g, i, d] = await Promise.all([
     c.from('member_goals').select('status,target_date,created_at,updated_at'),
-    c.from('member_profile_items').select('section,status,review_on,created_at,updated_at')
+    c.from('member_profile_items').select('section,status,review_on,created_at,updated_at'),
+    c.from('member_daily_entries').select('entry_date,mood')
   ]);
   if (g.error || i.error) return show('Could not build your overview. Please try again.');
-  const r = compute(g.data || [], i.data || [], new Date());
+  // check-ins are optional extras: if that read fails the rest of the overview still stands, with no check-in lines
+  const r = compute(g.data || [], i.data || [], new Date(), d.error ? [] : (d.data || []));
   if (!r.total) return show('Nothing to summarise yet. Add a goal or a My Life entry and a summary appears here.');
   if (!r.enough) return show('Only ' + plural(r.total, 'entry', 'entries') + ' so far, not enough for a useful summary. It appears once you have ' + MIN_ENTRIES + '.');
   show(null, r.lines);

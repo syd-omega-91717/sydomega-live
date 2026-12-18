@@ -856,6 +856,11 @@
       "action": "delete",
       "reviewed": false,
       "why": "Member's own private work, interests, concerns and needs (user_id). Delete on erasure; the member can already delete or erase-all from mylife.html and the DELETE policy stays open when life_profile_items_enabled is false. May contain special-category data the member chose to write, which is why it is never sent to an AI and never readable by the owner. PROPOSED, not yet reviewed by the owner or counsel."
+    },
+    "member_daily_entries": {
+      "action": "delete",
+      "reviewed": false,
+      "why": "Member's own private daily check-ins (user_id): optional mood and energy self-ratings, a win, a struggle and a plan. Delete on erasure; the member can already delete or erase-all from mylife.html and the DELETE policy stays open when life_profile_daily_enabled is false. Mood is a self-rating, but free text may touch on wellbeing, which is why it is never sent to an AI and never readable by the owner. PROPOSED, not yet reviewed by the owner or counsel."
     }
   }
 }

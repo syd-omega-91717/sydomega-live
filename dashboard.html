@@ -13,6 +13,7 @@
 <script src="/omega-command-wall.js" defer></script>
 <script src="/omega-collapse.js" defer></script>
 <script src="/omega-daily.js" defer></script>
+<script src="/omega-life-today.js" defer></script>
 <script src="/omega-weather.js" defer></script>
 <script src="/omega-genesis-command.js" defer></script>
 <link rel="stylesheet" href="/css/omega-calm.css">
@@ -131,6 +132,15 @@
 .heatmap-legend-dot{width:10px;height:10px;border-radius:1px}
 @media(max-width:700px){.shell{flex-direction:column}.side{width:100%!important;height:auto!important;flex-direction:row!important;overflow-x:auto!important;position:relative!important}.two-col{grid-template-columns:1fr}.kpi-row{grid-template-columns:1fr 1fr}.mission-bar{flex-wrap:wrap;height:auto;padding:8px var(--pad)}}
 
+.ltd{margin:0 0 18px;padding:14px 16px;border:1px solid rgba(201,168,76,.22);border-radius:12px;background:rgba(255,255,255,.02)}
+.ltd[hidden]{display:none}
+.ltd h2{font-family:var(--M);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold,#C9A84C);margin:0 0 10px}
+.ltd h2 a{float:right;font-size:12px;color:var(--muted,#8b93a1);text-decoration:none}
+.ltd-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.ltd-line{font-family:var(--R);font-size:15px;line-height:1.5;padding-left:12px;border-left:3px solid rgba(139,147,161,.5)}
+.ltd-line a{color:var(--ink,#ddd);text-decoration:none}.ltd-line a:hover{text-decoration:underline}
+.ltd-warn{border-left-color:var(--crim,#e5484d)}.ltd-tip{border-left-color:var(--cyan,#4cc3d9)}
+.ltd-empty{font-family:var(--R);font-size:15px;color:var(--muted,#8b93a1);margin:0}
 /* TODAY tab (moved from command.html, FIXES_LOG 204): every selector scoped to #l-today */
 #l-today{--dim:rgba(201,168,76,.15)}
 #l-today .cmd-hero{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:20px}
@@ -323,6 +333,10 @@
     <!-- LAYER: TODAY (the former command.html: daily brief) -->
     <div id="l-today" class="layer-panel active" role="tabpanel" aria-labelledby="tab-today" tabindex="0">
       <div class="pad">
+<section class="ltd" id="ltd-panel" aria-labelledby="ltd-h" hidden>
+  <h2 id="ltd-h">Your life today<a href="/mylife.html">MY LIFE</a></h2>
+  <div id="ltd-body"></div>
+</section>
 <section class="oeh" data-omega-ecosystem-home aria-label="The Omega ecosystem">
   <aside class="oeh-col oeh-left">
     <div class="oeh-box" data-collapsible="oeh-agents">

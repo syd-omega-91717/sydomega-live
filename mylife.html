@@ -62,7 +62,7 @@
       <div class="ml-danger">
         <div class="ml-actions">
           <button class="btn" type="button" id="ml-export" data-omega-task-id="mylife.data.export">Export my data</button>
-          <button class="btn" type="button" id="ml-erase" data-omega-task-id="mylife.data.erase">Erase everything</button>
+          <button class="btn" type="button" id="ml-erase" data-omega-task-id="mylife.data.erase">Erase this section</button>
         </div>
       </div>
     </section>
@@ -90,6 +90,38 @@
           <button class="btn" type="button" id="dy-erase" data-omega-task-id="mylife.daily.erase">Erase all check-ins</button>
         </div>
       </section>
+
+      <section class="mo" aria-labelledby="pp-h" id="pp-section">
+        <h2 id="pp-h">People in my life</h2>
+        <p class="ml-hint">Only a first name and how you know them, so you can keep track of who you want to stay in touch with. Do not enter surnames, phone numbers, addresses or anything else about them. For a child, a first name or initial is enough. Only you can read this; it is not shown to the owner or sent to any AI.</p>
+        <!-- Dormant: ADDING is hidden until public.platform_settings.life_profile_people_enabled is true. Reading, export and erase
+             stay outside the gate, as above. -->
+        <div data-omega-flag="life_profile_people_enabled">
+        <form class="ml-form" id="pp-form" autocomplete="off">
+          <label>First name <input id="pp-name" type="text" maxlength="60" required></label>
+          <label>How you know them <select id="pp-rel"><option value="">&mdash;</option><option value="partner">Partner</option><option value="parent">Parent</option><option value="child">Child</option><option value="sibling">Sibling</option><option value="relative">Relative</option><option value="friend">Friend</option><option value="colleague">Colleague</option><option value="mentor">Mentor</option><option value="other">Other</option></select></label>
+          <label>Stay in touch every (optional) <select id="pp-cadence"><option value="">No reminder</option><option value="7">7 days</option><option value="14">14 days</option><option value="30">30 days</option><option value="60">60 days</option><option value="90">90 days</option></select></label>
+          <label>Last contact (optional) <input id="pp-last" type="date"></label>
+          <div class="ml-actions"><button class="btn btn-fill" type="submit" id="pp-add" data-omega-task-id="mylife.people.add">Add</button></div>
+        </form>
+        </div>
+        <p class="ml-msg" id="pp-msg" role="status" aria-live="polite"></p>
+        <ul class="ml-list" id="pp-list" aria-label="People in your life"></ul>
+        <div class="ml-actions">
+          <button class="btn" type="button" id="pp-export" data-omega-task-id="mylife.people.export">Export my list</button>
+          <button class="btn" type="button" id="pp-erase" data-omega-task-id="mylife.people.erase">Erase my list</button>
+        </div>
+      </section>
+      <section class="mo" aria-labelledby="lc-h" id="lc-panel">
+        <h2 id="lc-h">Your whole life file</h2>
+        <p class="ml-hint">Everything you keep here is private to you. The AI advisor is not available yet, so nothing in My Life is sent to any AI. People's names will never be sent.</p>
+        <ul class="ml-list" id="lc-sections" aria-label="What each section shares"></ul>
+        <p class="ml-msg" id="lc-msg" role="status" aria-live="polite"></p>
+        <div class="ml-actions">
+          <button class="btn" type="button" id="lc-export" data-omega-task-id="mylife.all.export">Export everything</button>
+          <button class="btn" type="button" id="lc-erase" data-omega-task-id="mylife.all.erase">Erase everything</button>
+        </div>
+      </section>
   </div>
 </main>
 </div>
@@ -97,5 +129,7 @@
 <script src="/omega-mylife.js" defer></script>
 <script src="/omega-mylife-overview.js" defer></script>
 <script src="/omega-mylife-daily.js" defer></script>
+<script src="/omega-mylife-people.js" defer></script>
+<script src="/omega-life-core.js" defer></script>
 </body>
 </html>

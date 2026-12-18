@@ -112,3 +112,44 @@ Owner: "We should build all phases." Risk class: HIGH (new personal-data table, 
 - **Sequencing (owner asked for all phases):** people (first name + relationship label only), then money (the member's own
   figures only, no money movement), then the AI advisor last. People and money stay dormant and counsel-gated per
   `docs/COUNSEL_BRIEF.md`; nothing here changes any flag in that brief.
+
+## Phase 5 addendum (2026-12-18): people, first name and relationship only, dormant
+
+Owner: "go ahead with people", under the stored default "first name plus a relationship label only". Risk class: HIGH (third-party
+personal data). `Status: AWAITING-HUMAN-REVIEW` inherited.
+- **What:** `member_people`, flag `life_profile_people_enabled` = false; a section in `mylife.html`; two overview lines.
+- **Data minimisation as the control:** no free text, surname, contact details or notes exist as columns, so they cannot be stored
+  even by a hand-crafted API call. The only extra columns are the member's own last-contact date and a cadence.
+- **Same controls as Phases 1-4:** own-row RLS, writes also need the flag, SELECT/DELETE always open, grants exclude `user_id`,
+  no owner read policy, never sent to an AI, DOM by `textContent`, every write checks `.error`, updates are version-checked.
+- **Open for counsel (per `docs/COUNSEL_BRIEF.md`; this changes none of the flags listed there):** whether a privately held first
+  name plus a label needs a notice to the people listed; whether children's first names need a stricter rule; retention.
+- **Open for the owner:** the 9 relationship labels; whether the cadence choices (7/14/30/60/90 days) suit.
+
+## Phase 6 addendum (2026-12-18): life core, one registry for the whole life file
+
+Owner: "make the project and repo and platform as one body, not separated features and pages". Risk class: LOW for code (no schema,
+no migration, no flag), but it is the place the AI advisor will later read from, so the rule is recorded here first.
+- **What:** `omega-life-core.js` declares every life-profile section once (table, write flag, columns, whether it may ever go to an
+  AI). A "Your whole life file" panel in `mylife.html` gives one export and one erase across all sections. Each section's own
+  export/erase stays; its erase button is now labelled for that section only (it said "Erase everything" while erasing one table).
+- **Honest failure:** export refuses to produce a file if any section could not be read (no silently partial file); erase reports
+  exactly which sections were and were not erased.
+- **Adding a section** (people, goals, ...) is one entry in `SECTIONS`, not new export/erase code.
+- **Money (owner said "do both"):** no new money table. Recorded decision: money joins the registry later as an opt-in section that
+  reads the existing `wealth_snapshots`, only after counsel answers `docs/COUNSEL_BRIEF.md`. Reason: `expenses.html`/`wealth.html`
+  already hold the member's figures; a second store adds liability, not capability.
+- **Advisor:** design is `docs/life-profile/ADVISOR_PLAN.md` (no code, no Edge Function, no migration yet).
+
+## Phase 7 addendum (2026-12-18): life today, a panel in the existing dashboard TODAY tab
+
+Owner: "build the Today page". Risk class: LOW (read-only, no schema, no flag, no migration, nothing sent anywhere).
+- **Decision: a panel, not a new page.** `dashboard.html` already has a TODAY tab and `config/page-cores.json` defines the
+  dashboard as the "Today" core. A `today.html` would have been page 244 duplicating it. `omega-life-today.js` adds one panel at
+  the top of that tab instead, so there is no nav, core, hub or world-manifest change.
+- **What it shows (rules in the file, from the member's own rows):** today's check-in missing (only for members who use check-ins),
+  goals at or within 7 days of their target date, entries whose look-again date has come, people past their own stay-in-touch plan.
+  At most 3 of each kind.
+- **Hidden until there is data.** With no rows (the current state, all four flags false) or if every read fails, the panel stays
+  hidden and the dashboard is unchanged. It never says "nothing to do" on the strength of failed reads.
+- **Open for the owner:** the 7-day window and the cap of 3 are defaults.

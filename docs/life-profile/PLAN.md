@@ -140,3 +140,16 @@ no migration, no flag), but it is the place the AI advisor will later read from,
   reads the existing `wealth_snapshots`, only after counsel answers `docs/COUNSEL_BRIEF.md`. Reason: `expenses.html`/`wealth.html`
   already hold the member's figures; a second store adds liability, not capability.
 - **Advisor:** design is `docs/life-profile/ADVISOR_PLAN.md` (no code, no Edge Function, no migration yet).
+
+## Phase 7 addendum (2026-12-18): life today, a panel in the existing dashboard TODAY tab
+
+Owner: "build the Today page". Risk class: LOW (read-only, no schema, no flag, no migration, nothing sent anywhere).
+- **Decision: a panel, not a new page.** `dashboard.html` already has a TODAY tab and `config/page-cores.json` defines the
+  dashboard as the "Today" core. A `today.html` would have been page 244 duplicating it. `omega-life-today.js` adds one panel at
+  the top of that tab instead, so there is no nav, core, hub or world-manifest change.
+- **What it shows (rules in the file, from the member's own rows):** today's check-in missing (only for members who use check-ins),
+  goals at or within 7 days of their target date, entries whose look-again date has come, people past their own stay-in-touch plan.
+  At most 3 of each kind.
+- **Hidden until there is data.** With no rows (the current state, all four flags false) or if every read fails, the panel stays
+  hidden and the dashboard is unchanged. It never says "nothing to do" on the strength of failed reads.
+- **Open for the owner:** the 7-day window and the cap of 3 are defaults.

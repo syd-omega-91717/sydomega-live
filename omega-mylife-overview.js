@@ -1,0 +1,100 @@
+(function () {
+'use strict';
+/* My Life overview (life profile, phase 3): a read-only summary of the member's OWN goals/dreams and work/interest/concern/
+   need entries. Plain rules over the member's own rows, nothing else: no AI, no network call beyond two SELECTs that RLS
+   already limits to the signed-in member, no writes, no cross-member figures. A line appears only when the rows support it
+   (CLAUDE.md 8.1 class 9: never state a figure the data cannot back). With fewer than 3 entries it says so instead of
+   guessing. DOM is createElement/textContent only. */
+const STALE_DAYS = 30, SOON_DAYS = 7, MIN_ENTRIES = 3;
+const DAY = 86400000;
+
+function dayNumber(v) { // 'YYYY-MM-DD' or ISO timestamp -> whole days since epoch, in the viewer's local calendar
+  if (!v) return null;
+  const s = String(v);
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s);
+  if (m) return Math.floor(Date.UTC(+m[1], +m[2] - 1, +m[3]) / DAY);
+  const t = Date.parse(s);
+  if (isNaN(t)) return null;
+  const d = new Date(t);
+  return Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / DAY);
+}
+function plural(n, one, many) { return n + ' ' + (n === 1 ? one : many); }
+
+/* compute(goals, items, now) -> { total, enough, lines:[{tone,text}] } ; pure, no DOM. */
+function compute(goals, items, now) {
+  goals = Array.isArray(goals) ? goals : []; items = Array.isArray(items) ? items : [];
+  const t = now instanceof Date ? now : new Date();
+  const today = Math.floor(Date.UTC(t.getFullYear(), t.getMonth(), t.getDate()) / DAY);
+  const total = goals.length + items.length;
+  const out = { total: total, enough: total >= MIN_ENTRIES, lines: [] };
+  const add = (tone, text) => out.lines.push({ tone: tone, text: text });
+  if (!out.enough) return out;
+
+  const openGoals = goals.filter((g) => g.status === 'active');
+  const openItems = items.filter((i) => i.status === 'active');
+  const bySec = (k) => openItems.filter((i) => i.section === k).length;
+  const parts = [];
+  if (openGoals.length) parts.push(plural(openGoals.length, 'open goal or dream', 'open goals and dreams'));
+  [['work', 'work entry', 'work entries'], ['interest', 'interest', 'interests'], ['concern', 'concern', 'concerns'], ['need', 'need', 'needs']]
+    .forEach((s) => { const n = bySec(s[0]); if (n) parts.push(plural(n, s[1], s[2])); });
+  if (parts.length) add('info', 'Open now: ' + parts.join(', ') + '.');
+
+  // dates the member set themselves
+  const overdueItems = openItems.filter((i) => i.review_on && dayNumber(i.review_on) < today);
+  const soonItems = openItems.filter((i) => { const d = dayNumber(i.review_on); return d != null && d >= today && d <= today + SOON_DAYS; });
+  const pastTarget = openGoals.filter((g) => g.target_date && dayNumber(g.target_date) < today);
+  if (overdueItems.length) add('warn', plural(overdueItems.length, 'entry is', 'entries are') + ' past the date you set to look at again.');
+  if (soonItems.length) add('info', plural(soonItems.length, 'entry is', 'entries are') + ' due to look at again within ' + SOON_DAYS + ' days.');
+  if (pastTarget.length) add('warn', plural(pastTarget.length, 'goal is', 'goals are') + ' still open past its target date. Finish it, move the date, or drop it.');
+
+  // untouched for a while
+  const stale = (r) => { const d = dayNumber(r.updated_at || r.created_at); return d != null && today - d >= STALE_DAYS; };
+  const staleGoals = openGoals.filter(stale).length, staleItems = openItems.filter(stale).length;
+  if (staleGoals + staleItems) add('info', plural(staleGoals + staleItems, 'open entry has', 'open entries have') + ' not been touched in ' + STALE_DAYS + '+ days. Still true? Update, resolve or drop it.');
+
+  // completion: only once something has actually been closed, and only as a plain count
+  const done = goals.filter((g) => g.status === 'done').length;
+  if (done) add('good', 'You have finished ' + plural(done, 'goal or dream', 'goals and dreams') + ' so far.');
+  const resolved = items.filter((i) => i.status === 'resolved').length;
+  if (resolved) add('good', 'You have resolved ' + plural(resolved, 'entry', 'entries') + ' in My Life.');
+
+  // a gentle prompt, labelled as one: concerns written down but nothing said about what would help
+  if (bySec('concern') > 0 && bySec('need') === 0) add('tip', 'Suggestion: you listed concerns but no needs. Adding what would help makes the next step easier to see.');
+  if (!openGoals.length && !out.lines.some((l) => l.tone === 'good')) add('tip', 'Suggestion: you have no open goals or dreams yet. The Goals page is where they go.');
+  return out;
+}
+
+const root = typeof window !== 'undefined' ? window : null;
+if (root) root.OmegaMyLifeOverview = { compute: compute };
+if (!root || typeof document === 'undefined') return;
+
+const $ = (id) => document.getElementById(id);
+function el(tag, cls, text) { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; }
+function show(textOnly, lines) {
+  const box = $('mo-body'); if (!box) return;
+  while (box.firstChild) box.removeChild(box.firstChild);
+  if (textOnly) { box.appendChild(el('p', 'mo-empty', textOnly)); return; }
+  const ul = el('ul', 'mo-list');
+  lines.forEach((l) => ul.appendChild(el('li', 'mo-line mo-' + l.tone, l.text)));
+  box.appendChild(ul);
+}
+
+async function run() {
+  if (!$('mo-body')) return;
+  if (!window.OmegaSB || typeof window.OmegaSB.get !== 'function') return show('Could not reach your account. Reload the page to try again.');
+  const c = await window.OmegaSB.get();
+  if (!c || typeof c.from !== 'function') return show('Could not reach your account. Reload the page to try again.');
+  const { data: sess } = await c.auth.getSession();
+  if (!sess || !sess.session) return show('Sign in to see your overview.');
+  const [g, i] = await Promise.all([
+    c.from('member_goals').select('status,target_date,created_at,updated_at'),
+    c.from('member_profile_items').select('section,status,review_on,created_at,updated_at')
+  ]);
+  if (g.error || i.error) return show('Could not build your overview. Please try again.');
+  const r = compute(g.data || [], i.data || [], new Date());
+  if (!r.total) return show('Nothing to summarise yet. Add a goal or a My Life entry and a summary appears here.');
+  if (!r.enough) return show('Only ' + plural(r.total, 'entry', 'entries') + ' so far, not enough for a useful summary. It appears once you have ' + MIN_ENTRIES + '.');
+  show(null, r.lines);
+}
+run();
+})();

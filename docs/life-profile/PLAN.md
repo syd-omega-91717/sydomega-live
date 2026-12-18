@@ -89,3 +89,13 @@ members see 0 rows; cross-member update/delete affect 0 rows; bad section and 14
 with the flag off, update blocked, select works, erasure works. Headless Chromium on a fake client: flag off shows only the
 dormancy notice with export and erase visible; add, resolve, export, erase-all work; an XSS payload renders as text; forced
 write failure shows an error and adds nothing. NOT verified: anything on the real project until the migration is applied.
+
+## Phase 3 addendum (2026-12-18): read-only overview, no new data
+
+Owner: "Continue with the next phase". Risk class: LOW (no schema, no new collection, no flag, read-only over rows the member
+already owns). `Status: AWAITING-HUMAN-REVIEW` is inherited from the plan above; this addendum adds no new data class.
+- **What:** `omega-mylife-overview.js` summarises the member's own `member_goals` and `member_profile_items` on `mylife.html`.
+- **Decision 6 honoured:** no statistic is shown without rows behind it; fewer than 3 entries shows "not enough yet".
+- **Not done, deliberately:** an AI advisor (needs per-section opt-in through `omega_personal_context_consent_events` and an
+  on-screen "what is sent" note), alerts/notifications (needs a delivery channel decision), and family/contacts/money (counsel).
+- **Open for the owner:** thresholds (30 days stale, 7 days soon, 3 entries minimum) are defaults; say if you want different ones.

@@ -3979,6 +3979,7 @@
           "/bg.js",
           "/omega-analytics-init.js",
           "/omega-calm-home.js",
+          "/omega-calm-switch.js",
           "/omega-canvas-hidpi.js",
           "/omega-character-card.js",
           "/omega-collapse.js",
@@ -4017,7 +4018,7 @@
         ],
         "domain_candidates": [],
         "interactive_counts": {
-          "buttons": 27,
+          "buttons": 28,
           "forms": 0,
           "inputs": 14,
           "links": 21

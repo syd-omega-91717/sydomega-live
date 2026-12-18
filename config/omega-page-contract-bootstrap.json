@@ -16926,6 +16926,7 @@
           "/bg.js",
           "/omega-analytics-init.js",
           "/omega-canvas-hidpi.js",
+          "/omega-life-week.js",
           "/omega-morph.js",
           "/omega-speed-insights-init.js",
           "/omega-today.js",

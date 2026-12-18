@@ -3,10 +3,10 @@
   "name": "Ω Page Action / Task Audit",
   "status": "SOURCE_EVIDENCE_ONLY",
   "page_count": 243,
-  "action_count": 1343,
+  "action_count": 1347,
   "counts": {
-    "AVAILABLE_WITHOUT_MUTATION": 239,
-    "GOVERNED": 83,
+    "AVAILABLE_WITHOUT_MUTATION": 240,
+    "GOVERNED": 86,
     "UNAVAILABLE": 0,
     "UNMAPPED": 1021
   },
@@ -21342,6 +21342,115 @@
         "type": "button",
         "data-omega-task-id": "mylife.data.erase",
         "text": "Erase everything"
+      },
+      "evidence": {
+        "disabled": false,
+        "onclick": false,
+        "onsubmit": false,
+        "javascript_href": false,
+        "navigation_target": null,
+        "non_mutating_handler": null,
+        "download": false,
+        "data_task_marker": true,
+        "data_capability_marker": false,
+        "capability_registered": false
+      },
+      "page": "mylife",
+      "path": "mylife.html"
+    },
+    {
+      "action_id": 5,
+      "kind": "form",
+      "state": "AVAILABLE_WITHOUT_MUTATION",
+      "task_id": null,
+      "capability_id": null,
+      "explicit_unavailable_reason": null,
+      "identity": {
+        "id": "dy-form"
+      },
+      "evidence": {
+        "disabled": false,
+        "onclick": false,
+        "onsubmit": false,
+        "javascript_href": false,
+        "navigation_target": null,
+        "non_mutating_handler": null,
+        "download": false,
+        "data_task_marker": false,
+        "data_capability_marker": false,
+        "capability_registered": false
+      },
+      "page": "mylife",
+      "path": "mylife.html"
+    },
+    {
+      "action_id": 6,
+      "kind": "button",
+      "state": "GOVERNED",
+      "task_id": "mylife.daily.save",
+      "capability_id": null,
+      "explicit_unavailable_reason": null,
+      "identity": {
+        "id": "dy-save",
+        "type": "submit",
+        "data-omega-task-id": "mylife.daily.save",
+        "text": "Save this day"
+      },
+      "evidence": {
+        "disabled": false,
+        "onclick": false,
+        "onsubmit": false,
+        "javascript_href": false,
+        "navigation_target": null,
+        "non_mutating_handler": null,
+        "download": false,
+        "data_task_marker": true,
+        "data_capability_marker": false,
+        "capability_registered": false
+      },
+      "page": "mylife",
+      "path": "mylife.html"
+    },
+    {
+      "action_id": 7,
+      "kind": "button",
+      "state": "GOVERNED",
+      "task_id": "mylife.daily.export",
+      "capability_id": null,
+      "explicit_unavailable_reason": null,
+      "identity": {
+        "id": "dy-export",
+        "type": "button",
+        "data-omega-task-id": "mylife.daily.export",
+        "text": "Export check-ins"
+      },
+      "evidence": {
+        "disabled": false,
+        "onclick": false,
+        "onsubmit": false,
+        "javascript_href": false,
+        "navigation_target": null,
+        "non_mutating_handler": null,
+        "download": false,
+        "data_task_marker": true,
+        "data_capability_marker": false,
+        "capability_registered": false
+      },
+      "page": "mylife",
+      "path": "mylife.html"
+    },
+    {
+      "action_id": 8,
+      "kind": "button",
+      "state": "GOVERNED",
+      "task_id": "mylife.daily.erase",
+      "capability_id": null,
+      "explicit_unavailable_reason": null,
+      "identity": {
+        "id": "dy-erase",
+        "type": "button",
+        "data-omega-task-id": "mylife.daily.erase",
+        "text": "Erase all check-ins"
       },
       "evidence": {
         "disabled": false,

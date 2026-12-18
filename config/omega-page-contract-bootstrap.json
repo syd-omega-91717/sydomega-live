@@ -10651,6 +10651,8 @@
         "scripts": [
           "/bg.js",
           "/omega-morph.js",
+          "/omega-mylife-daily.js",
+          "/omega-mylife-overview.js",
           "/omega-mylife.js"
         ],
         "supabase_tables": [],
@@ -10658,9 +10660,9 @@
         "capability_candidates": [],
         "domain_candidates": [],
         "interactive_counts": {
-          "buttons": 3,
-          "forms": 1,
-          "inputs": 3,
+          "buttons": 6,
+          "forms": 2,
+          "inputs": 9,
           "links": 0
         },
         "media_counts": {

@@ -10264,6 +10264,8 @@
         "script_evidence": [
           "/bg.js",
           "/omega-morph.js",
+          "/omega-mylife-daily.js",
+          "/omega-mylife-overview.js",
           "/omega-mylife.js"
         ],
         "data_evidence": "UNVERIFIED",
@@ -10276,9 +10278,9 @@
         "source_audited_at": "CI_RUNTIME",
         "method": "direct HTML source inspection",
         "interactive_evidence": {
-          "buttons": 3,
-          "forms": 1,
-          "inputs": 3,
+          "buttons": 6,
+          "forms": 2,
+          "inputs": 9,
           "links": 0
         },
         "media_evidence": {

@@ -96,10 +96,10 @@ Counted at generation time. These are the numbers that kept going stale in prose
 |---|---|
 | `.html` pages | 243 |
 | pages loading `bg.js` | 243 of 243 |
-| `omega-*.js` modules | 314 (3265 KB) |
-| root `.js` files | 333 |
+| `omega-*.js` modules | 315 (3273 KB) |
+| root `.js` files | 334 |
 | `supabase/*.sql` (flat bag) | 127 |
-| `supabase/migrations/*.sql` | 446 (107 numbered `NNNN_`, 339 timestamped) |
+| `supabase/migrations/*.sql` | 447 (107 numbered `NNNN_`, 340 timestamped) |
 | Edge Functions | 28 |
 | skills | 23 |
 | agent definitions | 2 |

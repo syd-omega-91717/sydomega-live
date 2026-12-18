@@ -66,11 +66,36 @@
         </div>
       </div>
     </section>
+
+      <section class="mo" aria-labelledby="dy-h" id="dy-section">
+        <h2 id="dy-h">Daily check-in</h2>
+        <p class="ml-hint">One short entry a day: how the day felt, one win, one struggle, what you plan next. Mood and energy are your own 1&ndash;5 ratings, not a health record. Only you can read it; it is not shown to the owner or sent to any AI.</p>
+        <!-- Dormant: SAVING is hidden until public.platform_settings.life_profile_daily_enabled is true. Reading, export and erase
+             stay outside the gate, as above. -->
+        <div data-omega-flag="life_profile_daily_enabled">
+        <form class="ml-form" id="dy-form" autocomplete="off">
+          <label>Date <input id="dy-date" type="date" required></label>
+          <label>Mood (1 low &ndash; 5 high) <select id="dy-mood"><option value="">&mdash;</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
+          <label>Energy (1 low &ndash; 5 high) <select id="dy-energy"><option value="">&mdash;</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
+          <label>One win <textarea id="dy-win" maxlength="500"></textarea></label>
+          <label>One struggle <textarea id="dy-struggle" maxlength="500"></textarea></label>
+          <label>Plan <textarea id="dy-plan" maxlength="1000" placeholder="What you want to do next"></textarea></label>
+          <div class="ml-actions"><button class="btn btn-fill" type="submit" id="dy-save" data-omega-task-id="mylife.daily.save">Save this day</button></div>
+        </form>
+        </div>
+        <p class="ml-msg" id="dy-msg" role="status" aria-live="polite"></p>
+        <ul class="ml-list" id="dy-list" aria-label="Your recent check-ins"></ul>
+        <div class="ml-actions">
+          <button class="btn" type="button" id="dy-export" data-omega-task-id="mylife.daily.export">Export check-ins</button>
+          <button class="btn" type="button" id="dy-erase" data-omega-task-id="mylife.daily.erase">Erase all check-ins</button>
+        </div>
+      </section>
   </div>
 </main>
 </div>
 
 <script src="/omega-mylife.js" defer></script>
 <script src="/omega-mylife-overview.js" defer></script>
+<script src="/omega-mylife-daily.js" defer></script>
 </body>
 </html>

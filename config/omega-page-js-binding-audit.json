@@ -3,7 +3,7 @@
   "name": "Ω Page JavaScript Binding Audit",
   "status": "STATIC_SOURCE_CORRELATION_ONLY",
   "page_count": 243,
-  "control_count": 2381,
+  "control_count": 2391,
   "direct_binding_count": 269,
   "delegated_binding_count": 871,
   "missing_local_script_count": 0,
@@ -25417,7 +25417,7 @@
     },
     {
       "page": "mylife.html",
-      "control_count": 7,
+      "control_count": 17,
       "controls_with_static_direct_bindings": 0,
       "unmatched_controls": [
         1,
@@ -25426,7 +25426,17 @@
         4,
         5,
         6,
-        7
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
       ],
       "controls": [
         {
@@ -25506,11 +25516,118 @@
           },
           "type": "button",
           "name": null
+        },
+        {
+          "control_id": 8,
+          "tag": "form",
+          "id": "dy-form",
+          "classes": [
+            "ml-form"
+          ],
+          "attributes": {},
+          "type": null,
+          "name": null
+        },
+        {
+          "control_id": 9,
+          "tag": "input",
+          "id": "dy-date",
+          "classes": [],
+          "attributes": {},
+          "type": "date",
+          "name": null
+        },
+        {
+          "control_id": 10,
+          "tag": "select",
+          "id": "dy-mood",
+          "classes": [],
+          "attributes": {},
+          "type": null,
+          "name": null
+        },
+        {
+          "control_id": 11,
+          "tag": "select",
+          "id": "dy-energy",
+          "classes": [],
+          "attributes": {},
+          "type": null,
+          "name": null
+        },
+        {
+          "control_id": 12,
+          "tag": "textarea",
+          "id": "dy-win",
+          "classes": [],
+          "attributes": {},
+          "type": null,
+          "name": null
+        },
+        {
+          "control_id": 13,
+          "tag": "textarea",
+          "id": "dy-struggle",
+          "classes": [],
+          "attributes": {},
+          "type": null,
+          "name": null
+        },
+        {
+          "control_id": 14,
+          "tag": "textarea",
+          "id": "dy-plan",
+          "classes": [],
+          "attributes": {},
+          "type": null,
+          "name": null
+        },
+        {
+          "control_id": 15,
+          "tag": "button",
+          "id": "dy-save",
+          "classes": [
+            "btn",
+            "btn-fill"
+          ],
+          "attributes": {
+            "data-omega-task-id": "mylife.daily.save"
+          },
+          "type": "submit",
+          "name": null
+        },
+        {
+          "control_id": 16,
+          "tag": "button",
+          "id": "dy-export",
+          "classes": [
+            "btn"
+          ],
+          "attributes": {
+            "data-omega-task-id": "mylife.daily.export"
+          },
+          "type": "button",
+          "name": null
+        },
+        {
+          "control_id": 17,
+          "tag": "button",
+          "id": "dy-erase",
+          "classes": [
+            "btn"
+          ],
+          "attributes": {
+            "data-omega-task-id": "mylife.daily.erase"
+          },
+          "type": "button",
+          "name": null
         }
       ],
       "scripts": [
         "bg.js",
         "omega-morph.js",
+        "omega-mylife-daily.js",
+        "omega-mylife-overview.js",
         "omega-mylife.js"
       ],
       "external_scripts": [],

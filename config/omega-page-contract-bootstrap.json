@@ -4568,6 +4568,7 @@
         "scripts": [
           "/bg.js",
           "/omega-dreams.js",
+          "/omega-life-core.js",
           "/omega-morph.js"
         ],
         "supabase_tables": [],

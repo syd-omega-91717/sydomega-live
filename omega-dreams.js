@@ -36,6 +36,7 @@ function render() {
     if (r.status === 'active') { add('Done', () => setStatus(r, 'done')); add('Drop', () => setStatus(r, 'dropped')); }
     else add('Reopen', () => setStatus(r, 'active'));
     add('Delete', () => remove(r));
+    if (window.OmegaLife) window.OmegaLife.addShareButton(btns, 'goals', r, say);
     li.appendChild(btns);
     list.appendChild(li);
   });

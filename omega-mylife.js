@@ -60,6 +60,7 @@ function render() {
     if (r.status === 'active') { add('Resolved', () => setStatus(r, 'resolved')); add('Drop', () => setStatus(r, 'dropped')); }
     else add('Reopen', () => setStatus(r, 'active'));
     add('Delete', () => remove(r));
+    if (window.OmegaLife) window.OmegaLife.addShareButton(btns, 'items', r, say);
     li.appendChild(btns);
     list.appendChild(li);
   });

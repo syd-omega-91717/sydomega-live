@@ -17,38 +17,58 @@ function build(goals, items, daily, people, now) {
   const today = localDay(now instanceof Date ? now : new Date());
   const out = { total: goals.length + items.length + daily.length + people.length, lines: [] };
   if (!out.total) return out;
-  const add = (tone, text, href) => out.lines.push({ tone: tone, text: text, href: href });
+  const add = (tone, text, href, rank) => out.lines.push({ tone: tone, text: text, href: href, rank: rank });
 
   // check-in: only for members who use check-ins at all, so nobody is nagged for a feature they never opened
-  if (daily.length && !daily.some((d) => dn(d.entry_date) === today)) add('tip', 'You have not checked in today.', '/mylife.html#dy-section');
+  if (daily.length && !daily.some((d) => dn(d.entry_date) === today)) add('tip', 'You have not checked in today.', '/mylife.html#dy-section', 4);
 
   goals.filter((g) => g.status === 'active' && g.target_date && dn(g.target_date) != null && dn(g.target_date) <= today + SOON)
     .sort((a, b) => dn(a.target_date) - dn(b.target_date)).slice(0, MAX).forEach((g) => {
       const d = dn(g.target_date) - today;
-      add(d < 0 ? 'warn' : 'info', (g.title || 'A goal') + (d < 0 ? ': target date passed ' + ago(-d, 'day', 'days') + ' ago.' : d === 0 ? ': target date is today.' : ': target date in ' + ago(d, 'day', 'days') + '.'), '/dreams.html');
+      add(d < 0 ? 'warn' : 'info', (g.title || 'A goal') + (d < 0 ? ': target date passed ' + ago(-d, 'day', 'days') + ' ago.' : d === 0 ? ': target date is today.' : ': target date in ' + ago(d, 'day', 'days') + '.'), '/dreams.html', d < 0 ? 0 : 1);
     });
 
   items.filter((i) => i.status === 'active' && i.review_on && dn(i.review_on) != null && dn(i.review_on) <= today)
     .sort((a, b) => dn(a.review_on) - dn(b.review_on)).slice(0, MAX).forEach((i) => {
-      add('info', 'Look again: ' + (i.title || 'an entry') + '.', '/mylife.html');
+      add('info', 'Look again: ' + (i.title || 'an entry') + '.', '/mylife.html', 2);
     });
 
   people.filter((p) => p.keep_in_touch_days && (dn(p.last_contact_on) == null || dn(p.last_contact_on) + p.keep_in_touch_days <= today))
     .slice(0, MAX).forEach((p) => {
       const last = dn(p.last_contact_on);
-      add('info', last == null ? 'No contact logged yet with ' + p.first_name + '.' : 'Time to get in touch with ' + p.first_name + ' (' + ago(today - last, 'day', 'days') + ' since you last did).', '/mylife.html#pp-section');
+      add('info', last == null ? 'No contact logged yet with ' + p.first_name + '.' : 'Time to get in touch with ' + p.first_name + ' (' + ago(today - last, 'day', 'days') + ' since you last did).', '/mylife.html#pp-section', 3);
     });
   return out;
 }
 
+/* pick(lines) -> the ONE line that matters most right now, or null. Lowest rank wins (a passed goal date, then a goal due soon,
+   then a look-again date, then a person, then today's check-in); ties keep build()'s order (soonest first). Pure, no DOM. */
+function pick(lines) {
+  if (!Array.isArray(lines) || !lines.length) return null;
+  return lines.reduce((best, l) => (best == null || (l.rank == null ? 9 : l.rank) < (best.rank == null ? 9 : best.rank) ? l : best), null);
+}
+
 const root = typeof window !== 'undefined' ? window : null;
-if (root) root.OmegaLifeToday = { build: build };
+if (root) root.OmegaLifeToday = { build: build, pick: pick };
 if (!root || typeof document === 'undefined') return;
 
 function el(tag, cls, text) { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; }
+/* The do-this-now card: one action. From the member's own rows when they support one; otherwise the plainest real first step
+   (the existing mood tracker), worded as a suggestion, never as data about the member. Hidden until a decision is made so it
+   never flashes a wrong answer. */
+function card(line, hasRows) {
+  const c = document.getElementById('dtn-card'); if (!c) return;
+  const t = document.getElementById('dtn-text'), a = document.getElementById('dtn-go'), k = document.getElementById('dtn-kicker');
+  if (!t || !a || !k) return;
+  if (line) { k.textContent = 'Do this now'; t.textContent = line.text; a.textContent = line.rank === 4 ? 'Check in' : line.rank === 3 ? 'Open people' : line.rank === 2 ? 'Look again' : 'Open goal'; a.href = line.href; }
+  else if (hasRows) { k.textContent = 'You are clear'; t.textContent = 'Nothing in your life file needs you today.'; a.textContent = 'Open my life'; a.href = '/mylife.html'; }
+  else { k.textContent = 'Start here'; t.textContent = 'How are you feeling? One tap is enough to begin.'; a.textContent = 'Log my mood'; a.href = '/mood.html'; }
+  c.hidden = false;
+}
 async function run() {
   const box = document.getElementById('ltd-body'), panel = document.getElementById('ltd-panel');
   if (!box || !panel || !window.OmegaSB || typeof window.OmegaSB.get !== 'function') return;
+  // card() is called below with what the reads support; on any early return it stays hidden
   const c = await window.OmegaSB.get();
   if (!c || typeof c.from !== 'function') return;
   const { data: sess } = await c.auth.getSession();
@@ -62,10 +82,13 @@ async function run() {
   // a failed read hides that source only; if every read failed the panel stays hidden rather than claiming "nothing to do"
   if (g.error && i.error && d.error && p.error) return;
   const r = build(g.error ? [] : g.data, i.error ? [] : i.data, d.error ? [] : d.data, p.error ? [] : p.data, new Date());
+  const top = pick(r.lines);
+  card(top, r.total > 0);
   if (!r.total) return;
+  r.lines = r.lines.filter((l) => l !== top); // the card already says it; the list below holds the rest
   while (box.firstChild) box.removeChild(box.firstChild);
-  if (!r.lines.length) box.appendChild(el('p', 'ltd-empty', 'Nothing in your life file needs you today.'));
-  else {
+  if (!r.lines.length) return; // the card above already says what there is (or that nothing is due); no second panel
+  {
     const ul = el('ul', 'ltd-list');
     r.lines.forEach((l) => { const li = el('li', 'ltd-line ltd-' + l.tone); const a = el('a', '', l.text); a.href = l.href; li.appendChild(a); ul.appendChild(li); });
     box.appendChild(ul);

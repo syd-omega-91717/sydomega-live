@@ -13,8 +13,13 @@ of the last 7, a streak, and an average mood only with 3+ rated days in the wind
 overview still renders.
 
 **Design choice:** a day is saved by reading it, then inserting or updating by id, not by upsert. An upsert needs a matching
-unique index and a payload that carries the conflict key (§8.1 class 7, five past bugs); this way a second tab collides on the
-unique index (23505) and the page says so instead of overwriting.
+unique index and a payload that carries the conflict key (§8.1 class 7, five past bugs). A second tab *inserting* the same day
+collides on the unique index (23505). A second tab *updating* a day it loaded earlier was a real lost-update: Codex P1 on this PR
+found the update wrote the whole stale form unconditionally and still said "Saved.". Fixed in a follow-up commit: the update
+matches the loaded `updated_at` (`.eq('updated_at', ...)`), so if another tab or device changed the row, zero rows match and the
+page refuses with the member's text kept in the form. Verified: the JSON timestamp PostgREST returns round-trips exactly at
+microsecond precision in an `updated_at =` predicate (local Postgres 16), a stale value matches 0 rows, and in headless Chromium
+the stale save leaves the other tab's text in the store and the typed text in the form.
 
 **Checked (local Postgres 16 stub, real RLS via `SET LOCAL ROLE authenticated`):** flag off blocks writes; flag on lets a member
 insert their own day; a spoofed or reassigned `user_id` is refused; another member sees 0 rows and changes 0 rows; mood 9 and a

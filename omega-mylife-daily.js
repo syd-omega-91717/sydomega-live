@@ -3,8 +3,10 @@
 /* My Life daily check-in (life profile, phase 4): one private entry per day (optional mood and energy 1-5, a win, a struggle,
    a plan). Private to the member by RLS. Mood and energy are self-ratings, not health data. Every write checks .error and an
    empty result before it reports success (Supabase resolves to {data,error}, it does not throw). A day is saved by reading
-   that day first, then inserting or updating by id, so a second tab collides on the unique index and fails loudly instead of
-   overwriting. DOM is createElement/textContent only. Nothing here is sent to any AI. */
+   that day first, then inserting or updating by id. A second tab inserting the same day collides on the unique index. A second
+   tab UPDATING a day it loaded earlier is caught by matching the loaded updated_at in the update predicate: if another tab (or
+   device) changed the row since, zero rows match and the save is refused with the member's text left in the form, never a silent
+   overwrite. DOM is createElement/textContent only. Nothing here is sent to any AI. */
 const $ = (id) => document.getElementById(id);
 const COLS = 'id,entry_date,mood,energy,win,struggle,plan,created_at,updated_at';
 let sb = null, rows = [];
@@ -91,10 +93,13 @@ $('dy-form').addEventListener('submit', async (e) => {
   $('dy-save').disabled = true;
   const existing = rows.find((x) => x.entry_date === date);
   const res = existing
-    ? await c.from('member_daily_entries').update(Object.assign({}, body, { updated_at: new Date().toISOString() })).eq('id', existing.id).select(COLS)
+    ? await c.from('member_daily_entries').update(Object.assign({}, body, { updated_at: new Date().toISOString() })).eq('id', existing.id).eq('updated_at', existing.updated_at).select(COLS)
     : await c.from('member_daily_entries').insert(Object.assign({ entry_date: date }, body)).select(COLS);
   $('dy-save').disabled = false;
-  if (res.error || !res.data || !res.data.length) return say('Could not save it. Nothing was changed. If you have this page open in another tab, reload it.', 'err');
+  if (res.error) return say('Could not save it. Nothing was changed. If you have this page open in another tab, reload it.', 'err');
+  if (!res.data || !res.data.length) return say(existing
+    ? 'This day was changed somewhere else since you opened it (another tab or device), so your save was not applied. Your text is still in the form. Reload the page to see the newer version, then add your changes again.'
+    : 'Could not save it. Nothing was changed.', 'err');
   const saved = res.data[0];
   rows = rows.filter((x) => x.entry_date !== saved.entry_date); rows.push(saved);
   rows.sort((a, b) => (a.entry_date < b.entry_date ? 1 : -1));

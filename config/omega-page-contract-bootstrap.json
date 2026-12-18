@@ -10650,6 +10650,7 @@
         ],
         "scripts": [
           "/bg.js",
+          "/omega-life-core.js",
           "/omega-morph.js",
           "/omega-mylife-daily.js",
           "/omega-mylife-overview.js",
@@ -10661,7 +10662,7 @@
         "capability_candidates": [],
         "domain_candidates": [],
         "interactive_counts": {
-          "buttons": 9,
+          "buttons": 11,
           "forms": 3,
           "inputs": 13,
           "links": 0

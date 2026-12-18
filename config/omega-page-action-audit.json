@@ -3,10 +3,10 @@
   "name": "Ω Page Action / Task Audit",
   "status": "SOURCE_EVIDENCE_ONLY",
   "page_count": 243,
-  "action_count": 1351,
+  "action_count": 1353,
   "counts": {
     "AVAILABLE_WITHOUT_MUTATION": 241,
-    "GOVERNED": 89,
+    "GOVERNED": 91,
     "UNAVAILABLE": 0,
     "UNMAPPED": 1021
   },
@@ -21341,7 +21341,7 @@
         "id": "ml-erase",
         "type": "button",
         "data-omega-task-id": "mylife.data.erase",
-        "text": "Erase everything"
+        "text": "Erase this section"
       },
       "evidence": {
         "disabled": false,
@@ -21560,6 +21560,62 @@
         "type": "button",
         "data-omega-task-id": "mylife.people.erase",
         "text": "Erase my list"
+      },
+      "evidence": {
+        "disabled": false,
+        "onclick": false,
+        "onsubmit": false,
+        "javascript_href": false,
+        "navigation_target": null,
+        "non_mutating_handler": null,
+        "download": false,
+        "data_task_marker": true,
+        "data_capability_marker": false,
+        "capability_registered": false
+      },
+      "page": "mylife",
+      "path": "mylife.html"
+    },
+    {
+      "action_id": 13,
+      "kind": "button",
+      "state": "GOVERNED",
+      "task_id": "mylife.all.export",
+      "capability_id": null,
+      "explicit_unavailable_reason": null,
+      "identity": {
+        "id": "lc-export",
+        "type": "button",
+        "data-omega-task-id": "mylife.all.export",
+        "text": "Export everything"
+      },
+      "evidence": {
+        "disabled": false,
+        "onclick": false,
+        "onsubmit": false,
+        "javascript_href": false,
+        "navigation_target": null,
+        "non_mutating_handler": null,
+        "download": false,
+        "data_task_marker": true,
+        "data_capability_marker": false,
+        "capability_registered": false
+      },
+      "page": "mylife",
+      "path": "mylife.html"
+    },
+    {
+      "action_id": 14,
+      "kind": "button",
+      "state": "GOVERNED",
+      "task_id": "mylife.all.erase",
+      "capability_id": null,
+      "explicit_unavailable_reason": null,
+      "identity": {
+        "id": "lc-erase",
+        "type": "button",
+        "data-omega-task-id": "mylife.all.erase",
+        "text": "Erase everything"
       },
       "evidence": {
         "disabled": false,

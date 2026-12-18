@@ -3,7 +3,7 @@
   "name": "Ω Page JavaScript Binding Audit",
   "status": "STATIC_SOURCE_CORRELATION_ONLY",
   "page_count": 243,
-  "control_count": 2399,
+  "control_count": 2401,
   "direct_binding_count": 269,
   "delegated_binding_count": 871,
   "missing_local_script_count": 0,
@@ -25417,7 +25417,7 @@
     },
     {
       "page": "mylife.html",
-      "control_count": 25,
+      "control_count": 27,
       "controls_with_static_direct_bindings": 0,
       "unmatched_controls": [
         1,
@@ -25444,7 +25444,9 @@
         22,
         23,
         24,
-        25
+        25,
+        26,
+        27
       ],
       "controls": [
         {
@@ -25716,10 +25718,37 @@
           },
           "type": "button",
           "name": null
+        },
+        {
+          "control_id": 26,
+          "tag": "button",
+          "id": "lc-export",
+          "classes": [
+            "btn"
+          ],
+          "attributes": {
+            "data-omega-task-id": "mylife.all.export"
+          },
+          "type": "button",
+          "name": null
+        },
+        {
+          "control_id": 27,
+          "tag": "button",
+          "id": "lc-erase",
+          "classes": [
+            "btn"
+          ],
+          "attributes": {
+            "data-omega-task-id": "mylife.all.erase"
+          },
+          "type": "button",
+          "name": null
         }
       ],
       "scripts": [
         "bg.js",
+        "omega-life-core.js",
         "omega-morph.js",
         "omega-mylife-daily.js",
         "omega-mylife-overview.js",

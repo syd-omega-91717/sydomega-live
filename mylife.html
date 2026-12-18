@@ -62,7 +62,7 @@
       <div class="ml-danger">
         <div class="ml-actions">
           <button class="btn" type="button" id="ml-export" data-omega-task-id="mylife.data.export">Export my data</button>
-          <button class="btn" type="button" id="ml-erase" data-omega-task-id="mylife.data.erase">Erase everything</button>
+          <button class="btn" type="button" id="ml-erase" data-omega-task-id="mylife.data.erase">Erase this section</button>
         </div>
       </div>
     </section>
@@ -112,6 +112,16 @@
           <button class="btn" type="button" id="pp-erase" data-omega-task-id="mylife.people.erase">Erase my list</button>
         </div>
       </section>
+      <section class="mo" aria-labelledby="lc-h" id="lc-panel">
+        <h2 id="lc-h">Your whole life file</h2>
+        <p class="ml-hint">Everything you keep here is private to you. The AI advisor is not available yet, so nothing in My Life is sent to any AI. People's names will never be sent.</p>
+        <ul class="ml-list" id="lc-sections" aria-label="What each section shares"></ul>
+        <p class="ml-msg" id="lc-msg" role="status" aria-live="polite"></p>
+        <div class="ml-actions">
+          <button class="btn" type="button" id="lc-export" data-omega-task-id="mylife.all.export">Export everything</button>
+          <button class="btn" type="button" id="lc-erase" data-omega-task-id="mylife.all.erase">Erase everything</button>
+        </div>
+      </section>
   </div>
 </main>
 </div>
@@ -120,5 +130,6 @@
 <script src="/omega-mylife-overview.js" defer></script>
 <script src="/omega-mylife-daily.js" defer></script>
 <script src="/omega-mylife-people.js" defer></script>
+<script src="/omega-life-core.js" defer></script>
 </body>
 </html>

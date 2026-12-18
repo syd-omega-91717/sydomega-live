@@ -125,3 +125,18 @@ personal data). `Status: AWAITING-HUMAN-REVIEW` inherited.
 - **Open for counsel (per `docs/COUNSEL_BRIEF.md`; this changes none of the flags listed there):** whether a privately held first
   name plus a label needs a notice to the people listed; whether children's first names need a stricter rule; retention.
 - **Open for the owner:** the 9 relationship labels; whether the cadence choices (7/14/30/60/90 days) suit.
+
+## Phase 6 addendum (2026-12-18): life core, one registry for the whole life file
+
+Owner: "make the project and repo and platform as one body, not separated features and pages". Risk class: LOW for code (no schema,
+no migration, no flag), but it is the place the AI advisor will later read from, so the rule is recorded here first.
+- **What:** `omega-life-core.js` declares every life-profile section once (table, write flag, columns, whether it may ever go to an
+  AI). A "Your whole life file" panel in `mylife.html` gives one export and one erase across all sections. Each section's own
+  export/erase stays; its erase button is now labelled for that section only (it said "Erase everything" while erasing one table).
+- **Honest failure:** export refuses to produce a file if any section could not be read (no silently partial file); erase reports
+  exactly which sections were and were not erased.
+- **Adding a section** (people, goals, ...) is one entry in `SECTIONS`, not new export/erase code.
+- **Money (owner said "do both"):** no new money table. Recorded decision: money joins the registry later as an opt-in section that
+  reads the existing `wealth_snapshots`, only after counsel answers `docs/COUNSEL_BRIEF.md`. Reason: `expenses.html`/`wealth.html`
+  already hold the member's figures; a second store adds liability, not capability.
+- **Advisor:** design is `docs/life-profile/ADVISOR_PLAN.md` (no code, no Edge Function, no migration yet).

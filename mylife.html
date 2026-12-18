@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<!-- omega-morph:start --><style id="omega-vt">:where(html){background-color:#0A0A0F;color-scheme:dark}@view-transition{navigation:auto}::view-transition-group(omega-morph){animation-duration:.5s;animation-timing-function:cubic-bezier(.2,.8,.2,1)}::view-transition-old(omega-morph),::view-transition-new(omega-morph){height:100%;object-fit:contain}@media(prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}</style><script id="omega-vt-morph" src="/omega-morph.js"></script><!-- omega-morph:end -->
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>&#937; SYD OMEGA 91717 &mdash; My Life</title>
+<style>
+.ml-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+.ml-sec{font-family:var(--M);font-size:12px;letter-spacing:.14em;text-transform:uppercase;padding:9px 14px;border-radius:999px;border:1px solid rgba(201,168,76,.25);background:none;color:var(--muted,#8b93a1);cursor:pointer}
+.ml-sec[aria-pressed="true"]{color:#0A0A0F;background:var(--gold,#C9A84C);border-color:var(--gold,#C9A84C)}
+.ml-sec small{opacity:.75;margin-left:6px}
+.ml-hint{font-family:var(--R);font-size:15px;line-height:1.5;color:var(--ink,#ddd);margin:0 0 14px}
+@media (max-width:560px){.ml-row{grid-template-columns:1fr}}
+</style>
+<script src="/bg.js" defer></script>
+</head>
+<body>
+<div class="shell" id="app">
+<aside class="side" id="omega-side" data-page="mylife"></aside>
+<main class="main" id="main-content">
+  <div class="topbar"><div class="t">MY LIFE<small>PRIVATE &middot; SYD OMEGA 91717</small></div></div>
+  <div class="ml-wrap">
+    <section aria-labelledby="ml-h">
+      <h1 id="ml-h" class="ml-lede" style="font-family:var(--D)">Your work, your interests, what weighs on you</h1>
+      <p class="ml-lede">Keep what you do, what you care about, what worries you and what you need, in your own words. Short is fine.</p>
+      <p class="ml-privacy">Only you can read this. It is not shown to other members or to the platform owner, and it is not sent to any AI. Write about yourself only: leave out other people's names and details, health records, and account or card numbers. You can export or erase everything at any time below.</p>
+
+      <div class="ml-tabs" id="ml-tabs" role="group" aria-label="Section"></div>
+      <p class="ml-hint" id="ml-hint"></p>
+
+      <!-- Dormant: ADDING is hidden, with a notice naming the flag, until public.platform_settings.life_profile_items_enabled is
+           true. Reading, export and erase stay outside the gate: the DELETE policy is open with the flag off, so the page must
+           not hide the member's way to see or erase what they saved. -->
+      <div data-omega-flag="life_profile_items_enabled">
+      <form class="ml-form" id="ml-form" autocomplete="off">
+        <label>Title <input id="ml-title" type="text" maxlength="140" required placeholder="In a few words"></label>
+        <label>Notes (optional) <textarea id="ml-note" maxlength="2000" placeholder="Anything you want to remember"></textarea></label>
+        <label>Look at this again on (optional) <input id="ml-review" type="date"></label>
+        <div class="ml-actions">
+          <button class="btn btn-fill" type="submit" id="ml-add" data-omega-task-id="mylife.item.add">Add</button>
+        </div>
+      </form>
+      </div>
+      <p class="ml-msg" id="ml-msg" role="status" aria-live="polite"></p>
+
+      <ul class="ml-list" id="ml-list" aria-label="Your entries"></ul>
+
+      <div class="ml-danger">
+        <div class="ml-actions">
+          <button class="btn" type="button" id="ml-export" data-omega-task-id="mylife.data.export">Export my data</button>
+          <button class="btn" type="button" id="ml-erase" data-omega-task-id="mylife.data.erase">Erase everything</button>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+</div>
+
+<script src="/omega-mylife.js" defer></script>
+</body>
+</html>

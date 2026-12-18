@@ -851,6 +851,11 @@
       "action": "delete",
       "reviewed": false,
       "why": "Member's own private goals and dreams (user_id). Delete on erasure; the member can already delete or erase-all from dreams.html, and the DELETE policy stays open when life_profile_enabled is false. PROPOSED, not yet reviewed by the owner or counsel."
+    },
+    "member_profile_items": {
+      "action": "delete",
+      "reviewed": false,
+      "why": "Member's own private work, interests, concerns and needs (user_id). Delete on erasure; the member can already delete or erase-all from mylife.html and the DELETE policy stays open when life_profile_items_enabled is false. May contain special-category data the member chose to write, which is why it is never sent to an AI and never readable by the owner. PROPOSED, not yet reviewed by the owner or counsel."
     }
   }
 }

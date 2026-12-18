@@ -51,7 +51,9 @@ class MigrationPendingBoundaryTests(unittest.TestCase):
             self.assertIsNotNone(match, path.name)
             local_versions.add(match.group(1))
         self.assertEqual(pending_versions, local_versions - self.remote_versions)
-        self.assertEqual(pending_versions, set(), "20261208204900 is applied on production (ledger read 2026-12-13); nothing is pending")
+        # 20261217222340 is applied on production (ledger read 2026-12-17). The only migration allowed to be pending is the
+        # dormant member_profile_items one, until the owner applies it and records provider evidence.
+        self.assertEqual(pending_versions, {"20261218090000"}, "only the dormant member_profile_items migration may be pending")
         self.assertIn("20261208204900", self.remote_versions)
 
     def test_provider_confirmed_november_migrations_are_live_only(self) -> None:
@@ -193,11 +195,14 @@ class MigrationPendingBoundaryTests(unittest.TestCase):
         self.assertIn("pending versions are not asserted applied", result.stdout)
 
     def test_source_drift_passes_and_strict_release_drift_blocks_pending_migration(self) -> None:
-        # Real repo: 20261208204900 is applied on production, nothing is pending, both modes pass.
-        for args in (("--source-only",), ()):
-            result = run_script("scripts/migration-drift.py", *args)
-            self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
-            self.assertIn("MIGRATION DRIFT: PASS", result.stdout)
+        # Real repo: 20261217222340 is applied on production. 20261218090000 (dormant member_profile_items) is registered
+        # pending, so source-only passes and the strict release mode must BLOCK until it is applied with evidence.
+        result = run_script("scripts/migration-drift.py", "--source-only")
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertIn("MIGRATION DRIFT: SOURCE PASS", result.stdout)
+        result = run_script("scripts/migration-drift.py")
+        self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+        self.assertIn("MIGRATION DRIFT: BLOCKED", result.stdout)
         # Blocking behaviour is still proven: a temp tree where the newest version is pending, not applied.
         import shutil
         import tempfile
@@ -215,7 +220,8 @@ class MigrationPendingBoundaryTests(unittest.TestCase):
             remote["latestRemoteMigration"] = remote["versions"][-1]
             (tmp_root / "supabase" / "remote-migrations.json").write_text(json.dumps(remote), encoding="utf-8")
             pending = json.loads(PENDING.read_text(encoding="utf-8"))
-            pending["pending"] = [{"version": newest, "file": next(p.name for p in MIGRATIONS.glob(newest + "_*.sql")),
+            real_pending = json.loads(PENDING.read_text(encoding="utf-8"))["pending"]
+            pending["pending"] = real_pending + [{"version": newest, "file": next(p.name for p in MIGRATIONS.glob(newest + "_*.sql")),
                                    "status": "PENDING_REVIEW", "liveStatus": "NOT_APPLIED", "blocksProduction": True}]
             (tmp_root / "supabase" / "pending-migrations.json").write_text(json.dumps(pending), encoding="utf-8")
             script = str(tmp_root / "scripts" / "migration-drift.py")

@@ -28,9 +28,11 @@ with the flag off update is blocked while select and erasure still work. Headles
 notice with export and erase visible; flag on save, update, edit, delete, export, erase all work; an HTML payload renders as text;
 a forced write failure shows an error and stores nothing; 0 page errors. `compute()` run in Node for the new lines.
 
-**Not applied to production.** The migration is registered `PENDING_REVIEW`/`NOT_APPLIED`, so `production-migration-gate` reports
-BLOCKED until the owner approves the live apply and the ledger is recorded. The pending-boundary tests expect exactly this one
-pending migration and go back to "nothing pending" afterwards.
+**Applied to production (2026-12-18, after the owner approved that exact call):** ledger version `20261218121156`, so the file was
+renamed to match and `remote-migrations.json` records it; `pending-migrations.json` is empty again and the pending-boundary tests
+are back to their original "nothing pending" form with the new latest version. Read back live: flag `life_profile_daily_enabled`
+= false; RLS on; four own-row policies; `anon` no privilege; `authenticated` cannot insert or update `user_id`; 0 rows. Not tested
+live: the flag-on path and cross-member isolation with real rows (none written).
 
 **Honest limits:** mood and energy are self-ratings, not health data, but the free-text fields can touch on wellbeing; the page
 says so and nothing is sent to an AI or readable by the owner. Counsel should see that before the flag flips. The average mood is

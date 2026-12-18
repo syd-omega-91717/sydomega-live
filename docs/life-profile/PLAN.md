@@ -153,3 +153,12 @@ Owner: "build the Today page". Risk class: LOW (read-only, no schema, no flag, n
 - **Hidden until there is data.** With no rows (the current state, all four flags false) or if every read fails, the panel stays
   hidden and the dashboard is unchanged. It never says "nothing to do" on the strength of failed reads.
 - **Open for the owner:** the 7-day window and the cap of 3 are defaults.
+
+## Phase 8 addendum (2026-12-18): correction, the advisor and consent already exist
+
+The Phase 4-7 addenda above say the AI advisor would need a new per-section opt-in through
+`omega_personal_context_consent_events`. That is wrong: clients cannot write that table, and the advisor already exists as
+`supabase/functions/concierge`, reading the personal context graph with account- and item-level consent. See the Correction in
+`docs/life-profile/ADVISOR_PLAN.md` (which also lists options A/B/C and a recommendation). Lesson recorded: ground against the
+existing personal context graph before adding any personal-data table (CLAUDE.md 9, "ground it against what is real here first").
+

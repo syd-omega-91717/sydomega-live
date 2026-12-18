@@ -92,11 +92,12 @@ $('dy-form').addEventListener('submit', async (e) => {
   const c = await client(); if (!c) return say('Could not reach your account.', 'err');
   $('dy-save').disabled = true;
   const existing = rows.find((x) => x.entry_date === date);
-  const res = existing
-    ? await c.from('member_daily_entries').update(Object.assign({}, body, { updated_at: new Date().toISOString() })).eq('id', existing.id).eq('updated_at', existing.updated_at).select(COLS)
-    : await c.from('member_daily_entries').insert(Object.assign({ entry_date: date }, body)).select(COLS);
+  const patch = Object.assign({}, body, { updated_at: new Date().toISOString() });
+  let res;
+  if (existing) res = await c.from('member_daily_entries').update(patch).eq('id', existing.id).eq('updated_at', existing.updated_at).select(COLS);
+  else res = await c.from('member_daily_entries').insert(Object.assign({ entry_date: date }, body)).select(COLS);
+  if (res.error) { $('dy-save').disabled = false; return say('Could not save it. Nothing was changed. If you have this page open in another tab, reload it.', 'err'); }
   $('dy-save').disabled = false;
-  if (res.error) return say('Could not save it. Nothing was changed. If you have this page open in another tab, reload it.', 'err');
   if (!res.data || !res.data.length) return say(existing
     ? 'This day was changed somewhere else since you opened it (another tab or device), so your save was not applied. Your text is still in the form. Reload the page to see the newer version, then add your changes again.'
     : 'Could not save it. Nothing was changed.', 'err');

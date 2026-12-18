@@ -3,7 +3,7 @@
   "name": "Ω Page JavaScript Binding Audit",
   "status": "STATIC_SOURCE_CORRELATION_ONLY",
   "page_count": 243,
-  "control_count": 2391,
+  "control_count": 2399,
   "direct_binding_count": 269,
   "delegated_binding_count": 871,
   "missing_local_script_count": 0,
@@ -25417,7 +25417,7 @@
     },
     {
       "page": "mylife.html",
-      "control_count": 17,
+      "control_count": 25,
       "controls_with_static_direct_bindings": 0,
       "unmatched_controls": [
         1,
@@ -25436,7 +25436,15 @@
         14,
         15,
         16,
-        17
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25
       ],
       "controls": [
         {
@@ -25621,6 +25629,93 @@
           },
           "type": "button",
           "name": null
+        },
+        {
+          "control_id": 18,
+          "tag": "form",
+          "id": "pp-form",
+          "classes": [
+            "ml-form"
+          ],
+          "attributes": {},
+          "type": null,
+          "name": null
+        },
+        {
+          "control_id": 19,
+          "tag": "input",
+          "id": "pp-name",
+          "classes": [],
+          "attributes": {},
+          "type": "text",
+          "name": null
+        },
+        {
+          "control_id": 20,
+          "tag": "select",
+          "id": "pp-rel",
+          "classes": [],
+          "attributes": {},
+          "type": null,
+          "name": null
+        },
+        {
+          "control_id": 21,
+          "tag": "select",
+          "id": "pp-cadence",
+          "classes": [],
+          "attributes": {},
+          "type": null,
+          "name": null
+        },
+        {
+          "control_id": 22,
+          "tag": "input",
+          "id": "pp-last",
+          "classes": [],
+          "attributes": {},
+          "type": "date",
+          "name": null
+        },
+        {
+          "control_id": 23,
+          "tag": "button",
+          "id": "pp-add",
+          "classes": [
+            "btn",
+            "btn-fill"
+          ],
+          "attributes": {
+            "data-omega-task-id": "mylife.people.add"
+          },
+          "type": "submit",
+          "name": null
+        },
+        {
+          "control_id": 24,
+          "tag": "button",
+          "id": "pp-export",
+          "classes": [
+            "btn"
+          ],
+          "attributes": {
+            "data-omega-task-id": "mylife.people.export"
+          },
+          "type": "button",
+          "name": null
+        },
+        {
+          "control_id": 25,
+          "tag": "button",
+          "id": "pp-erase",
+          "classes": [
+            "btn"
+          ],
+          "attributes": {
+            "data-omega-task-id": "mylife.people.erase"
+          },
+          "type": "button",
+          "name": null
         }
       ],
       "scripts": [
@@ -25628,6 +25723,7 @@
         "omega-morph.js",
         "omega-mylife-daily.js",
         "omega-mylife-overview.js",
+        "omega-mylife-people.js",
         "omega-mylife.js"
       ],
       "external_scripts": [],

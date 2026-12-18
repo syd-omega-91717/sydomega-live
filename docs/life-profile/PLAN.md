@@ -112,3 +112,16 @@ Owner: "We should build all phases." Risk class: HIGH (new personal-data table, 
 - **Sequencing (owner asked for all phases):** people (first name + relationship label only), then money (the member's own
   figures only, no money movement), then the AI advisor last. People and money stay dormant and counsel-gated per
   `docs/COUNSEL_BRIEF.md`; nothing here changes any flag in that brief.
+
+## Phase 5 addendum (2026-12-18): people, first name and relationship only, dormant
+
+Owner: "go ahead with people", under the stored default "first name plus a relationship label only". Risk class: HIGH (third-party
+personal data). `Status: AWAITING-HUMAN-REVIEW` inherited.
+- **What:** `member_people`, flag `life_profile_people_enabled` = false; a section in `mylife.html`; two overview lines.
+- **Data minimisation as the control:** no free text, surname, contact details or notes exist as columns, so they cannot be stored
+  even by a hand-crafted API call. The only extra columns are the member's own last-contact date and a cadence.
+- **Same controls as Phases 1-4:** own-row RLS, writes also need the flag, SELECT/DELETE always open, grants exclude `user_id`,
+  no owner read policy, never sent to an AI, DOM by `textContent`, every write checks `.error`, updates are version-checked.
+- **Open for counsel (per `docs/COUNSEL_BRIEF.md`; this changes none of the flags listed there):** whether a privately held first
+  name plus a label needs a notice to the people listed; whether children's first names need a stricter rule; retention.
+- **Open for the owner:** the 9 relationship labels; whether the cadence choices (7/14/30/60/90 days) suit.

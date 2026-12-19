@@ -45,6 +45,22 @@
    ]
   },
   {
+   "a": "dashboard",
+   "b": "life",
+   "weight": 8,
+   "shared_pages": [],
+   "shared_relations": [
+    "rpc:get_platform_flag",
+    "table:evolution_events",
+    "table:member_daily_entries",
+    "table:member_goals",
+    "table:member_people",
+    "table:member_profile_items",
+    "table:omega_platform_events",
+    "table:task_completions"
+   ]
+  },
+  {
    "a": "achieve",
    "b": "dashboard",
    "weight": 6,
@@ -130,18 +146,6 @@
     "table:graph_evidence",
     "table:omega_platform_events",
     "table:omega_platform_evidence",
-    "table:task_completions"
-   ]
-  },
-  {
-   "a": "dashboard",
-   "b": "life",
-   "weight": 4,
-   "shared_pages": [],
-   "shared_relations": [
-    "rpc:get_platform_flag",
-    "table:evolution_events",
-    "table:omega_platform_events",
     "table:task_completions"
    ]
   },

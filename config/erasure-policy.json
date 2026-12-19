@@ -846,6 +846,26 @@
       "action": "delete",
       "reviewed": false,
       "why": "User-owned simulated assumptions and outputs only, not provider transactions or recognized accounting records; proposed deletion on verified account erasure, subject to statutory retention review."
+    },
+    "member_goals": {
+      "action": "delete",
+      "reviewed": false,
+      "why": "Member's own private goals and dreams (user_id). Delete on erasure; the member can already delete or erase-all from dreams.html, and the DELETE policy stays open when life_profile_enabled is false. PROPOSED, not yet reviewed by the owner or counsel."
+    },
+    "member_profile_items": {
+      "action": "delete",
+      "reviewed": false,
+      "why": "Member's own private work, interests, concerns and needs (user_id). Delete on erasure; the member can already delete or erase-all from mylife.html and the DELETE policy stays open when life_profile_items_enabled is false. May contain special-category data the member chose to write, which is why it is never sent to an AI and never readable by the owner. PROPOSED, not yet reviewed by the owner or counsel."
+    },
+    "member_daily_entries": {
+      "action": "delete",
+      "reviewed": false,
+      "why": "Member's own private daily check-ins (user_id): optional mood and energy self-ratings, a win, a struggle and a plan. Delete on erasure; the member can already delete or erase-all from mylife.html and the DELETE policy stays open when life_profile_daily_enabled is false. Mood is a self-rating, but free text may touch on wellbeing, which is why it is never sent to an AI and never readable by the owner. PROPOSED, not yet reviewed by the owner or counsel."
+    },
+    "member_people": {
+      "action": "delete",
+      "reviewed": false,
+      "why": "Member's own private list of people in their life (user_id): a first name, a relationship label and the member's own stay-in-touch plan (last contact date, cadence). No surname, contact details or notes by design. Delete on erasure; the member can already delete or erase-all from mylife.html and the DELETE policy stays open when life_profile_people_enabled is false. The names are third-party personal data, which is why the table holds nothing else about them, is never sent to an AI and is never readable by the owner. PROPOSED, not yet reviewed by the owner or counsel."
     }
   }
 }

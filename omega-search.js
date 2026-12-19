@@ -253,6 +253,42 @@
   function normUrl(u){
     return String(u||'').trim().toLowerCase().replace(/\/index\.html$/,'/');
   }
+  /* PROVIDERS: private, per-query results that must NOT enter INDEX (INDEX is shared by every
+     result list, feeds Fuse, and is counted in the footer). omega-ask.js uses this for the member's
+     own life file. A provider is fn(query) -> array | Promise<array | {items, note}>, items shaped
+     {t,d,u,c,col?}. Registration works in either load order: before this file runs,
+     window.__omegaSearchProviders is a plain array that is drained below; afterwards it is a shim
+     whose push() registers directly. Results are checked before they reach innerHTML: u must be a
+     local .html path, so a provider cannot smuggle a javascript: or off-site link into the overlay. */
+  var _providers=[];
+  function registerProvider(fn){
+    if(typeof fn==='function'&&_providers.indexOf(fn)<0) _providers.push(fn);
+    return _providers.length;
+  }
+  (Array.isArray(window.__omegaSearchProviders)?window.__omegaSearchProviders:[]).forEach(registerProvider);
+  window.__omegaSearchProviders={push:registerProvider};
+  var SAFE_URL=/^\/[a-z0-9._-]+\.html(#[\w-]*)?$/i;
+  var _tok=0;
+  function runProviders(q,res){
+    var tok=++_tok; /* bumped even for a short query, so a slow answer to the previous one is dropped */
+    if(!_providers.length||String(q).trim().length<2) return;
+    Promise.all(_providers.map(function(p){
+      try{ return Promise.resolve(p(q)).then(function(o){return o;},function(){return null;}); }
+      catch(e){ return Promise.resolve(null); }
+    })).then(function(outs){
+      if(tok!==_tok||!_ov) return;
+      var extra=[],notes=[];
+      outs.forEach(function(o){
+        if(!o) return;
+        (Array.isArray(o)?o:(o.items||[])).forEach(function(it){
+          if(it&&it.t&&SAFE_URL.test(String(it.u||''))) extra.push({t:String(it.t),d:String(it.d||''),u:String(it.u),c:String(it.c||'PAGE'),col:/^#[0-9a-f]{6}$/i.test(String(it.col||''))?String(it.col):''});
+        });
+        if(!Array.isArray(o)&&o.note) notes.push(String(o.note));
+      });
+      if(!extra.length&&!notes.length) return;
+      renderResults(extra.concat(doSearch(q)),q,res,notes);
+    });
+  }
   function addItems(items){
     if(!items) return 0;
     if(!Array.isArray(items)) items=[items];
@@ -384,17 +420,20 @@
     var c=document.getElementById('omega-s-count');
     if(c)c.textContent=INDEX.length+' INDEXED';
   }
-  function renderResults(results,q,el){
+  function renderResults(results,q,el,notes){
     if(!el)return;
+    var noteHtml=(notes||[]).map(function(n){
+      return '<div style="padding:8px 16px;font-family:var(--M,\'Courier Prime\',monospace);font-size:12px;letter-spacing:1px;color:rgba(138,134,118,.75);border-bottom:1px solid rgba(201,168,76,.05)">'+esc(n)+'</div>';
+    }).join('');
     if(!results.length){
       el.innerHTML='<div style="padding:20px;text-align:center;font-family:var(--M,\'Courier Prime\',monospace);font-size:12px;letter-spacing:2px;color:rgba(138,134,118,.4)">NO RESULTS FOR “'+esc(String(q).toUpperCase())+'” · TRY A DIFFERENT TERM</div>';
       return;
     }
-    el.innerHTML=results.map(function(item){
-      var col=CAT_COLORS[item.c]||'var(--gold,#C9A84C)';
+    el.innerHTML=noteHtml+results.map(function(item){
+      var col=item.col||CAT_COLORS[item.c]||'var(--gold,#C9A84C)';
       return '<a href="'+esc(item.u)+'" style="display:block;padding:11px 16px;text-decoration:none;border-bottom:1px solid rgba(201,168,76,.05);color:inherit;transition:background .12s" class="omega-s-hit">'
         +'<div style="display:flex;align-items:center;gap:8px;margin-bottom:3px">'
-          +'<span style="font-family:var(--M,\'Courier Prime\',monospace);font-size:12px;letter-spacing:2px;color:'+col+';border:1px solid;border-color:'+col+'33;padding:1px 7px;border-radius:10px;flex-shrink:0">'+item.c+'</span>'
+          +'<span style="font-family:var(--M,\'Courier Prime\',monospace);font-size:12px;letter-spacing:2px;color:'+col+';border:1px solid;border-color:'+col+'33;padding:1px 7px;border-radius:10px;flex-shrink:0">'+esc(item.c)+'</span>'
           +'<span style="font-family:var(--R,\'Rajdhani\',sans-serif);font-size:var(--fs-2,14px);font-weight:600">'+highlight(item.t,q)+'</span>'
         +'</div>'
         +'<div style="font-family:var(--M,\'Courier Prime\',monospace);font-size:12px;color:rgba(138,134,118,.6);padding-left:60px">'+esc(item.d.slice(0,80))+'</div>'
@@ -446,7 +485,7 @@
     var res=document.getElementById('omega-s-res');
     if(inp){
       inp.focus();
-      inp.addEventListener('input',function(){_sel=-1;renderResults(doSearch(inp.value),inp.value,res);});
+      inp.addEventListener('input',function(){_sel=-1;renderResults(doSearch(inp.value),inp.value,res);runProviders(inp.value,res);});
       /* Show top 8 on open */
       renderResults(INDEX.slice(0,8),'',res);
     }
@@ -478,5 +517,5 @@
     e.preventDefault();
     openSearch();
   });
-  window.OmegaSearch={open:openSearch,close:closeSearch,search:doSearch,addItems:addItems,count:function(){return INDEX.length;}};
+  window.OmegaSearch={open:openSearch,close:closeSearch,search:doSearch,addItems:addItems,registerProvider:registerProvider,count:function(){return INDEX.length;}};
 })();

@@ -32,7 +32,7 @@
 .omega-domain-hub-module:hover{transform:translateY(-2px);border-color:rgba(201,168,76,.46);background:linear-gradient(135deg,rgba(201,168,76,.09),rgba(0,229,255,.035))}
 .omega-domain-hub-module[aria-pressed=true]{border-color:rgba(0,229,255,.58);background:linear-gradient(135deg,rgba(0,229,255,.09),rgba(201,168,76,.06))}
 .omega-domain-hub-module-name{font:600 14px/1.3 "Rajdhani",sans-serif;letter-spacing:.035em}
-.omega-domain-hub-module-path{display:block;margin-top:3px;color:rgba(232,236,245,.43);font:10px/1.3 "Courier Prime",monospace}
+.omega-domain-hub-module-path{display:none;margin-top:3px;color:rgba(232,236,245,.43);font:10px/1.3 "Courier Prime",monospace}
 .omega-domain-hub-module-arrow{flex:0 0 auto;color:#C9A84C;font:16px/1 "Courier Prime",monospace}
 .omega-domain-hub-results-note{margin:10px 0 0;color:rgba(232,236,245,.48);font:11px/1.5 "Courier Prime",monospace}
 .omega-domain-hub-view{display:none;margin-top:18px;padding-top:16px;border-top:1px solid rgba(201,168,76,.18)}
@@ -82,4 +82,34 @@ body.omega-embedded main>*{max-width:100%}
 @media(prefers-reduced-motion:reduce){
   .omega-domain-hub-action,.omega-domain-hub-module,.omega-domain-hub-protected-link{transition:none}
   .omega-domain-hub-action:hover,.omega-domain-hub-module:hover,.omega-domain-hub-protected-link:hover{transform:none}
+}
+
+/* CALM BY DEFAULT (2026-12-17). The panel starts as a title, a search box and one Browse button; the module tiles open on
+   demand. File paths are developer detail and live in each tile's tooltip. The 'access specialist modules ... remain in force'
+   copy described the plumbing, not the page, so it is gone. To undo: delete this block and the is-collapsed lines in the JS. */
+.omega-domain-hub-copy{display:none}
+.omega-domain-hub-console.is-collapsed{padding:12px clamp(14px,2vw,20px);margin-bottom:14px}
+.omega-domain-hub-console.is-collapsed .omega-domain-hub-kicker,
+.omega-domain-hub-console.is-collapsed .omega-domain-hub-count,
+.omega-domain-hub-console.is-collapsed .omega-domain-hub-results,
+.omega-domain-hub-console.is-collapsed .omega-domain-hub-results-note,
+.omega-domain-hub-console.is-collapsed .omega-domain-hub-protected,
+.omega-domain-hub-console.is-collapsed .omega-domain-hub-showall{display:none}
+.omega-domain-hub-console.is-collapsed .omega-domain-hub-title{margin:0;font-size:clamp(16px,2vw,20px)}
+.omega-domain-hub-console.is-collapsed .omega-domain-hub-controls{margin:10px 0 0}
+
+/* ONE NAME PER PLACE (2026-12-17) -------------------------------------------
+   On a hub page the first screen named the same place three times: the page
+   <h1> ("COMMAND"), the mission bar ("HOME · COMMAND BRIDGE") and this panel's
+   own title. The <h1> was also flush against the sidebar rail on pages whose
+   <main> has no left padding. When the panel is present it already names the
+   place, so the <h1> stays in the DOM for screen readers and document outline
+   but is not painted. Not display:none -- that would drop it from the
+   accessibility tree. Listed pages only: the panel title matches the heading on
+   these five; on sovereign-ai the panel says "Arena" and the heading is the
+   only place the member sees "Sovereign AI". Without :has() support the
+   heading simply stays visible. */
+.shell:has(#omega-side:is([data-page=dashboard],[data-page=profile],[data-page=cosmos],[data-page=vault],[data-page=services])) .omega-domain-hub-root > h1.omega-domain-page-title{
+  position:absolute!important;width:1px!important;height:1px!important;margin:-1px!important;
+  padding:0!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important;
 }

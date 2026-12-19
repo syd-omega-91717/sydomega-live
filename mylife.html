@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<!-- omega-morph:start --><style id="omega-vt">:where(html){background-color:#0A0A0F;color-scheme:dark}@view-transition{navigation:auto}::view-transition-group(omega-morph){animation-duration:.5s;animation-timing-function:cubic-bezier(.2,.8,.2,1)}::view-transition-old(omega-morph),::view-transition-new(omega-morph){height:100%;object-fit:contain}@media(prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}</style><script id="omega-vt-morph" src="/omega-morph.js"></script><!-- omega-morph:end -->
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>&#937; SYD OMEGA 91717 &mdash; My Life</title>
+<style>
+.mo{margin:0 0 20px;padding:14px 16px;border:1px solid rgba(201,168,76,.22);border-radius:12px;background:rgba(255,255,255,.02)}
+.mo h2{font-family:var(--M);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold,#C9A84C);margin:0 0 10px}
+.mo-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.mo-line{font-family:var(--R);font-size:15px;line-height:1.5;color:var(--ink,#ddd);padding-left:12px;border-left:3px solid rgba(139,147,161,.5)}
+.mo-warn{border-left-color:var(--crim,#e5484d)}.mo-good{border-left-color:var(--green,#3fb68b)}.mo-tip{border-left-color:var(--cyan,#4cc3d9)}
+.mo-empty{font-family:var(--R);font-size:15px;line-height:1.5;color:var(--muted,#8b93a1);margin:0}
+.mo-note{font-family:var(--R);font-size:13px;color:var(--muted,#8b93a1);margin:10px 0 0}
+.ml-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+.ml-sec{font-family:var(--M);font-size:12px;letter-spacing:.14em;text-transform:uppercase;padding:9px 14px;border-radius:999px;border:1px solid rgba(201,168,76,.25);background:none;color:var(--muted,#8b93a1);cursor:pointer}
+.ml-sec[aria-pressed="true"]{color:#0A0A0F;background:var(--gold,#C9A84C);border-color:var(--gold,#C9A84C)}
+.ml-sec small{opacity:.75;margin-left:6px}
+.ml-hint{font-family:var(--R);font-size:15px;line-height:1.5;color:var(--ink,#ddd);margin:0 0 14px}
+@media (max-width:560px){.ml-row{grid-template-columns:1fr}}
+</style>
+<script src="/bg.js" defer></script>
+</head>
+<body>
+<div class="shell" id="app">
+<aside class="side" id="omega-side" data-page="mylife"></aside>
+<main class="main" id="main-content">
+  <div class="topbar"><div class="t">MY LIFE<small>PRIVATE &middot; SYD OMEGA 91717</small></div></div>
+  <div class="ml-wrap">
+    <section aria-labelledby="ml-h">
+      <h1 id="ml-h" class="ml-lede" style="font-family:var(--D)">Your work, your interests, what weighs on you</h1>
+      <p class="ml-lede">Keep what you do, what you care about, what worries you and what you need, in your own words. Short is fine.</p>
+      <p class="ml-privacy">Only you can read this. It is not shown to other members or to the platform owner, and it is not sent to any AI. Write about yourself only: leave out other people's names and details, health records, and account or card numbers. You can export or erase everything at any time below.</p>
+
+      <section class="mo" aria-labelledby="mo-h">
+        <h2 id="mo-h">Your overview</h2>
+        <div id="mo-body" aria-live="polite"><p class="mo-empty">Loading your overview.</p></div>
+        <p class="mo-note">Worked out on this page from your own entries only. Nothing is sent anywhere, and no other member's data is used.</p>
+      </section>
+
+      <div class="ml-tabs" id="ml-tabs" role="group" aria-label="Section"></div>
+      <p class="ml-hint" id="ml-hint"></p>
+
+      <!-- Dormant: ADDING is hidden, with a notice naming the flag, until public.platform_settings.life_profile_items_enabled is
+           true. Reading, export and erase stay outside the gate: the DELETE policy is open with the flag off, so the page must
+           not hide the member's way to see or erase what they saved. -->
+      <div data-omega-flag="life_profile_items_enabled">
+      <form class="ml-form" id="ml-form" autocomplete="off">
+        <label>Title <input id="ml-title" type="text" maxlength="140" required placeholder="In a few words"></label>
+        <label>Notes (optional) <textarea id="ml-note" maxlength="2000" placeholder="Anything you want to remember"></textarea></label>
+        <label>Look at this again on (optional) <input id="ml-review" type="date"></label>
+        <div class="ml-actions">
+          <button class="btn btn-fill" type="submit" id="ml-add" data-omega-task-id="mylife.item.add">Add</button>
+        </div>
+      </form>
+      </div>
+      <p class="ml-msg" id="ml-msg" role="status" aria-live="polite"></p>
+
+      <ul class="ml-list" id="ml-list" aria-label="Your entries"></ul>
+
+      <div class="ml-danger">
+        <div class="ml-actions">
+          <button class="btn" type="button" id="ml-export" data-omega-task-id="mylife.data.export">Export my data</button>
+          <button class="btn" type="button" id="ml-erase" data-omega-task-id="mylife.data.erase">Erase this section</button>
+        </div>
+      </div>
+    </section>
+
+      <section class="mo" aria-labelledby="dy-h" id="dy-section">
+        <h2 id="dy-h">Daily check-in</h2>
+        <p class="ml-hint">One short entry a day: how the day felt, one win, one struggle, what you plan next. Mood and energy are your own 1&ndash;5 ratings, not a health record. Only you can read it; it is not shown to the owner or sent to any AI.</p>
+        <!-- Dormant: SAVING is hidden until public.platform_settings.life_profile_daily_enabled is true. Reading, export and erase
+             stay outside the gate, as above. -->
+        <div data-omega-flag="life_profile_daily_enabled">
+        <form class="ml-form" id="dy-form" autocomplete="off">
+          <label>Date <input id="dy-date" type="date" required></label>
+          <label>Mood (1 low &ndash; 5 high) <select id="dy-mood"><option value="">&mdash;</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
+          <label>Energy (1 low &ndash; 5 high) <select id="dy-energy"><option value="">&mdash;</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
+          <label>One win <textarea id="dy-win" maxlength="500"></textarea></label>
+          <label>One struggle <textarea id="dy-struggle" maxlength="500"></textarea></label>
+          <label>Plan <textarea id="dy-plan" maxlength="1000" placeholder="What you want to do next"></textarea></label>
+          <div class="ml-actions"><button class="btn btn-fill" type="submit" id="dy-save" data-omega-task-id="mylife.daily.save">Save this day</button></div>
+        </form>
+        </div>
+        <p class="ml-msg" id="dy-msg" role="status" aria-live="polite"></p>
+        <ul class="ml-list" id="dy-list" aria-label="Your recent check-ins"></ul>
+        <div class="ml-actions">
+          <button class="btn" type="button" id="dy-export" data-omega-task-id="mylife.daily.export">Export check-ins</button>
+          <button class="btn" type="button" id="dy-erase" data-omega-task-id="mylife.daily.erase">Erase all check-ins</button>
+        </div>
+      </section>
+
+      <section class="mo" aria-labelledby="pp-h" id="pp-section">
+        <h2 id="pp-h">People in my life</h2>
+        <p class="ml-hint">Only a first name and how you know them, so you can keep track of who you want to stay in touch with. Do not enter surnames, phone numbers, addresses or anything else about them. For a child, a first name or initial is enough. Only you can read this; it is not shown to the owner or sent to any AI.</p>
+        <!-- Dormant: ADDING is hidden until public.platform_settings.life_profile_people_enabled is true. Reading, export and erase
+             stay outside the gate, as above. -->
+        <div data-omega-flag="life_profile_people_enabled">
+        <form class="ml-form" id="pp-form" autocomplete="off">
+          <label>First name <input id="pp-name" type="text" maxlength="60" required></label>
+          <label>How you know them <select id="pp-rel"><option value="">&mdash;</option><option value="partner">Partner</option><option value="parent">Parent</option><option value="child">Child</option><option value="sibling">Sibling</option><option value="relative">Relative</option><option value="friend">Friend</option><option value="colleague">Colleague</option><option value="mentor">Mentor</option><option value="other">Other</option></select></label>
+          <label>Stay in touch every (optional) <select id="pp-cadence"><option value="">No reminder</option><option value="7">7 days</option><option value="14">14 days</option><option value="30">30 days</option><option value="60">60 days</option><option value="90">90 days</option></select></label>
+          <label>Last contact (optional) <input id="pp-last" type="date"></label>
+          <div class="ml-actions"><button class="btn btn-fill" type="submit" id="pp-add" data-omega-task-id="mylife.people.add">Add</button></div>
+        </form>
+        </div>
+        <p class="ml-msg" id="pp-msg" role="status" aria-live="polite"></p>
+        <ul class="ml-list" id="pp-list" aria-label="People in your life"></ul>
+        <div class="ml-actions">
+          <button class="btn" type="button" id="pp-export" data-omega-task-id="mylife.people.export">Export my list</button>
+          <button class="btn" type="button" id="pp-erase" data-omega-task-id="mylife.people.erase">Erase my list</button>
+        </div>
+      </section>
+      <section class="mo" aria-labelledby="lc-h" id="lc-panel">
+        <h2 id="lc-h">Your whole life file</h2>
+        <p class="ml-hint">Everything you keep here is private to you. Nothing in My Life is sent to any AI on its own. You can copy a goal or an entry into Personal Context; an AI can read that copy only if you allow it there. Check-ins and people cannot be copied, and people's names are never sent.</p>
+        <ul class="ml-list" id="lc-sections" aria-label="What each section shares"></ul>
+        <p class="ml-msg" id="lc-msg" role="status" aria-live="polite"></p>
+        <div class="ml-actions">
+          <button class="btn" type="button" id="lc-export" data-omega-task-id="mylife.all.export">Export everything</button>
+          <button class="btn" type="button" id="lc-erase" data-omega-task-id="mylife.all.erase">Erase everything</button>
+        </div>
+      </section>
+  </div>
+</main>
+</div>
+
+<script src="/omega-life-core.js" defer></script>
+<script src="/omega-mylife.js" defer></script>
+<script src="/omega-mylife-overview.js" defer></script>
+<script src="/omega-mylife-daily.js" defer></script>
+<script src="/omega-mylife-people.js" defer></script>
+</body>
+</html>

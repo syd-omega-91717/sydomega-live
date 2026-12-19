@@ -38,7 +38,7 @@ effectively invisible unless invoked by exact name.
 | `supabase` | yes | 3 | 3,207 | CLAUDE.md, README.md | 2026-08-30 |
 | `supabase-postgres-best-practices` | yes | 35 | 807 | CLAUDE.md, README.md | 2026-08-30 |
 | `supabase-server` | yes | — | 5,099 | CLAUDE.md, README.md | 2026-10-02 |
-| `verify-in-browser` | yes | 4 | 2,538 | CLAUDE.md, README.md | 2026-12-14 |
+| `verify-in-browser` | yes | 5 | 2,538 | CLAUDE.md, README.md | 2026-12-14 |
 | `visual-assets` | yes | — | 1,603 | CLAUDE.md, README.md | 2026-11-01 |
 | `web-trend-scout` | yes | — | 1,090 | CLAUDE.md, README.md | 2026-08-11 |
 
@@ -74,7 +74,7 @@ session. They are loaded on demand, so that total is a ceiling, not a per-sessio
   - carries: `CHANGELOG.md`, `references/_contributing.md`, `references/_sections.md`, `references/_template.md`, `references/advanced-full-text-search.md`, `references/advanced-jsonb-indexing.md`, `references/conn-idle-timeout.md`, `references/conn-limits.md`, `references/conn-pooling.md`, `references/conn-prepared-statements.md`, `references/data-batch-inserts.md`, `references/data-n-plus-one.md`, `references/data-pagination.md`, `references/data-upsert.md`, `references/lock-advisory.md`, `references/lock-deadlock-prevention.md`, `references/lock-short-transactions.md`, `references/lock-skip-locked.md`, `references/monitor-explain-analyze.md`, `references/monitor-pg-stat-statements.md`, `references/monitor-vacuum-analyze.md`, `references/query-composite-indexes.md`, `references/query-covering-indexes.md`, `references/query-index-types.md`, `references/query-missing-indexes.md`, `references/query-partial-indexes.md`, `references/schema-constraints.md`, `references/schema-data-types.md`, `references/schema-foreign-key-indexes.md`, `references/schema-lowercase-identifiers.md`, `references/schema-partitioning.md`, `references/schema-primary-keys.md`, `references/security-privileges.md`, `references/security-rls-basics.md`, `references/security-rls-performance.md`
 - **`supabase-server`** — Use when planning or writing server-side code that uses `@supabase/server` — Edge Functions, Hono apps, webhook handlers, or any backend that creates…
 - **`verify-in-browser`** — Verify a change to sydomega-live by rendering the real pages in headless Chromium, and run repo-wide scans (page errors, mobile tap targets, horizontal…
-  - carries: `harness/sbstub.js`, `harness/scan.js`, `harness/serve.js`, `harness/session.js`
+  - carries: `harness/presentation-audit.js`, `harness/sbstub.js`, `harness/scan.js`, `harness/serve.js`, `harness/session.js`
 - **`visual-assets`** — Design or change any visual element of sydomega-live — SVG assets, sigils, emblems, share cards, page marks, palette, typography — so it matches the…
 - **`web-trend-scout`** — Researches external platforms, APIs, and open-source trends via real web search, then writes a proposal-only feature idea grounded in this repo's actual…
 
@@ -94,12 +94,12 @@ Counted at generation time. These are the numbers that kept going stale in prose
 
 | What | Count |
 |---|---|
-| `.html` pages | 241 |
-| pages loading `bg.js` | 241 of 241 |
-| `omega-*.js` modules | 308 (3223 KB) |
-| root `.js` files | 327 |
+| `.html` pages | 243 |
+| pages loading `bg.js` | 243 of 243 |
+| `omega-*.js` modules | 322 (3317 KB) |
+| root `.js` files | 341 |
 | `supabase/*.sql` (flat bag) | 127 |
-| `supabase/migrations/*.sql` | 444 (107 numbered `NNNN_`, 337 timestamped) |
+| `supabase/migrations/*.sql` | 448 (107 numbered `NNNN_`, 341 timestamped) |
 | Edge Functions | 28 |
 | skills | 23 |
 | agent definitions | 2 |
@@ -125,7 +125,7 @@ Migration replay and production migration-history evidence are maintained in
 registry links to that canonical source rather than duplicating dated run IDs,
 migration counts, or point-in-time production parity claims.
 
-**`bg.js` is loaded by all 241 pages.** It is a hard single point of
+**`bg.js` is loaded by all 243 pages.** It is a hard single point of
 failure for the entire platform, not a partial one — if it fails to parse, every
 page is down. This is why `node --check` on it gates CI.
 

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<!-- omega-morph:start --><style id="omega-vt">:where(html){background-color:#0A0A0F;color-scheme:dark}@view-transition{navigation:auto}::view-transition-group(omega-morph){animation-duration:.5s;animation-timing-function:cubic-bezier(.2,.8,.2,1)}::view-transition-old(omega-morph),::view-transition-new(omega-morph){height:100%;object-fit:contain}@media(prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}</style><script id="omega-vt-morph" src="/omega-morph.js"></script><!-- omega-morph:end -->
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>&#937; SYD OMEGA 91717 &mdash; Goals &amp; Dreams</title>
+<style>
+.gd-wrap{padding:20px var(--pad,20px) 80px;max-width:860px}
+.gd-lede{font-family:var(--R);font-size:var(--fs-3,16px);line-height:1.6;color:var(--ink,#ddd);margin:0 0 18px}
+.gd-privacy{font-family:var(--M);font-size:12px;letter-spacing:.08em;line-height:1.7;color:var(--muted,#8b93a1);border-left:2px solid var(--gold,#C9A84C);padding:6px 12px;margin:0 0 22px}
+.gd-form{display:grid;gap:10px;margin:0 0 26px}
+.gd-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.gd-form label{display:grid;gap:4px;font-family:var(--M);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted,#8b93a1)}
+.gd-form input,.gd-form select,.gd-form textarea{font-family:var(--R);font-size:16px;padding:10px 12px;color:var(--ink,#ddd);background:rgba(255,255,255,.04);border:1px solid rgba(201,168,76,.25);border-radius:8px;width:100%}
+.gd-form textarea{min-height:84px;resize:vertical}
+.gd-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.gd-msg{font-family:var(--M);font-size:12px;letter-spacing:.08em;min-height:1.4em;color:var(--muted,#8b93a1)}
+.gd-msg.err{color:#ff7a7a}.gd-msg.ok{color:#7be0a3}
+.gd-list{display:grid;gap:10px;margin:0 0 26px;padding:0;list-style:none}
+.gd-item{border:1px solid rgba(201,168,76,.18);border-radius:10px;padding:14px 16px;background:rgba(10,10,15,.55)}
+.gd-item.done{opacity:.65}.gd-item.dropped{opacity:.45}
+.gd-top{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.gd-kind{font-family:var(--M);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold,#C9A84C)}
+.gd-title{font-family:var(--D);font-size:var(--fs-3,16px);color:#ECE8DC;margin:0;flex:1;min-width:0;overflow-wrap:anywhere}
+.gd-meta{font-family:var(--M);font-size:12px;letter-spacing:.1em;color:var(--muted,#8b93a1);margin-top:6px}
+.gd-note{font-family:var(--R);font-size:15px;line-height:1.5;color:var(--ink,#ddd);margin:8px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.gd-btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.gd-empty{font-family:var(--M);font-size:12px;letter-spacing:.1em;color:var(--muted,#8b93a1);padding:18px;border:1px dashed rgba(201,168,76,.2);border-radius:10px;text-align:center}
+.gd-danger{margin-top:8px;padding-top:18px;border-top:1px solid rgba(255,255,255,.08)}
+@media (max-width:560px){.gd-row{grid-template-columns:1fr}}
+</style>
+<script src="/bg.js" defer></script>
+</head>
+<body>
+<div class="shell" id="app">
+<aside class="side" id="omega-side" data-page="dreams"></aside>
+<main class="main" id="main-content">
+  <div class="topbar"><div class="t">GOALS &amp; DREAMS<small>PRIVATE &middot; SYD OMEGA 91717</small></div></div>
+  <div class="gd-wrap">
+    <section aria-labelledby="gd-h">
+      <h1 id="gd-h" class="gd-lede" style="font-family:var(--D)">What do you want, and by when?</h1>
+      <p class="gd-lede">Write down the goals you are working on and the dreams you are not ready to schedule yet. Keep it short; you can change it any time.</p>
+      <p class="gd-privacy">Only you can read this. It is not shown to other members or to the platform owner, and it is not sent to any AI. You can export it or erase it at any time below.</p>
+
+      <!-- Dormant: ADDING is hidden, with a notice naming the flag, until public.platform_settings.life_profile_enabled is
+           true. Reading, export and erase stay outside the gate: the DELETE policy is open with the flag off, so the
+           page must not hide the member's way to see or erase what they saved. -->
+      <div data-omega-flag="life_profile_enabled">
+      <form class="gd-form" id="gd-form" autocomplete="off">
+        <div class="gd-row">
+          <label>Type
+            <select id="gd-kind"><option value="goal">Goal</option><option value="dream">Dream</option></select>
+          </label>
+          <label>Horizon
+            <select id="gd-horizon">
+              <option value="week">This week</option><option value="month">This month</option>
+              <option value="year">This year</option><option value="someday" selected>Someday</option>
+            </select>
+          </label>
+        </div>
+        <label>Title <input id="gd-title" type="text" maxlength="140" required placeholder="In a few words"></label>
+        <label>Notes (optional) <textarea id="gd-note" maxlength="2000" placeholder="Why it matters, first step, anything you want to remember"></textarea></label>
+        <div class="gd-actions">
+          <button class="btn btn-fill" type="submit" id="gd-add" data-omega-task-id="dreams.goal.add">Add</button>
+        </div>
+      </form>
+      </div>
+      <p class="gd-msg" id="gd-msg" role="status" aria-live="polite"></p>
+
+      <ul class="gd-list" id="gd-list" aria-label="Your goals and dreams"></ul>
+
+      <div class="gd-danger">
+        <div class="gd-actions">
+          <button class="btn" type="button" id="gd-export" data-omega-task-id="dreams.data.export">Export my data</button>
+          <button class="btn" type="button" id="gd-erase" data-omega-task-id="dreams.data.erase">Erase everything</button>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+</div>
+
+<script src="/omega-life-core.js" defer></script>
+<script src="/omega-dreams.js" defer></script>
+</body>
+</html>

@@ -249,31 +249,29 @@
     }
   });
 
-  /* Register dashboard tour (default) — pages can override or add more */
+  /* Register dashboard tour (default). Three plain steps that point at what the Today page shows now:
+     today's three, the six doors, the dock. The old four (command bar, a formula, KPI row, "welcome")
+     taught a layout that Calm view no longer draws and spoke the jargon the platform is trying to lose.
+     buildTour() drops any step whose target is absent or hidden, so a view without the doors (Calm off)
+     or without a dock (phone) simply shows fewer steps. Pages can override or add more. */
   API.register('dashboard', [
     {
-      target: '.topbar',
-      title: 'SOVEREIGN COMMAND BAR',
-      text: 'Your authority level, navigation, and live stats are always visible here. Press <kbd style="background:rgba(201,168,76,.1);border:1px solid rgba(201,168,76,.2);padding:0 5px;border-radius:2px">?</kbd> anytime for keyboard shortcuts.',
+      target: '[data-omega-daily] .odl-title',
+      title: 'START HERE',
+      text: 'Today\u2019s three: a word game, a short quiz and a film. They change every day.',
       placement: 'bottom'
+    },
+    {
+      target: '.calm-doors',
+      title: 'SIX DOORS',
+      text: 'Everything on the platform sits behind one of these six doors.',
+      placement: 'top'
     },
     {
       target: '#omega-side, .side',
-      title: 'NAVIGATION SPINE',
-      text: 'Click any icon to navigate. Or press <kbd style="background:rgba(201,168,76,.1);border:1px solid rgba(201,168,76,.2);padding:0 5px;border-radius:2px">g</kbd> then a letter — try <kbd style="background:rgba(201,168,76,.1);border:1px solid rgba(201,168,76,.2);padding:0 5px;border-radius:2px">g d</kbd> for Dashboard. The rest of the platform is one tap away under <b>MORE</b>.',
+      title: 'THE DOCK',
+      text: 'The same six doors stay with you on every page. Press \u2630 to search all pages.',
       placement: 'right'
-    },
-    {
-      target: '.kpi-row',
-      title: 'YOUR SOVEREIGN METRICS',
-      text: 'Live KPIs drawn from your matrix position. Every task you complete advances these numbers in real time.',
-      placement: 'bottom'
-    },
-    {
-      target: null,
-      title: 'WELCOME TO THE PLATFORM',
-      text: 'Ω SYD OMEGA 91717 is a living sovereign system. Complete tasks to advance your authority. Explore the Gates, Evolution, and Knowledge tracks to grow across all three axes.',
-      placement: 'top'
     },
   ]);
 

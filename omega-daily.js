@@ -143,6 +143,10 @@
       '.odl-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px}' +
       '.odl-card{border-radius:12px;border:1px solid rgba(255,255,255,.08);background:rgba(4,6,10,.55);padding:14px;display:flex;flex-direction:column;gap:10px;min-height:190px}' +
       '.odl-card.done{border-color:rgba(63,178,127,.45)}' +
+      '.odl-hint{display:flex;gap:6px;align-items:center;margin:2px 0 4px}.odl-hint.rows{flex-direction:column;align-items:flex-start;gap:5px}.odl-hint .r{display:flex;gap:5px}' +
+      '.odl-hint i{display:block;width:30px;height:30px;box-sizing:border-box;border-radius:6px;border:1px solid color-mix(in srgb,var(--odl-c,var(--gold)) 38%,transparent);background:color-mix(in srgb,var(--odl-c,var(--gold)) 6%,transparent)}' +
+      '.odl-hint i.on{background:color-mix(in srgb,var(--odl-c,var(--gold)) 22%,transparent);border-color:var(--odl-c,var(--gold))}' +
+      '.odl-hint.pips i{width:36px;height:36px;border-radius:50%;font:normal 600 14px/34px var(--M);text-align:center;color:var(--odl-c,var(--gold))}' +
       '.odl-k{font-family:var(--M);font-size:12px;letter-spacing:2px;color:var(--odl-c,var(--gold))}' +
       '.odl-h{font-family:var(--R);font-size:var(--fs-3,16px);font-weight:600;color:var(--ink);line-height:1.3}' +
       '.odl-p{font-family:var(--R);font-size:14px;color:var(--muted);line-height:1.45}' +
@@ -213,6 +217,22 @@
     var n = 0;
     (function wait() { if (window.OmegaArcade) return cb(); if (++n < 80) setTimeout(wait, 150); })();
   }
+  /* A decorative preview of the game's own shape (a board of tiles, three pips) so the card is not 100px of
+     empty space above its button. aria-hidden: it carries no information the heading does not. */
+  function hintTiles() {
+    var w = el('div', 'odl-hint rows'); w.setAttribute('aria-hidden', 'true');
+    for (var r = 0; r < 2; r++) {
+      var row = el('div', 'r');
+      for (var k = 0; k < 5; k++) row.appendChild(el('i', r === 0 && k < 2 ? 'on' : ''));
+      w.appendChild(row);
+    }
+    return w;
+  }
+  function hintPips() {
+    var w = el('div', 'odl-hint pips'); w.setAttribute('aria-hidden', 'true');
+    for (var k = 1; k <= 3; k++) { var i = el('i', k === 1 ? 'on' : ''); i.textContent = String(k); w.appendChild(i); }
+    return w;
+  }
   function wordCard() {
     var c = el('div', 'odl-card'); c.style.setProperty('--odl-c', 'var(--cyan)');
     function paint() {
@@ -226,6 +246,7 @@
       } else {
         c.appendChild(el('div', 'odl-h', 'Five letters. Six tries.'));
         c.appendChild(el('div', 'odl-p', 'The same word for every member today.'));
+        c.appendChild(hintTiles());
         c.appendChild(btn('PLAY TODAY’S WORD', function () { loadArcade(function () { window.OmegaArcade.open('oracle'); }); }));
       }
     }
@@ -273,6 +294,7 @@
       }
       c.appendChild(el('div', 'odl-h', 'Three questions, three sectors.'));
       c.appendChild(el('div', 'odl-p', 'About a minute. Every answer explained.'));
+      c.appendChild(hintPips());
       c.appendChild(btn('START', function () {
         bank().then(function (b) { run(pickQuestions(b), 0, 0); }, function () {
           c.appendChild(el('div', 'odl-p', 'The question bank could not be loaded. Try again shortly.'));

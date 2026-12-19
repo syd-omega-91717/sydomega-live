@@ -1,0 +1,42 @@
+/* Ω CALM HUBS — see omega-calm-hubs.js. Scoped to html[data-omega-calm] (the per-viewer Calm switch in bg.js, default
+   ON): with Calm off, the hub pages are exactly as before and the strip this module adds is hidden. Loaded after
+   omega-domain-hub.css so equal-specificity ties go to this file; selectors carry the html[...] prefix regardless. */
+
+/* The four stacked bands collapse behind one control; "All N modules" adds .calm-hub-open to the hub root. */
+html[data-omega-calm] .omega-domain-hub-root.calm-hub-ready:not(.calm-hub-open):not(.omega-domain-hub-view-active) .omega-domain-hub-console,
+html[data-omega-calm] .omega-domain-hub-root.calm-hub-ready:not(.calm-hub-open):not(.omega-domain-hub-view-active) .omega-module-picker,
+html[data-omega-calm] .omega-domain-hub-root.calm-hub-ready:not(.calm-hub-open):not(.omega-domain-hub-view-active) #hub-tools,
+html[data-omega-calm] .omega-domain-hub-root.calm-hub-ready:not(.calm-hub-open):not(.omega-domain-hub-view-active) #omega-workspace{display:none!important}
+
+html:not([data-omega-calm]) .calm-hub{display:none!important}
+
+.calm-hub{--c:#C9A84C;margin:8px clamp(12px,2vw,24px) 22px}
+.calm-hub-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 2px 12px}
+.calm-hub-head h2{margin:0;font-family:var(--D);font-size:clamp(15px,1.5vw,18px);font-weight:600;letter-spacing:.12em;color:#ECE8DC}
+.calm-hub-all{font-family:var(--M);font-size:12px;letter-spacing:.16em;text-transform:uppercase;padding:9px 16px;border-radius:999px;cursor:pointer;
+  color:var(--c);background:color-mix(in srgb,var(--c) 8%,transparent);border:1px solid color-mix(in srgb,var(--c) 38%,transparent);transition:background .25s,border-color .25s}
+.calm-hub-all:hover,.calm-hub-all:focus-visible{background:color-mix(in srgb,var(--c) 16%,transparent);border-color:var(--c);outline:none}
+.calm-hub-all::after{content:" \25BE";display:inline-block;transition:transform .25s}
+.calm-hub-all[aria-expanded="true"]::after{transform:rotate(180deg)}
+
+.calm-hub-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.calm-hub-tile{font:inherit;text-align:left;cursor:pointer;position:relative;display:flex;align-items:center;gap:14px;min-height:72px;padding:14px 44px 14px 14px;border-radius:16px;text-decoration:none;color:inherit;overflow:hidden;
+  border:1px solid color-mix(in srgb,var(--c) 24%,transparent);
+  background:radial-gradient(130% 160% at 100% 0%,color-mix(in srgb,var(--c) 13%,transparent),transparent 62%),linear-gradient(170deg,rgba(18,20,30,.9),rgba(9,11,18,.9));
+  transition:transform .25s cubic-bezier(.2,.8,.2,1),border-color .25s,box-shadow .25s}
+.calm-hub-tile:hover,.calm-hub-tile:focus-visible{transform:translateY(-3px);border-color:color-mix(in srgb,var(--c) 70%,transparent);box-shadow:0 18px 40px -24px var(--c);outline:none}
+.calm-hub-tile:focus-visible{outline:2px solid var(--c);outline-offset:3px}
+.calm-hub-mono{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:12px;font-family:var(--D);font-size:17px;font-weight:700;color:var(--c);
+  background:color-mix(in srgb,var(--c) 12%,transparent);border:1px solid color-mix(in srgb,var(--c) 36%,transparent)}
+.calm-hub-name{font-family:var(--D);font-size:14px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#F3EEDD;line-height:1.25;overflow-wrap:anywhere}
+.calm-hub-go{position:absolute;right:16px;top:50%;font-size:17px;color:var(--c);opacity:0;transform:translate(-6px,-50%);transition:opacity .22s,transform .22s}
+.calm-hub-tile:hover .calm-hub-go,.calm-hub-tile:focus-visible .calm-hub-go{opacity:1;transform:translate(0,-50%)}
+
+@media (max-width:1100px){.calm-hub-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:480px){.calm-hub-grid{gap:8px}.calm-hub-tile{padding:12px 36px 12px 12px;gap:10px;min-height:64px}.calm-hub-name{font-size:12.5px}.calm-hub-mono{width:34px;height:34px}}
+@media (prefers-reduced-motion:reduce){.calm-hub-tile,.calm-hub-go,.calm-hub-all,.calm-hub-all::after{transition:none}.calm-hub-tile:hover{transform:none}}
+
+/* Lean: the page's own cards already name these modules; keep only the "All modules" control. */
+.calm-hub.calm-hub-lean .calm-hub-grid,.calm-hub.calm-hub-lean .calm-hub-head h2{display:none}
+.calm-hub.calm-hub-lean{margin-bottom:10px}
+.calm-hub.calm-hub-lean .calm-hub-head{justify-content:flex-end}

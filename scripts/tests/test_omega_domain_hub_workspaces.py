@@ -86,8 +86,8 @@ class OmegaDomainHubWorkspaces(unittest.TestCase):
             and row["path"] != row["candidate_hub"]
             and row["page_id"] != "sovereign-core"
         ]
-        self.assertEqual(len(children), 184)   # +1 game-twelve-coins (media hub); +1 manga (media hub); +1 saga (media hub); +1 game-zodiac-wars (media hub); -1: cinema merged into movies; -2: grid and gates merged into levels; was 183, 185 (+1 celestial-covenants, media hub); -1: budget merged into expenses (invest hub); -1: trophies merged into honors
-        self.assertEqual(self.matrix["classification_counts"]["CANDIDATE_MERGE_PANEL"], 199)   # +1 game-twelve-coins; +1 manga; +1 saga (media hub); -1: cinema merged into movies; -2: grid and gates merged into levels
+        self.assertEqual(len(children), 186)   # +1 mylife (life hub, dormant life profile phase 2); +1 dreams (life hub, dormant life profile); +1 game-twelve-coins (media hub); +1 manga (media hub); +1 saga (media hub); +1 game-zodiac-wars (media hub); -1: cinema merged into movies; -2: grid and gates merged into levels; was 183, 185 (+1 celestial-covenants, media hub); -1: budget merged into expenses (invest hub); -1: trophies merged into honors
+        self.assertEqual(self.matrix["classification_counts"]["CANDIDATE_MERGE_PANEL"], 201)   # +1 mylife (life hub); +1 dreams (life hub); +1 game-twelve-coins; +1 manga; +1 saga (media hub); -1: cinema merged into movies; -2: grid and gates merged into levels
         core = next(row for row in self.matrix["pages"] if row["page_id"] == "sovereign-core")
         self.assertEqual(core["candidate_hub"], "dashboard.html")
         self.assertEqual(core["classification"], "CANDIDATE_MERGE_PANEL")
@@ -170,7 +170,7 @@ class OmegaDomainHubWorkspaces(unittest.TestCase):
         self.assertIn(gate, self.bootstrap)
         self.assertLess(
             self.bootstrap.index(gate),
-            self.bootstrap.index("omega-domain-hub.css?v=20261118-hubs-v1"),
+            self.bootstrap.index("omega-domain-hub.css?v=20261217-hubs-v2"),
         )
 
     def test_embedded_routes_keep_same_origin_session_and_permission_runtime(self):
@@ -185,7 +185,7 @@ class OmegaDomainHubWorkspaces(unittest.TestCase):
         self.assertIn("hubParentPaths.indexOf(window.parent.location.pathname)!==-1", self.nav)
         self.assertIn("window.parent.location.origin===window.location.origin", self.runtime)
         self.assertIn("HUB_PATHS.indexOf(parentPath)!==-1", self.runtime)
-        self.assertIn("omega-domain-hubs.js?v=20261118-hubs-v1", self.bootstrap)
+        self.assertIn("omega-domain-hubs.js?v=20261217-hubs-v2", self.bootstrap)
 
     def test_embedded_navigation_keeps_same_origin_routes_inside_the_frame(self):
         self.assertIn("preserveEmbeddedNavigation", self.runtime)

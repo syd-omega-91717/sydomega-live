@@ -84,7 +84,9 @@ textarea.q-area.sm{min-height:54px}
 
 .empty-state{font-family:var(--M);font-size:12px;letter-spacing:2px;color:var(--dim);text-align:center;padding:40px 20px;border:1px dashed rgba(201,168,76,.1)}
 </style>
-  <script src="/omega-today.js" defer></script>
+  <style id="lwk-css">.lwk{margin:18px 0;padding:14px 16px;border:1px solid rgba(201,168,76,.22);border-radius:10px;background:rgba(255,255,255,.02)}.lwk[hidden]{display:none}.lwk h2{font-family:var(--M);font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:400;color:var(--gold,#C9A84C);margin:0 0 8px}.lwk-list{list-style:none;margin:0;padding:0}.lwk-line{padding:4px 0;font-size:14px}.lwk-line a{color:inherit;text-decoration:none;border-bottom:1px dotted rgba(201,168,76,.4)}.lwk-line a:hover,.lwk-line a:focus-visible{color:var(--gold,#C9A84C)}.lwk-empty{margin:0;font-size:14px;color:var(--muted,#8b93a1)}</style>
+<script src="/omega-today.js" defer></script>
+  <script src="/omega-life-week.js" defer></script>
 <script src="/bg.js" defer></script>
 <script src="/omega-canvas-hidpi.js"></script>
 </head>
@@ -107,6 +109,10 @@ textarea.q-area.sm{min-height:54px}
     <div class="week-hd">CURRENT REVIEW PERIOD</div>
     <div class="week-range" id="week-range">Loading...</div>
     <div data-omega-week></div>
+    <section class="lwk" id="lwk-panel" aria-labelledby="lwk-h" hidden>
+      <h2 id="lwk-h">Your life file this week</h2>
+      <div id="lwk-body"></div>
+    </section>
 
     <div class="sect">
       <div class="sect-hd">WINS & ACCOMPLISHMENTS</div>

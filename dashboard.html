@@ -13,8 +13,12 @@
 <script src="/omega-command-wall.js" defer></script>
 <script src="/omega-collapse.js" defer></script>
 <script src="/omega-daily.js" defer></script>
+<script src="/omega-life-today.js" defer></script>
+<script src="/omega-calm-switch.js" defer></script>
 <script src="/omega-weather.js" defer></script>
 <script src="/omega-genesis-command.js" defer></script>
+<link rel="stylesheet" href="/css/omega-calm.css">
+<script src="/omega-calm-home.js" defer></script>
 <style>
 :root{--pad:clamp(14px,3vw,36px)}
 *{box-sizing:border-box;margin:0;padding:0}body{background:var(--void);color:var(--ink);font-family:var(--R);min-height:100vh}
@@ -129,6 +133,26 @@
 .heatmap-legend-dot{width:10px;height:10px;border-radius:1px}
 @media(max-width:700px){.shell{flex-direction:column}.side{width:100%!important;height:auto!important;flex-direction:row!important;overflow-x:auto!important;position:relative!important}.two-col{grid-template-columns:1fr}.kpi-row{grid-template-columns:1fr 1fr}.mission-bar{flex-wrap:wrap;height:auto;padding:8px var(--pad)}}
 
+.cs-row{display:flex;justify-content:flex-end;margin:0 0 10px}
+.cs-row[hidden]{display:none}
+.cs-btn{font-family:var(--M);font-size:12px;letter-spacing:.12em;text-transform:uppercase;padding:6px 12px;border-radius:999px;border:1px solid rgba(201,168,76,.25);background:none;color:var(--muted,#8b93a1);cursor:pointer}
+.cs-btn:hover,.cs-btn:focus-visible{color:var(--gold,#C9A84C);border-color:var(--gold,#C9A84C)}
+.cs-btn b{font-weight:400;color:var(--gold,#C9A84C)}
+.dtn{margin:0 0 18px;padding:20px 22px;border:1px solid rgba(226,200,109,.4);border-radius:16px;display:flex;align-items:center;gap:18px;flex-wrap:wrap;background:radial-gradient(120% 160% at 100% 0%,rgba(201,168,76,.16),transparent 60%),rgba(255,255,255,.02)}
+.dtn[hidden]{display:none}
+@media(min-width:700px){.dtn{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto;column-gap:18px;row-gap:4px;margin-bottom:12px;padding:14px 22px}.dtn-k{grid-column:1;grid-row:1;flex:none}.dtn-t{grid-column:1;grid-row:2}body[data-omega-page="dashboard"] .dtn .dtn-go{grid-column:2;grid-row:1 / span 2;align-self:center}}
+.dtn-k{flex:0 0 100%;font-family:var(--M);font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold,#C9A84C)}
+.dtn-t{flex:1 1 280px;margin:0;font-family:var(--D);font-size:clamp(18px,2.2vw,24px);line-height:1.3;color:var(--ink,#ECE8DC)}
+body[data-omega-page="dashboard"] .dtn .dtn-go{flex:0 0 auto;margin-left:auto;text-decoration:none;color:#14110a!important;background:var(--gold,#C9A84C);font-family:var(--M);font-size:13px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;padding:12px 22px;border-radius:10px}
+.ltd{margin:0 0 18px;padding:14px 16px;border:1px solid rgba(201,168,76,.22);border-radius:12px;background:rgba(255,255,255,.02)}
+.ltd[hidden]{display:none}
+.ltd h2{font-family:var(--M);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold,#C9A84C);margin:0 0 10px}
+.ltd h2 a{float:right;font-size:12px;color:var(--muted,#8b93a1);text-decoration:none}
+.ltd-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.ltd-line{font-family:var(--R);font-size:15px;line-height:1.5;padding-left:12px;border-left:3px solid rgba(139,147,161,.5)}
+.ltd-line a{color:var(--ink,#ddd);text-decoration:none}.ltd-line a:hover{text-decoration:underline}
+.ltd-warn{border-left-color:var(--crim,#e5484d)}.ltd-tip{border-left-color:var(--cyan,#4cc3d9)}
+.ltd-empty{font-family:var(--R);font-size:15px;color:var(--muted,#8b93a1);margin:0}
 /* TODAY tab (moved from command.html, FIXES_LOG 204): every selector scoped to #l-today */
 #l-today{--dim:rgba(201,168,76,.15)}
 #l-today .cmd-hero{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:20px}
@@ -197,7 +221,7 @@
 <h1 class="omega-domain-page-title">COMMAND</h1>
 
     <!-- MISSION BAR -->
-    <div class="mission-bar omega-signal-sweep">
+    <div class="mission-bar omega-signal-sweep calm-chrome">
       <div style="display:flex;align-items:center;gap:10px"><div class="mb-title" data-i18n="cmd_bridge">&#937; HOME &middot; COMMAND BRIDGE</div><canvas id="db-ring-auth" data-omega-ring data-ring-size="36" data-ring-color="gold" data-ring-value="0" data-ring-live style="flex-shrink:0" aria-label="Authority ring" role="img" data-tooltip="Your sovereign authority score — visualised as a living ring. Apex = 27.8367" data-tooltip-placement="bottom"></canvas><div id="dash-sigil" class="sigil-mount" data-sigil-mount style="width:36px;height:36px;flex-shrink:0" role="img" aria-label="Sovereign sigil — procedurally generated from your element, axis values, and gate"></div></div>
       <div class="mb-meta">
         <div class="mb-item"><div class="mb-dot" id="health-dot" style="background:var(--green)"></div><span id="health-label" data-i18n="operational">OPERATIONAL</span></div>
@@ -208,7 +232,7 @@
     </div>
 
     <!-- STATUS STRIP -->
-    <div class="status-strip" role="status" aria-label="Platform status">
+    <div class="status-strip calm-chrome" role="status" aria-label="Platform status">
       <div class="ss-item"><div class="ss-label" data-i18n="active_members">MEMBERS</div><div class="ss-val" id="ss-members" data-live-members>--</div></div>
       <div class="ss-item" data-tooltip="Your gate is the level you have reached. There are 12, from INITIATE to APEX, and each one unlocks more of the platform." data-i18n-tooltip="tip_gate" data-tooltip-placement="bottom" tabindex="0"><div class="ss-label" data-i18n="my_gate">MY GATE</div><div class="ss-val" id="ss-gate" style="--vc:var(--gold)">--</div></div>
       <div class="ss-item" data-tooltip="Your element comes from your birth sign. It tints the platform to you." data-i18n-tooltip="tip_element" data-tooltip-placement="bottom" tabindex="0"><div class="ss-label" data-i18n="my_element">MY ELEMENT</div><div class="ss-val" id="ss-element">--</div></div>
@@ -216,16 +240,16 @@
 
 
     <!-- PLATFORM HEALTH BAR -->
-    <div class="health-bar-wrap"><div class="health-bar-fill" id="omega-health-bar" style="width:100%;background:var(--line,rgba(201,168,76,.15))"></div></div>
+    <div class="health-bar-wrap calm-chrome"><div class="health-bar-fill" id="omega-health-bar" style="width:100%;background:var(--line,rgba(201,168,76,.15))"></div></div>
 
     <!-- 6-TAB COMMAND WORKSPACE -->
-    <div class="layer-tabs" role="tablist" aria-label="Command workspaces" aria-orientation="horizontal">
+    <div class="layer-tabs" data-calm-tabs role="tablist" aria-label="Command workspaces" aria-orientation="horizontal">
       <button id="tab-today" class="ltab active" role="tab" aria-selected="true" aria-controls="l-today" data-tab-action="today" data-omega-capability-id="dashboard-workspace-navigation" data-i18n="tab_today" tabindex="0">&#9670; TODAY</button>
-      <button id="tab-genesis" class="ltab" role="tab" aria-selected="false" aria-controls="l-genesis" data-tab-action="genesis" data-omega-capability-id="dashboard-workspace-navigation" tabindex="-1">Ω GENESIS</button>
+      <button id="tab-genesis" class="ltab" data-calm-sec role="tab" aria-selected="false" aria-controls="l-genesis" data-tab-action="genesis" data-omega-capability-id="dashboard-workspace-navigation" tabindex="-1">Ω GENESIS</button>
       <button id="tab-overview" class="ltab" role="tab" aria-selected="false" aria-controls="l-overview" data-tab-action="overview" data-omega-capability-id="dashboard-workspace-navigation" data-i18n="tab_overview" tabindex="-1">&#9650; OVERVIEW</button>
-      <button id="tab-personal" class="ltab" role="tab" aria-selected="false" aria-controls="l-personal" data-tab-action="personal" data-omega-capability-id="dashboard-workspace-navigation" data-i18n="tab_personal" tabindex="-1">&#9670; PERSONAL</button>
-      <button id="tab-platform" class="ltab" role="tab" aria-selected="false" aria-controls="l-platform" data-tab-action="platform" data-omega-capability-id="dashboard-workspace-navigation" data-i18n="tab_platform" tabindex="-1">&#9654; PLATFORM</button>
-      <button id="tab-science" class="ltab" role="tab" aria-selected="false" aria-controls="l-science" data-tab-action="science" data-omega-capability-id="dashboard-workspace-navigation" data-i18n="tab_science" tabindex="-1">&#8982; SCIENCE</button>
+      <button id="tab-personal" class="ltab" data-calm-sec role="tab" aria-selected="false" aria-controls="l-personal" data-tab-action="personal" data-omega-capability-id="dashboard-workspace-navigation" data-i18n="tab_personal" tabindex="-1">&#9670; PERSONAL</button>
+      <button id="tab-platform" class="ltab" data-calm-sec role="tab" aria-selected="false" aria-controls="l-platform" data-tab-action="platform" data-omega-capability-id="dashboard-workspace-navigation" data-i18n="tab_platform" tabindex="-1">&#9654; PLATFORM</button>
+      <button id="tab-science" class="ltab" data-calm-sec role="tab" aria-selected="false" aria-controls="l-science" data-tab-action="science" data-omega-capability-id="dashboard-workspace-navigation" data-i18n="tab_science" tabindex="-1">&#8982; SCIENCE</button>
     </div>
 
     <!-- LAYER: GENESIS / COMMAND -->
@@ -321,6 +345,16 @@
     <!-- LAYER: TODAY (the former command.html: daily brief) -->
     <div id="l-today" class="layer-panel active" role="tabpanel" aria-labelledby="tab-today" tabindex="0">
       <div class="pad">
+<div class="cs-row" id="cs-row" hidden><button type="button" class="cs-btn" id="cs-btn" aria-pressed="true" data-omega-task-id="dashboard.calm.toggle">Calm view: <b id="cs-state">On</b></button></div>
+<section class="dtn" id="dtn-card" aria-labelledby="dtn-kicker" hidden>
+  <div class="dtn-k" id="dtn-kicker">Do this now</div>
+  <p class="dtn-t" id="dtn-text"></p>
+  <a class="btn btn-fill dtn-go" id="dtn-go" href="/mood.html">Go</a>
+</section>
+<section class="ltd" id="ltd-panel" aria-labelledby="ltd-h" hidden>
+  <h2 id="ltd-h">Your life today<a href="/mylife.html">MY LIFE</a></h2>
+  <div id="ltd-body"></div>
+</section>
 <section class="oeh" data-omega-ecosystem-home aria-label="The Omega ecosystem">
   <aside class="oeh-col oeh-left">
     <div class="oeh-box" data-collapsible="oeh-agents">
@@ -342,7 +376,7 @@
         </div>
       </div>
       <div class="oeh-art">
-        <div data-omega-sculpture="lion" data-sculpt-height="290px" data-sculpt-bloom="off"
+        <div data-omega-sculpture="lion" data-sculpt-height="210px" data-sculpt-bloom="off"
              data-sculpt-label="The Legion of Wisdom winged lion above the Omega: faceted gold, wings beating, eyes glowing"></div>
       </div>
     </div>
@@ -391,8 +425,8 @@
     <!-- DAILY THREE: the member's daily loop (omega-daily.js). It sits directly under the ecosystem surface, inside TODAY; the hero links here. -->
     <div class="pad" id="oeh-today-loop" style="padding:0 0 12px"><div data-omega-daily></div></div>
     <!-- COMMAND DOCK: concierge, points and inbox folded in (omega-command-dock.js) -->
-    <div class="pad" style="padding:0 0 12px"><section data-omega-command-dock aria-label="Command dock"></section></div>
-<div class="cmd-hero">
+    <div class="pad calm-extra" style="padding:0 0 12px"><section data-omega-command-dock aria-label="Command dock"></section></div>
+<div class="cmd-hero calm-extra">
       <div class="cmd-clock">
         <div class="clock-time" id="clockTime">00:00:00</div>
         <div class="clock-date" id="clockDate">—</div>
@@ -430,6 +464,7 @@
       <textarea class="intent-text" id="intentText" rows="2" placeholder="Set your sovereign intent for today…"></textarea>
     </div>
 
+    <div class="calm-extra" data-calm-brief>
     <div class="layer-tabs">
       <button class="tab-btn active" data-brief-tab="priorities">&#9670; PRIORITIES</button>
       <button class="tab-btn" data-brief-tab="schedule">&#9670; SCHEDULE</button>
@@ -517,6 +552,7 @@
         </div>
       </div>
     </div>
+    </div><!-- /calm-extra -->
 
   </div>
   <div data-page-emblem="command" style="margin:20px auto 0"></div>
@@ -1284,7 +1320,7 @@ window.setTab=setTab;
     tablist.addEventListener('keydown',function(event){
       var keys=['ArrowLeft','ArrowRight','Home','End'];
       if(keys.indexOf(event.key)===-1)return;
-      var buttons=Array.prototype.slice.call(tablist.querySelectorAll('.ltab'));
+      var buttons=Array.prototype.slice.call(tablist.querySelectorAll('.ltab')).filter(function(b){return b.offsetParent!==null;});
       var index=buttons.indexOf(document.activeElement);
       if(index<0)return;
       var next=index;

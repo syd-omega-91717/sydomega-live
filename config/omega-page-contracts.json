@@ -9,7 +9,7 @@
     "source_content_audited": true,
     "production_complete_requires_authorization_and_evidence": true
   },
-  "page_count": 241,
+  "page_count": 243,
   "contracts": [
     {
       "page_id": "404",
@@ -3858,6 +3858,8 @@
         "script_evidence": [
           "/bg.js",
           "/omega-analytics-init.js",
+          "/omega-calm-home.js",
+          "/omega-calm-switch.js",
           "/omega-canvas-hidpi.js",
           "/omega-character-card.js",
           "/omega-collapse.js",
@@ -3868,6 +3870,7 @@
           "/omega-ecosystem-home.js",
           "/omega-esc.js",
           "/omega-genesis-command.js",
+          "/omega-life-today.js",
           "/omega-morph.js",
           "/omega-sparkline.js",
           "/omega-speed-insights-init.js",
@@ -3912,10 +3915,10 @@
         "source_audited_at": "CI_RUNTIME",
         "method": "direct HTML source inspection",
         "interactive_evidence": {
-          "buttons": 27,
+          "buttons": 28,
           "forms": 0,
           "inputs": 14,
-          "links": 20
+          "links": 21
         },
         "media_evidence": {
           "images": 0,
@@ -4373,6 +4376,76 @@
           "buttons": 0,
           "forms": 0,
           "inputs": 0,
+          "links": 0
+        },
+        "media_evidence": {
+          "images": 0,
+          "video": 0,
+          "audio": 0,
+          "iframes": 0
+        }
+      }
+    },
+    {
+      "page_id": "dreams",
+      "path": "dreams.html",
+      "contract_state": "EVIDENCE_CONTRACT",
+      "authority": "REPOSITORY_SOURCE_EVIDENCE_ONLY",
+      "workspace": "UNVERIFIED",
+      "domain": "UNVERIFIED",
+      "primary_role": "UNVERIFIED",
+      "purpose": "UNVERIFIED",
+      "data_sources": {
+        "supabase_tables": [
+          "member_goals"
+        ],
+        "supabase_rpcs": []
+      },
+      "capabilities": [
+        "UNVERIFIED"
+      ],
+      "tasks": {
+        "state": "OPEN_TASK",
+        "ids": [
+          "PAGE::dreams::REVIEW"
+        ]
+      },
+      "authorization": "UNVERIFIED",
+      "truth_states": [
+        "UNVERIFIED"
+      ],
+      "asset_requirements": "UNVERIFIED",
+      "events": "UNVERIFIED",
+      "failure_paths": "UNVERIFIED",
+      "accessibility": "UNVERIFIED",
+      "responsive": "UNVERIFIED",
+      "traceability": {
+        "page_source": "dreams.html",
+        "source_content_audited": true,
+        "script_evidence": [
+          "/bg.js",
+          "/omega-dreams.js",
+          "/omega-life-core.js",
+          "/omega-morph.js"
+        ],
+        "data_evidence": {
+          "supabase_tables": [
+            "member_goals"
+          ],
+          "supabase_rpcs": []
+        },
+        "capability_registry_matches": [],
+        "domain_candidates": []
+      },
+      "evidence": {
+        "filesystem_present": true,
+        "source_content_audited": true,
+        "source_audited_at": "CI_RUNTIME",
+        "method": "direct HTML source inspection",
+        "interactive_evidence": {
+          "buttons": 3,
+          "forms": 1,
+          "inputs": 4,
           "links": 0
         },
         "media_evidence": {
@@ -8702,7 +8775,7 @@
         "script_evidence": [
           "/bg.js",
           "/omega-analytics-init.js",
-          "/omega-ladder.js",
+          "/omega-ladder-climb.js",
           "/omega-morph.js",
           "/omega-speed-insights-init.js"
         ],
@@ -8719,7 +8792,7 @@
           "buttons": 1,
           "forms": 0,
           "inputs": 0,
-          "links": 1
+          "links": 2
         },
         "media_evidence": {
           "images": 0,
@@ -10065,6 +10138,7 @@
           "/bg.js",
           "/omega-analytics-init.js",
           "/omega-cinematic-audio.js",
+          "/omega-film-scripts.js",
           "/omega-morph.js",
           "/omega-spatial-realms.js",
           "/omega-speed-insights-init.js",
@@ -10149,6 +10223,69 @@
           "buttons": 4,
           "forms": 1,
           "inputs": 4,
+          "links": 0
+        },
+        "media_evidence": {
+          "images": 0,
+          "video": 0,
+          "audio": 0,
+          "iframes": 0
+        }
+      }
+    },
+    {
+      "page_id": "mylife",
+      "path": "mylife.html",
+      "contract_state": "EVIDENCE_CONTRACT",
+      "authority": "REPOSITORY_SOURCE_EVIDENCE_ONLY",
+      "workspace": "UNVERIFIED",
+      "domain": "UNVERIFIED",
+      "primary_role": "UNVERIFIED",
+      "purpose": "UNVERIFIED",
+      "data_sources": "UNVERIFIED",
+      "capabilities": [
+        "UNVERIFIED"
+      ],
+      "tasks": {
+        "state": "OPEN_TASK",
+        "ids": [
+          "PAGE::mylife::REVIEW"
+        ]
+      },
+      "authorization": "UNVERIFIED",
+      "truth_states": [
+        "UNVERIFIED"
+      ],
+      "asset_requirements": "UNVERIFIED",
+      "events": "UNVERIFIED",
+      "failure_paths": "UNVERIFIED",
+      "accessibility": "UNVERIFIED",
+      "responsive": "UNVERIFIED",
+      "traceability": {
+        "page_source": "mylife.html",
+        "source_content_audited": true,
+        "script_evidence": [
+          "/bg.js",
+          "/omega-life-core.js",
+          "/omega-morph.js",
+          "/omega-mylife-daily.js",
+          "/omega-mylife-overview.js",
+          "/omega-mylife-people.js",
+          "/omega-mylife.js"
+        ],
+        "data_evidence": "UNVERIFIED",
+        "capability_registry_matches": [],
+        "domain_candidates": []
+      },
+      "evidence": {
+        "filesystem_present": true,
+        "source_content_audited": true,
+        "source_audited_at": "CI_RUNTIME",
+        "method": "direct HTML source inspection",
+        "interactive_evidence": {
+          "buttons": 11,
+          "forms": 3,
+          "inputs": 13,
           "links": 0
         },
         "media_evidence": {
@@ -10843,6 +10980,7 @@
         "script_evidence": [
           "/bg.js",
           "/nav.js",
+          "/omega-calm-navigator.js",
           "/omega-morph.js",
           "/omega-platform-filters.js"
         ],
@@ -16160,6 +16298,7 @@
           "/bg.js",
           "/omega-analytics-init.js",
           "/omega-canvas-hidpi.js",
+          "/omega-life-week.js",
           "/omega-morph.js",
           "/omega-speed-insights-init.js",
           "/omega-today.js",
@@ -16496,8 +16635,8 @@
     }
   ],
   "audit_summary": {
-    "page_count": 241,
-    "source_audited_pages": 241,
+    "page_count": 243,
+    "source_audited_pages": 243,
     "remaining_source_audit_pages": 0,
     "truth_and_authorization_still_unverified": true
   }

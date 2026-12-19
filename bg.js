@@ -1296,7 +1296,8 @@ function __omegaAppend(el){
       'html[data-omega-calm] #omega-pmi-badge,html[data-omega-calm] #omega-controls-dock,'+
       'html[data-omega-calm] #ofb-btn,html[data-omega-calm] #osh-btn,html[data-omega-calm] #omega-voice-btn,'+
       'html[data-omega-calm] .omega-context-actions,html[data-omega-calm] #omega-ded-widget,'+
-      'html[data-omega-calm] #omega-value-layer,html[data-omega-calm] #omega-page-world,html[data-omega-calm] #omega-kbd-hint{display:none!important}'+
+      'html[data-omega-calm] #omega-value-layer,html[data-omega-calm] #omega-page-world,html[data-omega-calm] #omega-kbd-hint,'+
+      'html[data-omega-calm] #omega-command-hud{display:none!important}'+
       /* On a section hub nav.js omits the rail's parent link and its title is
          screen-reader only; with the actions hidden above, what remained was an
          empty 38px tinted bar under the dock. Hide the rail only when it holds
@@ -1360,6 +1361,15 @@ if(!document.querySelector('script[data-omega-theme]')){ var s=document.createEl
     _s_data_omega_search.setAttribute('data-omega-search','1');
     _s_data_omega_search.defer=true;
     __omegaAppend(_s_data_omega_search);
+  }
+  /* Ask: the member's own life file as a provider for the Ctrl+K box above. Its own guard attribute
+     (a guard is a module's identity, 8.1 class 5); load order against omega-search.js does not matter. */
+  if(!document.querySelector('script[data-omega-ask]')){
+    var _s_data_omega_ask=document.createElement('script');
+    _s_data_omega_ask.src='/omega-ask.js';
+    _s_data_omega_ask.setAttribute('data-omega-ask','1');
+    _s_data_omega_ask.defer=true;
+    __omegaAppend(_s_data_omega_ask);
   }
   /* Notification engine with badge */
   if(!document.querySelector('script[data-omega-notify]')){
@@ -3458,16 +3468,21 @@ setTimeout(function(){
     if(document.getElementById('omega-domain-hubs-js')) return;
     var script=document.createElement('script');
     script.id='omega-domain-hubs-js';
-    script.src='/omega-domain-hubs.js?v=20261118-hubs-v1';
+    script.src='/omega-domain-hubs.js?v=20261217-hubs-v2';
     script.async=false;
     head.appendChild(script);
+    /* Ω CALM HUBS: the hub pages' tile strip (Calm mode). Not on the dashboard (omega-calm-home.js) nor in an embedded frame. */
+    if(!embedded && path!=='dashboard.html' && !document.getElementById('omega-calm-hubs-js')){
+      var ch=document.createElement('link');ch.id='omega-calm-hubs-css';ch.rel='stylesheet';ch.href='/css/omega-calm-hubs.css';head.appendChild(ch);
+      var cs=document.createElement('script');cs.id='omega-calm-hubs-js';cs.src='/omega-calm-hubs.js';cs.defer=true;head.appendChild(cs);
+    }
   }
   var style=document.getElementById('omega-domain-hub-css');
   if(!style){
     style=document.createElement('link');
     style.id='omega-domain-hub-css';
     style.rel='stylesheet';
-    style.href='/omega-domain-hub.css?v=20261118-hubs-v1';
+    style.href='/omega-domain-hub.css?v=20261217-hubs-v2';
     style.type='text/css';
     style.onload=loadHubScript;
     style.onerror=loadHubScript;

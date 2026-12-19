@@ -2,8 +2,8 @@
   "version": 1,
   "generated_by": "scripts/omega-page-contract-bootstrap.py",
   "authority": "evidence-only; does not populate config/omega-page-contracts.json",
-  "page_count": 241,
-  "open_task_count": 3259,
+  "page_count": 243,
+  "open_task_count": 3287,
   "pages": [
     {
       "page_id": "404",
@@ -3978,6 +3978,8 @@
         "scripts": [
           "/bg.js",
           "/omega-analytics-init.js",
+          "/omega-calm-home.js",
+          "/omega-calm-switch.js",
           "/omega-canvas-hidpi.js",
           "/omega-character-card.js",
           "/omega-collapse.js",
@@ -3988,6 +3990,7 @@
           "/omega-ecosystem-home.js",
           "/omega-esc.js",
           "/omega-genesis-command.js",
+          "/omega-life-today.js",
           "/omega-morph.js",
           "/omega-sparkline.js",
           "/omega-speed-insights-init.js",
@@ -4015,10 +4018,10 @@
         ],
         "domain_candidates": [],
         "interactive_counts": {
-          "buttons": 27,
+          "buttons": 28,
           "forms": 0,
           "inputs": 14,
-          "links": 20
+          "links": 21
         },
         "media_counts": {
           "images": 0,
@@ -4550,6 +4553,75 @@
         "PAGE::domain-mastery::MISSING::TRACEABILITY",
         "PAGE::domain-mastery::MISSING::TRUTH_STATES",
         "PAGE::domain-mastery::MISSING::WORKSPACE"
+      ],
+      "truth_rule": "SOURCE_EVIDENCE_ONLY"
+    },
+    {
+      "page_id": "dreams",
+      "path": "dreams.html",
+      "contract_state": "BOOTSTRAP_OPEN",
+      "authoritative_contract_present": false,
+      "evidence": {
+        "title": "&#937; SYD OMEGA 91717 &mdash; Goals &amp; Dreams",
+        "h1": [
+          "What do you want, and by when?"
+        ],
+        "scripts": [
+          "/bg.js",
+          "/omega-dreams.js",
+          "/omega-life-core.js",
+          "/omega-morph.js"
+        ],
+        "supabase_tables": [],
+        "supabase_rpcs": [],
+        "capability_candidates": [],
+        "domain_candidates": [],
+        "interactive_counts": {
+          "buttons": 3,
+          "forms": 1,
+          "inputs": 4,
+          "links": 0
+        },
+        "media_counts": {
+          "images": 0,
+          "video": 0,
+          "audio": 0,
+          "iframes": 0
+        }
+      },
+      "candidate_capabilities": [],
+      "candidate_domains": [],
+      "missing_contract_fields": [
+        "accessibility",
+        "asset_requirements",
+        "authorization",
+        "data_sources",
+        "domain",
+        "events",
+        "failure_paths",
+        "primary_role",
+        "purpose",
+        "responsive",
+        "tasks",
+        "traceability",
+        "truth_states",
+        "workspace"
+      ],
+      "remediation_tasks": [
+        "PAGE::dreams::MISSING::ACCESSIBILITY",
+        "PAGE::dreams::MISSING::ASSET_REQUIREMENTS",
+        "PAGE::dreams::MISSING::AUTHORIZATION",
+        "PAGE::dreams::MISSING::DATA_SOURCES",
+        "PAGE::dreams::MISSING::DOMAIN",
+        "PAGE::dreams::MISSING::EVENTS",
+        "PAGE::dreams::MISSING::FAILURE_PATHS",
+        "PAGE::dreams::MISSING::PRIMARY_ROLE",
+        "PAGE::dreams::MISSING::PURPOSE",
+        "PAGE::dreams::MISSING::RESPONSIVE",
+        "PAGE::dreams::MISSING::TASKS",
+        "PAGE::dreams::MISSING::TRACEABILITY",
+        "PAGE::dreams::MISSING::TRUTH_STATES",
+        "PAGE::dreams::MISSING::WORKSPACE"
       ],
       "truth_rule": "SOURCE_EVIDENCE_ONLY"
     },
@@ -10440,6 +10512,7 @@
           "/bg.js",
           "/omega-analytics-init.js",
           "/omega-cinematic-audio.js",
+          "/omega-film-scripts.js",
           "/omega-morph.js",
           "/omega-spatial-realms.js",
           "/omega-speed-insights-init.js",
@@ -10565,6 +10638,78 @@
         "PAGE::my-quests::MISSING::TRACEABILITY",
         "PAGE::my-quests::MISSING::TRUTH_STATES",
         "PAGE::my-quests::MISSING::WORKSPACE"
+      ],
+      "truth_rule": "SOURCE_EVIDENCE_ONLY"
+    },
+    {
+      "page_id": "mylife",
+      "path": "mylife.html",
+      "contract_state": "BOOTSTRAP_OPEN",
+      "authoritative_contract_present": false,
+      "evidence": {
+        "title": "&#937; SYD OMEGA 91717 &mdash; My Life",
+        "h1": [
+          "Your work, your interests, what weighs on you"
+        ],
+        "scripts": [
+          "/bg.js",
+          "/omega-life-core.js",
+          "/omega-morph.js",
+          "/omega-mylife-daily.js",
+          "/omega-mylife-overview.js",
+          "/omega-mylife-people.js",
+          "/omega-mylife.js"
+        ],
+        "supabase_tables": [],
+        "supabase_rpcs": [],
+        "capability_candidates": [],
+        "domain_candidates": [],
+        "interactive_counts": {
+          "buttons": 11,
+          "forms": 3,
+          "inputs": 13,
+          "links": 0
+        },
+        "media_counts": {
+          "images": 0,
+          "video": 0,
+          "audio": 0,
+          "iframes": 0
+        }
+      },
+      "candidate_capabilities": [],
+      "candidate_domains": [],
+      "missing_contract_fields": [
+        "accessibility",
+        "asset_requirements",
+        "authorization",
+        "data_sources",
+        "domain",
+        "events",
+        "failure_paths",
+        "primary_role",
+        "purpose",
+        "responsive",
+        "tasks",
+        "traceability",
+        "truth_states",
+        "workspace"
+      ],
+      "remediation_tasks": [
+        "PAGE::mylife::MISSING::ACCESSIBILITY",
+        "PAGE::mylife::MISSING::ASSET_REQUIREMENTS",
+        "PAGE::mylife::MISSING::AUTHORIZATION",
+        "PAGE::mylife::MISSING::DATA_SOURCES",
+        "PAGE::mylife::MISSING::DOMAIN",
+        "PAGE::mylife::MISSING::EVENTS",
+        "PAGE::mylife::MISSING::FAILURE_PATHS",
+        "PAGE::mylife::MISSING::PRIMARY_ROLE",
+        "PAGE::mylife::MISSING::PURPOSE",
+        "PAGE::mylife::MISSING::RESPONSIVE",
+        "PAGE::mylife::MISSING::TASKS",
+        "PAGE::mylife::MISSING::TRACEABILITY",
+        "PAGE::mylife::MISSING::TRUTH_STATES",
+        "PAGE::mylife::MISSING::WORKSPACE"
       ],
       "truth_rule": "SOURCE_EVIDENCE_ONLY"
     },
@@ -11234,6 +11379,7 @@
         "scripts": [
           "/bg.js",
           "/nav.js",
+          "/omega-calm-navigator.js",
           "/omega-morph.js",
           "/omega-platform-filters.js"
         ],
@@ -16780,6 +16926,7 @@
           "/bg.js",
           "/omega-analytics-init.js",
           "/omega-canvas-hidpi.js",
+          "/omega-life-week.js",
           "/omega-morph.js",
           "/omega-speed-insights-init.js",
           "/omega-today.js",

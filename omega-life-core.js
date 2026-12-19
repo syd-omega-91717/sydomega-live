@@ -1,0 +1,135 @@
+(function () {
+'use strict';
+/* Life core: the ONE registry of everything the member keeps about their own life on this platform (goals, work/interests/
+   concerns/needs, daily check-ins, people). Every section is declared once here: its table, the flag that gates writes, and
+   whether it may ever reach an AI. Whole-file export, whole-file erase and the sharing note all read this list, so a new
+   section is one entry, not a new copy of the same logic.
+   AI access (docs/life-profile/ADVISOR_PLAN.md, option A): nothing in these four tables is read by any AI. The only AI-facing
+   store is the existing personal context graph (omega_personal_context_items), read by the concierge function under account-
+   and item-level consent. A member may COPY one goal or one entry there as a dated snapshot (share()). The copy is created
+   with AI permission OFF: consent stays in the Personal Context control, whose database trigger enforces the account opt-in
+   (and the separate sensitive-data opt-in for highly sensitive items). Re-copying changes the content, so it switches AI
+   permission off again. Check-ins and people are never copyable. Every read/write checks .error and an empty result and
+   reports per section; a partial failure is shown as partial, never as success. DOM is createElement/textContent only. */
+const CTX = 'omega_personal_context_items';
+const ITEM_KIND = { work: ['work_context', 'sensitive', 'Work'], interest: ['preference', 'sensitive', 'Interest'], concern: ['reflection', 'highly_sensitive', 'Concern'], need: ['other', 'highly_sensitive', 'Need'] };
+function lines(arr) { return arr.filter(Boolean).join('\n').trim(); }
+const SECTIONS = [
+  { key: 'goals', label: 'Goals and dreams', table: 'member_goals', flag: 'life_profile_enabled', cols: 'id,kind,title,note,horizon,status,target_date,created_at', never_ai: false, reveals: 'your goals and dreams',
+    share: (r) => ({ kind: 'goal', sensitivity: 'sensitive', content: lines([(r.kind === 'dream' ? 'Dream' : 'Goal') + (r.horizon ? ' (' + r.horizon + ')' : '') + '.', r.status && r.status !== 'active' ? 'Status: ' + r.status + '.' : '', r.target_date ? 'Target date: ' + r.target_date + '.' : '', r.note]) }) },
+  { key: 'items', label: 'Work, interests, concerns and needs', table: 'member_profile_items', flag: 'life_profile_items_enabled', cols: 'id,section,title,note,status,review_on,created_at', never_ai: false, reveals: 'your work, interests and what worries you',
+    share: (r) => { const m = ITEM_KIND[r.section]; if (!m) return null; return { kind: m[0], sensitivity: m[1], content: lines([m[2] + ' entry.', r.status && r.status !== 'active' ? 'Status: ' + r.status + '.' : '', r.review_on ? 'Look again on: ' + r.review_on + '.' : '', r.note]) }; } },
+  { key: 'daily', label: 'Daily check-ins', table: 'member_daily_entries', flag: 'life_profile_daily_enabled', cols: 'id,entry_date,mood,energy,win,struggle,plan,created_at,updated_at', never_ai: false, reveals: 'your mood, energy and daily notes', share: null },
+  { key: 'people', label: 'People in my life', table: 'member_people', flag: 'life_profile_people_enabled', cols: 'id,first_name,relationship,last_contact_on,keep_in_touch_days,created_at,updated_at', never_ai: true, reveals: 'first names and relationships of people close to you', share: null }
+];
+const $ = (id) => document.getElementById(id);
+function say(t, c) { const m = $('lc-msg'); if (!m) return; m.textContent = t || ''; m.className = 'ml-msg' + (c ? ' ' + c : ''); }
+function el(tag, cls, text) { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; }
+async function client() {
+  if (!window.OmegaSB || typeof window.OmegaSB.get !== 'function') return null;
+  const c = await window.OmegaSB.get();
+  return c && typeof c.from === 'function' ? c : null;
+}
+function sec(key) { return SECTIONS.find((x) => x.key === key); }
+/* Sections whose entries may be copied to Personal Context. Check-ins and people never are. */
+function shareable(key) { const x = sec(key); return !!(x && x.share && !x.never_ai); }
+const flagCache = {};
+async function flagOn(key) {
+  if (flagCache[key] !== undefined) return flagCache[key];
+  const c = await client(); if (!c || typeof c.rpc !== 'function') return false;
+  const r = await c.rpc('get_platform_flag', { p_key: key });
+  return (flagCache[key] = !r.error && r.data === true);
+}
+const COPIED = 'Copied to Personal Context as a snapshot taken now. AI cannot see it: you decide that for this copy in Personal Context (Life page). Deleting the original later does not delete the copy.';
+const UPDATED = 'Updated your copy in Personal Context. Because its content changed, AI permission for that copy was switched off; turn it on again there if you want.';
+const STALE_COPY = 'The copy in Personal Context was changed somewhere else, so it was not updated. Reload and try again.';
+
+/* share(key, row) -> { ok, msg }. Creates or refreshes ONE snapshot of ONE of the member's own rows in their personal context
+   graph, with AI permission off. Never throws; every database call is checked. */
+async function share(key, row) {
+  const x = sec(key);
+  if (!shareable(key) || !row || !row.id) return { ok: false, msg: 'This cannot be copied to Personal Context.' };
+  const spec = x.share(row);
+  if (!spec) return { ok: false, msg: 'This cannot be copied to Personal Context.' };
+  const c = await client(); if (!c) return { ok: false, msg: 'Could not reach your account.' };
+  const { data: sess } = await c.auth.getSession();
+  if (!sess || !sess.session) return { ok: false, msg: 'Sign in first.' };
+  const uid = sess.session.user.id;
+  const origin = { origin: 'my-life', table: x.table, row_id: row.id };
+  const ex = await c.from(CTX).select('id,updated_at').eq('user_id', uid).contains('metadata', origin).limit(1);
+  if (ex.error) return { ok: false, msg: 'Could not check for an earlier copy. Nothing was copied.' };
+  const body = {
+    title: String(row.title || x.label).slice(0, 160), context_kind: spec.kind, content: spec.content, sensitivity: spec.sensitivity,
+    source_kind: 'user_authored', source_label: 'My Life snapshot', tags: ['my-life'],
+    metadata: Object.assign({ snapshot_at: new Date().toISOString() }, origin),
+    ai_processing_allowed: false, ai_consent_at: null, review_status: 'confirmed', user_confirmed: true
+  };
+  const old = ex.data && ex.data[0];
+  let res;
+  if (old) res = await c.from(CTX).update(body).eq('id', old.id).eq('user_id', uid).eq('updated_at', old.updated_at).select('id');
+  else res = await c.from(CTX).insert(Object.assign({ user_id: uid }, body)).select('id');
+  if (res.error) return { ok: false, msg: 'Could not copy it. Nothing was changed.' };
+  if (!res.data || !res.data.length) return { ok: false, msg: old ? STALE_COPY : 'Could not copy it. Nothing was changed.' };
+  return { ok: true, msg: old ? UPDATED : COPIED };
+}
+
+/* Adds the "Copy to Personal Context" button to a row's button group, only while the section's own flag is on (so a dormant
+   section offers nothing). say(text, cls) is the page's own message line. */
+async function addShareButton(btns, key, row, say) {
+  if (!btns || !shareable(key) || !(await flagOn(sec(key).flag))) return;
+  const b = el('button', 'btn', 'Copy to Personal Context'); b.type = 'button';
+  b.addEventListener('click', async () => {
+    b.disabled = true;
+    const r = await share(key, row);
+    b.disabled = false;
+    if (typeof say === 'function') say(r.msg, r.ok ? 'ok' : 'err');
+  });
+  btns.appendChild(b);
+}
+
+async function exportAll() {
+  const c = await client(); if (!c) return say('Could not reach your account.', 'err');
+  const out = { exported_at: new Date().toISOString(), sections: {} }, failed = [];
+  for (const s of SECTIONS) {
+    const res = await c.from(s.table).select(s.cols).order('created_at', { ascending: true });
+    if (res.error) { failed.push(s.label); continue; }
+    out.sections[s.key] = res.data || [];
+  }
+  if (failed.length) return say('Could not read: ' + failed.join(', ') + '. Nothing was exported, so you do not get an incomplete file by mistake.', 'err');
+  const blob = new Blob([JSON.stringify(out, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'my-whole-life-file.json';
+  document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+  say('Exported ' + SECTIONS.length + ' sections.', 'ok');
+}
+
+async function eraseAll() {
+  if (!confirm('Erase EVERYTHING you keep in My Life: goals, work and interests, check-ins and people, and any copies you made of them in Personal Context? This cannot be undone.')) return;
+  const c = await client(); if (!c) return say('Could not reach your account.', 'err');
+  const { data: sess } = await c.auth.getSession();
+  if (!sess || !sess.session) return say('Sign in first.', 'err');
+  const uid = sess.session.user.id, done = [], failed = [];
+  for (const s of SECTIONS) {
+    const res = await c.from(s.table).delete().eq('user_id', uid).select('id');
+    if (res.error) failed.push(s.label); else done.push(s.label + ' (' + (res.data || []).length + ')');
+  }
+  const cp = await c.from(CTX).delete().eq('user_id', uid).contains('metadata', { origin: 'my-life' }).select('id');
+  if (cp.error) failed.push('Copies in Personal Context'); else done.push('Copies in Personal Context (' + (cp.data || []).length + ')');
+  if (failed.length) return say('Erased: ' + (done.join(', ') || 'nothing') + '. NOT erased: ' + failed.join(', ') + '. Reload and try again.', 'err');
+  say('Everything erased: ' + done.join(', ') + '. Reload to see the empty pages.', 'ok');
+}
+
+function mount() {
+  const host = $('lc-panel'); if (!host) return;
+  const ul = $('lc-sections');
+  SECTIONS.forEach((s) => {
+    const li = el('li', 'ml-item');
+    li.appendChild(el('span', '', s.label + ': '));
+    li.appendChild(el('span', 'ml-empty', s.never_ai ? 'never sent to an AI' : s.share ? 'sent to an AI only if you copy an entry to Personal Context and allow AI for that copy' : 'not sent to any AI'));
+    ul.appendChild(li);
+  });
+  $('lc-export').addEventListener('click', exportAll);
+  $('lc-erase').addEventListener('click', eraseAll);
+}
+window.OmegaLife = { sections: SECTIONS.map((s) => ({ key: s.key, label: s.label, table: s.table, flag: s.flag, never_ai: !!s.never_ai, copyable: !!(s.share && !s.never_ai) })), shareable: shareable, share: share, addShareButton: addShareButton };
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount); else mount();
+})();

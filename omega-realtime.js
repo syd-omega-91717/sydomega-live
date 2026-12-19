@@ -24,7 +24,7 @@
 
   var _subs=[];
   var _profile=null;
-  var _onlineCount=0;
+  var _onlineCount=null; /* null = not measured; never 0 by default */
   var _eventFeed=[];
   var _ticker=null;
   var _tickerItems=[];
@@ -37,21 +37,28 @@
     setInterval(refreshMemberCount,30000);
   }
 
+  /* Same source as omega-live.js (omega_dashboard_public_metrics). The old read
+     counted `profiles` directly and wrote `r.count||0`: a failed or RLS-limited
+     read has count null, so the strip printed "0" -- an invented figure shown
+     as fact (CLAUDE.md 8.1 class 9). Now an unknown count writes nothing, and
+     the node keeps whatever omega-live.js set (a number or the dash). */
   function refreshMemberCount(){
     if(!window.__omegaSb) return;
-    window.__omegaSb.from('profiles').select('id',{count:'exact',head:true}).eq('access_approved',true)
+    window.__omegaSb.rpc('omega_dashboard_public_metrics')
       .then(function(r){
-        _onlineCount=r.count||0;
-        /* Animate any [data-live-members] element */
+        var d=r&&!r.error?r.data:null;
+        if(!d||d.ok!==true||typeof d.approved_members!=='number'||!isFinite(d.approved_members)){
+          _onlineCount=null;
+          return;
+        }
+        _onlineCount=d.approved_members;
         document.querySelectorAll('[data-live-members]').forEach(function(el){
           animateNum(el,_onlineCount);
         });
-        /* Update specific KPI */
         var kpi=document.getElementById('rt-members');
         if(kpi) animateNum(kpi,_onlineCount);
-        /* Emit to event bus */
         if(window.OmegaOS)window.OmegaOS.events.emit('realtime:members',{count:_onlineCount});
-      }).catch(function(){});
+      }).catch(function(){_onlineCount=null;});
   }
 
   /* ── LIVE ACTIVITY FEED ──────────────────────────────────────────── */

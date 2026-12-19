@@ -1,8 +1,8 @@
 {
-  "_captured": "2026-12-13",
-  "source": "Supabase provider migration ledger read on 2026-12-13 of the canonical production project (ap-southeast-1) via the authorized connector confirms 444 applied versions, latest 20261208204900 (kyc_ingest_only_rpc). The ledger equals the 2026-11-26 snapshot plus that one entry. Applied state inspected directly: public.submit_kyc and private.submit_kyc are absent; public/private.submit_kyc_from_ingest(uuid,text,boolean,boolean) exist as SECURITY INVOKER with EXECUTE for service_role only (anon and authenticated denied). Security advisors show no finding attributable to this migration. How it was applied is not independently evidenced (likely the Supabase GitHub integration on merge of #1746).",
-  "remoteMigrationCount": 444,
-  "latestRemoteMigration": "20261208204900",
+  "_captured": "2026-12-18",
+  "source": "Supabase provider migration ledger read on 2026-12-18 of the canonical production project (ap-southeast-1) via the authorized connector. 20261218092600 (member_profile_items_dormant) was applied that day by apply_migration from a Claude Code session after the owner approved that exact call, and read back from supabase_migrations.schema_migrations. Applied state inspected directly: public.member_profile_items has RLS on and four own-row policies; anon has no privilege; authenticated cannot insert or update user_id; platform_settings.life_profile_items_enabled = false; 0 rows. A rolled-back probe as an impersonated authenticated user was refused with 42501 while the flag is false and saw 0 rows. 20261218123940 (member_people_dormant) was applied the same day the same way after the owner approved applying it, and read back: public.member_people has RLS on and four own-row policies; anon has no privilege; authenticated cannot insert or update user_id; first_name/relationship/last_contact_on/keep_in_touch_days are the only insertable columns; platform_settings.life_profile_people_enabled = false; 0 rows. 20261218121156 (member_daily_entries_dormant) was applied the same day the same way after the owner approved applying it, and read back: public.member_daily_entries has RLS on and four own-row policies; anon has no privilege; authenticated cannot insert or update user_id; platform_settings.life_profile_daily_enabled = false; 0 rows. Earlier: 20261218092600 and 20261217222340 (member_goals_dormant) applied 2026-12-17 the same way; ledger read 2026-12-13 confirmed 444 versions, latest 20261208204900 (kyc_ingest_only_rpc).",
+  "remoteMigrationCount": 448,
+  "latestRemoteMigration": "20261218123940",
   "versions": [
     "0001",
     "0002",
@@ -447,7 +447,11 @@
     "20261122105012",
     "20261126195000",
     "20261126202613",
-    "20261208204900"
+    "20261208204900",
+    "20261217222340",
+    "20261218092600",
+    "20261218121156",
+    "20261218123940"
   ],
   "migrations": [
     {
@@ -2222,6 +2226,22 @@
     {
       "version": "20261208204900",
       "name": "kyc_ingest_only_rpc"
+    },
+    {
+      "version": "20261217222340",
+      "name": "member_goals_dormant"
+    },
+    {
+      "version": "20261218092600",
+      "name": "member_profile_items_dormant"
+    },
+    {
+      "version": "20261218121156",
+      "name": "member_daily_entries_dormant"
+    },
+    {
+      "version": "20261218123940",
+      "name": "member_people_dormant"
     }
   ]
 }

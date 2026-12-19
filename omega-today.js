@@ -163,6 +163,8 @@
       'border-radius:999px;text-decoration:none;font-family:var(--M,monospace);font-size:12px;letter-spacing:1.5px;color:var(--ink,#E9E6DC);background:rgba(201,168,76,.03)}' +
       '.otd-c span{color:var(--gold,#C9A84C);font-size:14px;line-height:1}' +
       '.otd-c:hover,.otd-c:focus-visible{border-style:solid;border-color:rgba(201,168,76,.6);background:rgba(201,168,76,.08);outline:none}' +
+      '.otd-chips{display:contents}' +
+      '@media (max-width:700px){.otd-idle{flex-direction:column;align-items:stretch;gap:6px}.otd-idle-k{margin-right:0}.otd-chips{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x proximity;overscroll-behavior-x:contain;padding-bottom:6px}.otd-chips .otd-c{flex:0 0 auto;scroll-snap-align:start}}' +
       '.otd-t.is-start .otd-v{font-family:var(--M,monospace);font-size:12px;letter-spacing:2px;color:var(--gold,#C9A84C)}' +
       '.ord{margin:0 0 18px}.ord-head{display:flex;align-items:center;gap:14px;margin-bottom:10px}' +
       '.ord-num{font-family:var(--D,serif);font-size:40px;line-height:1;min-width:64px;text-align:center;color:var(--ink,#E5ECF0)}' +
@@ -264,13 +266,14 @@
       var cap = document.createElement('span'); cap.className = 'otd-idle-k';
       cap.textContent = started.length ? 'NOT STARTED YET' : 'PICK ONE TO BEGIN';
       row.appendChild(cap);
+      var chips = document.createElement('span'); chips.className = 'otd-chips'; row.appendChild(chips);
       idle.forEach(function (x) {
         var c = document.createElement('a'); c.className = 'otd-c'; c.href = x.p.href;
         c.setAttribute('data-omega-today-tile', x.p.id);
         c.setAttribute('aria-label', x.p.label + ': not started, open to begin');
         var g = document.createElement('span'); g.setAttribute('aria-hidden', 'true'); g.textContent = x.p.glyph;
         c.appendChild(g); c.appendChild(document.createTextNode(' ' + x.p.label));
-        row.appendChild(c);
+        chips.appendChild(c);
       });
       host.appendChild(row);
     }

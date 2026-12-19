@@ -86,6 +86,8 @@ html[data-omega-calm] body[data-omega-page="dashboard"] #oeh-today-loop{scroll-m
 
 /* ── 6. "Show more": everything that used to load at once, one tap away ─────────────────────────────────────── */
 html[data-omega-calm] body[data-omega-page="dashboard"] #l-today:not(.calm-open) .calm-extra{display:none}
+/* the four day-stat tiles repeat the readiness ring above them; they stay one tap away under "More" */
+html[data-omega-calm] body[data-omega-page="dashboard"] #l-today:not(.calm-open) .kpi-row{display:none}
 .calm-more-wrap{display:flex;justify-content:center;margin:8px 0 28px}
 .calm-more{font-family:var(--M);font-size:13px;letter-spacing:.18em;text-transform:uppercase;padding:13px 26px;border-radius:999px;cursor:pointer;color:var(--calm-gold);background:rgba(201,168,76,.06);border:1px solid rgba(201,168,76,.35);transition:background .25s,border-color .25s,transform .25s}
 .calm-more:hover,.calm-more:focus-visible{background:rgba(201,168,76,.14);border-color:rgba(226,200,109,.7);transform:translateY(-1px);outline:none}

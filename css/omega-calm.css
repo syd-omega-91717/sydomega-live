@@ -99,6 +99,12 @@ html[data-omega-calm] body[data-omega-page="dashboard"] #l-today:not(.calm-open)
   .calm-door{min-height:132px;padding:16px 14px 14px;border-radius:16px}
   .calm-door-d{font-size:14px}
   html[data-omega-calm] body[data-omega-page="dashboard"] .oeh-hero{min-height:0}
+  /* Phone: the hero was 551px and pushed the doors (the navigation) to y=994, below the 844px fold. The pills are
+     metadata (gate, element, authority) a newcomer cannot read and Profile already shows; the art keeps its
+     place but at 110px, and the sentence "or pick a door below" repeats the doors heading. */
+  html[data-omega-calm] body[data-omega-page="dashboard"] .oeh-hero .calm-chips{display:none}
+  html[data-omega-calm] body[data-omega-page="dashboard"] .oeh-hero .oeh-art{height:110px;min-height:0;overflow:hidden}
+  html[data-omega-calm] body[data-omega-page="dashboard"] .oeh-hero .oeh-sub{display:none}
 }
 @media (prefers-reduced-motion:reduce){
   .calm-door,.calm-door-go,.calm-more,.calm-toggle-views::after{transition:none}

@@ -155,6 +155,14 @@
       '.otd-t.is-done{border-color:rgba(63,178,127,.45)}' +
       '.otd-t.is-done .otd-g{color:var(--green,#3fb27f)}' +
       '.otd-t.is-start{border-style:dashed;opacity:.8}' +
+      '.otd-grid.otd-few{grid-template-columns:repeat(auto-fit,minmax(118px,200px))}' +
+      '.otd-idle{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}' +
+      '.otd-grid+.otd-idle{margin-top:12px}' +
+      '.otd-idle-k{font-family:var(--M,monospace);font-size:12px;letter-spacing:2px;color:var(--muted,#8796A1);margin-right:4px}' +
+      '.otd-c{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border:1px dashed rgba(201,168,76,.3);' +
+      'border-radius:999px;text-decoration:none;font-family:var(--M,monospace);font-size:12px;letter-spacing:1.5px;color:var(--ink,#E9E6DC);background:rgba(201,168,76,.03)}' +
+      '.otd-c span{color:var(--gold,#C9A84C);font-size:14px;line-height:1}' +
+      '.otd-c:hover,.otd-c:focus-visible{border-style:solid;border-color:rgba(201,168,76,.6);background:rgba(201,168,76,.08);outline:none}' +
       '.otd-t.is-start .otd-v{font-family:var(--M,monospace);font-size:12px;letter-spacing:2px;color:var(--gold,#C9A84C)}' +
       '.ord{margin:0 0 18px}.ord-head{display:flex;align-items:center;gap:14px;margin-bottom:10px}' +
       '.ord-num{font-family:var(--D,serif);font-size:40px;line-height:1;min-width:64px;text-align:center;color:var(--ink,#E5ECF0)}' +
@@ -242,8 +250,30 @@
       head.insertBefore(rv, rl);
     }
     var grid = document.createElement('div'); grid.className = 'otd-grid';
-    results.forEach(function (x) { grid.appendChild(tile(x.p, x.r)); });
-    host.appendChild(head); host.appendChild(grid);
+    /* One to three tiles must not stretch across a 1290px row (a lone WATER tile did): cap their width. */
+    if (started.length <= 3) grid.className += ' otd-few';
+    /* Only modules the member has used get a tile. The rest are one quiet chip each: nine dashed "START" tiles
+       were ~110px of repeated word at the member's first visit, and said nothing a chip does not. Every module is
+       still one tap away, and each keeps its data-omega-today-tile hook and an aria-label. */
+    results.forEach(function (x) { if (x.r) grid.appendChild(tile(x.p, x.r)); });
+    host.appendChild(head);
+    if (started.length) host.appendChild(grid);
+    var idle = results.filter(function (x) { return !x.r; });
+    if (idle.length) {
+      var row = document.createElement('div'); row.className = 'otd-idle';
+      var cap = document.createElement('span'); cap.className = 'otd-idle-k';
+      cap.textContent = started.length ? 'NOT STARTED YET' : 'PICK ONE TO BEGIN';
+      row.appendChild(cap);
+      idle.forEach(function (x) {
+        var c = document.createElement('a'); c.className = 'otd-c'; c.href = x.p.href;
+        c.setAttribute('data-omega-today-tile', x.p.id);
+        c.setAttribute('aria-label', x.p.label + ': not started, open to begin');
+        var g = document.createElement('span'); g.setAttribute('aria-hidden', 'true'); g.textContent = x.p.glyph;
+        c.appendChild(g); c.appendChild(document.createTextNode(' ' + x.p.label));
+        row.appendChild(c);
+      });
+      host.appendChild(row);
+    }
     host.setAttribute('data-omega-today-done', String(done));
     host.setAttribute('data-omega-today-started', String(started.length));
   }

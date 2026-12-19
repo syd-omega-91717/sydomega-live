@@ -223,7 +223,9 @@
     var rb = document.createElement('b'); rb.textContent = started.length ? done + '/' + started.length : '—';
     ring.appendChild(rb);
     var t = document.createElement('div'); t.className = 'otd-title'; t.textContent = 'TODAY';
-    head.appendChild(ring); head.appendChild(t);
+    /* No ritual started yet: a ring holding a lone dash reads as a broken widget (same call as renderReadiness). Title only. */
+    if (started.length) head.appendChild(ring);
+    head.appendChild(t);
     /* The way into S4's reminder settings, from where the rituals are. */
     var rp = read('omega_reminder_prefs'), on = !!(rp && rp.on);
     var rl = document.createElement('a'); rl.className = 'otd-rem'; rl.href = '/notifications.html#reminders';

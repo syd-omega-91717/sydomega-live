@@ -492,7 +492,7 @@
                 vault:'vault',invest:'vault',services:'vault'};
   function groupOf(k){return GROUP_OF[k]||k;}
   var GROUP_COMPACT={
-    identity:['profile','security','membership'],
+    identity:['profile','settings','security','membership'],
     life:['life','habits','journal','mood','targets'],
     ascend:['ascend','academy','courses','focus','achievements'],
     cosmos:['cosmos','horoscope','media','movies'],

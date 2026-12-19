@@ -165,6 +165,7 @@
       '.odl-done-all{margin-top:12px;font-family:var(--M);font-size:12px;letter-spacing:2px;color:var(--green);text-align:center}' +
       '.odl.burst::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 50% 40%,rgba(201,168,76,.35),transparent 60%);animation:odl-burst 1.6s ease-out forwards}' +
       '@keyframes odl-burst{from{opacity:1}to{opacity:0}}' +
+      '@media (max-width:700px){.odl-grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;padding-bottom:8px;overscroll-behavior-x:contain}.odl-card{flex:0 0 82%;scroll-snap-align:start}}' +
       '@media (prefers-reduced-motion:reduce){.odl.burst::after{animation:none;opacity:0}}';
     (document.head || document.documentElement).appendChild(s);
   }

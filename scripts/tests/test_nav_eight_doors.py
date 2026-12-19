@@ -110,11 +110,14 @@ class NavEightDoors(unittest.TestCase):
 
     def test_phone_bottom_bar_uses_the_same_door_words_as_the_dock(self):
         bar = re.search(r"var MOB5=\[(.*?)\];", SRC, re.S).group(1)
-        for key in ("command", "ascend", "vault", "cosmos"):
+        for key in ("command", "life", "ascend", "vault"):
             self.assertIn("label:DOOR_LABEL.%s,lk:DOOR_I18N.%s" % (key, key), bar, key)
         for old in ("'ASCEND'", "'VAULT'", "'COSMOS'"):
             self.assertNotIn("label:" + old, bar)
         self.assertIn("label:'MENU'", bar)
+        order = [bar.index("key:'%s'" % k) for k in ("command", "life", "ascend", "vault", "menu")]
+        self.assertEqual(order, sorted(order), "bar order must match the dock: HOME, LIFE, GROW, MONEY, MENU")
+        self.assertNotIn("key:'cosmos'", bar, "six items do not fit 360px; UNIVERSE is in MENU")
 
     def test_dock_and_drawer_render_from_groups_not_sections(self):
         self.assertIn("GROUPS.forEach(function(sec){\n    var isAct=sec.key===ACTIVE_GROUP;", SRC)

@@ -250,6 +250,26 @@
     if (secondsRemaining <= 0) {
       if (el) el.remove();
       clearInterval(st.trialTimer);
+      /* RELOAD AT MOST ONCE PER WINDOW, AND ONLY IF WE WATCHED IT RUN OUT.
+         start_trial_countdown() returns seconds_remaining = 0 for a member whose
+         earlier window is already over, so a freshly approved member with a
+         stale trial_expires_at hit this branch on EVERY load, reloaded after
+         800ms, hit it again and never got in (reported 2026-12-19). A page that
+         starts at 0 never saw the window end, so the access guard in bg.js owns
+         that case; reloading cannot change the answer. */
+      if (!st.sawTimeLeft) {
+        console.info("[OmegaChrono] approval window already over at load — not reloading");
+        return;
+      }
+      try {
+        var rk = "omega_chrono_reload_at", rnow = Date.now();
+        var last = +sessionStorage.getItem(rk) || 0;
+        if (rnow - last < 60000) {
+          console.error("[OmegaChrono] reloaded less than 60s ago — stopping to avoid a reload loop");
+          return;
+        }
+        sessionStorage.setItem(rk, String(rnow));
+      } catch (e) {}
       console.info("[OmegaChrono] approval window ended — reloading");
       setTimeout(function () { location.reload(); }, 800);
       return;
@@ -262,6 +282,7 @@
       el.setAttribute("role", "status");
       document.body.appendChild(el);
     }
+    st.sawTimeLeft = true;
     el.innerHTML = "Approved access — <b>" + hms(secondsRemaining) + "</b> remaining";
   }
 

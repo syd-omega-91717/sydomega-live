@@ -13,7 +13,7 @@ Status: proposal. Nothing here ships a flag, a policy or a migration. Confidence
 |---|---|---|
 | Life core (one registry: export, erase, AI scope, consent) | built, dormant (`omega-life-core.js`) | real-account check, then flip one section at a time |
 | Today (one daily surface) | partly built (dashboard TODAY, `omega-life-today.js`) | make it the default landing; Calm trims it (this change) |
-| Ask (one box over the member's own file and the platform) | not built | search over the member's own rows plus the nav map; no AI until the advisor gate |
+| Ask (one box over the member's own file and the platform) | built (2026-12-19): a provider in the Ctrl+K box, `omega-ask.js`; search only, no AI, per-section flags | surface it (a visible trigger on Today); the advisor gate still applies before any AI |
 | Alerts | rules exist (overdue contact, stale goal) | in-app first; email via the existing weekly-digest function later |
 Timeline (one stream of the member's own events) follows once Today is stable.
 

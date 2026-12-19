@@ -120,7 +120,17 @@
       a.appendChild(ico); a.appendChild(span('calm-door-t', d.t)); a.appendChild(span('calm-door-d', d.d)); a.appendChild(go);
       navEl.appendChild(a);
     });
-    wrap.appendChild(head); wrap.appendChild(navEl);
+    /* One visible way in to the Ctrl+K box (omega-search.js opens it from any [data-search-trigger]). It was reachable only by
+       shortcut or a small icon, so a member who did not know Ctrl+K had no search at all. */
+    var ask = el('button', 'calm-ask'); ask.type = 'button';
+    ask.setAttribute('data-search-trigger', '');
+    ask.setAttribute('aria-label', 'Search the platform');
+    var askIco = span('calm-ask-ico'); askIco.setAttribute('aria-hidden', 'true'); askIco.appendChild(icon([['circle',{cx:11,cy:11,r:6.5}],['path',{d:'M16 16l4.5 4.5'}]]));
+    var mac = /Mac|iPhone|iPad/.test(navigator.platform || '');
+    ask.appendChild(askIco); ask.appendChild(span('calm-ask-t', 'Search the platform'));
+    var askK = el('kbd', 'calm-ask-k', mac ? '\u2318 K' : 'Ctrl K'); askK.setAttribute('aria-hidden', 'true');
+    ask.appendChild(askK);
+    wrap.appendChild(head); wrap.appendChild(ask); wrap.appendChild(navEl);
     oeh.insertAdjacentElement('afterend', wrap);
 
     /* "Show more": reveals the dock, weather, brief, and the full ecosystem board. */

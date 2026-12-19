@@ -1296,7 +1296,8 @@ function __omegaAppend(el){
       'html[data-omega-calm] #omega-pmi-badge,html[data-omega-calm] #omega-controls-dock,'+
       'html[data-omega-calm] #ofb-btn,html[data-omega-calm] #osh-btn,html[data-omega-calm] #omega-voice-btn,'+
       'html[data-omega-calm] .omega-context-actions,html[data-omega-calm] #omega-ded-widget,'+
-      'html[data-omega-calm] #omega-value-layer,html[data-omega-calm] #omega-page-world,html[data-omega-calm] #omega-kbd-hint{display:none!important}'+
+      'html[data-omega-calm] #omega-value-layer,html[data-omega-calm] #omega-page-world,html[data-omega-calm] #omega-kbd-hint,'+
+      'html[data-omega-calm] #omega-command-hud{display:none!important}'+
       /* On a section hub nav.js omits the rail's parent link and its title is
          screen-reader only; with the actions hidden above, what remained was an
          empty 38px tinted bar under the dock. Hide the rail only when it holds
@@ -1360,6 +1361,15 @@ if(!document.querySelector('script[data-omega-theme]')){ var s=document.createEl
     _s_data_omega_search.setAttribute('data-omega-search','1');
     _s_data_omega_search.defer=true;
     __omegaAppend(_s_data_omega_search);
+  }
+  /* Ask: the member's own life file as a provider for the Ctrl+K box above. Its own guard attribute
+     (a guard is a module's identity, 8.1 class 5); load order against omega-search.js does not matter. */
+  if(!document.querySelector('script[data-omega-ask]')){
+    var _s_data_omega_ask=document.createElement('script');
+    _s_data_omega_ask.src='/omega-ask.js';
+    _s_data_omega_ask.setAttribute('data-omega-ask','1');
+    _s_data_omega_ask.defer=true;
+    __omegaAppend(_s_data_omega_ask);
   }
   /* Notification engine with badge */
   if(!document.querySelector('script[data-omega-notify]')){

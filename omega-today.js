@@ -365,7 +365,10 @@
       host.setAttribute('data-omega-readiness-score', String(score));
     }
     cap.appendChild(title); cap.appendChild(sub);
-    head.appendChild(num); head.appendChild(cap);
+    /* Below MIN_CONTRIB there is no score to draw: a lone dash in a big numeral reads as a broken widget. Keep the caption (it says
+       what to log) and drop the numeral. */
+    if (cs.length >= MIN_CONTRIB) head.appendChild(num);
+    head.appendChild(cap);
     host.appendChild(head);
     var list = document.createElement('div'); list.className = 'ord-list';
     cs.forEach(function (c) {

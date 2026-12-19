@@ -161,6 +161,29 @@
         area.appendChild(qr);
         area.appendChild(el('p', '', 'Or enter this key by hand:'));
         area.appendChild(el('div', 'omfa-secret', d.totp.secret || ''));
+        /* SAME-DEVICE ENROLMENT. A phone cannot scan a QR that is on its own
+           screen, so the owner approving from a phone had no way to finish
+           (reported 2026-12-19). otpauth:// opens the installed authenticator
+           app directly; Copy key covers apps that do not register the scheme.
+           Only a real otpauth:// URI becomes a link, never arbitrary markup. */
+        var uri = String((d.totp && d.totp.uri) || '');
+        var alt = el('div', 'omfa-row');
+        if (uri.indexOf('otpauth://') === 0) {
+          var open = el('a', 'btn btn-fill', 'Open in authenticator app');
+          open.href = uri;
+          alt.appendChild(open);
+        }
+        var copy = button('Copy key');
+        copy.addEventListener('click', function () {
+          var secret = d.totp.secret || '';
+          var done = function () { say('Key copied. Paste it into your authenticator app as a manual key, then enter the 6-digit code.'); };
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(secret).then(done, function () { say('Could not copy. Press and hold the key above to copy it.', true); });
+          } else { say('Press and hold the key above to copy it.', true); }
+        });
+        alt.appendChild(copy);
+        area.appendChild(alt);
+        area.appendChild(el('p', '', 'On a phone, tap Open in authenticator app, or copy the key. You cannot scan a code on the same screen.'));
         var row = el('div', 'omfa-row');
         var input = codeInput();
         var go = button('Verify', true);

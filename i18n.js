@@ -94,6 +94,7 @@ var T_EN={
 "nav_sec_media":"Media",
 "nav_door_command":"Home",
 "nav_door_identity":"Me",
+"nav_door_life":"Life",
 "nav_door_ascend":"Grow",
 "nav_door_vault":"Money",
 "nav_door_order":"People",

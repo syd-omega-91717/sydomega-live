@@ -9,7 +9,8 @@ import re
 import unittest
 
 SRC = (pathlib.Path(__file__).resolve().parents[2] / "nav.js").read_text(encoding="utf-8")
-DOORS = {"command", "identity", "ascend", "cosmos", "order", "vault", "intel", "govern"}
+# LIFE became its own door on 2026-12-19 so the dock matches the dashboard cards (docs/fixes/2026-12-19-dock-doors-match-dashboard-cards.md).
+DOORS = {"command", "identity", "life", "ascend", "cosmos", "order", "vault", "intel", "govern"}
 
 
 def section_keys():
@@ -22,7 +23,7 @@ def group_of():
 
 
 class NavEightDoors(unittest.TestCase):
-    def test_fifteen_sections_become_eight_doors(self):
+    def test_fifteen_sections_become_nine_doors(self):
         keys = section_keys()
         self.assertEqual(len(keys), 15)
         g = group_of()
@@ -39,21 +40,31 @@ class NavEightDoors(unittest.TestCase):
     def test_merged_tooltips_stay_short(self):
         body = re.search(r"var GROUP_COMPACT=\{(.*?)\n  \};", SRC, re.S).group(1)
         lists = re.findall(r"([a-z]+):\[(.*?)\]", body)
-        self.assertEqual({k for k, _ in lists}, {"identity", "ascend", "cosmos", "vault"})
+        self.assertEqual({k for k, _ in lists}, {"identity", "life", "ascend", "cosmos", "vault"})
         for door, items in lists:
             self.assertLessEqual(len(re.findall(r"'[^']+'", items)), 8, door)
 
-    def test_core_doors_are_six_and_the_system_doors_stay_behind_more(self):
+    def test_core_doors_are_seven_and_the_system_doors_stay_behind_more(self):
         core = re.search(r"var CORE_SECTIONS=\[(.*?)\];", SRC).group(1)
         core = set(re.findall(r"'([a-z]+)'", core))
-        self.assertEqual(core, {"command", "identity", "ascend", "vault", "order", "cosmos"})
+        self.assertEqual(core, {"command", "identity", "life", "ascend", "vault", "order", "cosmos"})
         self.assertTrue(core <= DOORS)
+
+    def test_dock_order_is_the_dashboard_card_order(self):
+        """The dock and the dashboard's "Where to?" cards are one vocabulary: same doors, same order (HOME is where you are)."""
+        order = re.search(r"var DOOR_ORDER=\[(.*?)\];", SRC).group(1)
+        order = re.findall(r"'([a-z]+)'", order)
+        home = (pathlib.Path(__file__).resolve().parents[2] / "omega-calm-home.js").read_text(encoding="utf-8")
+        cards = re.findall(r"\{ t: '([A-Za-z]+)',", re.search(r"var DOORS = \[(.*?)\n  \];", home, re.S).group(1))
+        label = dict(re.findall(r"([a-z]+):'([A-Z]+)'", re.search(r"var DOOR_LABEL=\{(.*?)\};", SRC).group(1)))
+        self.assertEqual(order[0], "command")
+        self.assertEqual([label[k].capitalize() for k in order[1:]], cards)
 
     def test_every_core_door_says_what_it_is_for(self):
         """Brand names (COMMAND, VAULT, ORDER) made a newcomer click to learn what a door holds."""
         body = re.search(r"var DOOR_LABEL=\{(.*?)\};", SRC).group(1)
         labels = dict(re.findall(r"([a-z]+):'([A-Z]+)'", body))
-        self.assertEqual(labels, {"command": "HOME", "identity": "ME", "ascend": "GROW",
+        self.assertEqual(labels, {"command": "HOME", "identity": "ME", "life": "LIFE", "ascend": "GROW",
                                   "vault": "MONEY", "order": "PEOPLE", "cosmos": "UNIVERSE"})
         keys = dict(re.findall(r"([a-z]+):'(nav_[a-z_]+)'", re.search(r"var DOOR_I18N=\{(.*?)\};", SRC).group(1)))
         self.assertEqual(set(keys), set(labels))

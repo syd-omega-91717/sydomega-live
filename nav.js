@@ -486,13 +486,14 @@
      sections, so every page keeps its accent, hero and URL. A door keeps its head section's key, label and
      translation. Each merged door lists at most eight entries (GROUP_COMPACT) so merging does not lengthen the
      tooltips. To undo: render from SECTIONS instead of GROUPS. */
-  var GROUP_OF={identity:'identity',archive:'identity',life:'identity',
+  var GROUP_OF={identity:'identity',archive:'identity',
                 ascend:'ascend',achieve:'ascend',arena:'ascend',
                 cosmos:'cosmos',media:'cosmos',
                 vault:'vault',invest:'vault',services:'vault'};
   function groupOf(k){return GROUP_OF[k]||k;}
   var GROUP_COMPACT={
-    identity:['profile','life','journal','targets','membership'],
+    identity:['profile','security','membership'],
+    life:['life','habits','journal','mood','targets'],
     ascend:['ascend','academy','courses','focus','achievements'],
     cosmos:['cosmos','horoscope','media','movies'],
     vault:['vault','wallet','expenses','portfolio','subscriptions']
@@ -502,8 +503,8 @@
      The dock, its tooltip heading and the phone drawer now say what the door is FOR. Only these labels change:
      SECTIONS, PS, OmegaAxis, every page's own hero and every URL keep the section names. To undo: delete
      DOOR_LABEL (the doors fall back to their section label and nav_sec_ key). */
-  var DOOR_LABEL={command:'HOME',identity:'ME',ascend:'GROW',vault:'MONEY',order:'PEOPLE',cosmos:'UNIVERSE'};
-  var DOOR_I18N={command:'nav_door_command',identity:'nav_door_identity',ascend:'nav_door_ascend',vault:'nav_door_vault',order:'nav_door_order',cosmos:'nav_sec_universe'};
+  var DOOR_LABEL={command:'HOME',identity:'ME',life:'LIFE',ascend:'GROW',vault:'MONEY',order:'PEOPLE',cosmos:'UNIVERSE'};
+  var DOOR_I18N={command:'nav_door_command',identity:'nav_door_identity',life:'nav_door_life',ascend:'nav_door_ascend',vault:'nav_door_vault',order:'nav_door_order',cosmos:'nav_sec_universe'};
   function doorOf(secKey){
     var g=groupOf(secKey),head=SECTIONS.filter(function(x){return x.key===g;})[0]||SECTIONS[0];
     return {key:g,label:DOOR_LABEL[g]||head.label,href:head.href,merged:g!==secKey};
@@ -521,6 +522,10 @@
     });});
     GROUPS.push({key:head.key,icon:head.icon,label:DOOR_LABEL[head.key]||head.label,lk:DOOR_I18N[head.key]||('nav_sec_'+head.key),col:head.col,href:head.href,sub:sub,compact:GROUP_COMPACT[g]});
   });
+  /* One order for the doors everywhere: the dock now reads HOME, ME, LIFE, GROW, MONEY, PEOPLE, UNIVERSE, the same order as the
+     six cards on the dashboard (omega-calm-home.js). Doors not listed keep their SECTIONS order after these. */
+  var DOOR_ORDER=['command','identity','life','ascend','vault','order','cosmos'];
+  GROUPS.sort(function(a,b){var ia=DOOR_ORDER.indexOf(a.key),ib=DOOR_ORDER.indexOf(b.key);return (ia<0?99:ia)-(ib<0?99:ib);});
   var ACTIVE_GROUP=groupOf(activeSection);
   /* PROGRESSIVE DISCLOSURE. 15 sections and ~107 links on every page is more doors than a member can hold in
      their head (measured 2026-11-02). The dock leads with the seven that carry the platform's purpose -- home,
@@ -528,7 +533,7 @@
      Nothing is removed: the folded sections stay in search, the full menu, the phone drawer and the owner deck, and
      the section you are IN is always shown, so you never lose where you are. A member who wants everything taps
      MORE once; the choice is remembered (omega_nav_all). */
-  var CORE_SECTIONS=['command','identity','ascend','vault','order','cosmos'];
+  var CORE_SECTIONS=['command','identity','life','ascend','vault','order','cosmos'];
   var NAV_ALL=false; try{NAV_ALL=localStorage.getItem('omega_nav_all')==='1';}catch(e){}
   var h='';
   h+='<div class="on-hb">';

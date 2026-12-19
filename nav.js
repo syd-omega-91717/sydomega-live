@@ -787,12 +787,13 @@
     ].join('');
     (document.head||document.documentElement).appendChild(mcs);
 
-    /* BOTTOM BAR - 5 items + menu */
+    /* BOTTOM BAR - HOME, LIFE, GROW, MONEY + MENU. Same order as the dock and the dashboard cards; the other doors
+       (ME, PEOPLE, UNIVERSE, ...) are one tap away in MENU, which lists every door. Six items would not fit 360px. */
     var MOB5=[
       {icon:'\u2302',label:DOOR_LABEL.command,lk:DOOR_I18N.command,href:'/dashboard.html',key:'command'},
+      {icon:'\u2665\uFE0E',label:DOOR_LABEL.life,lk:DOOR_I18N.life,href:'/life.html',key:'life'},
       {icon:'\u25B2',label:DOOR_LABEL.ascend,lk:DOOR_I18N.ascend,href:'/honors.html#ascension',key:'ascend'},
       {icon:'\u03A9',label:DOOR_LABEL.vault,lk:DOOR_I18N.vault,href:'/vault.html',key:'vault'},
-      {icon:'\u2609',label:DOOR_LABEL.cosmos,lk:DOOR_I18N.cosmos,href:'/cosmos.html',key:'cosmos'},
       {icon:'\u2630',label:'MENU',key:'menu',isMenu:true},
     ];
 

@@ -99,3 +99,9 @@ html[data-omega-calm] body[data-omega-page="dashboard"] #l-today:not(.calm-open)
 html:not([data-omega-calm]) .calm-doors-wrap,html:not([data-omega-calm]) .calm-more-wrap,
 html:not([data-omega-calm]) .calm-toggle-views,html:not([data-omega-calm]) .calm-chips{display:none!important}
 @media (max-width:700px){.calm-doors-head span{display:none}}
+
+/* ── 7. One footer, no decorative hub orbs on the calm Today ────────────────────────────────────────────────── */
+/* The Today layer repeated the page footer twice and drew two identical "12-fold hub" orbs. The hub stays one tap away via
+   the nav; nothing is deleted from the DOM, and turning Calm off restores all of it. */
+html[data-omega-calm] body[data-omega-page="dashboard"] #l-today div:has(>.omega-page-emblem-link),
+html[data-omega-calm] body[data-omega-page="dashboard"] #l-today .lf{display:none!important}

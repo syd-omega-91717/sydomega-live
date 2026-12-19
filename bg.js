@@ -1361,6 +1361,15 @@ if(!document.querySelector('script[data-omega-theme]')){ var s=document.createEl
     _s_data_omega_search.defer=true;
     __omegaAppend(_s_data_omega_search);
   }
+  /* Ask: the member's own life file as a provider for the Ctrl+K box above. Its own guard attribute
+     (a guard is a module's identity, 8.1 class 5); load order against omega-search.js does not matter. */
+  if(!document.querySelector('script[data-omega-ask]')){
+    var _s_data_omega_ask=document.createElement('script');
+    _s_data_omega_ask.src='/omega-ask.js';
+    _s_data_omega_ask.setAttribute('data-omega-ask','1');
+    _s_data_omega_ask.defer=true;
+    __omegaAppend(_s_data_omega_ask);
+  }
   /* Notification engine with badge */
   if(!document.querySelector('script[data-omega-notify]')){
     var _s_data_omega_notify=document.createElement('script');

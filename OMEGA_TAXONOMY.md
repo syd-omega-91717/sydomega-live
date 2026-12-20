@@ -168,6 +168,12 @@ an invented meaning:
   `Legion of Wisdom stamp` (owner's 2026-11 ecosystem brief): no engineering
   definition, asset or data model exists in this repo. Only the Zero-Point intro uses a 144-spoke point field,
   as an illustration, with no claim about what 144 or 144,000 measures. Not built until the owner defines each.
+- `stamina` / `continent` (owner brief, 2026-12-19, "build the relearn, the stamina, the origin and the continent ... as one"): `relearn` is the
+  CAPTURE→INTEGRATE loop in `omega-relearn-sigil-mana.js`; `origin` is the member's own `profiles.sign` / `element` (shown on LIFE as IDENTITY).
+  No member-level stamina or continent exists here. `stamina` is read as the calculated Mana capacity (`fetchMana`, 0-100, trailing 30 days) and shown
+  under that word on the LIFE core strip; the Origins game's player `stamina` stat is a separate thing. `continent` has no data source (only story
+  and game text use the word): the strip is the one place the other three meet, and no continent is computed, mapped from `profiles.country` or drawn.
+  The owner may replace these readings.
 - `18 nodes` / `N-01..N-18` (owner brief, 2026-11-23): defined as the eighteen governed modules in `OmegaWorldEngine.modules`
   (`omega-world-engine.js`) -- the brief's "18 Master Modules" list matches that registry name for name, in order. Drawn as a 3-D scene
   (`SCENES.world`, world.html) and as a flat illustration (`omega-node-map.js`, sculpture.html). The brief's "geopolitical backend"

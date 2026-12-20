@@ -38,6 +38,10 @@ if(mana.unsourcedComponents.length)add(bars,'div','mana-note',mana.unsourcedComp
 var sigil=window.OmegaRelearnSigilMana.createSigil({userId:uid,declaredTraits:explicit,verifiedMilestones:verifiedLearning.slice(0,20).map(function(x){return x.id;})});
 var preview=document.getElementById('sigil-preview');clear(preview);add(preview,'span',null,'Ω');preview.title='Calculated sigil seed '+sigil.symbolSeed+' · visual only';set('sigil-note','CALCULATED · '+sigil.verifiedMilestones.length+' verified milestone(s) · visual representation only.');
 set('relearn-count',String(verifiedLearning.length));
+/* Ω core strip: the same three readings as the cards below, shown together. Nothing is invented: a missing value stays an em dash. */
+set('core-origin',[profile.sign,profile.element].filter(Boolean).join(' · ')||'—');
+set('core-relearn',verifiedLearning.length?verifiedLearning.length+' verified':'none yet');
+set('core-stamina',mana?mana.total+'/100':'—');
 var list=document.getElementById('relearn-list');clear(list);verifiedLearning.slice(0,5).forEach(function(x){var item=add(list,'div','relearn-item');add(item,'b',null,'VERIFIED · '+(x.task_name||x.task||'LEARNING'));add(item,'span',null,x.completed_at?new Date(x.completed_at).toLocaleDateString():'date unavailable');});if(!verifiedLearning.length)add(list,'div','relearn-item',undefined);
 var path=document.getElementById('civilization-path');clear(path);[['PERSON',profile.display_name||'MEMBER'],['PROJECT','USER-OWNED WORK'],['TASK',String(tasks.length)+' COMPLETIONS'],['SERVICE',String(caps.length)+' REGISTERED CAPABILITIES'],['CITY','UNAVAILABLE'],['REGION','UNAVAILABLE'],['COUNTRY',profile.country||'UNAVAILABLE'],['WORLD','OMEGA WORLD']].forEach(function(x){var n=add(path,'div','civ-node');add(n,'b',null,x[0]);add(n,'span',null,x[1]);});
 set('civilization-truth',profile.country?'LIVE + USER-CREATED':'PARTIAL');

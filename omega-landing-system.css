@@ -898,6 +898,10 @@
 }
 @media (max-width: 900px) {
   .ohz-hero, .ohz-band { grid-template-columns: minmax(0, 1fr); }
+  /* One column: say what this is and offer the way in BEFORE the art.
+     The sculpture is 62vh tall, so with it first the only call to action
+     measured y=908 on a 700px phone -- below the fold, behind an emblem. */
+  .ohz-hero-art { order: 0; grid-column: auto; margin-bottom: 0; }
   .ohz-navlinks { display: none; }
   .ohz-hero-rail { border-top: 1px solid var(--ohz-line); padding-top: 26px; }
 }

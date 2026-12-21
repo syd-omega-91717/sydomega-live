@@ -1,0 +1,9 @@
+### Returning members open Today directly; life-profile decision A recorded (2026-12-21)
+
+**Why.** Owner asked for Today to be the default landing and chose option A for the life file. The dashboard already opens on its TODAY tab (`dashboard.html:248`, `class="ltab active"`) and sign-in already goes to `/dashboard.html` (`account.html:390,514`). The gap was the public pages: every "ENTER THE PLATFORM"/HOME link goes to `/enter.html`, which plays a 1.2s door animation and then loads `/account.html`, even for a member who is already signed in.
+
+**Fix.** New `omega-returning.js`, loaded by `index.html` and `enter.html` only. If supabase-js's own stored session (`sb-<ref>-auth-token`) holds a user, `/enter.html` redirects to `/dashboard.html` and the landing page's links to `/enter.html` become `/dashboard.html` (the hero button reads OPEN TODAY). Presentational only: the approval guard in `bg.js` and RLS still decide access. Any parse failure means signed out and the pages behave as before. Decision A is recorded in `docs/life-profile/ADVISOR_PLAN.md`; no code, schema, flag or Edge Function change came with it.
+
+**Verified.** Headless Chromium, 390px, harness Supabase stub. Signed out: `index.html` unchanged (button "ENTER THE PLATFORM" -> `/enter.html`, 4 links), `/enter.html` stays. With a seeded session: `index.html` shows "OPEN TODAY" -> `/dashboard.html`, 0 links left to `/enter.html`; `/enter.html` navigates `/enter.html -> /dashboard.html`, then the guard sent the fake session on to `/account.html`, i.e. it fails closed.
+
+**Not done / not verified.** Never run with a real approved account, so "stays on Today" is inferred from the guard's design, not observed. The stored-session test uses a made-up token. An expired-but-refreshable session is treated as signed in and the guard decides. No automatic redirect from `/` itself: the public landing page stays viewable by design. Unapproved members still go to pending via the guard.

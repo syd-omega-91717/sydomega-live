@@ -1033,3 +1033,18 @@
   .ohz-band .ohz-hex { width: 34px; height: 37px; font-size: 14px; }
   .ohz-band .ohz-rail-d { margin-top: 1px; line-height: 1.35; }
 }
+
+/* Phone hero trim. Measured at 390px the hero was 1,703px: copy 518, sculpture
+   434, capability rail 642. The sculpture keeps the desktop height from its
+   data-sculpt-height; the rail's four descriptions repeat what each linked page
+   says. Shorter art and one-line rail rows, nothing removed from the DOM. */
+@media (max-width: 700px) {
+  .ohz-hero .ohz-hero-art,
+  .ohz-hero .ohz-hero-art > canvas { height: 260px !important; min-height: 260px !important; }
+  .ohz-hero-rail { padding-top: 18px; }
+  .ohz-hero-rail .ohz-rail-list { gap: 0; margin-top: 4px; }
+  .ohz-hero-rail .ohz-rail-row { padding: 6px 4px; gap: 12px; justify-content: flex-start; text-align: left; }
+  .ohz-hero-rail .ohz-hex { width: 34px; height: 37px; font-size: 14px; }
+  .ohz-hero-rail .ohz-rail-d { display: none; }
+  .ohz-hero-rail .ohz-slab { margin-top: 14px; }
+}

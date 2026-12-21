@@ -17,7 +17,7 @@
      profile, gates  OmegaCharacterCard + OmegaCanon   the SAME authority and gate arithmetic the character page uses, not a copy
      wallet          rpc my_sovereign_summary          the member's sovereign points, labelled as a standing and not money
      news, activity  news, activity_feed               published news and the newest feed rows, or an empty state
-     ascension       omega-sculpture.js (chronos)      the tree with the member's own house enlarged; no stage is claimed (none is measured)
+     ascension       omega-sculpture.js (chronos)      the tree with the member's own house enlarged; the stage line is OmegaCharacterCard.stageOf (gates passed, named by the canon), never drawn on the tree
 
    Everything is built with createElement and textContent: no markup is ever assembled from data. Read-only: this module writes nothing.
    Class names are all `oeh-`, and none contains "card" (omega-visual-evolution.css restyles [class*="card"]).
@@ -302,13 +302,19 @@
     });
   }
 
-  function renderAscension(root, p, gates) {
+  function renderAscension(root, p, gates, stage) {
     var tree = document.querySelector('[data-omega-sculpture="chronos"][data-oeh-tree]');
     if (tree && p.sign) tree.setAttribute('data-sculpt-sign', p.sign);
     var cap = root;
     clear(cap);
+    /* The stage is the member's gates passed, named by the canon (stageOf). It is a reading of two recorded numbers, so with no
+       authority (an axis empty) there is no stage and none is shown. */
+    if (stage) {
+      var badge = el('div', 'oeh-cap', 'STAGE ' + stage.n + ' OF ' + stage.of + ' · ' + stage.name, cap);
+      badge.setAttribute('data-oeh-stage', String(stage.n));
+    }
     el('div', 'oeh-cap', gates ? gates.passed + ' OF ' + gates.total + ' GATES PASSED' : 'GATES UNKNOWN: AUTHORITY NEEDS ALL THREE AXES', cap);
-    el('div', 'oeh-cap', 'No stage progress is measured for you yet, so none is drawn.', cap);
+    el('div', 'oeh-cap', stage ? 'Your stage is read from the gates you have passed. The tree does not mark it.' : 'No stage is shown until all three axes are recorded.', cap);
   }
 
   /* ── boot ─────────────────────────────────────────────────────────────── */
@@ -368,14 +374,18 @@
 
     await wait(function () { return window.OmegaCanon && window.OmegaCanon.ready; }, 25);
     await wait(function () { return window.OmegaCharacterCard && window.OmegaCharacterCard.gatesPassed; }, 25);
-    var auth = null, gates = null, C = window.OmegaCharacterCard, canon = window.OmegaCanon;
+    var auth = null, gates = null, stage = null, C = window.OmegaCharacterCard, canon = window.OmegaCanon;
     try {
-      if (C && canon && canon.ready) { auth = C.authorityOf(p, canon); gates = auth === null || auth === undefined ? null : C.gatesPassed(auth, canon); }
-    } catch (e) { auth = null; gates = null; }
+      if (C && canon && canon.ready) {
+        auth = C.authorityOf(p, canon);
+        gates = auth === null || auth === undefined ? null : C.gatesPassed(auth, canon);
+        stage = gates && C.stageOf ? C.stageOf(gates, canon) : null;
+      }
+    } catch (e) { auth = null; gates = null; stage = null; }
     renderProfile(q('profile'), p, auth, gates);
     renderAxes(q('axes'), p);
     renderHonors(root, p);
-    renderAscension(q('ascension'), p, gates);
+    renderAscension(q('ascension'), p, gates, stage);
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);

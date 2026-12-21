@@ -7942,8 +7942,8 @@
       "source_text": "The Mastery Promotion Trigger (stage -> sticker + certificate)",
       "class": "APPENDIX_NODE",
       "status": "APPENDIX_NODE",
-      "ledger_status": "PROPOSED",
-      "evidence": "on a stage promotion, award the honors.html badge and issue the certificate via the already-callable private.omega_issue_certificate",
+      "ledger_status": "PARTIAL",
+      "evidence": "stage badge shipped 2026-12-21: omega-character-card.js:138 stageOf names the member's stage of the canon's nine (gates passed + 1, held at 9, same rule as ascension.html STAGES) and omega-ecosystem-home.js:305 shows it (stage line, shown only when authority is recorded); scripts/tests/test_stage_badge.py. NOT built: the promotion trigger, the honors.html badge award and the certificate via private.omega_issue_certificate (owner-only RPC, needs the owner's decision)",
       "normalization": {
         "state": "NOT_STARTED",
         "normalized_requirement": "",

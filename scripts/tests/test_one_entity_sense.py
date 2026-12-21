@@ -54,7 +54,7 @@ class OneEntitySense(unittest.TestCase):
 
     def test_caveats_stay_readable(self):
         self.assertIn("note.setAttribute('data-no-clamp', '')", sense_body(), "the platform's read-more clamp would fold the caveats away")
-        for said in ("no stage is measured for you", "sends nothing anywhere", "Both start only when you press"):
+        for said in ("no stage is marked on it", "sends nothing anywhere", "Both start only when you press"):
             self.assertIn(said, sense_body())
 
     def test_tree_reads_the_sign_after_it_loads(self):

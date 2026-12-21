@@ -3,7 +3,7 @@
   "name": "Ω Page JavaScript Binding Audit",
   "status": "STATIC_SOURCE_CORRELATION_ONLY",
   "page_count": 243,
-  "control_count": 2403,
+  "control_count": 2407,
   "direct_binding_count": 269,
   "delegated_binding_count": 871,
   "missing_local_script_count": 0,
@@ -8919,7 +8919,7 @@
     },
     {
       "page": "dashboard.html",
-      "control_count": 61,
+      "control_count": 62,
       "controls_with_static_direct_bindings": 0,
       "unmatched_controls": [
         1,
@@ -8982,7 +8982,8 @@
         58,
         59,
         60,
-        61
+        61,
+        62
       ],
       "controls": [
         {
@@ -9140,8 +9141,12 @@
         {
           "control_id": 13,
           "tag": "a",
-          "id": null,
-          "classes": [],
+          "id": "dtn-go",
+          "classes": [
+            "btn",
+            "btn-fill",
+            "dtn-go"
+          ],
           "attributes": {},
           "type": null,
           "name": null
@@ -9159,10 +9164,7 @@
           "control_id": 15,
           "tag": "a",
           "id": null,
-          "classes": [
-            "btn",
-            "btn-fill"
-          ],
+          "classes": [],
           "attributes": {},
           "type": null,
           "name": null
@@ -9172,7 +9174,8 @@
           "tag": "a",
           "id": null,
           "classes": [
-            "btn"
+            "btn",
+            "btn-fill"
           ],
           "attributes": {},
           "type": null,
@@ -9193,7 +9196,9 @@
           "control_id": 18,
           "tag": "a",
           "id": null,
-          "classes": [],
+          "classes": [
+            "btn"
+          ],
           "attributes": {},
           "type": null,
           "name": null
@@ -9209,6 +9214,15 @@
         },
         {
           "control_id": 20,
+          "tag": "a",
+          "id": null,
+          "classes": [],
+          "attributes": {},
+          "type": null,
+          "name": null
+        },
+        {
+          "control_id": 21,
           "tag": "button",
           "id": "wxOn",
           "classes": [
@@ -9219,7 +9233,7 @@
           "name": null
         },
         {
-          "control_id": 21,
+          "control_id": 22,
           "tag": "textarea",
           "id": "intentText",
           "classes": [
@@ -9230,7 +9244,7 @@
           "name": null
         },
         {
-          "control_id": 22,
+          "control_id": 23,
           "tag": "button",
           "id": null,
           "classes": [
@@ -9244,7 +9258,7 @@
           "name": null
         },
         {
-          "control_id": 23,
+          "control_id": 24,
           "tag": "button",
           "id": null,
           "classes": [
@@ -9257,7 +9271,7 @@
           "name": null
         },
         {
-          "control_id": 24,
+          "control_id": 25,
           "tag": "button",
           "id": null,
           "classes": [
@@ -9270,7 +9284,7 @@
           "name": null
         },
         {
-          "control_id": 25,
+          "control_id": 26,
           "tag": "button",
           "id": null,
           "classes": [
@@ -9283,7 +9297,7 @@
           "name": null
         },
         {
-          "control_id": 26,
+          "control_id": 27,
           "tag": "input",
           "id": "p1",
           "classes": [
@@ -9294,7 +9308,7 @@
           "name": null
         },
         {
-          "control_id": 27,
+          "control_id": 28,
           "tag": "button",
           "id": "c1",
           "classes": [
@@ -9308,7 +9322,7 @@
           "name": null
         },
         {
-          "control_id": 28,
+          "control_id": 29,
           "tag": "input",
           "id": "p2",
           "classes": [
@@ -9319,7 +9333,7 @@
           "name": null
         },
         {
-          "control_id": 29,
+          "control_id": 30,
           "tag": "button",
           "id": "c2",
           "classes": [
@@ -9333,7 +9347,7 @@
           "name": null
         },
         {
-          "control_id": 30,
+          "control_id": 31,
           "tag": "input",
           "id": "p3",
           "classes": [
@@ -9344,7 +9358,7 @@
           "name": null
         },
         {
-          "control_id": 31,
+          "control_id": 32,
           "tag": "button",
           "id": "c3",
           "classes": [
@@ -9358,7 +9372,7 @@
           "name": null
         },
         {
-          "control_id": 32,
+          "control_id": 33,
           "tag": "button",
           "id": null,
           "classes": [
@@ -9371,7 +9385,7 @@
           "name": null
         },
         {
-          "control_id": 33,
+          "control_id": 34,
           "tag": "button",
           "id": null,
           "classes": [
@@ -9384,7 +9398,7 @@
           "name": null
         },
         {
-          "control_id": 34,
+          "control_id": 35,
           "tag": "input",
           "id": "blockTime",
           "classes": [],
@@ -9393,7 +9407,7 @@
           "name": null
         },
         {
-          "control_id": 35,
+          "control_id": 36,
           "tag": "input",
           "id": "blockTask",
           "classes": [
@@ -9404,7 +9418,7 @@
           "name": null
         },
         {
-          "control_id": 36,
+          "control_id": 37,
           "tag": "button",
           "id": null,
           "classes": [
@@ -9417,7 +9431,7 @@
           "name": null
         },
         {
-          "control_id": 37,
+          "control_id": 38,
           "tag": "button",
           "id": "blocksIcs",
           "classes": [
@@ -9428,7 +9442,7 @@
           "name": null
         },
         {
-          "control_id": 38,
+          "control_id": 39,
           "tag": "textarea",
           "id": "rq1",
           "classes": [],
@@ -9437,7 +9451,7 @@
           "name": null
         },
         {
-          "control_id": 39,
+          "control_id": 40,
           "tag": "textarea",
           "id": "rq2",
           "classes": [],
@@ -9446,7 +9460,7 @@
           "name": null
         },
         {
-          "control_id": 40,
+          "control_id": 41,
           "tag": "textarea",
           "id": "rq3",
           "classes": [],
@@ -9455,7 +9469,7 @@
           "name": null
         },
         {
-          "control_id": 41,
+          "control_id": 42,
           "tag": "textarea",
           "id": "rq4",
           "classes": [],
@@ -9464,7 +9478,7 @@
           "name": null
         },
         {
-          "control_id": 42,
+          "control_id": 43,
           "tag": "textarea",
           "id": "rq5",
           "classes": [],
@@ -9473,7 +9487,7 @@
           "name": null
         },
         {
-          "control_id": 43,
+          "control_id": 44,
           "tag": "input",
           "id": "dayScore",
           "classes": [],
@@ -9482,7 +9496,7 @@
           "name": null
         },
         {
-          "control_id": 44,
+          "control_id": 45,
           "tag": "button",
           "id": null,
           "classes": [
@@ -9495,7 +9509,7 @@
           "name": null
         },
         {
-          "control_id": 45,
+          "control_id": 46,
           "tag": "a",
           "id": null,
           "classes": [],
@@ -9504,7 +9518,7 @@
           "name": null
         },
         {
-          "control_id": 46,
+          "control_id": 47,
           "tag": "a",
           "id": null,
           "classes": [],
@@ -9516,7 +9530,7 @@
           "name": null
         },
         {
-          "control_id": 47,
+          "control_id": 48,
           "tag": "a",
           "id": null,
           "classes": [],
@@ -9528,7 +9542,7 @@
           "name": null
         },
         {
-          "control_id": 48,
+          "control_id": 49,
           "tag": "a",
           "id": null,
           "classes": [],
@@ -9540,7 +9554,7 @@
           "name": null
         },
         {
-          "control_id": 49,
+          "control_id": 50,
           "tag": "a",
           "id": null,
           "classes": [],
@@ -9552,7 +9566,7 @@
           "name": null
         },
         {
-          "control_id": 50,
+          "control_id": 51,
           "tag": "a",
           "id": null,
           "classes": [],
@@ -9564,7 +9578,7 @@
           "name": null
         },
         {
-          "control_id": 51,
+          "control_id": 52,
           "tag": "a",
           "id": null,
           "classes": [],
@@ -9576,7 +9590,7 @@
           "name": null
         },
         {
-          "control_id": 52,
+          "control_id": 53,
           "tag": "input",
           "id": "platform-search",
           "classes": [
@@ -9587,7 +9601,7 @@
           "name": null
         },
         {
-          "control_id": 53,
+          "control_id": 54,
           "tag": "input",
           "id": "ai-query",
           "classes": [],
@@ -9598,7 +9612,7 @@
           "name": null
         },
         {
-          "control_id": 54,
+          "control_id": 55,
           "tag": "button",
           "id": null,
           "classes": [],
@@ -9610,7 +9624,7 @@
           "name": null
         },
         {
-          "control_id": 55,
+          "control_id": 56,
           "tag": "button",
           "id": null,
           "classes": [],
@@ -9624,7 +9638,7 @@
           "name": null
         },
         {
-          "control_id": 56,
+          "control_id": 57,
           "tag": "button",
           "id": null,
           "classes": [],
@@ -9638,7 +9652,7 @@
           "name": null
         },
         {
-          "control_id": 57,
+          "control_id": 58,
           "tag": "button",
           "id": null,
           "classes": [],
@@ -9652,7 +9666,7 @@
           "name": null
         },
         {
-          "control_id": 58,
+          "control_id": 59,
           "tag": "button",
           "id": null,
           "classes": [],
@@ -9666,7 +9680,7 @@
           "name": null
         },
         {
-          "control_id": 59,
+          "control_id": 60,
           "tag": "button",
           "id": null,
           "classes": [],
@@ -9680,7 +9694,7 @@
           "name": null
         },
         {
-          "control_id": 60,
+          "control_id": 61,
           "tag": "button",
           "id": null,
           "classes": [],
@@ -9694,7 +9708,7 @@
           "name": null
         },
         {
-          "control_id": 61,
+          "control_id": 62,
           "tag": "a",
           "id": null,
           "classes": [],
@@ -18851,6 +18865,7 @@
         "bg.js",
         "omega-analytics-init.js",
         "omega-cinematic-system.js",
+        "omega-landing.js",
         "omega-morph.js",
         "omega-speed-insights-init.js",
         "omega-visual-runtime.js"
@@ -22209,7 +22224,7 @@
     },
     {
       "page": "life.html",
-      "control_count": 28,
+      "control_count": 31,
       "controls_with_static_direct_bindings": 0,
       "unmatched_controls": [
         1,
@@ -22239,7 +22254,10 @@
         25,
         26,
         27,
-        28
+        28,
+        29,
+        30,
+        31
       ],
       "controls": [
         {
@@ -22247,9 +22265,11 @@
           "tag": "a",
           "id": null,
           "classes": [
-            "pc-button"
+            "life-core-tile"
           ],
-          "attributes": {},
+          "attributes": {
+            "data-core": "origin"
+          },
           "type": null,
           "name": null
         },
@@ -22258,6 +22278,32 @@
           "tag": "a",
           "id": null,
           "classes": [
+            "life-core-tile"
+          ],
+          "attributes": {
+            "data-core": "relearn"
+          },
+          "type": null,
+          "name": null
+        },
+        {
+          "control_id": 3,
+          "tag": "a",
+          "id": null,
+          "classes": [
+            "life-core-tile"
+          ],
+          "attributes": {
+            "data-core": "stamina"
+          },
+          "type": null,
+          "name": null
+        },
+        {
+          "control_id": 4,
+          "tag": "a",
+          "id": null,
+          "classes": [
             "pc-button"
           ],
           "attributes": {},
@@ -22265,7 +22311,18 @@
           "name": null
         },
         {
-          "control_id": 3,
+          "control_id": 5,
+          "tag": "a",
+          "id": null,
+          "classes": [
+            "pc-button"
+          ],
+          "attributes": {},
+          "type": null,
+          "name": null
+        },
+        {
+          "control_id": 6,
           "tag": "button",
           "id": "pc-export",
           "classes": [
@@ -22278,7 +22335,7 @@
           "name": null
         },
         {
-          "control_id": 4,
+          "control_id": 7,
           "tag": "input",
           "id": "pc-pref-ai_personalization_enabled",
           "classes": [],
@@ -22287,7 +22344,7 @@
           "name": null
         },
         {
-          "control_id": 5,
+          "control_id": 8,
           "tag": "input",
           "id": "pc-pref-web_research_enabled",
           "classes": [],
@@ -22296,7 +22353,7 @@
           "name": null
         },
         {
-          "control_id": 6,
+          "control_id": 9,
           "tag": "input",
           "id": "pc-pref-proactive_alerts_enabled",
           "classes": [],
@@ -22305,7 +22362,7 @@
           "name": null
         },
         {
-          "control_id": 7,
+          "control_id": 10,
           "tag": "input",
           "id": "pc-pref-sensitive_data_processing_enabled",
           "classes": [],
@@ -22314,7 +22371,7 @@
           "name": null
         },
         {
-          "control_id": 8,
+          "control_id": 11,
           "tag": "form",
           "id": "pc-form",
           "classes": [
@@ -22325,7 +22382,7 @@
           "name": null
         },
         {
-          "control_id": 9,
+          "control_id": 12,
           "tag": "input",
           "id": "pc-title",
           "classes": [],
@@ -22334,7 +22391,7 @@
           "name": "title"
         },
         {
-          "control_id": 10,
+          "control_id": 13,
           "tag": "select",
           "id": "pc-kind",
           "classes": [],
@@ -22343,7 +22400,7 @@
           "name": "context_kind"
         },
         {
-          "control_id": 11,
+          "control_id": 14,
           "tag": "select",
           "id": "pc-sensitivity",
           "classes": [],
@@ -22352,7 +22409,7 @@
           "name": "sensitivity"
         },
         {
-          "control_id": 12,
+          "control_id": 15,
           "tag": "textarea",
           "id": "pc-content",
           "classes": [],
@@ -22361,7 +22418,7 @@
           "name": "content"
         },
         {
-          "control_id": 13,
+          "control_id": 16,
           "tag": "input",
           "id": "pc-tags",
           "classes": [],
@@ -22370,7 +22427,7 @@
           "name": "tags"
         },
         {
-          "control_id": 14,
+          "control_id": 17,
           "tag": "input",
           "id": "pc-file",
           "classes": [],
@@ -22381,7 +22438,7 @@
           "name": null
         },
         {
-          "control_id": 15,
+          "control_id": 18,
           "tag": "input",
           "id": "pc-item-ai-consent",
           "classes": [],
@@ -22390,7 +22447,7 @@
           "name": null
         },
         {
-          "control_id": 16,
+          "control_id": 19,
           "tag": "button",
           "id": "pc-save",
           "classes": [
@@ -22403,7 +22460,7 @@
           "name": null
         },
         {
-          "control_id": 17,
+          "control_id": 20,
           "tag": "button",
           "id": "pc-cancel-edit",
           "classes": [
@@ -22416,7 +22473,7 @@
           "name": null
         },
         {
-          "control_id": 18,
+          "control_id": 21,
           "tag": "input",
           "id": "pc-search",
           "classes": [],
@@ -22425,7 +22482,7 @@
           "name": null
         },
         {
-          "control_id": 19,
+          "control_id": 22,
           "tag": "select",
           "id": "pc-kind-filter",
           "classes": [],
@@ -22434,7 +22491,7 @@
           "name": null
         },
         {
-          "control_id": 20,
+          "control_id": 23,
           "tag": "form",
           "id": "pc-link-form",
           "classes": [
@@ -22445,7 +22502,7 @@
           "name": null
         },
         {
-          "control_id": 21,
+          "control_id": 24,
           "tag": "select",
           "id": "pc-link-from",
           "classes": [],
@@ -22454,7 +22511,7 @@
           "name": null
         },
         {
-          "control_id": 22,
+          "control_id": 25,
           "tag": "select",
           "id": "pc-link-kind",
           "classes": [],
@@ -22463,7 +22520,7 @@
           "name": null
         },
         {
-          "control_id": 23,
+          "control_id": 26,
           "tag": "select",
           "id": "pc-link-to",
           "classes": [],
@@ -22472,7 +22529,7 @@
           "name": null
         },
         {
-          "control_id": 24,
+          "control_id": 27,
           "tag": "input",
           "id": "pc-link-note",
           "classes": [],
@@ -22481,7 +22538,7 @@
           "name": null
         },
         {
-          "control_id": 25,
+          "control_id": 28,
           "tag": "button",
           "id": "pc-link-save",
           "classes": [
@@ -22494,7 +22551,7 @@
           "name": null
         },
         {
-          "control_id": 26,
+          "control_id": 29,
           "tag": "a",
           "id": null,
           "classes": [
@@ -22505,7 +22562,7 @@
           "name": null
         },
         {
-          "control_id": 27,
+          "control_id": 30,
           "tag": "a",
           "id": null,
           "classes": [
@@ -22516,7 +22573,7 @@
           "name": null
         },
         {
-          "control_id": 28,
+          "control_id": 31,
           "tag": "a",
           "id": null,
           "classes": [

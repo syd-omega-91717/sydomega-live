@@ -129,6 +129,19 @@
     return { passed: n, total: gates.length, apex: gates[gates.length - 1] };
   }
 
+  /* The member's named stage, of the canon's nine (canon.structure/nine_fold: "stages" is a nine-fold system). The nine stages are
+     the first nine names on the canon's gate ladder (authority.gate_names), and a stage begins when the gate before it is passed:
+     stage = gates passed + 1, held at 9 (HERALD, which runs on to the apex). That is the rule ascension.html's STAGES table already
+     applies to the same authority score; this is the canon's own copy of it, so the two cannot drift (test_stage_badge.py compares
+     them). Pure; null whenever gates is null (authority empty), so a stage is never shown for a score that was not recorded. */
+  var STAGE_COUNT = 9;
+  function stageOf(gates, canon) {
+    var names = canon && canon.authority && canon.authority.gate_names;
+    if (!gates || !names || names.length < STAGE_COUNT) return null;
+    var n = Math.min(gates.passed + 1, STAGE_COUNT);
+    return { n: n, of: STAGE_COUNT, name: String(names[n - 1]) };
+  }
+
   /* One entity, read from the canon only: the six facets of a sign that the platform already defines, each with the
      words the canon itself uses for what it is, and the page that owns it. Nothing here is invented or computed; a
      facet whose canon text is missing simply shows no second line. Pure (no DOM), so a test can run all 12 signs. */
@@ -337,7 +350,7 @@
       note.setAttribute('role', 'status');
       note.setAttribute('data-no-clamp', '');   /* the platform's read-more clamp would fold the caveats below behind a MORE button; they must stay readable */
       note.textContent = 'Your tree: nine stages up the trunk, twelve houses in the crown, yours enlarged (' + track.sign + '). ' +
-        'The fine dots are a sample of the 59,049-node lattice. It does not show your progress yet: no stage is measured for you. ' +
+        'The fine dots are a sample of the 59,049-node lattice. It does not show your progress yet: no stage is marked on it (your stage is on your dashboard). ' +
         'Music is made in your browser from your element (' + (elemName || 'unknown') + '), no audio file; the voice is your browser’s own and sends nothing anywhere. Both start only when you press.';
 
       (function (music, voice, note, elemName, line) {
@@ -427,7 +440,7 @@
     if (hasRoster) await bootRoster(sb, s, window.OmegaCanon);
   }
 
-  window.OmegaCharacterCard = { render: render, renderRoster: renderRoster, renderStory: renderStory, gatesPassed: gatesPassed, authorityOf: authorityOf, facets: facets };
+  window.OmegaCharacterCard = { render: render, renderRoster: renderRoster, renderStory: renderStory, gatesPassed: gatesPassed, stageOf: stageOf, authorityOf: authorityOf, facets: facets };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
   else boot();
 })();

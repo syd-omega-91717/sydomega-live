@@ -1321,3 +1321,13 @@ a[href]:hover:not(.on):not(.nav-home):not(.nav-back):not(.skip-link) {
 .watch-tabs a[href]:not(.on):not(.nav-home):not(.nav-back):not(.skip-link){color:#B8B6AE;text-decoration:none}
 .watch-tabs a[href]:not(.on):not(.nav-home):not(.nav-back):not(.skip-link):hover{color:#E8C966;border-color:rgba(201,168,76,.5)}
 .watch-tabs a[href][aria-current="page"]:not(.on):not(.nav-home):not(.nav-back):not(.skip-link){color:#0A0A0F;background:#C9A84C;border-color:#C9A84C}
+
+/* Game pages on phones: start play higher. The context rail ("MEDIA  TWELVE COINS")
+   repeats the breadcrumb row and the topbar title directly under it, and the topbar's
+   20px block padding is generous at this width. Measured at 390px on all six game-*
+   pages: the first play control moves up 91px. Scoped to body[data-page^="game-"]
+   so no other page changes. */
+@media (max-width: 700px) {
+  body[data-page^="game-"] .omega-context-rail { display: none; }
+  body[data-page^="game-"] .topbar { padding-block: 10px; }
+}

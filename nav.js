@@ -360,7 +360,7 @@
     if(!main||document.getElementById('omega-workspace'))return;
     var sec=SECTIONS.filter(function(x){return x.key===activeSection;})[0];
     if(!sec)return;
-    var currentLabel=dp.toUpperCase().replace(/[-_]/g,' ');
+    var currentLabel=dp.replace(/^game-/,'').toUpperCase().replace(/[-_]/g,' ');
     var rail=document.createElement('nav');
     rail.id='omega-workspace';
     rail.className='omega-workspace';

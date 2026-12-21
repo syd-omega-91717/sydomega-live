@@ -6,13 +6,13 @@ source (`docs/idea-status.json` for a FEATURE_IDEAS entry, `ledger_status` +
 `evidence` on a blueprint point). `SHIPPED` means merged to `main`, not that
 production serves it.
 
-**540 ideas** — 999 blueprint 414, FEATURE_IDEAS.md 41, GAP_ANALYSIS.md S 65, IDEA_INTAKE.md 20.
+**541 ideas** — 999 blueprint 414, FEATURE_IDEAS.md 41, GAP_ANALYSIS.md S 65, IDEA_INTAKE.md 21.
 
 | status | count |
 |---|---|
 | NEEDS_DECISION | 16 |
 | PROPOSED | 15 |
-| PARTIAL | 61 |
+| PARTIAL | 62 |
 | OPEN_GAP | 38 |
 | DORMANT | 1 |
 | SHIPPED | 46 |
@@ -65,10 +65,10 @@ works this list top-down: it builds one LOW-RISK `PROPOSED` item per run and re-
 | B668 | 999 blueprint [INTELLIGENCE] | The "Hive-Logic" Buffer: When the Analyst faces a "N-Dissonance" problem (a problem with no current solution)… | community puzzles members choose to solve, disclosed as such |
 | B745 | 999 blueprint [R&D_OR_LORE] | Non-Linear Data Archiving: The Mars Ledger begins archiving data in "Temporal Folders." This allows the 128-c… | same simulator: compare the member's plan against 1929 / 2008 / 2020 side by side |
 | B769 | 999 blueprint [ECONOMIC_R&D] | The Ω-Confessional (Audit): The Auditor Agent (Agent 10) provides a "Self-Correction" interface. Users can su… | private reflection journal: the member writes what went wrong, the copilot suggests lessons |
-| N238 | 999 blueprint [APPENDIX_NODE] | The Mastery Promotion Trigger (stage -> sticker + certificate) | on a stage promotion, award the honors.html badge and issue the certificate via the already-callable private.omega_issue_certificate |
 | I18 | IDEA_INTAKE.md | Review scheduling that predicts recall (FSRS) instead of a fixed ease factor | one scheduler decides every flashcard and word review: omega-srs.js:45-68 sets the next interval as interval × a per-item ease (starting 2.… |
+| I21 | IDEA_INTAKE.md | Distance to the next gate on the home | the home's ascension panel (omega-ecosystem-home.js renderAscension) now shows STAGE n OF 9 and GATES PASSED, but not how far the next gate… |
 
-### PARTIAL (61)
+### PARTIAL (62)
 
 | id | source | idea | evidence |
 |---|---|---|---|
@@ -129,6 +129,7 @@ works this list top-down: it builds one LOW-RISK `PROPOSED` item per run and re-
 | B815 | 999 blueprint [R&D_OR_LORE] | The "Deep-Work" Sanctum: Within Ω-Cities, physical spaces are designated as "Zero-Signal Zones" where only th… | focus.html and time.html run deep-work / pomodoro sessions |
 | B968 | 999 blueprint [INTELLIGENCE] | Perpetual Self-Correction: The Auditor Agent (Agent 10) is tasked with "Eternal Vigilance." It runs constant… | contract suite + weekly idea routine re-audit every week |
 | N212 | 999 blueprint [APPENDIX_NODE] | Birth-Date/Horoscope Logic (sign-themed tools) | horoscope.html sign profiles; theming by sign is fine, gating by sign is not |
+| N238 | 999 blueprint [APPENDIX_NODE] | The Mastery Promotion Trigger (stage -> sticker + certificate) | stage badge shipped 2026-12-21: omega-character-card.js:138 stageOf names the member's stage of the canon's nine (gates passed + 1, held at 9, same rule as ascension.html STAGES) and omega-ecosystem-home.js:305 shows it (stage line, shown only when authority is recorded); scripts/tests/test_stage_badge.py. NOT built: the promotion trigger, the honors.html badge award and the certificate via private.omega_issue_certificate (owner-only RPC, needs the owner's decision) |
 | N250 | 999 blueprint [APPENDIX_NODE] | Unified Need Fulfillment (meet every need inside the platform) | copilot + command.html TODAY; keeping members inside is not a goal |
 | N788 | 999 blueprint [APPENDIX_NODE] | The 10-Step Foresight Engine | web-trend-scout + the weekly idea routine scan for ideas; nothing auto-releases |
 | I17 | IDEA_INTAKE.md | Let text areas grow with what the member writes (field-sizing: content) | opt-in shipped, not global. The global form in the original plan was built and measured on 2026-11-16 and rejected: across the 37 pages wit… |

@@ -231,7 +231,7 @@ APPENDIX = [
     ('N142', 142, 'Primary Beneficiary Hard-Code (family as Level-0 users)', 'SHIPPED', 'family_shipped'),
     ('N155', 155, 'Multi-Generational Trust Lock (trust enclaves)', D, 'succession'),
     ('N212', 212, 'Birth-Date/Horoscope Logic (sign-themed tools)', P, 'horoscope.html sign profiles; theming by sign is fine, gating by sign is not'),
-    ('N238', 238, 'The Mastery Promotion Trigger (stage -> sticker + certificate)', Q, 'on a stage promotion, award the honors.html badge and issue the certificate via the already-callable private.omega_issue_certificate'),
+    ('N238', 238, 'The Mastery Promotion Trigger (stage -> sticker + certificate)', P, 'stage badge shipped 2026-12-21: omega-character-card.js:138 stageOf names the member\'s stage of the canon\'s nine (gates passed + 1, held at 9, same rule as ascension.html STAGES) and omega-ecosystem-home.js:305 shows it (stage line, shown only when authority is recorded); scripts/tests/test_stage_badge.py. NOT built: the promotion trigger, the honors.html badge award and the certificate via private.omega_issue_certificate (owner-only RPC, needs the owner\'s decision)'),
     ('N250', 250, 'Unified Need Fulfillment (meet every need inside the platform)', P, 'copilot + command.html TODAY; keeping members inside is not a goal'),
     ('N518', 518, 'Regulatory Chameleon Masking ("compliance skins")', R, 'evade'),
     ('N532', 532, 'Bankruptcy/Loss Immunity (anti-dilution into ghost nodes)', R, 'unlicensed'),

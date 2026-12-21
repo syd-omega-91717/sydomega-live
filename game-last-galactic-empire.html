@@ -8,6 +8,7 @@
 <title>&#937; SYD OMEGA 91717 &mdash; LAST GALACTIC EMPIRE</title>
 <link rel="manifest" href="/manifest.json"><script src="/bg.js" defer></script>
 <style>
+body a.gl-jump{display:none}@media (max-width:700px){body a.gl-jump{display:inline-flex;align-items:center;min-height:44px;margin:0 0 10px;padding:0 14px;border:1px solid rgba(201,168,76,.35);border-radius:8px;font-family:var(--M);font-size:12px;letter-spacing:2px;color:var(--gold);text-decoration:none}body a.gl-jump:focus-visible{outline:2px solid var(--gold);outline-offset:2px}}#gl-charter{scroll-margin-top:12px}
 .gl-status{font-family:var(--M);font-size:12px;letter-spacing:2px;color:var(--gold);margin:0 0 10px}
 .gl-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 10px}
 .gl-btn{font-family:var(--M);font-size:12px;letter-spacing:2px;color:var(--ink);background:rgba(10,10,15,.7);border:1px solid rgba(201,168,76,.35);border-radius:3px;cursor:pointer;min-height:44px;min-width:44px;padding:8px 12px;display:inline-flex;align-items:center;justify-content:center}
@@ -68,6 +69,7 @@
   <main class="main" role="main" id="main-content">
     <div class="topbar"><div class="t">LAST GALACTIC EMPIRE<small>THE LAST GALACTIC EMPIRE &middot; SLICE 0 &middot; PROTOTYPE</small></div><a class="gl-help" href="/guide.html" aria-label="Help">?</a></div>
     <p class="gl-status" id="gl-status" data-no-clamp>PROTOTYPE &middot; not a released game &middot; saved in this browser only</p>
+    <a class="gl-jump" href="#gl-charter">&darr; JUMP TO THE CHARTER</a>
     <div id="gl-meters" class="gl-panel" role="group" aria-label="Drift, trust and treasury"></div>
     <div class="gl-cols">
       <div>
@@ -76,7 +78,7 @@
         <div class="gl-panel" style="margin-top:12px" aria-live="polite"><h2 class="gl-h">SYSTEM</h2><div id="gl-sys"></div></div>
       </div>
       <div>
-        <section class="gl-panel" aria-label="The Charter"><h2 class="gl-h">THE CHARTER &middot; ONE CHANGE A SEASON &middot; EVERY LAW COSTS 2 DRIFT</h2><div id="gl-laws" class="gl-pols"></div><div id="gl-answer" style="margin-top:10px"></div></section>
+        <section class="gl-panel" id="gl-charter" aria-label="The Charter"><h2 class="gl-h">THE CHARTER &middot; ONE CHANGE A SEASON &middot; EVERY LAW COSTS 2 DRIFT</h2><div id="gl-laws" class="gl-pols"></div><div id="gl-answer" style="margin-top:10px"></div></section>
         <section class="gl-panel" aria-label="Court fleets"><h2 class="gl-h">YOUR FLEETS</h2><div id="gl-fleets" role="group" aria-label="Court fleets and their orders"></div><p id="gl-cost" class="gl-note" data-no-clamp></p></section>
       </div>
     </div>

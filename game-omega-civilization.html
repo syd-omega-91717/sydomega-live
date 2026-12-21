@@ -8,6 +8,7 @@
 <title>&#937; SYD OMEGA 91717 &mdash; CIVILIZATION 91717</title>
 <link rel="manifest" href="/manifest.json"><script src="/bg.js" defer></script>
 <style>
+body a.oc-jump{display:none}@media (max-width:700px){body a.oc-jump{display:inline-flex;align-items:center;min-height:44px;margin:0 0 10px;padding:0 14px;border:1px solid rgba(201,168,76,.35);border-radius:8px;font-family:var(--M);font-size:12px;letter-spacing:2px;color:var(--gold);text-decoration:none}body a.oc-jump:focus-visible{outline:2px solid var(--gold);outline-offset:2px}}#oc-plan{scroll-margin-top:12px}
 .oc-status{font-family:var(--M);font-size:12px;letter-spacing:2px;color:var(--gold);margin:0 0 10px}
 .oc-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 10px}
 .oc-btn{font-family:var(--M);font-size:12px;letter-spacing:2px;color:var(--ink);background:rgba(10,10,15,.7);border:1px solid rgba(201,168,76,.35);border-radius:3px;cursor:pointer;min-height:44px;min-width:44px;padding:8px 12px;display:inline-flex;align-items:center;justify-content:center}
@@ -62,6 +63,7 @@
   <main class="main" role="main" id="main-content">
     <div class="topbar"><div class="t">CIVILIZATION 91717<small>THE OMEGA CHRONICLES &middot; SLICE 0 &middot; PROTOTYPE</small></div><a class="oc-help" href="/guide.html" aria-label="Help">?</a></div>
     <p class="oc-status" id="oc-status" data-no-clamp>PROTOTYPE &middot; not a released game &middot; saved in this browser only</p>
+    <a class="oc-jump" href="#oc-plan">&darr; JUMP TO PLAN</a>
     <div id="oc-res" class="oc-panel" role="group" aria-label="Resources"></div>
     <div class="oc-cols">
       <div>
@@ -69,7 +71,7 @@
         <ul id="oc-regions" class="oc-regions" aria-label="Region stress"></ul>
       </div>
       <div>
-        <section class="oc-panel" aria-label="Plan">
+        <section class="oc-panel" id="oc-plan" aria-label="Plan">
           <h2 class="oc-h">PLAN <span id="oc-left"></span></h2>
           <div id="oc-alloc"></div>
           <h2 class="oc-h" style="margin-top:12px">ONE POLICY CHANGE A YEAR</h2>

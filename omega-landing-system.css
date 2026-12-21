@@ -1022,3 +1022,14 @@
 .ohz-dir-fold[open] .ohz-dir-plus { transform: rotate(45deg); }
 .ohz-dir-fold[open] > summary { margin-bottom: 14px; }
 @media (prefers-reduced-motion: reduce) { .ohz-dir-plus { transition: none; } }
+
+/* Vision band on a phone (2026-12-21): 852px -> compact. Four pillar rows were 85px each (42x46 hexes, 10px row padding) inside
+   80px of section padding. Scoped to .ohz-band so the hero rail, which shares these classes, is unchanged. Text stays at its
+   normal size; only icon, spacing and padding shrink. */
+@media (max-width: 700px) {
+  .ohz-band { gap: 16px; padding-block: 28px; }
+  .ohz-band .ohz-rail-list { margin-top: 4px; gap: 0; }
+  .ohz-band .ohz-rail-row { gap: 12px; padding: 6px 4px; }
+  .ohz-band .ohz-hex { width: 34px; height: 37px; font-size: 14px; }
+  .ohz-band .ohz-rail-d { margin-top: 1px; line-height: 1.35; }
+}

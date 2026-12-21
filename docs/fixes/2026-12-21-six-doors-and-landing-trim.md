@@ -19,3 +19,15 @@
 **Verified.** Same harness, signed out: 390px 6,318 -> 4,566px; 820px 4,837 -> 3,666px; 1440px 4,269 -> 3,418px (10,812 / 5,494 originally). Closed fold is a 44px summary; clicking it opens it (15 links visible, +515px at 390px) and 0 page errors at all three widths. Scans on `index.html`: taps 0, duplicate ids 0, horizontal overflow 0/1. `unittest discover -s scripts/tests` 2792 OK (15 skipped), audit 0 critical / 8 warnings, reachability, user-journey, page-count, i18n, registry --check, inline-js, atlas test all pass.
 
 **Not done / not verified.** The fourteen directory pages are now behind a tap for a signed-out visitor (no longer visible at a glance) but still in the DOM. The vision section (852px on a phone, four stacked pillars) is untouched. `verify-runtime.js` was not re-run for this change (it does not cover `index.html`). The summary has no translation: the strings it replaces were English-only. No usage data exists to say what visitors read.
+
+---
+
+### Vision section shorter on phones (2026-12-21, same day)
+
+**Why.** `#vision` measured 852px at 390px: 80px of section padding, a 136px three-line headline, and four pillar rows at 85px each (42x46 hexes, 10px row padding).
+
+**Fix.** CSS only, plus one inline-style minimum. `@media (max-width:700px)` block appended to `omega-landing-system.css`, scoped to `.ohz-band` so the hero rail (same `.ohz-rail-*` / `.ohz-hex` classes) is unchanged: band padding 40->28px and gap 24->16px, hex 42x46->34x37, row padding 10x12->6x4, tighter description line-height. The headline's inline `clamp(30px,3.9vw,54px)` became `clamp(26px,3.9vw,54px)` in `index.html`; that only changes widths under ~670px. Text size of the pillar descriptions is unchanged.
+
+**Verified.** Same harness, signed out. `#vision` height: 390px 852->672 (-180); 320px 720; 700px 589; 820px 747 and 1440px 543 (both unchanged, the block is <=700px only). Whole page at 390px 4,566->4,387px. Headline 136->88px (two lines). No horizontal overflow, no clipped children, 0 page errors at 320/390/700/820/1440. Screenshot at 390px read by eye: pillars legible, hexes intact. `unittest discover -s scripts/tests` 2792 OK (15 skipped), audit 0 critical / 8 warnings, registry --check, page-count-claims, i18n-contract pass; scans on `index.html`: taps 0, duplicate ids 0, overflow 0/1.
+
+**Not done / not verified.** The intro paragraph already folds to two lines with a "MORE" button on phones (existing behaviour, not touched). I did not measure a before/after pixel-noise floor, so "legible" is my reading of one screenshot at 390px, not a contrast measurement. Not checked on a real device or on iOS Safari.

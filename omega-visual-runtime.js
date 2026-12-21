@@ -42,6 +42,8 @@
      no overlay or stylesheet should cover or dim the platform's own emblem. */
   function installWorldAtlas(){
     if(document.querySelector('[data-omega-world-atlas]')) return true;
+    /* One column (<=900px): the realm strip and directory above already list these destinations; the atlas added 2,300px. */
+    if(window.matchMedia && window.matchMedia('(max-width: 900px)').matches) return true;
     var anchor=document.querySelector('.ohz-hero-art[data-omega-sculpture]');
     if(!anchor) return false;
     var host=anchor.closest('.ohz-hero') || anchor.parentElement && anchor.parentElement.parentElement;

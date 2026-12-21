@@ -898,6 +898,10 @@
 }
 @media (max-width: 900px) {
   .ohz-hero, .ohz-band { grid-template-columns: minmax(0, 1fr); }
+  /* One column: say what this is and offer the way in BEFORE the art.
+     The sculpture is 62vh tall, so with it first the only call to action
+     measured y=908 on a 700px phone -- below the fold, behind an emblem. */
+  .ohz-hero-art { order: 0; grid-column: auto; margin-bottom: 0; }
   .ohz-navlinks { display: none; }
   .ohz-hero-rail { border-top: 1px solid var(--ohz-line); padding-top: 26px; }
 }
@@ -1006,4 +1010,26 @@
 
 @media (prefers-reduced-motion: reduce) {
   .ohz-mobile-nav-item { transition: none; }
+}
+
+/* Every-surface directory, folded (2026-12-21). It exists so no page is orphaned (reachability-contract.py), not to be read
+   top to bottom: closed, it costs one line; the links stay in the DOM and open on tap/Enter. */
+.ohz-dir-fold > summary { cursor: pointer; list-style: none; display: flex; align-items: center; justify-content: space-between;
+  gap: 12px; min-height: 44px; }
+.ohz-dir-fold > summary::-webkit-details-marker { display: none; }
+.ohz-dir-fold > summary:focus-visible { outline: 2px solid var(--ohz-gold-bright, #E2C86D); outline-offset: 4px; }
+.ohz-dir-plus { font-size: 20px; line-height: 1; transition: transform .2s; }
+.ohz-dir-fold[open] .ohz-dir-plus { transform: rotate(45deg); }
+.ohz-dir-fold[open] > summary { margin-bottom: 14px; }
+@media (prefers-reduced-motion: reduce) { .ohz-dir-plus { transition: none; } }
+
+/* Vision band on a phone (2026-12-21): 852px -> compact. Four pillar rows were 85px each (42x46 hexes, 10px row padding) inside
+   80px of section padding. Scoped to .ohz-band so the hero rail, which shares these classes, is unchanged. Text stays at its
+   normal size; only icon, spacing and padding shrink. */
+@media (max-width: 700px) {
+  .ohz-band { gap: 16px; padding-block: 28px; }
+  .ohz-band .ohz-rail-list { margin-top: 4px; gap: 0; }
+  .ohz-band .ohz-rail-row { gap: 12px; padding: 6px 4px; }
+  .ohz-band .ohz-hex { width: 34px; height: 37px; font-size: 14px; }
+  .ohz-band .ohz-rail-d { margin-top: 1px; line-height: 1.35; }
 }

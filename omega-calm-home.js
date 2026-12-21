@@ -1,5 +1,5 @@
 /* Ω CALM HOME — dashboard.html only (css/omega-calm.css).
-   Re-voices the ecosystem hero as a greeting, adds the six plain-language doors, and puts the page's secondary
+   Re-voices the ecosystem hero as a greeting, adds the plain-language doors, and puts the page's secondary
    panels behind one "Show more" control. It deletes nothing: every moved/hidden node stays in the DOM, so the
    modules that fill them (omega-ecosystem-home.js, omega-command-dock.js, omega-daily.js ...) are unaffected.
    Values shown in the chips are COPIED from the platform's own nodes (#ss-gate, #ss-element, #hdr-auth) — nothing
@@ -12,7 +12,7 @@
   if (root.hasAttribute('data-omega-calm-home')) return;
   root.setAttribute('data-omega-calm-home', '1');
 
-  /* Doors mirror nav.js's six: href/colour from the same sources (SECTIONS in nav.js). Plain words, one line. */
+  /* Doors mirror nav.js's doors minus HOME (the page you are on): href/colour from the same sources (SECTIONS in nav.js). Plain words, one line. */
   var DOORS = [
     { t: 'Me',       d: 'Your profile, identity and settings',  c: '#00E5FF', h: '/profile.html',
       i: [['circle',{cx:12,cy:8,r:3.6}],['path',{d:'M4.5 20c.9-4 4-6 7.5-6s6.6 2 7.5 6'}]] },
@@ -111,7 +111,7 @@
     wrap.setAttribute('aria-labelledby', 'calm-doors-h');
     var head = el('div', 'calm-doors-head');
     var h2 = el('h2', '', 'Where to?'); h2.id = 'calm-doors-h';
-    head.appendChild(h2); head.appendChild(span('', 'Six doors, everything inside'));
+    head.appendChild(h2); head.appendChild(span('', 'Everything is behind one of these'));
     var navEl = el('nav', 'calm-doors'); navEl.setAttribute('aria-label', 'Main areas');
     DOORS.forEach(function (d) {
       var a = el('a', 'calm-door'); a.href = d.h; a.style.setProperty('--c', d.c);

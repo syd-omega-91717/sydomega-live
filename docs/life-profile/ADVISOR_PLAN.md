@@ -69,6 +69,13 @@ against the personal context graph, which has item kinds for goals, work, relati
 - **C: leave them separate, never AI.** Simplest; the advisor never sees the life file.
 Until the owner picks, nothing is built. All flags stay false.
 
+### Decision (2026-12-21): the owner chose **A**
+Keep both. The context graph (`omega_personal_context_*`) is the only layer an AI can read; the four `member_*` life tables stay
+structured for statistics and the Today panel, computed by code. No migration, Edge Function or flag change was made with this
+decision, and none is needed to record it. Follow-ups that A implies, each its own reviewed change and dormant until a human flips it:
+(1) member-initiated "Share with the advisor" on a single entry, creating a dated context item, never live-linked;
+(2) `member_people` stays unshareable; (3) money stays out until counsel answers `docs/COUNSEL_BRIEF.md`.
+
 ### Decision (2026-12-18): option A chosen and built
 Owner: "Go with A". Built as client code only: no migration, no flag, no Edge Function. `omega-life-core.js` `share(key, row)` copies ONE goal or
 ONE My Life entry into `omega_personal_context_items` as a dated snapshot. Rules: the copy starts with `ai_processing_allowed = false` (consent

@@ -498,7 +498,7 @@
     cosmos:['cosmos','horoscope','media','movies'],
     vault:['vault','wallet','expenses','portfolio','subscriptions']
   };
-  /* PLAIN WORDS ON THE SIX DOORS (draft, 2026-11-14). Two independent reviewers said the menu was hard to read:
+  /* PLAIN WORDS ON THE DOORS (draft, 2026-11-14; seven doors, see DOOR_LABEL). Two independent reviewers said the menu was hard to read:
      COMMAND, ASCEND, VAULT and ORDER are brand names, so a newcomer has to click each one to learn what it holds.
      The dock, its tooltip heading and the phone drawer now say what the door is FOR. Only these labels change:
      SECTIONS, PS, OmegaAxis, every page's own hero and every URL keep the section names. To undo: delete

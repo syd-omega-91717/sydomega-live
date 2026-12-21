@@ -250,7 +250,7 @@
   });
 
   /* Register dashboard tour (default). Three plain steps that point at what the Today page shows now:
-     today's three, the six doors, the dock. The old four (command bar, a formula, KPI row, "welcome")
+     today's three, the doors, the dock. The old four (command bar, a formula, KPI row, "welcome")
      taught a layout that Calm view no longer draws and spoke the jargon the platform is trying to lose.
      buildTour() drops any step whose target is absent or hidden, so a view without the doors (Calm off)
      or without a dock (phone) simply shows fewer steps. Pages can override or add more. */
@@ -263,14 +263,14 @@
     },
     {
       target: '.calm-doors',
-      title: 'SIX DOORS',
-      text: 'Everything on the platform sits behind one of these six doors.',
+      title: 'WHERE TO',
+      text: 'Everything on the platform sits behind one of these doors.',
       placement: 'top'
     },
     {
       target: '#omega-side, .side',
       title: 'THE DOCK',
-      text: 'The same six doors stay with you on every page. Press \u2630 to search all pages.',
+      text: 'The dock keeps these doors, and Home, with you on every page. Press \u2630 to search all pages.',
       placement: 'right'
     },
   ]);

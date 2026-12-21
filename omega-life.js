@@ -17,9 +17,12 @@ sb.from('profiles').select('display_name,country,sign,element,agent').eq('id',ui
 sb.from('task_completions').select('id,task_name,task,completed_at,points_earned').eq('user_id',uid).order('completed_at',{ascending:false}).limit(20),
 sb.from('omega_platform_events').select('event_id,event_type,created_at,metadata').eq('actor_user_id',uid).order('created_at',{ascending:false}).limit(50),
 sb.from('capability_registry').select('capability_id,capability_name,lifecycle_status,health_status').limit(100),
-sb.from('evolution_events').select('id,axis,note,delta,created_at').eq('user_id',uid).order('created_at',{ascending:false}).limit(20)
+sb.from('evolution_events').select('id,axis,note,delta,created_at').eq('user_id',uid).order('created_at',{ascending:false}).limit(20),
+/* exact count: the 20-row slice above is for the list; counting it would undercount any member with more than 20 completions */
+sb.from('task_completions').select('id',{count:'exact',head:true}).eq('user_id',uid).gt('points_earned',0)
 ]);
 var profile=results[0].data||null,tasks=results[1].data||[],events=results[2].data||[],caps=results[3].data||[],evolution=results[4].data||[];var reality=null;try{reality=await window.OmegaProductReality.member();}catch(e){reality=null;}
+var verifiedTotal=(!results[5].error&&Number.isFinite(results[5].count))?results[5].count:null;
 var errors=results.map(function(x){return x.error;}).filter(Boolean);
 if(!profile){showUnavailable('MEMBER PROFILE UNAVAILABLE');return;}
 var verifiedLearning=tasks.filter(function(x){return Number(x.points_earned||0)>0;});
@@ -37,10 +40,10 @@ Object.keys(mana.components).forEach(function(k){var v=mana.components[k];var ro
 if(mana.unsourcedComponents.length)add(bars,'div','mana-note',mana.unsourcedComponents.join(', ')+' has no source yet: shown as —, never filled in. Mana grants no authority.');}
 var sigil=window.OmegaRelearnSigilMana.createSigil({userId:uid,declaredTraits:explicit,verifiedMilestones:verifiedLearning.slice(0,20).map(function(x){return x.id;})});
 var preview=document.getElementById('sigil-preview');clear(preview);add(preview,'span',null,'Ω');preview.title='Calculated sigil seed '+sigil.symbolSeed+' · visual only';set('sigil-note','CALCULATED · '+sigil.verifiedMilestones.length+' verified milestone(s) · visual representation only.');
-set('relearn-count',String(verifiedLearning.length));
+set('relearn-count',verifiedTotal==null?'—':String(verifiedTotal));
 /* Ω core strip: the same three readings as the cards below, shown together. Nothing is invented: a missing value stays an em dash. */
 set('core-origin',[profile.sign,profile.element].filter(Boolean).join(' · ')||'—');
-set('core-relearn',verifiedLearning.length?verifiedLearning.length+' verified':'none yet');
+set('core-relearn',verifiedTotal==null?'—':verifiedTotal?verifiedTotal+' verified':'none yet');
 set('core-stamina',mana?mana.total+'/100':'—');
 var list=document.getElementById('relearn-list');clear(list);verifiedLearning.slice(0,5).forEach(function(x){var item=add(list,'div','relearn-item');add(item,'b',null,'VERIFIED · '+(x.task_name||x.task||'LEARNING'));add(item,'span',null,x.completed_at?new Date(x.completed_at).toLocaleDateString():'date unavailable');});if(!verifiedLearning.length)add(list,'div','relearn-item',undefined);
 var path=document.getElementById('civilization-path');clear(path);[['PERSON',profile.display_name||'MEMBER'],['PROJECT','USER-OWNED WORK'],['TASK',String(tasks.length)+' COMPLETIONS'],['SERVICE',String(caps.length)+' REGISTERED CAPABILITIES'],['CITY','UNAVAILABLE'],['REGION','UNAVAILABLE'],['COUNTRY',profile.country||'UNAVAILABLE'],['WORLD','OMEGA WORLD']].forEach(function(x){var n=add(path,'div','civ-node');add(n,'b',null,x[0]);add(n,'span',null,x[1]);});

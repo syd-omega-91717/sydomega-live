@@ -61,6 +61,21 @@
    ]
   },
   {
+   "a": "dashboard",
+   "b": "profile",
+   "weight": 7,
+   "shared_pages": [],
+   "shared_relations": [
+    "rpc:get_platform_flag",
+    "table:certificates",
+    "table:evolution_events",
+    "table:medals",
+    "table:omega_platform_events",
+    "table:task_completions",
+    "table:trophies"
+   ]
+  },
+  {
    "a": "achieve",
    "b": "dashboard",
    "weight": 6,
@@ -75,16 +90,17 @@
    ]
   },
   {
-   "a": "dashboard",
+   "a": "achieve",
    "b": "profile",
-   "weight": 5,
+   "weight": 6,
    "shared_pages": [],
    "shared_relations": [
-    "rpc:get_platform_flag",
     "table:certificates",
     "table:evolution_events",
-    "table:omega_platform_events",
-    "table:task_completions"
+    "table:leaderboard_snapshots",
+    "table:medals",
+    "table:task_completions",
+    "table:trophies"
    ]
   },
   {
@@ -110,18 +126,6 @@
     "table:evolution_events",
     "table:omega_member_mission_state",
     "table:omega_platform_events",
-    "table:task_completions"
-   ]
-  },
-  {
-   "a": "achieve",
-   "b": "profile",
-   "weight": 4,
-   "shared_pages": [],
-   "shared_relations": [
-    "table:certificates",
-    "table:evolution_events",
-    "table:leaderboard_snapshots",
     "table:task_completions"
    ]
   },

@@ -11,10 +11,12 @@
 - `omega-life-sky.js`: a "What your days say" panel with a 30-day mood skyline and up to five lines from `notice()`.
   Plain arithmetic in the browser, no AI, each line only above a minimum number of real entries. It reads the last
   60 daily rows instead of today's only.
-- `css/omega-calm.css`: when the Sky is present, the hero and Today's three wait behind "Show more".
 - `omega-tour.js`: the first step points at the Sky.
 
 **Verified:** `scripts/tests/test_life_sky_notice.py` (the thresholds), and a stubbed render at 1366 and 390 px with
 seeded and empty data: no page errors, no horizontal overflow. Not verified against a real signed-in account.
+
+**Tried and reverted:** folding the dashboard hero behind "Show more" broke `scripts/tests/test_lion_scene.py`
+(the lion hero no longer drew). The home layout is unchanged; decluttering it is still open.
 
 **Not done:** `life_profile_people_enabled` stays `false` (the owner's decision).

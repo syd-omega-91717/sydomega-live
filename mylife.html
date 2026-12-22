@@ -21,6 +21,7 @@
 .ml-hint{font-family:var(--R);font-size:15px;line-height:1.5;color:var(--ink,#ddd);margin:0 0 14px}
 @media (max-width:560px){.ml-row{grid-template-columns:1fr}}
 </style>
+<link rel="stylesheet" href="/css/omega-life-sky.css">
 <script src="/bg.js" defer></script>
 </head>
 <body>
@@ -29,8 +30,33 @@
 <main class="main" id="main-content">
   <div class="topbar"><div class="t">MY LIFE<small>PRIVATE &middot; SYD OMEGA 91717</small></div></div>
   <div class="ml-wrap">
+    <section class="sky" id="sky" aria-labelledby="sky-h">
+      <div class="sky-head"><h1 id="sky-h">Your Sky</h1><small>Private to your account &middot; not read by AI</small></div>
+      <div class="sky-stage">
+        <svg class="sky-rings" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><ellipse cx="50" cy="50" rx="20" ry="20"/><ellipse cx="50" cy="50" rx="32" ry="32"/><ellipse cx="50" cy="50" rx="44" ry="44"/></svg>
+        <div class="sky-sun"></div>
+        <div class="sky-field"></div>
+        <p class="sky-empty" hidden>Your sky is empty. Tap a planet below to light your first star.</p>
+        <div class="sky-peek" hidden></div>
+      </div>
+      <div class="sky-tap" data-omega-flag="life_profile_daily_enabled">
+        <div class="sky-moods" role="group" aria-label="How is today"></div>
+        <div class="sky-energy" role="group" aria-label="Energy today"></div>
+      </div>
+      <div class="sky-planets" role="group" aria-label="Add to your sky"></div>
+      <form class="sky-add" autocomplete="off" hidden><input type="text" maxlength="140" required><button class="btn btn-fill" type="submit">Add</button></form>
+      <p class="sky-msg" role="status" aria-live="polite"></p>
+      <div class="sky-quest">
+        <span class="sky-light" role="img" data-t="Mood"></span><span class="sky-light" role="img" data-t="New star"></span><span class="sky-light" role="img" data-t="Open a star"></span>
+        <b>Mood &middot; new star &middot; open a star</b>
+        <button class="btn btn-fill sky-film" type="button" hidden>Watch today&rsquo;s film</button>
+      </div>
+      <div class="sky-screen" hidden></div>
+    </section>
+    <details class="sky-lists" id="sky-lists">
+    <summary>Lists, notes &amp; files</summary>
     <section aria-labelledby="ml-h">
-      <h1 id="ml-h" class="ml-lede" style="font-family:var(--D)">Your work, your interests, what weighs on you</h1>
+      <h2 id="ml-h" class="ml-lede" style="font-family:var(--D)">Your work, your interests, what weighs on you</h2>
       <p class="ml-lede">Keep what you do, what you care about, what worries you and what you need, in your own words. Short is fine.</p>
       <p class="ml-privacy">Only you can read this. It is not shown to other members or to the platform owner, and it is not sent to any AI. Write about yourself only: leave out other people's names and details, health records, and account or card numbers. You can export or erase everything at any time below.</p>
 
@@ -123,6 +149,7 @@
           <button class="btn" type="button" id="lc-erase" data-omega-task-id="mylife.all.erase">Erase everything</button>
         </div>
       </section>
+    </details>
   </div>
 </main>
 </div>
@@ -132,5 +159,6 @@
 <script src="/omega-mylife-overview.js" defer></script>
 <script src="/omega-mylife-daily.js" defer></script>
 <script src="/omega-mylife-people.js" defer></script>
+<script src="/omega-life-sky.js" defer></script>
 </body>
 </html>

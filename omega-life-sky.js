@@ -146,9 +146,9 @@ function burst(s) {
 async function check(field, value) {
   const c = await client(); if (!c) return say('Could not reach your account.', true);
   const patch = {}; patch[field] = value;
-  let res;
-  if (today) res = await c.from('member_daily_entries').update(Object.assign({ updated_at: new Date().toISOString() }, patch)).eq('id', today.id).eq('updated_at', today.updated_at).select('id,entry_date,mood,energy,updated_at');
-  else res = await c.from('member_daily_entries').insert(Object.assign({ entry_date: dayStr(new Date()) }, patch)).select('id,entry_date,mood,energy,updated_at');
+  const cols = 'id,entry_date,mood,energy,updated_at', t = () => c.from('member_daily_entries');
+  if (today) patch.updated_at = new Date().toISOString(); else patch.entry_date = dayStr(new Date());
+  const res = await (today ? t().update(patch).eq('id', today.id).eq('updated_at', today.updated_at) : t().insert(patch)).select(cols);
   if (res.error || !res.data || !res.data.length) return say('Not saved. Reload the page and tap again.', true);
   today = res.data[0]; stale(); drawSun(); drawQuest(); say('Saved.');
 }

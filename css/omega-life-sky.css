@@ -18,7 +18,7 @@
 .sky-star.done{background:var(--c);color:#0a0a0f}
 .sky-star.born{animation:sky-born .7s cubic-bezier(.2,1.6,.4,1),sky-float 6s ease-in-out .7s infinite}
 .sky-sun{position:absolute;left:50%;top:50%;translate:-50% -50%;width:104px;height:104px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#231a05;
-  background:radial-gradient(circle at 35% 30%,#fff3c4,var(--sun,#C9A84C) 55%,#7a5c14);box-shadow:0 0 50px var(--sun,#C9A84C);animation:sky-pulse 5s ease-in-out infinite;pointer-events:none}
+  background:radial-gradient(circle at 35% 30%,#fff3c4,var(--sun,#C9A84C) 60%,#b8912f);box-shadow:0 0 50px var(--sun,#C9A84C);animation:sky-pulse 5s ease-in-out infinite;pointer-events:none}
 .sky-sun[data-mood="1"]{--sun:#7f8fc9}.sky-sun[data-mood="2"]{--sun:#72b7d4}.sky-sun[data-mood="3"]{--sun:#C9A84C}.sky-sun[data-mood="4"]{--sun:#f2b84b}.sky-sun[data-mood="5"]{--sun:#ff9f43}
 .sky-face{width:44px;height:44px}
 .sky-sun span{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}

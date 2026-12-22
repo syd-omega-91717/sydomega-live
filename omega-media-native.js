@@ -29,3 +29,22 @@ function render(data){
 }
 root.OmegaMediaNative={load:load,render:render};
 })(globalThis);
+
+/* Film wall: a poster opens its own card (media.html styles the closed state). */
+(function(){
+  document.querySelectorAll('#media-grid > div.franchise-card').forEach(function(card){
+    var poster=card.querySelector('.card-poster'), title=card.querySelector('.card-title');
+    if(!poster||!title)return;
+    var b=document.createElement('button'); b.type='button'; b.className='media-open';
+    b.setAttribute('data-omega-task-id','media.concept.open'); b.setAttribute('aria-expanded','false');
+    b.setAttribute('aria-label',title.textContent.trim()+': open details');
+    b.addEventListener('click',function(){
+      var open=card.classList.toggle('open');
+      b.setAttribute('aria-expanded',open?'true':'false');
+      b.setAttribute('aria-label',title.textContent.trim()+(open?': close details':': open details'));
+      if(!open){var v=card.querySelector('video'); if(v)v.pause();}
+      else card.scrollIntoView({block:'nearest',behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+    });
+    poster.appendChild(b);
+  });
+})();

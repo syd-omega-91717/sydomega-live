@@ -107,8 +107,11 @@ a{color:inherit;text-decoration:none}
 .ar-apex{font-family:var(--M);font-size:12px;color:var(--green);min-width:48px;letter-spacing:1px}
 
 /* ACHIEVEMENT GRID (inspired by Image 1-B badges) */
-.ach-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:10px}
+#ach-grid.ach-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:8px}
 .ach-badge{border:1px solid;background:linear-gradient(160deg,var(--panel),transparent);padding:12px;text-align:center;position:relative;overflow:hidden;transition:all .2s;cursor:default}
+.ach-badge.card,.ach-badge{padding:8px 4px}
+.ach-badge .ab-tier{display:none}
+.ach-badge .ab-name{letter-spacing:0;overflow-wrap:anywhere;line-height:1.25}
 .ach-badge:hover{transform:translateY(-3px)}
 .ab-canvas{display:block;margin:0 auto 6px}
 .ab-name{font-family:var(--M);font-size:12px;letter-spacing:1px;margin-bottom:3px}
@@ -1592,7 +1595,7 @@ const PHASES=[
   {n:10,key:'phase_diamond_clarity'},{n:11,key:'phase_omega_threshold'},{n:12,key:'phase_omega_master'},
 ];
 
-function drawAchBadge(cv,sym,col){
+function drawAchBadge(cv,sym,col,still){
   cv.width=80;cv.height=80;cv.style.width='40px';cv.style.height='40px';
   const ctx=(window.OmegaCanvas?OmegaCanvas.fitAttr(cv):cv.getContext('2d'));let t=0;
   function f(){
@@ -1603,36 +1606,45 @@ function drawAchBadge(cv,sym,col){
     ctx.beginPath();ctx.arc(0,0,32,0,Math.PI*2);ctx.strokeStyle=col+'55';ctx.lineWidth=1;ctx.stroke();ctx.restore();
     ctx.fillStyle=col;ctx.shadowColor=col;ctx.shadowBlur=8;
     ctx.font='700 16px monospace';ctx.textAlign='center';ctx.textBaseline='middle';
-    ctx.fillText(sym,40,41);ctx.shadowBlur=0;requestAnimationFrame(f);}f();
+    ctx.fillText(sym,40,41);ctx.shadowBlur=0;if(!still)requestAnimationFrame(f);}f();
 }
 
-/* Earned counts come from the member's profile (trophies_earned /
-   medals_earned / certificates_earned, which match the trophies, medals and
-   certificates rows). This used to mark all 36 as earned and print 36 for
-   every member -- a catalogue count rendered as the member's own record. */
-function buildAchievementsGrid(earned){
+/* Earned state is the member's own rows, matched by number: a count would light the first N badges, whichever
+   honors those rows actually are. A failed read is not "nothing earned". */
+async function buildAchievementsGrid(uid){
   const g=document.getElementById('ach-grid');
   if(!g) return;
+  const res=await Promise.all([
+    sb.from('trophies').select('trophy_num').eq('user_id',uid),
+    sb.from('medals').select('medal_num').eq('user_id',uid),
+    sb.from('certificates').select('cert_num').eq('user_id',uid)]);
+  if(res[0].error||res[1].error||res[2].error){
+    g.textContent='Your achievements could not be read right now. Try again in a moment.';
+    const sub=document.getElementById('sg-ach-sub');if(sub)sub.textContent='Unavailable';
+    return;
+  }
+  const held=(r,k)=>new Set(r.data.map(x=>Number(x[k])));
+  const heldT=held(res[0],'trophy_num'), heldM=held(res[1],'medal_num'), heldC=held(res[2],'cert_num');
   g.innerHTML='';
-  const e=earned||{};
-  const tr=Number(e.trophies_earned||0), me=Number(e.medals_earned||0), ce=Number(e.certificates_earned||0);
   let totalCount=0;
   ACHIEV.forEach((a)=>{
     const isMedal=a.type==='MEDAL', isCert=a.type==='CERT';
     const idx=isCert?a.n-24:isMedal?a.n-12:a.n;
-    const got=isCert?idx<=ce:isMedal?idx<=me:idx<=tr;
+    const got=(isCert?heldC:isMedal?heldM:heldT).has(idx);
     const c=document.createElement('div');c.className='ach-badge'+(got?'':' locked');c.style.borderColor=a.col+(got?'44':'1a');
-    if(!got)c.style.opacity='.4';
+    if(!got)c.style.opacity='.6';
     const cv=document.createElement('canvas');cv.className='ab-canvas';
     const nameDiv=document.createElement('div');nameDiv.className='ab-name';
     const tierDiv=document.createElement('div');tierDiv.className='ab-tier';tierDiv.style.borderColor=a.col+'77';tierDiv.style.color=a.col;
 
     const achName=window.OmegaI18n?window.OmegaI18n.t(a.key,'en'):'';
-    nameDiv.textContent=(achName||a.key).toUpperCase().slice(0,12);
+    /* i18n.js loads async: derive a readable name when it is not there yet. */
+    const plain=a.key.replace(/^(achievement|medal|cert)_/,'').replace(/_/g,' ');
+    nameDiv.textContent=(achName&&achName!==a.key?achName:plain).toUpperCase();c.title=nameDiv.textContent;
     tierDiv.textContent=a.type||'TROPHY';
 
     c.appendChild(cv);c.appendChild(nameDiv);c.appendChild(tierDiv);g.appendChild(c);
-    if(got){drawAchBadge(cv,a.sym,a.col);totalCount++;}
+    drawAchBadge(cv,a.sym,a.col,!got);if(got)totalCount++;
   });
   const sg=document.getElementById('sg-ach');if(sg)sg.textContent=totalCount+'/'+ACHIEV.length;
   const sgs=document.getElementById('sg-ach-sub');if(sgs)sgs.textContent=totalCount>=ACHIEV.length?'All complete':(totalCount+' earned so far');
@@ -1802,7 +1814,7 @@ async function boot(){
        owner, so for a member this panel's list could only ever spin. */
     const tac=document.getElementById('tab-access'); if(tac) tac.style.display='none';
   }
-  buildAchievementsGrid(pr);buildCerts(sess.user.id);
+  buildAchievementsGrid(sess.user.id);buildCerts(sess.user.id);
   buildMembershipCard(isOwner);
 }
 

@@ -2,8 +2,8 @@
 'use strict';
 /* My Life SKY: the tap-first view of the member's own life entries. Every saved goal, dream, work, interest, concern and
    need is a star; mood and energy are one tap; adding is one line. Same tables, RLS and write rules as the list views below
-   it (omega-mylife*.js, omega-dreams.js): every write checks .error AND an empty result before it shows success. The DOM is
-   built with createElement/textContent only. Nothing here is sent to any AI. Only real rows are drawn: an empty sky is empty. */
+   it (omega-mylife*.js, omega-dreams.js): every write checks .error AND an empty result before it shows success. Member text is
+   only ever set with createElement/textContent (the one innerHTML is the constant SHELL). Nothing here is sent to any AI. Only real rows are drawn: an empty sky is empty. */
 let root = null, queue = Promise.resolve(), loadedDay = '';
 const NS = 'http://www.w3.org/2000/svg';
 const FILMS = 12;
@@ -229,7 +229,8 @@ function film() {
 
 function build(el0) {
   root = el0; root.classList.add('sky'); root.setAttribute('aria-labelledby', 'sky-h');
-  root.innerHTML = SHELL; /* static template above; member text only ever goes in through textContent */
+  /* xss-ok: SHELL is a constant built from RADII numbers only; member text goes in through textContent */
+  root.innerHTML = SHELL;
   const moods = $('.sky-moods');
   MOODS.forEach((m, i) => {
     const b = btn('sky-orb', null, () => check('mood', i + 1)); b.dataset.v = i + 1; b.setAttribute('aria-label', 'Mood: ' + m[0]); b.title = m[0];

@@ -87,6 +87,9 @@ html[data-omega-calm] body[data-omega-page="dashboard"] .oeh-sub{font-family:var
 .calm-door-go{position:absolute;right:18px;bottom:16px;font-size:18px;color:var(--c);opacity:0;transform:translateX(-6px);transition:opacity .25s,transform .25s}
 .calm-door:hover .calm-door-go,.calm-door:focus-visible .calm-door-go{opacity:1;transform:none}
 
+/* Where the side menu shows (nav.js hides it at 760px and below), it already offers these doors: keep only the search box. */
+@media (min-width:761px){.calm-doors-head,.calm-doors{display:none}.calm-doors-wrap .calm-ask{margin:14px 0 20px}}
+
 /* ── 5. Today's three gets room ─────────────────────────────────────────────────────────────────────────────── */
 html[data-omega-calm] body[data-omega-page="dashboard"] #oeh-today-loop{scroll-margin-top:72px}
 

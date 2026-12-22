@@ -20,4 +20,7 @@ seeded and empty data: no page errors, no horizontal overflow. Not verified agai
 desktop, about 200 px at 390 px); its other lines and Today's three wait behind "Show more". A first attempt hid the whole
 hero and broke `scripts/tests/test_lion_scene.py`; this version passes it (19/19).
 
+**Desktop doors** (owner's choice): above 760 px, where the side menu shows, the "Where to?" heading and six door
+cards are hidden and only the search box stays. Phones keep them.
+
 **Not done:** `life_profile_people_enabled` stays `false` (the owner's decision).

@@ -74,7 +74,7 @@
     var btns = oeh.querySelector('.oeh-btns');
     if (eyebrow) eyebrow.textContent = greeting();
     if (title) title.textContent = 'Welcome back';
-    if (sub) sub.textContent = 'Start with today\u2019s three, or pick a door below.';
+    if (sub) sub.textContent = 'Start with today\u2019s three.';
     if (btns) {
       while (btns.firstChild) btns.removeChild(btns.firstChild);
       var go = el('a', 'btn btn-fill', 'Start today\u2019s three'); go.href = '#oeh-today-loop';

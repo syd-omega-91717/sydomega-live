@@ -16,7 +16,8 @@
 **Verified:** `scripts/tests/test_life_sky_notice.py` (the thresholds), and a stubbed render at 1366 and 390 px with
 seeded and empty data: no page errors, no horizontal overflow. Not verified against a real signed-in account.
 
-**Tried and reverted:** folding the dashboard hero behind "Show more" broke `scripts/tests/test_lion_scene.py`
-(the lion hero no longer drew). The home layout is unchanged; decluttering it is still open.
+**The banner** (owner's choice, same day): in the calm view the hero is now the lion and the member's name (150 px
+desktop, about 200 px at 390 px); its other lines and Today's three wait behind "Show more". A first attempt hid the whole
+hero and broke `scripts/tests/test_lion_scene.py`; this version passes it (19/19).
 
 **Not done:** `life_profile_people_enabled` stays `false` (the owner's decision).

@@ -567,6 +567,14 @@
   ],
   "records": [
     {
+      "path": "assets/realms/life.svg",
+      "source": "Derived with Anthropic Claude (Claude Code) from this repository's own assets/realms/cosmos.svg by changing the colour, the glyph, the ids and the label; no third-party artwork was imported.",
+      "creator": "Anthropic Claude (AI-assisted vector edit), commissioned for the SYD OMEGA 91717 project.",
+      "licence": "owner-generated",
+      "evidence": "Git history: cosmos.svg added 2026-08-11 by a Claude commit; life.svg added in PR #1814. cosmos.svg itself is in the unreviewed baseline.",
+      "added": "2026-12-22"
+    },
+    {
       "path": "assets/omega-genesis-world.svg",
       "source": "Original SVG artwork authored with OpenAI ChatGPT assistance specifically for the SYD OMEGA 91717 Genesis World feature; no third-party artwork or external asset was imported.",
       "creator": "OpenAI ChatGPT (AI-assisted original vector authoring), commissioned for the SYD OMEGA 91717 project.",

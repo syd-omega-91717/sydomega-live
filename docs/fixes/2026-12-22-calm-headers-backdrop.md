@@ -16,3 +16,8 @@ Change: in Calm mode (the default) `bg.js` hides the rail when `#omega-workspace
 Undo: delete the two rules in bg.js's `omega-calm-style` block, or turn Calm off in Settings.
 
 Not verified: the live site, and pages other than dashboard, mylife and life by eye.
+
+Follow-on, same day: the owner approved switching on `life_profile_enabled`, `life_profile_items_enabled` and
+`life_profile_daily_enabled` (set true in the live `platform_settings`; `life_profile_people_enabled` stays false).
+Verified in a rolled-back transaction as an approved non-owner: one insert and read on each of the three tables.
+My Life and Goals & Dreams are now in the Life menu, and `privacy.html` describes what these pages store.

@@ -19,24 +19,31 @@ html:not([data-omega-calm]) .calm-hub{display:none!important}
 .calm-hub-all::after{content:" \25BE";display:inline-block;transition:transform .25s}
 .calm-hub-all[aria-expanded="true"]::after{transform:rotate(180deg)}
 
-.calm-hub-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-.calm-hub-tile{font:inherit;text-align:left;cursor:pointer;position:relative;display:flex;align-items:center;gap:14px;min-height:72px;padding:14px 44px 14px 14px;border-radius:16px;text-decoration:none;color:inherit;overflow:hidden;
-  border:1px solid color-mix(in srgb,var(--c) 24%,transparent);
-  background:radial-gradient(130% 160% at 100% 0%,color-mix(in srgb,var(--c) 13%,transparent),transparent 62%),linear-gradient(170deg,rgba(18,20,30,.9),rgba(9,11,18,.9));
-  transition:transform .25s cubic-bezier(.2,.8,.2,1),border-color .25s,box-shadow .25s}
-.calm-hub-tile:hover,.calm-hub-tile:focus-visible{transform:translateY(-3px);border-color:color-mix(in srgb,var(--c) 70%,transparent);box-shadow:0 18px 40px -24px var(--c);outline:none}
-.calm-hub-tile:focus-visible{outline:2px solid var(--c);outline-offset:3px}
-.calm-hub-mono{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:12px;font-family:var(--D);font-size:17px;font-weight:700;color:var(--c);
-  background:color-mix(in srgb,var(--c) 12%,transparent);border:1px solid color-mix(in srgb,var(--c) 36%,transparent)}
-.calm-hub-name{font-family:var(--D);font-size:14px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#F3EEDD;line-height:1.25;overflow-wrap:anywhere}
-.calm-hub-go{position:absolute;right:16px;top:50%;font-size:17px;color:var(--c);opacity:0;transform:translate(-6px,-50%);transition:opacity .22s,transform .22s}
-.calm-hub-tile:hover .calm-hub-go,.calm-hub-tile:focus-visible .calm-hub-go{opacity:1;transform:translate(0,-50%)}
-
-@media (max-width:1100px){.calm-hub-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:480px){.calm-hub-grid{gap:8px}.calm-hub-tile{padding:12px 36px 12px 12px;gap:10px;min-height:64px}.calm-hub-name{font-size:12.5px}.calm-hub-mono{width:34px;height:34px}}
-@media (prefers-reduced-motion:reduce){.calm-hub-tile,.calm-hub-go,.calm-hub-all,.calm-hub-all::after{transition:none}.calm-hub-tile:hover{transform:none}}
+/* The hub as a small sky: the section's emblem over a star field, its modules as orbs that float and light up. */
+.calm-hub{position:relative;overflow:hidden;padding:16px clamp(10px,2vw,22px) 22px;border-radius:22px;border:1px solid color-mix(in srgb,var(--c) 26%,transparent);
+  background:radial-gradient(ellipse at 50% 30%,color-mix(in srgb,var(--c) 20%,transparent),rgba(9,10,18,.94) 68%),#07070d}
+.calm-hub::before{content:"";position:absolute;inset:-60%;pointer-events:none;opacity:.45;animation:calm-hub-turn 240s linear infinite;
+  background-image:radial-gradient(1px 1px at 20% 30%,#fff 50%,transparent),radial-gradient(1px 1px at 70% 60%,#cfe 50%,transparent),radial-gradient(1.5px 1.5px at 40% 80%,#ffd 50%,transparent);background-size:170px 170px}
+.calm-hub>*{position:relative}
+.calm-hub-art{display:block;width:120px;height:120px;margin:-6px auto 6px;filter:drop-shadow(0 0 22px var(--c));animation:calm-hub-float 7s ease-in-out infinite}
+.calm-hub-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px 8px}
+.calm-hub-tile{font:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:10px;padding:8px 4px;background:none;border:0;border-radius:18px;text-decoration:none;color:inherit;text-align:center;
+  animation:calm-hub-float 6s ease-in-out infinite;animation-delay:calc(var(--i,0) * -0.8s)}
+.calm-hub-orb{display:grid;place-items:center;width:78px;height:78px;border-radius:50%;color:#fff;border:1px solid var(--c);
+  background:radial-gradient(circle at 32% 28%,color-mix(in srgb,var(--c) 70%,#fff),color-mix(in srgb,var(--c) 24%,#0a0a12) 46%,#0a0a12 82%);
+  box-shadow:0 0 18px color-mix(in srgb,var(--c) 34%,transparent);transition:scale .22s cubic-bezier(.2,1.6,.4,1),box-shadow .22s}
+.calm-hub-orb svg{width:34px;height:34px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.calm-hub-tile:hover .calm-hub-orb,.calm-hub-tile:focus-visible .calm-hub-orb{scale:1.18;box-shadow:0 0 34px var(--c)}
+.calm-hub-tile:active .calm-hub-orb{scale:.94}
+.calm-hub-tile:focus-visible{outline:2px solid var(--c);outline-offset:2px}
+.calm-hub-name{font-family:var(--R);font-size:14px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#F3EEDD;line-height:1.2;overflow-wrap:anywhere}
+@keyframes calm-hub-float{50%{translate:0 -7px}}
+@keyframes calm-hub-turn{to{rotate:360deg}}
+@media (max-width:640px){.calm-hub-orb{width:62px;height:62px}.calm-hub-orb svg{width:28px;height:28px}.calm-hub-name{font-size:12px;letter-spacing:0;text-transform:none;overflow-wrap:normal}.calm-hub-head h2{white-space:nowrap}.calm-hub-art{width:90px;height:90px}.calm-hub-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (prefers-reduced-motion:reduce){.calm-hub::before,.calm-hub-art,.calm-hub-tile{animation:none}.calm-hub-orb,.calm-hub-all,.calm-hub-all::after{transition:none}}
 
 /* Lean: the page's own cards already name these modules; keep only the "All modules" control. */
+.calm-hub.calm-hub-lean{border:0;background:none;padding:0}.calm-hub.calm-hub-lean::before,.calm-hub.calm-hub-lean .calm-hub-art,
 .calm-hub.calm-hub-lean .calm-hub-grid,.calm-hub.calm-hub-lean .calm-hub-head h2{display:none}
 .calm-hub.calm-hub-lean{margin-bottom:10px}
 .calm-hub.calm-hub-lean .calm-hub-head{justify-content:flex-end}

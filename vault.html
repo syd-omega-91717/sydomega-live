@@ -111,7 +111,9 @@ body{background:var(--void);color:var(--ink);font-family:var(--R);min-height:100
          data-sculpt-accent="#C9A84C" data-sculpt-bloom="off"
          data-sculpt-label="The Omega signet, tinted to the Vault realm"></div>
 
-<section class="vault-native" aria-labelledby="vault-native-title"><div id="vault-native-state" data-vault-native-state><div style="font-family:var(--M);font-size:12px;letter-spacing:2px;color:var(--muted)">LOADING CANONICAL VAULT STATE…</div></div></section>\n\n        <!-- TAB BAR -->
+<section class="vault-native" aria-labelledby="vault-native-title"><div id="vault-native-state" data-vault-native-state><div style="font-family:var(--M);font-size:12px;letter-spacing:2px;color:var(--muted)">LOADING CANONICAL VAULT STATE…</div></div></section>
+
+        <!-- TAB BAR -->
     <div class="tab-bar" role="tablist">
       <button class="tab-btn active" onclick="setTab('reserve')" role="tab" aria-selected="true"><div class="tab-icon">&#9670;</div><span data-i18n="vault_tab_reserve">RESERVE</span></button>
       <button class="tab-btn" onclick="setTab('holdings')" role="tab" aria-selected="false"><div class="tab-icon">&#9675;</div><span data-i18n="vault_tab_holdings">HOLDINGS</span></button>
@@ -571,5 +573,6 @@ window.loadAuditLog=async function(){
 </script>
 
 <!-- QUEST WIDGET INIT: Auditor's Seal -->
-<script type="module" src="/omega-analytics-init.js"></script><script type="module" src="/omega-speed-insights-init.js"></script><script type="module" src="/omega-vault-native.js"></script>\n</body>
+<script type="module" src="/omega-analytics-init.js"></script><script type="module" src="/omega-speed-insights-init.js"></script><script type="module" src="/omega-vault-native.js"></script>
+</body>
 </html>

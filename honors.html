@@ -59,12 +59,20 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:cen
 .honor-card.tier-silver{--card-accent:linear-gradient(90deg,transparent,var(--silver),transparent)}
 .honor-card.tier-bronze{--card-accent:linear-gradient(90deg,transparent,var(--bronze),transparent)}
 .honor-card.tier-cyan{--card-accent:linear-gradient(90deg,transparent,var(--cyan),transparent)}
-/* Adding .card enrols these in the oa-fade-up reveal, whose final keyframe
-   sets opacity:1 -- and an animation beats a plain declaration, so a locked
-   honor stopped looking locked. An !important author declaration outranks an
-   animation, which is the one thing that does. Measured, not assumed. */
-.honor-card.locked{opacity:.45!important;filter:grayscale(.6)}
 
+/* The catalogue is a wall of medals: the detail opens on tap (omega-emblem-panel.js). */
+.honors-grid{grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:.75rem}
+.honor-card{cursor:pointer;text-align:center;display:flex!important;flex-direction:column!important;align-items:stretch}
+.honor-card:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.honor-card .honor-desc,.honor-card .honor-type,.honor-card .honor-footer{display:none}
+.honor-card .honor-meta{padding:0 .4rem .8rem}
+.honor-card .honor-name{font-size:12px;margin:0}
+.honor-card .honor-visual{aspect-ratio:1;width:100%;flex:none}
+.honor-card .honor-ring2{width:88px;height:88px}
+.honor-card .honor-ring{width:66px;height:66px}
+.honor-card .honor-glyph{font-size:2rem}
+.honors-note{max-width:1400px;margin:0 auto 1rem;padding:0 2rem;color:var(--muted);font-size:14px}
+.honors-note button{font:inherit;color:var(--gold);background:none;border:0;border-bottom:1px solid var(--gold);padding:6px 0;cursor:pointer}
 .honor-visual{width:100%;aspect-ratio:1;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
 .honor-glyph{font-family:serif;font-size:3rem;position:relative;z-index:1;transition:transform .35s}
 .honor-card:hover .honor-glyph{transform:scale(1.12)}
@@ -124,9 +132,8 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:cen
 ::-webkit-scrollbar-track{background:var(--void2)}
 ::-webkit-scrollbar-thumb{background:var(--border)}
 
-@media(max-width:1100px){.honors-grid{grid-template-columns:repeat(3,1fr)}}
-@media(max-width:800px){.honor-stats{grid-template-columns:repeat(3,1fr)}.honors-grid{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:500px){.honors-grid{grid-template-columns:1fr}}
+@media(max-width:800px){.honor-stats{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:500px){.honors-grid{padding:0 1rem 2rem}}
 /* ===== ASCENSION + RECORD TABS (ported, styling rebuilt) ===== */
 #mtab-ascension{display:flex;gap:1.5rem;flex-wrap:wrap;align-items:flex-start}
 .proto-panel{flex:0 0 300px;border:1px solid var(--border);background:linear-gradient(160deg,rgba(201,168,76,.05),rgba(10,10,15,.5));backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-radius:2px;padding:1.2rem;position:sticky;top:1rem}
@@ -297,6 +304,8 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:cen
   </div>
 
   <!-- HONORS GRID -->
+  <p class="honors-note">The catalogue of honors. Tap one to read it. What you have earned is in <button type="button" id="honors-to-vault">your Vault</button>.</p>
+
   <div class="honors-grid" id="honors-grid">
 
     <!-- TROPHY: OMEGA SOVEREIGN -->
@@ -312,7 +321,6 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:cen
         <div class="honor-desc">Awarded at matrix apex 9.9.9. Authority score 27.8367. Absolute completion of the 104,976-node progression path.</div>
         <div class="honor-footer">
           <span class="honor-tier-badge">OMEGA</span>
-          <span class="honor-date">2026-07-11</span>
         </div>
       </div>
     </div>
@@ -330,7 +338,6 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:cen
         <div class="honor-desc">Mastery axis B reaches 9.000. Full platform security and sovereignty governance maintained without breach.</div>
         <div class="honor-footer">
           <span class="honor-tier-badge">OMEGA</span>
-          <span class="honor-date">2026-06-30</span>
         </div>
       </div>
     </div>
@@ -348,7 +355,6 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:cen
         <div class="honor-desc">Sovereign identity credential hashed into the Genesis Block of the platform's immutable ledger.</div>
         <div class="honor-footer">
           <span class="honor-tier-badge">GOLD</span>
-          <span class="honor-date">2026-06-15</span>
         </div>
       </div>
     </div>
@@ -366,7 +372,6 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:cen
         <div class="honor-desc">Element: Fire. Sign: Aries. Olympian: Ares. All cosmological assignments aligned and locked at onboarding. Token: ARENITE.</div>
         <div class="honor-footer">
           <span class="honor-tier-badge">GOLD</span>
-          <span class="honor-date">2026-05-20</span>
         </div>
       </div>
     </div>
@@ -384,7 +389,6 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:cen
         <div class="honor-desc">Contribution axis C at 9.000. Sole founder and architect of the SYD OMEGA 91717 ecosystem from inception to deployment.</div>
         <div class="honor-footer">
           <span class="honor-tier-badge">OMEGA</span>
-          <span class="honor-date">2026-07-01</span>
         </div>
       </div>
     </div>
@@ -402,7 +406,6 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:cen
         <div class="honor-desc">100% absolute ownership. No co-founders, no partners. Immutable governance logic sealed. Identity: Omega-91717-SYD-001.</div>
         <div class="honor-footer">
           <span class="honor-tier-badge">GOLD</span>
-          <span class="honor-date">2026-04-19</span>
         </div>
       </div>
     </div>
@@ -420,7 +423,6 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:cen
         <div class="honor-desc">Olympian alignment: Ares, God of War and Strategy. Agent: Sentinel. All celestial attributes confirmed and locked in platform canon.</div>
         <div class="honor-footer">
           <span class="honor-tier-badge">GOLD</span>
-          <span class="honor-date">2026-05-01</span>
         </div>
       </div>
     </div>
@@ -438,7 +440,6 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:cen
         <div class="honor-desc">Recognizes the 51% Master Vault design &mdash; 467,756,700,000 &#937; planned for the sovereign treasury once the token economy activates.</div>
         <div class="honor-footer">
           <span class="honor-tier-badge">SILVER</span>
-          <span class="honor-date">2026-06-01</span>
         </div>
       </div>
     </div>
@@ -456,7 +457,6 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:cen
         <div class="honor-desc">Axis A Knowledge at 9.000. Full completion of all 729 matrix nodes on the knowledge dimension. Verified and sealed.</div>
         <div class="honor-footer">
           <span class="honor-tier-badge">OMEGA</span>
-          <span class="honor-date">2026-07-11</span>
         </div>
       </div>
     </div>
@@ -474,7 +474,6 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:cen
         <div class="honor-desc">Lebanese Order of Engineers certificate. Architecture registration 2007. Professional credential embedded in sovereign identity chain.</div>
         <div class="honor-footer">
           <span class="honor-tier-badge">GOLD</span>
-          <span class="honor-date">2007 // 2026</span>
         </div>
       </div>
     </div>
@@ -492,7 +491,6 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:cen
         <div class="honor-desc">sydomega.com deployed to production. Static HTML/JS + Supabase + Vercel stack. Phase 0 locked and operational.</div>
         <div class="honor-footer">
           <span class="honor-tier-badge">SILVER</span>
-          <span class="honor-date">2026-06-20</span>
         </div>
       </div>
     </div>
@@ -510,7 +508,6 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:cen
         <div class="honor-desc">Matrix coordinate absolute: (9.000, 9.000, 9.000). ALL-TIME access. No expiry. Authority score: 27.8367. is_owner=true.</div>
         <div class="honor-footer">
           <span class="honor-tier-badge">OMEGA</span>
-          <span class="honor-date">PERMANENT</span>
         </div>
       </div>
     </div>
@@ -528,7 +525,6 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:cen
         <div class="honor-desc">Highest grade in the 12-grade progression system. Coarse band completed across all 729 matrix nodes. Sovereign status confirmed.</div>
         <div class="honor-footer">
           <span class="honor-tier-badge">OMEGA</span>
-          <span class="honor-date">2026-07-11</span>
         </div>
       </div>
     </div>
@@ -546,13 +542,12 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:cen
         <div class="honor-desc">Irrevocable property documents hashed into the genesis block. Platform ownership immutably sealed.</div>
         <div class="honor-footer">
           <span class="honor-tier-badge">GOLD</span>
-          <span class="honor-date">2026-04-19</span>
         </div>
       </div>
     </div>
 
     <!-- TROPHY: 9D ARCHITECT (locked) -->
-    <div class="honor-card card tier-silver locked" data-cat="trophy">
+    <div class="honor-card card tier-silver" data-cat="trophy">
       <div class="honor-visual">
         <div class="honor-ring2"></div>
         <div class="honor-ring"></div>
@@ -564,13 +559,12 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:cen
         <div class="honor-desc">Awarded upon completion of all 9 visual rendering passes across the full 8,748-node nested matrix. Phase 4 milestone.</div>
         <div class="honor-footer">
           <span class="honor-tier-badge" style="color:var(--muted);border-color:var(--muted)">LOCKED</span>
-          <span class="honor-date">Phase 4</span>
         </div>
       </div>
     </div>
 
     <!-- MEDAL: TOKEN LAUNCHER (locked) -->
-    <div class="honor-card card tier-silver locked" data-cat="medal">
+    <div class="honor-card card tier-silver" data-cat="medal">
       <div class="honor-visual">
         <div class="honor-ring2"></div>
         <div class="honor-ring"></div>
@@ -582,7 +576,6 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:cen
         <div class="honor-desc">Awarded upon activation of the 12-token economy on Polygon L2. Requires legal clearance. Contribution milestone: Phase 3.</div>
         <div class="honor-footer">
           <span class="honor-tier-badge" style="color:var(--muted);border-color:var(--muted)">LOCKED</span>
-          <span class="honor-date">Phase 3</span>
         </div>
       </div>
     </div>
@@ -888,6 +881,27 @@ if(cat==='all'||card.dataset.cat===cat){card.style.display='';} else{card.style.
 });
 }
 
+/* A catalogue card has no database record of its own, so it never says earned or locked. The member's real
+   honors are read by the Vault tab (omega-honors-vault.js). */
+document.querySelectorAll('.honor-card').forEach(function(card){
+  function text(sel){var n=card.querySelector(sel);return n?n.textContent:'';}
+  function open(){
+    if(!window.OmegaEmblemPanel)return;
+    window.OmegaEmblemPanel.open({
+      glyph:text('.honor-glyph')||'\u2726', color:getComputedStyle(card).borderTopColor,
+      title:text('.honor-name'), subtitle:text('.honor-type').toUpperCase()+' . '+text('.honor-tier-badge'),
+      badge:'CATALOGUE',
+      sections:[{label:'DESCRIPTION',body:text('.honor-desc')}]
+    });
+  }
+  card.setAttribute('role','button'); card.tabIndex=0;
+  card.addEventListener('click',open);
+  card.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();open();}});
+});
+document.getElementById('honors-to-vault').addEventListener('click',function(){
+  var t=document.querySelector('.mtab-btn[data-mtab="vault"]'); if(t){t.click();t.scrollIntoView({block:'nearest'});}
+});
+
 (async function loadRealHonors(){
   let trophyCount=0, medalCount=0, certCount=0;
   try{
@@ -923,37 +937,6 @@ if(cat==='all'||card.dataset.cat===cat){card.style.display='';} else{card.style.
     document.getElementById('stat-grade-sub').textContent = d.is_owner ? 'All Grades Sealed' : ('Grade '+grade+' of 12');
   }catch(e){ /* leave placeholders if this fails -- never block the page */ }
 
-  try{
-    const counters = { trophy: 0, medal: 0, certificate: 0 };
-    const totalByType = { trophy: trophyCount, medal: medalCount, certificate: certCount };
-    document.querySelectorAll('.honor-card').forEach(card=>{
-      const cat = card.dataset.cat;
-      counters[cat] = (counters[cat]||0) + 1;
-      const earned = counters[cat] <= (totalByType[cat]||0);
-      card.classList.toggle('locked', !earned);
-
-      card.style.cursor='pointer';
-      card.addEventListener('click',()=>{
-        const glyph = card.querySelector('.honor-glyph')?.textContent || '\u2726';
-        const type = card.querySelector('.honor-type')?.textContent || '';
-        const name = card.querySelector('.honor-name')?.textContent || '';
-        const desc = card.querySelector('.honor-desc')?.textContent || '';
-        const tier = card.querySelector('.honor-tier-badge')?.textContent || '';
-        const date = card.querySelector('.honor-date')?.textContent || '';
-        const col = getComputedStyle(card).borderTopColor;
-        window.OmegaEmblemPanel.open({
-          glyph: glyph, color: col,
-          title: name,
-          subtitle: type.toUpperCase()+' . '+tier,
-          badge: earned ? 'EARNED' : 'NOT YET EARNED',
-          sections: [
-            { label: 'DESCRIPTION', body: desc },
-            { label: 'STATUS', stats: earned ? [{k:'Earned', v:date}] : [{k:'Status', v:'Locked'}] },
-          ]
-        });
-      });
-    });
-  }catch(e){ /* never block the page on the click-wiring pass */ }
 })();
 </script>
 

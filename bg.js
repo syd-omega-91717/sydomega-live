@@ -1303,6 +1303,13 @@ function __omegaAppend(el){
          empty 38px tinted bar under the dock. Hide the rail only when it holds
          no link. */
       'html[data-omega-calm] .omega-context-rail:not(:has(a)){display:none!important}'+
+      /* The workspace bar already links the section home, so the rail above it
+         was a second header saying the same thing. */
+      'html[data-omega-calm] body:has(#omega-workspace) .omega-context-rail{display:none!important}'+
+      /* Moving artwork stays, but faint: at full strength its lines and labels
+         ran through page headlines and body text. */
+      'html[data-omega-calm] #omega-particles-canvas,html[data-omega-calm] #omega-fx,'+
+      'html[data-omega-calm] .omega-cinematic-layer{opacity:.22!important}'+
       '@media (min-width:901px){html[data-omega-calm] #omega-tb-nav{display:none!important}}';
     (document.head||root).appendChild(st);
   }

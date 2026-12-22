@@ -227,7 +227,7 @@ class Wave6Profile(unittest.TestCase):
         self.assertNotRegex(block.split("function f()")[1].split("requestAnimationFrame(f)")[0], r"cv\.(width|height)", "draw in W/H, not the store size")
 
     def test_the_achievement_badges_use_fit_attr(self):
-        i = self.SRC.index("function drawAchBadge(cv,sym,col){")
+        i = self.SRC.index("function drawAchBadge(cv,sym,col,still){")
         self.assertIn("OmegaCanvas.fitAttr(cv)", self.SRC[i:i + 400])
 
     def test_the_portfolio_chart_draws_real_history_not_a_fabricated_series(self):

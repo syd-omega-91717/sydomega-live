@@ -60,6 +60,8 @@ function card(line, hasRows) {
   const c = document.getElementById('dtn-card'); if (!c) return;
   const t = document.getElementById('dtn-text'), a = document.getElementById('dtn-go'), k = document.getElementById('dtn-kicker');
   if (!t || !a || !k) return;
+  /* The kind lets the dashboard hide the filler cards when the Sky already offers the same tap (css/omega-life-sky.css). */
+  c.dataset.kind = line ? (line.rank === 4 ? 'checkin' : 'entry') : hasRows ? 'clear' : 'start';
   if (line) { k.textContent = 'Do this now'; t.textContent = line.text; a.textContent = line.rank === 4 ? 'Check in' : line.rank === 3 ? 'Open people' : line.rank === 2 ? 'Look again' : 'Open goal'; a.href = line.href; }
   else if (hasRows) { k.textContent = 'You are clear'; t.textContent = 'Nothing in your life file needs you today.'; a.textContent = 'Open my life'; a.href = '/mylife.html'; }
   else { k.textContent = 'Start here'; t.textContent = 'How are you feeling? One tap is enough to begin.'; a.textContent = 'Log my mood'; a.href = '/mood.html'; }

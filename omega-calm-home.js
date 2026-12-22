@@ -133,6 +133,16 @@
     wrap.appendChild(head); wrap.appendChild(ask); wrap.appendChild(navEl);
     oeh.insertAdjacentElement('afterend', wrap);
 
+    /* The Sky (omega-life-sky.js) goes first on the home tab: the first thing to see and tap. */
+    if (window.OmegaSky) {
+      var sky = el('section', 'compact');
+      var first = document.getElementById('dtn-card');
+      (first && first.parentNode === oeh.parentNode ? first : oeh).insertAdjacentElement('beforebegin', sky);
+      window.OmegaSky.mount(sky);
+      var open = el('a', 'sky-open', 'Open my life \u2192'); open.href = '/mylife.html';
+      sky.appendChild(open);
+    }
+
     /* "Show more": reveals the dock, weather, brief, and the full ecosystem board. */
     var anchor = today.querySelector('.intent-box');
     if (anchor) {

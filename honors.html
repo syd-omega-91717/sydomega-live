@@ -877,7 +877,8 @@ function filterHonors(cat,btn){
 document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
 btn.classList.add('active');
 document.querySelectorAll('.honor-card').forEach(card=>{
-if(cat==='all'||card.dataset.cat===cat){card.style.display='';} else{card.style.display='none';}
+/* .honor-card sets display with !important, so hiding has to as well. */
+if(cat==='all'||card.dataset.cat===cat){card.style.removeProperty('display');} else{card.style.setProperty('display','none','important');}
 });
 }
 

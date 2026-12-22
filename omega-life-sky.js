@@ -24,13 +24,14 @@ const SHELL = '<div class="sky-head"><h2 id="sky-h">Your Sky</h2><small>Private 
   '<div class="sky-sun"></div><div class="sky-field"></div>' +
   '<p class="sky-empty" hidden>Your sky is empty.</p><div class="sky-peek" hidden></div></div>' +
   '<div class="sky-tap" hidden><div class="sky-moods" role="group" aria-label="How is today"></div><div class="sky-energy" role="group" aria-label="Energy today"></div></div>' +
+  '<div class="sky-read" hidden><h3>What your days say</h3><div class="sky-trail" role="img"></div><ul class="sky-notes"></ul></div>' +
   '<div class="sky-planets" role="group" aria-label="Add to your sky"></div>' +
   '<form class="sky-add" autocomplete="off" hidden><input type="text" maxlength="140" required><button class="btn btn-fill" type="submit" data-omega-task-id="mylife.sky.add">Add</button></form>' +
   '<p class="sky-msg" role="status" aria-live="polite"></p>' +
   '<div class="sky-quest"><span class="sky-light" role="img" data-t="Mood"></span><span class="sky-light" role="img" data-t="New star"></span><span class="sky-light" role="img" data-t="Open a star"></span>' +
   '<b>Mood &middot; new star &middot; open a star</b><button class="btn btn-fill sky-film" type="button" data-omega-task-id="mylife.sky.film" hidden>Watch today&rsquo;s film</button></div>' +
   '<div class="sky-screen" hidden></div>';
-let sb = null, stars = [], today = null, open = null, adding = null;
+let sb = null, stars = [], days = [], today = null, open = null, adding = null;
 
 const $ = (s) => root.querySelector(s);
 function el(tag, cls, text) { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; }
@@ -77,13 +78,15 @@ async function load() {
   const [g, i, d] = await Promise.all([
     c.from('member_goals').select('id,kind,title,note,status,created_at').order('created_at', { ascending: true }),
     c.from('member_profile_items').select('id,section,title,note,status,created_at').order('created_at', { ascending: true }),
-    c.from('member_daily_entries').select('id,entry_date,mood,energy,updated_at').eq('entry_date', dayStr(new Date()))
+    c.from('member_daily_entries').select('id,entry_date,mood,energy,updated_at').order('entry_date', { ascending: false }).limit(60)
   ]);
   if (g.error || i.error || d.error) say('Part of your sky could not be loaded. Reload to try again.', true);
   stars = (g.data || []).map((r) => star('member_goals', r.kind, r))
     .concat((i.data || []).map((r) => star('member_profile_items', r.section, r)))
     .filter((s) => KINDS[s.kind] && s.status !== 'dropped');
-  today = (d.data || [])[0] || null;
+  days = d.data || [];
+  today = days.find((r) => r.entry_date === loadedDay) || null;
+  $('.sky-read').hidden = !!d.error || $('.sky-tap').hidden;
   draw();
 }
 
@@ -105,7 +108,7 @@ function draw(newId) {
     field.appendChild(b);
   });
   $('.sky-empty').hidden = stars.length > 0;
-  drawSun(); drawQuest();
+  drawSun(); drawQuest(); drawRead();
 }
 
 function drawSun() {
@@ -165,6 +168,53 @@ function burst(s) {
   }
 }
 
+/* ---- what your days say ----
+   Plain arithmetic on the member's own rows, in the browser. No AI, nothing sent anywhere. A line appears only when enough
+   real entries support it (CLAUDE.md 8.1 class 9); below that there is no line rather than a guess. */
+const WEEKDAYS = ['Sundays', 'Mondays', 'Tuesdays', 'Wednesdays', 'Thursdays', 'Fridays', 'Saturdays'];
+function dayNum(s) { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(s || '')); return m ? Date.UTC(+m[1], +m[2] - 1, +m[3]) / 864e5 : null; }
+function mean(a) { return a.reduce((t, v) => t + v, 0) / a.length; }
+function notice(entries, items, now) {
+  const t = dayNum(dayStr(now)), out = [], add = (tone, text) => out.push({ tone, text });
+  const list = entries.filter((e) => { const d = dayNum(e.entry_date); return d !== null && d <= t && (e.mood || e.energy); })
+    .sort((a, b) => dayNum(b.entry_date) - dayNum(a.entry_date));
+  const moods = list.filter((e) => e.mood);
+  if (moods.length >= 3 && moods.slice(0, 3).every((e) => e.mood <= 2) && t - dayNum(moods[0].entry_date) <= 3) {
+    add('warn', 'Your last three moods were low. If that keeps up, talk to someone you trust.');
+  }
+  const span = (from, to) => moods.filter((e) => { const ago = t - dayNum(e.entry_date); return ago >= from && ago <= to; }).map((e) => e.mood);
+  const week = span(0, 6), before = span(7, 13);
+  if (week.length >= 3 && before.length >= 3) {
+    const diff = mean(week) - mean(before);
+    if (Math.abs(diff) >= 0.5) add(diff > 0 ? 'good' : 'warn', 'Your mood is ' + (diff > 0 ? 'higher' : 'lower') + ' than the week before (' + mean(week).toFixed(1) + ' against ' + mean(before).toFixed(1) + ' of 5).');
+  }
+  const power = list.filter((e) => e.energy);
+  if (power.length >= 14) {
+    const by = WEEKDAYS.map(() => []);
+    power.forEach((e) => by[new Date(dayNum(e.entry_date) * 864e5).getUTCDay()].push(e.energy));
+    const all = mean(power.map((e) => e.energy));
+    const best = by.map((v, i) => ({ i, n: v.length, m: v.length ? mean(v) : 0 })).filter((x) => x.n >= 3).sort((a, b) => b.m - a.m)[0];
+    if (best && best.m - all >= 0.5) add('good', WEEKDAYS[best.i] + ' tend to be your highest-energy days. Put the hard thing there.');
+  }
+  const old = items.filter((s) => s.kind === 'concern' && s.status === 'active' && t - dayNum(dayStr(new Date(s.made))) >= 14)[0];
+  if (old) add('tip', '\u201c' + old.title + '\u201d has been open for ' + (t - dayNum(dayStr(new Date(old.made)))) + ' days. What would help? Add it as a need.');
+  const seen = list.filter((e) => t - dayNum(e.entry_date) <= 6).length;
+  if (seen) add('info', 'You checked in on ' + seen + ' of the last 7 days.');
+  else add('info', 'Tap a face above to start. Patterns appear once there are enough days to show one.');
+  return out;
+}
+function drawRead() {
+  const trail = $('.sky-trail'), notes = $('.sky-notes'), now = new Date(), t = dayNum(dayStr(now)); clear(trail); clear(notes);
+  let logged = 0;
+  for (let ago = 29; ago >= 0; ago--) {
+    const e = days.find((r) => dayNum(r.entry_date) === t - ago), dot = el('i', 'sky-day');
+    if (e && e.mood) { dot.dataset.mood = e.mood; dot.style.height = (20 + e.mood * 16) + '%'; dot.title = e.entry_date + ': ' + MOODS[e.mood - 1][0]; logged++; }
+    trail.appendChild(dot);
+  }
+  trail.setAttribute('aria-label', 'Mood over the last 30 days: ' + logged + ' of 30 days logged');
+  notice(days, stars, now).forEach((n) => notes.appendChild(el('li', n.tone, n.text)));
+}
+
 /* ---- one tap: mood and energy ----
    Taps run one after another, and each reads the row for the day it is NOW before writing: two quick taps cannot collide,
    and a page left open past midnight cannot overwrite yesterday. */
@@ -181,7 +231,8 @@ async function save(field, value) {
   if (row) patch.updated_at = new Date().toISOString(); else patch.entry_date = day;
   const res = await (row ? t().update(patch).eq('id', row.id).eq('updated_at', row.updated_at) : t().insert(patch)).select(cols);
   if (res.error || !res.data || !res.data.length) return say('Not saved. Reload the page and tap again.', true);
-  today = res.data[0]; stale(); drawSun(); drawQuest(); say('Saved.');
+  today = res.data[0]; stale(); days = [today].concat(days.filter((r) => r.entry_date !== today.entry_date));
+  drawSun(); drawQuest(); drawRead(); say('Saved.');
 }
 
 /* ---- one line: a new star ---- */
@@ -263,6 +314,6 @@ function mount(target) {
   /* A tab left open overnight shows the new day when it is looked at again. */
   document.addEventListener('visibilitychange', () => { if (!document.hidden && loadedDay && loadedDay !== dayStr(new Date())) { today = null; load(); } });
 }
-window.OmegaSky = { mount };
+window.OmegaSky = { mount, notice };
 if (document.getElementById('sky')) mount(document.getElementById('sky'));
 })();

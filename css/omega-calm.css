@@ -34,6 +34,12 @@ html[data-omega-calm] body[data-omega-page="dashboard"] #l-today:not(.calm-open)
 html[data-omega-calm] body[data-omega-page="dashboard"] #l-today:not(.calm-open) .oeh-mid>.oeh-box:not(.oeh-hero),
 html[data-omega-calm] body[data-omega-page="dashboard"] #l-today:not(.calm-open) .oeh-trio{display:none}
 html[data-omega-calm] body[data-omega-page="dashboard"] #l-today:not(.calm-open) .oeh-facts{display:none}
+/* The banner is the lion and the member's name; its other lines, chips and buttons, and Today's three, wait behind "Show more". */
+html[data-omega-calm] body[data-omega-page="dashboard"] #l-today:not(.calm-open) .oeh-hero .oeh-copy>:not(.oeh-title),
+html[data-omega-calm] body[data-omega-page="dashboard"] #l-today:not(.calm-open) [data-omega-daily]{display:none}
+html[data-omega-calm] body[data-omega-page="dashboard"] #l-today:not(.calm-open) .oeh-hero{min-height:0;padding-block:10px}
+html[data-omega-calm] body[data-omega-page="dashboard"] #l-today:not(.calm-open) .oeh-hero .oeh-title{margin:0}
+@media (min-width:701px){html[data-omega-calm] body[data-omega-page="dashboard"] #l-today:not(.calm-open) .oeh-hero .oeh-art{height:128px;min-height:0}}
 
 html[data-omega-calm] body[data-omega-page="dashboard"] .oeh-hero{position:relative;isolation:isolate;min-height:clamp(170px,20vh,210px);padding:clamp(14px,1.8vw,20px) clamp(18px,3vw,40px);
   border:1px solid var(--calm-line);border-radius:20px;
@@ -81,6 +87,9 @@ html[data-omega-calm] body[data-omega-page="dashboard"] .oeh-sub{font-family:var
 .calm-door-go{position:absolute;right:18px;bottom:16px;font-size:18px;color:var(--c);opacity:0;transform:translateX(-6px);transition:opacity .25s,transform .25s}
 .calm-door:hover .calm-door-go,.calm-door:focus-visible .calm-door-go{opacity:1;transform:none}
 
+/* Where the side menu shows (nav.js hides it at 760px and below), it already offers these doors: keep only the search box. */
+@media (min-width:761px){.calm-doors-head,.calm-doors{display:none}.calm-doors-wrap .calm-ask{margin:14px 0 20px}}
+
 /* ── 5. Today's three gets room ─────────────────────────────────────────────────────────────────────────────── */
 html[data-omega-calm] body[data-omega-page="dashboard"] #oeh-today-loop{scroll-margin-top:72px}
 
@@ -106,6 +115,7 @@ html[data-omega-calm] body[data-omega-page="dashboard"] #l-today:not(.calm-open)
   html[data-omega-calm] body[data-omega-page="dashboard"] .oeh-hero .oeh-art{height:110px;min-height:0;overflow:hidden}
   html[data-omega-calm] body[data-omega-page="dashboard"] .oeh-hero .oeh-sub{display:none}
 }
+@media (max-width:700px){html[data-omega-calm] body[data-omega-page="dashboard"] #l-today:not(.calm-open) .oeh-hero .oeh-art{height:140px}}
 @media (prefers-reduced-motion:reduce){
   .calm-door,.calm-door-go,.calm-more,.calm-toggle-views::after{transition:none}
   .calm-door:hover{transform:none}

@@ -250,15 +250,15 @@
   });
 
   /* Register dashboard tour (default). Three plain steps that point at what the Today page shows now:
-     today's three, the doors, the dock. The old four (command bar, a formula, KPI row, "welcome")
+     the Sky, the doors, the dock. The old four (command bar, a formula, KPI row, "welcome")
      taught a layout that Calm view no longer draws and spoke the jargon the platform is trying to lose.
      buildTour() drops any step whose target is absent or hidden, so a view without the doors (Calm off)
      or without a dock (phone) simply shows fewer steps. Pages can override or add more. */
   API.register('dashboard', [
     {
-      target: '[data-omega-daily] .odl-title',
+      target: '#l-today .sky-head',
       title: 'START HERE',
-      text: 'Today\u2019s three: a word game, a short quiz and a film. They change every day.',
+      text: 'This is your sky. Tap a face to say how today is, or add a goal, dream or concern. Only you can see it.',
       placement: 'bottom'
     },
     {

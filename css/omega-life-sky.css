@@ -79,3 +79,13 @@ body #main-content:has(>.ml-wrap)>.topbar{display:none!important}
 .sky.compact .sky-globe{width:44px;height:44px}.sky.compact .sky-globe svg{width:21px;height:21px}
 .sky.compact .sky-planet{gap:5px;font-size:13px}
 .sky.compact .sky-msg{margin:4px 0}
+/* What your days say: a 30-day mood skyline and the lines it supports. */
+.sky-read{margin:14px 0;padding:14px 16px;border-radius:18px;border:1px solid rgba(201,168,76,.22);background:linear-gradient(160deg,rgba(76,110,170,.14),rgba(10,10,20,.6))}
+.sky-read h3{margin:0 0 10px;font-family:var(--D);font-size:17px;color:var(--gold,#C9A84C)}
+.sky-trail{display:flex;align-items:flex-end;gap:3px;height:64px}
+.sky-day{flex:1;min-width:0;height:6%;border-radius:6px;background:rgba(255,255,255,.12);animation:sky-rise .5s ease-out}
+.sky-day[data-mood]{box-shadow:0 0 10px var(--d);background:var(--d)}
+.sky-day[data-mood="1"]{--d:#7f8fc9}.sky-day[data-mood="2"]{--d:#72b7d4}.sky-day[data-mood="3"]{--d:#C9A84C}.sky-day[data-mood="4"]{--d:#f2b84b}.sky-day[data-mood="5"]{--d:#ffd86b}
+.sky-notes{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px;font-size:15px;color:var(--ink,#ddd)}
+.sky-notes li{padding-left:14px;border-left:3px solid rgba(255,255,255,.25);overflow-wrap:anywhere}
+.sky-notes li.good{border-color:var(--green,#3fb68b)}.sky-notes li.warn{border-color:var(--crim,#e5484d)}.sky-notes li.tip{border-color:var(--gold,#C9A84C)}

@@ -34,6 +34,9 @@ html[data-omega-calm] body[data-omega-page="dashboard"] #l-today:not(.calm-open)
 html[data-omega-calm] body[data-omega-page="dashboard"] #l-today:not(.calm-open) .oeh-mid>.oeh-box:not(.oeh-hero),
 html[data-omega-calm] body[data-omega-page="dashboard"] #l-today:not(.calm-open) .oeh-trio{display:none}
 html[data-omega-calm] body[data-omega-page="dashboard"] #l-today:not(.calm-open) .oeh-facts{display:none}
+/* Once the Sky is on the page it is the home screen: the hero and Today's three wait behind "Show more". */
+html[data-omega-calm] body[data-omega-page="dashboard"] #l-today:not(.calm-open):has(.sky) .oeh,
+html[data-omega-calm] body[data-omega-page="dashboard"] #l-today:not(.calm-open):has(.sky) [data-omega-daily]{display:none}
 
 html[data-omega-calm] body[data-omega-page="dashboard"] .oeh-hero{position:relative;isolation:isolate;min-height:clamp(170px,20vh,210px);padding:clamp(14px,1.8vw,20px) clamp(18px,3vw,40px);
   border:1px solid var(--calm-line);border-radius:20px;

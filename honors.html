@@ -295,12 +295,12 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:cen
 
   <!-- FILTERS -->
   <div class="filter-row">
-    <button class="filter-btn active" onclick="filterHonors('all',this)">All</button>
-    <button class="filter-btn" onclick="filterHonors('trophy',this)">Trophies</button>
-    <button class="filter-btn" onclick="filterHonors('medal',this)">Medals</button>
-    <button class="filter-btn" onclick="filterHonors('cert',this)">Certificates</button>
-    <button class="filter-btn" onclick="filterHonors('badge',this)">Level Badges</button>
-    <button class="filter-btn" onclick="filterHonors('grade',this)">Grade Cards</button>
+    <button class="filter-btn active" data-omega-task-id="honors.filter.all" onclick="filterHonors('all',this)">All</button>
+    <button class="filter-btn" data-omega-task-id="honors.filter.trophy" onclick="filterHonors('trophy',this)">Trophies</button>
+    <button class="filter-btn" data-omega-task-id="honors.filter.medal" onclick="filterHonors('medal',this)">Medals</button>
+    <button class="filter-btn" data-omega-task-id="honors.filter.cert" onclick="filterHonors('cert',this)">Certificates</button>
+    <button class="filter-btn" data-omega-task-id="honors.filter.badge" onclick="filterHonors('badge',this)">Level Badges</button>
+    <button class="filter-btn" data-omega-task-id="honors.filter.grade" onclick="filterHonors('grade',this)">Grade Cards</button>
   </div>
 
   <!-- HONORS GRID -->

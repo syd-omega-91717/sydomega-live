@@ -2,7 +2,7 @@
 .sky{margin:0 0 22px;font-family:var(--R)}
 .sky [hidden]{display:none!important}
 .sky-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px;margin:6px 0 10px}
-.sky-head h1{font-family:var(--D);color:var(--gold,#C9A84C);font-size:clamp(24px,4vw,36px);margin:0}
+.sky-head h2{font-family:var(--D);color:var(--gold,#C9A84C);font-size:clamp(24px,4vw,36px);margin:0}
 .sky-head small{color:var(--muted,#8b93a1);font-size:13px}
 .sky-stage{position:relative;height:clamp(300px,48vh,460px);border-radius:22px;overflow:hidden;border:1px solid rgba(201,168,76,.22);
   background:radial-gradient(ellipse at 50% 50%,rgba(76,110,170,.28),rgba(10,10,20,.92) 68%),#07070d}
@@ -64,4 +64,18 @@
 @media (max-width:640px){.sky-planets{grid-template-columns:repeat(3,1fr)}.sky-star{width:38px;height:38px;margin:-19px 0 0 -19px}.sky-sun{width:84px;height:84px}.sky-orb{width:46px;height:46px}}
 @media (prefers-reduced-motion:reduce){.sky *,.sky *::before{animation:none!important;transition:none!important}}
 /* The sky carries the page title, so the generic title bar above it only pushed the controls off the first screen. */
-body #main-content>.topbar{display:none!important}
+body #main-content:has(>.ml-wrap)>.topbar{display:none!important}
+/* On the dashboard the Sky is shorter, so the doors stay close. */
+.sky.compact{margin:0 0 18px}
+.sky.compact .sky-stage{height:clamp(240px,32vh,300px)}
+.sky.compact .sky-sun{width:64px;height:64px}.sky.compact .sky-sun span{font-size:11px}.sky.compact .sky-star{width:38px;height:38px;margin:-19px 0 0 -19px}
+.sky.compact .sky-face{width:28px;height:28px}
+.sky-open{color:var(--gold,#C9A84C);font-family:var(--M);font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+.sky.compact ~ #dtn-card[data-kind="start"],.sky.compact ~ #dtn-card[data-kind="checkin"],.sky.compact ~ #dtn-card[data-kind="clear"]{display:none!important}
+.sky.compact .sky-head h2{font-size:22px}
+.sky.compact .sky-stage{height:clamp(220px,28vh,270px)}
+.sky.compact .sky-tap{margin:10px 0}
+.sky.compact .sky-orb{width:42px;height:42px}.sky.compact .sky-orb svg{width:26px;height:26px}.sky.compact .sky-bolt{height:42px}
+.sky.compact .sky-globe{width:44px;height:44px}.sky.compact .sky-globe svg{width:21px;height:21px}
+.sky.compact .sky-planet{gap:5px;font-size:13px}
+.sky.compact .sky-msg{margin:4px 0}

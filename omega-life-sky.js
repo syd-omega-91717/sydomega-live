@@ -2,10 +2,9 @@
 'use strict';
 /* My Life SKY: the tap-first view of the member's own life entries. Every saved goal, dream, work, interest, concern and
    need is a star; mood and energy are one tap; adding is one line. Same tables, RLS and write rules as the list views below
-   it (omega-mylife*.js, omega-dreams.js): every write checks .error AND an empty result before it shows success. The DOM is
-   built with createElement/textContent only. Nothing here is sent to any AI. Only real rows are drawn: an empty sky is empty. */
-const root = document.getElementById('sky');
-if (!root) return;
+   it (omega-mylife*.js, omega-dreams.js): every write checks .error AND an empty result before it shows success. Member text is
+   only ever set with createElement/textContent (the one innerHTML is the constant SHELL). Nothing here is sent to any AI. Only real rows are drawn: an empty sky is empty. */
+let root = null, queue = Promise.resolve(), loadedDay = '';
 const NS = 'http://www.w3.org/2000/svg';
 const FILMS = 12;
 const KINDS = {
@@ -17,7 +16,20 @@ const KINDS = {
   need:     { label: 'Need',     col: '#F2A65A', ring: 2, ask: 'What would help?',           icon: 'M12 4v16M4 12h16' }
 };
 const MOODS = [['Heavy', 'M8 17q4-4 8 0'], ['Low', 'M8 16q4-2 8 0'], ['Even', 'M8 15.500h8'], ['Good', 'M8 14q4 3 8 0'], ['Bright', 'M7.500 13q4.500 7 9 0z']];
-const RADII = [20, 32, 44];
+const RADII = [24, 34, 45];
+const RINGS = RADII.map((r) => '<ellipse cx="50" cy="50" rx="' + r + '" ry="' + r + '"/>').join('');
+/* One static template for both pages (mylife.html and the dashboard), so there are not two copies to drift. No member data in it. */
+const SHELL = '<div class="sky-head"><h2 id="sky-h">Your Sky</h2><small>Private to your account &middot; not read by AI</small></div>' +
+  '<div class="sky-stage"><svg class="sky-rings" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">' + RINGS + '</svg>' +
+  '<div class="sky-sun"></div><div class="sky-field"></div>' +
+  '<p class="sky-empty" hidden>Your sky is empty.</p><div class="sky-peek" hidden></div></div>' +
+  '<div class="sky-tap" hidden><div class="sky-moods" role="group" aria-label="How is today"></div><div class="sky-energy" role="group" aria-label="Energy today"></div></div>' +
+  '<div class="sky-planets" role="group" aria-label="Add to your sky"></div>' +
+  '<form class="sky-add" autocomplete="off" hidden><input type="text" maxlength="140" required><button class="btn btn-fill" type="submit" data-omega-task-id="mylife.sky.add">Add</button></form>' +
+  '<p class="sky-msg" role="status" aria-live="polite"></p>' +
+  '<div class="sky-quest"><span class="sky-light" role="img" data-t="Mood"></span><span class="sky-light" role="img" data-t="New star"></span><span class="sky-light" role="img" data-t="Open a star"></span>' +
+  '<b>Mood &middot; new star &middot; open a star</b><button class="btn btn-fill sky-film" type="button" data-omega-task-id="mylife.sky.film" hidden>Watch today&rsquo;s film</button></div>' +
+  '<div class="sky-screen" hidden></div>';
 let sb = null, stars = [], today = null, open = null, adding = null;
 
 const $ = (s) => root.querySelector(s);
@@ -34,6 +46,15 @@ function clear(n) { while (n.firstChild) n.removeChild(n.firstChild); }
 function dayStr(d) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
 function say(text, bad) { const m = $('.sky-msg'); m.textContent = text || ''; m.classList.toggle('bad', !!bad); }
 function looked(set) { const k = 'omega_sky_look_' + dayStr(new Date()); try { if (set) localStorage.setItem(k, '1'); return localStorage.getItem(k) === '1'; } catch (e) { return !!set; } }
+/* Which flag each table's insert policy asks for (supabase/migrations). Anything not confirmed true stays hidden. */
+const FLAGS = { goals: 'life_profile_enabled', items: 'life_profile_items_enabled', daily: 'life_profile_daily_enabled' };
+async function gate(c) {
+  const keys = Object.keys(FLAGS);
+  const res = await Promise.all(keys.map((k) => c.rpc('get_platform_flag', { p_key: FLAGS[k] })));
+  const on = {}; keys.forEach((k, n) => { on[k] = !res[n].error && res[n].data === true; });
+  $('.sky-tap').hidden = !on.daily;
+  root.querySelectorAll('.sky-planet').forEach((b) => { b.hidden = !(b.dataset.k === 'goal' || b.dataset.k === 'dream' ? on.goals : on.items); });
+}
 /* The list views below loaded before this write; they are reloaded the next time they are opened. */
 function stale() { root.dataset.stale = '1'; }
 
@@ -51,6 +72,8 @@ async function load() {
   if (!c) return say('Could not reach your account. Reload to try again.', true);
   const { data: sess } = await c.auth.getSession();
   if (!sess || !sess.session) return say('Sign in to see your sky.', true);
+  await gate(c);
+  loadedDay = dayStr(new Date());
   const [g, i, d] = await Promise.all([
     c.from('member_goals').select('id,kind,title,note,status,created_at').order('created_at', { ascending: true }),
     c.from('member_profile_items').select('id,section,title,note,status,created_at').order('created_at', { ascending: true }),
@@ -142,13 +165,21 @@ function burst(s) {
   }
 }
 
-/* ---- one tap: mood and energy ---- */
-async function check(field, value) {
+/* ---- one tap: mood and energy ----
+   Taps run one after another, and each reads the row for the day it is NOW before writing: two quick taps cannot collide,
+   and a page left open past midnight cannot overwrite yesterday. */
+function check(field, value) {
+  queue = queue.then(() => save(field, value)).catch(() => say('Not saved. Reload the page and tap again.', true));
+  return queue;
+}
+async function save(field, value) {
   const c = await client(); if (!c) return say('Could not reach your account.', true);
-  const patch = {}; patch[field] = value;
-  const cols = 'id,entry_date,mood,energy,updated_at', t = () => c.from('member_daily_entries');
-  if (today) patch.updated_at = new Date().toISOString(); else patch.entry_date = dayStr(new Date());
-  const res = await (today ? t().update(patch).eq('id', today.id).eq('updated_at', today.updated_at) : t().insert(patch)).select(cols);
+  const day = dayStr(new Date()), cols = 'id,entry_date,mood,energy,updated_at', t = () => c.from('member_daily_entries');
+  const found = await t().select(cols).eq('entry_date', day);
+  if (found.error) return say('Not saved. Reload the page and tap again.', true);
+  const row = (found.data || [])[0] || null, patch = {}; patch[field] = value;
+  if (row) patch.updated_at = new Date().toISOString(); else patch.entry_date = day;
+  const res = await (row ? t().update(patch).eq('id', row.id).eq('updated_at', row.updated_at) : t().insert(patch)).select(cols);
   if (res.error || !res.data || !res.data.length) return say('Not saved. Reload the page and tap again.', true);
   today = res.data[0]; stale(); drawSun(); drawQuest(); say('Saved.');
 }
@@ -196,7 +227,10 @@ function film() {
   const p = v.play(); if (p && p.catch) p.catch(() => {});
 }
 
-function build() {
+function build(el0) {
+  root = el0; root.classList.add('sky'); root.setAttribute('aria-labelledby', 'sky-h');
+  /* xss-ok: SHELL is a constant built from RADII numbers only; member text goes in through textContent */
+  root.innerHTML = SHELL;
   const moods = $('.sky-moods');
   MOODS.forEach((m, i) => {
     const b = btn('sky-orb', null, () => check('mood', i + 1)); b.dataset.v = i + 1; b.setAttribute('aria-label', 'Mood: ' + m[0]); b.title = m[0];
@@ -223,5 +257,12 @@ function build() {
   }
 }
 
-build(); draw(); load();
+function mount(target) {
+  if (!target || root) return;
+  build(target); draw(); load();
+  /* A tab left open overnight shows the new day when it is looked at again. */
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && loadedDay && loadedDay !== dayStr(new Date())) { today = null; load(); } });
+}
+window.OmegaSky = { mount };
+if (document.getElementById('sky')) mount(document.getElementById('sky'));
 })();

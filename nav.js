@@ -108,7 +108,7 @@
           ['hall','HALL OF THE ORDER','/hall.html'],['sovereigns','SOVEREIGNS','/sovereigns.html'],['factions','FACTIONS','/factions.html'],
           ['city','CITY','/city.html'],['approvals','APPROVALS','/approvals.html','owner'],['interface-omni','CONTROL DECK','/interface-omni.html','folded']]},
     {key:'life', icon:'\u2665', label:'LIFE', href:'/life.html', col:'#00E5FF',
-     sub:[['life','LIFE HOME','/life.html'],['body','BODY','/body.html','folded'],['physiology','PHYSIOLOGY','/physiology.html'],['workout','WORKOUT','/workout.html','folded'],['nutrition','NUTRITION','/nutrition.html'],['sleep','SLEEP','/sleep.html','folded'],['mood','MOOD','/mood.html','folded'],['breath','BREATHWORK','/breath.html','folded'],['habits','HABITS','/habits.html','folded'],['journal','JOURNAL','/journal.html'],['dreams','GOALS & DREAMS','/dreams.html','folded'],['mylife','MY LIFE','/mylife.html','folded'],['rituals','RITUALS','/rituals.html'],['fasting','FASTING','/fasting.html','folded'],['targets','GOALS & TARGETS','/targets.html'],['weekly','WEEKLY REVIEW','/weekly.html'],['affirmations','AFFIRMATIONS','/affirmations.html','folded'],['gratitude','GRATITUDE','/gratitude.html','folded'],['oath','OATH','/oath.html'],['stoic','STOIC PRACTICE','/stoic.html','folded'],['water','HYDRATION','/water.html','folded']]},
+     sub:[['life','LIFE HOME','/life.html'],['body','BODY','/body.html','folded'],['physiology','PHYSIOLOGY','/physiology.html'],['workout','WORKOUT','/workout.html','folded'],['nutrition','NUTRITION','/nutrition.html'],['sleep','SLEEP','/sleep.html','folded'],['mood','MOOD','/mood.html','folded'],['breath','BREATHWORK','/breath.html','folded'],['habits','HABITS','/habits.html','folded'],['journal','JOURNAL','/journal.html'],['dreams','GOALS & DREAMS','/dreams.html'],['mylife','MY LIFE','/mylife.html'],['rituals','RITUALS','/rituals.html'],['fasting','FASTING','/fasting.html','folded'],['targets','GOALS & TARGETS','/targets.html'],['weekly','WEEKLY REVIEW','/weekly.html'],['affirmations','AFFIRMATIONS','/affirmations.html','folded'],['gratitude','GRATITUDE','/gratitude.html','folded'],['oath','OATH','/oath.html'],['stoic','STOIC PRACTICE','/stoic.html','folded'],['water','HYDRATION','/water.html','folded']]},
     {key:'services',icon:'\u2726', label:'SERVICES', href:'/services.html',col:'#3fb27f',
      sub:[['services','ALL SERVICES','/services.html'],['consultancy','CONSULTANCY','/consultancy.html'],['contracts','COMMISSIONS','/contracts.html'],
           ['publishing','PUBLISHING','/publishing.html'],['studio','PRODUCTION STUDIO','/studio.html'],['creation-studio','CREATION STUDIO','/creation-studio.html','folded'],
@@ -453,7 +453,7 @@
        Ctrl/Cmd K is search. */
     command:['dashboard','missions','projects','guide'],
     identity:['profile','security'],
-    life:['life'],
+    life:['life','mylife','dreams','habits','journal'],
     ascend:['ascend','academy','focus','evolution','contributions','forge'],
     cosmos:['orrery','cosmos','sculpture','realms','world-atlas','elements','pantheons','houses','agents','horoscope'],
     vault:['vault','wallet','subscriptions','marketplace','blockchain'],
@@ -493,7 +493,7 @@
   function groupOf(k){return GROUP_OF[k]||k;}
   var GROUP_COMPACT={
     identity:['profile','settings','security','membership'],
-    life:['life','habits','journal','mood','targets'],
+    life:['life','mylife','dreams','habits','journal'],
     ascend:['ascend','academy','courses','focus','achievements'],
     cosmos:['cosmos','horoscope','media','movies'],
     vault:['vault','wallet','expenses','portfolio','subscriptions']

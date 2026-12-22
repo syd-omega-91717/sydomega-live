@@ -67,6 +67,47 @@
     return '#C9A84C';
   }
 
+  /* A line icon chosen from the tile's own name; anything unmatched gets a small constellation seeded by the name, so no two
+     tiles look alike and none claims a meaning it does not have. */
+  var ICONS = [
+    [/map|atlas|world|globe|realm/, 'M12 21s6-5.6 6-11a6 6 0 10-12 0c0 5.4 6 11 6 11zM12 12a2 2 0 100-4 2 2 0 000 4'],
+    [/house|home/, 'M4 11l8-7 8 7M6 10v10h12V10'],
+    [/orrery|orbit|planet|astral|cosm|sign|horoscope/, 'M12 15a3 3 0 100-6 3 3 0 000 6zM3 15c-2-3 4-8 11-9s9 2 7 5-8 8-13 8-4-1-5-4'],
+    [/element|forge|energy|power/, 'M12 3c1 4 6 6 6 11a6 6 0 11-12 0c0-3 2-4 3-6 1 2 2 3 3 3 1-2 0-5 0-8z'],
+    [/agent|oracle|copilot|\bai\b|neural/, 'M12 4v3M6 9h12v9H6zM9.500 13v1M14.500 13v1M3 12v3M21 12v3'],
+    [/pantheon|temple|govern|council|law|charter/, 'M3 9l9-5 9 5zM6 10v8M10 10v8M14 10v8M18 10v8M3 20h18'],
+    [/chronicle|journal|log|note|archive|library|book|learn|academy/, 'M4 5c3-1 6-1 8 1 2-2 5-2 8-1v13c-3-1-6-1-8 1-2-2-5-2-8-1zM12 6v13'],
+    [/vault|wallet|income|money|invest|token|subscri|finance|market/, 'M4 7h16v12H4zM4 10h16M16 14h1'],
+    [/habit|goal|mission|achiev|honor|award|trophy|challenge/, 'M8 4h8v5a4 4 0 01-8 0zM8 6H4c0 3 2 4 4 4M16 6h4c0 3-2 4-4 4M12 13v4M8 20h8'],
+    [/life|health|body|sleep|mood|breath|wellness/, 'M12 20s-7-4.4-7-10a4 4 0 017-2.400A4 4 0 0119 10c0 5.600-7 10-7 10z'],
+    [/family|social|community|circle|member|people|order|guild/, 'M9 11a3 3 0 100-6 3 3 0 000 6zM17 12a2.500 2.500 0 100-5M3 19c1-4 3-5 6-5s5 1 6 5M16 14c3 0 4 2 5 4'],
+    [/media|film|movie|trailer|video|cinema|series/, 'M4 5h16v14H4zM10 9l5 3-5 3z'],
+    [/game|arcade|play/, 'M7 8h10a5 5 0 010 10l-3-3h-4l-3 3A5 5 0 017 8zM8 11v3M6.500 12.500h3M16 12v1']
+  ];
+  function iconFor(name) {
+    var n = name.toLowerCase(), i, d = null;
+    for (i = 0; i < ICONS.length; i++) if (ICONS[i][0].test(n)) { d = ICONS[i][1]; break; }
+    var NS = 'http://www.w3.org/2000/svg', svg = document.createElementNS(NS, 'svg');
+    svg.setAttribute('viewBox', '0 0 24 24'); svg.setAttribute('focusable', 'false'); svg.setAttribute('aria-hidden', 'true');
+    if (!d) {
+      var h = 7;
+      for (i = 0; i < n.length; i++) h = (h * 31 + n.charCodeAt(i)) % 100003;
+      d = '';
+      for (i = 0; i < 5; i++) { h = (h * 137 + 71) % 100003; var x = 4 + (h % 17), y = 4 + ((h >> 5) % 17); d += (i ? 'L' : 'M') + x + ' ' + y + 'm-1 0a1 1 0 102 0a1 1 0 10-2 0m1 0'; }
+    }
+    var p = document.createElementNS(NS, 'path'); p.setAttribute('d', d); svg.appendChild(p);
+    return svg;
+  }
+  function art() {
+    var key = 'command';
+    try { if (window.OmegaAxis) key = OmegaAxis.sectionOf(slug); } catch (e) { }
+    var img = el('img', 'calm-hub-art');
+    img.alt = ''; img.width = 120; img.height = 120;
+    img.onerror = function () { img.onerror = null; img.src = '/assets/realms/universe.svg'; };
+    img.src = '/assets/realms/' + key + '.svg';
+    return img;
+  }
+
   function norm(t) { return (t || '').toLowerCase().replace(/[^a-z0-9]/g, ''); }
 
   /* Some hubs (order.html) are themselves a grid of titled cards that already name the same modules. A strip of the same
@@ -101,13 +142,13 @@
     closedLabel = shown >= total ? 'Search modules' : 'All ' + total + ' modules';
     if (!hubRoot.classList.contains('calm-hub-open')) allBtn.firstChild.nodeValue = closedLabel;
     while (grid.firstChild) grid.removeChild(grid.firstChild);
-    links.slice(0, MAX_TILES).forEach(function (l) {
+    links.slice(0, MAX_TILES).forEach(function (l, i) {
       var a = l.btn ? el('button', 'calm-hub-tile') : el('a', 'calm-hub-tile');
       if (l.btn) { a.type = 'button'; a.addEventListener('click', function () { openAll(); l.btn.click(); }); }
       else a.href = l.href;
-      var mono = el('span', 'calm-hub-mono', l.name.charAt(0).toUpperCase()); mono.setAttribute('aria-hidden', 'true');
-      var arrow = el('span', 'calm-hub-go', '\u2192'); arrow.setAttribute('aria-hidden', 'true');
-      a.appendChild(mono); a.appendChild(el('span', 'calm-hub-name', l.name)); a.appendChild(arrow);
+      a.style.setProperty('--i', i);
+      var orb = el('span', 'calm-hub-orb'); orb.setAttribute('aria-hidden', 'true'); orb.appendChild(iconFor(l.name));
+      a.appendChild(orb); a.appendChild(el('span', 'calm-hub-name', l.name));
       grid.appendChild(a);
     });
   }
@@ -142,7 +183,7 @@
       head.appendChild(h2); head.appendChild(allBtn);
       grid = el('nav', 'calm-hub-grid');
       grid.setAttribute('aria-label', 'Main modules');
-      wrap.appendChild(head); wrap.appendChild(grid);
+      wrap.appendChild(head); wrap.appendChild(art()); wrap.appendChild(grid);
       con.parentNode.insertBefore(wrap, con);
       /* Only now may CSS hide the originals: a hub with no strip must keep its bands (they are its only module list). */
       hubRoot.classList.add('calm-hub-ready');

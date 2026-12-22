@@ -3246,6 +3246,7 @@ setTimeout(function(){
      area's (CLAUDE.md 8.1 class 5b). */
   if(!document.querySelector('script[data-omega-bottom-stack]')){var _obstk=document.createElement('script');_obstk.src='/omega-bottom-stack.js';_obstk.setAttribute('data-omega-bottom-stack','1');_obstk.defer=true;__omegaAppend(_obstk);}
   /* Progressive disclosure: long paragraphs show two lines and a MORE toggle. */
+  if(!document.querySelector('script[data-omega-kpi-rings]')){var _okr=document.createElement('script');_okr.src='/omega-kpi-rings.js';_okr.setAttribute('data-omega-kpi-rings','1');_okr.defer=true;__omegaAppend(_okr);}
   if(!document.querySelector('script[data-omega-alive]')){var _oal=document.createElement('script');_oal.src='/omega-alive.js';_oal.setAttribute('data-omega-alive','1');_oal.defer=true;__omegaAppend(_oal);}
   /* Ω LIVING ART — every real <img> breathes, glows and tilts (omega-living-art.js header). */
   if(!document.querySelector('script[data-omega-living-art]')){var _ola=document.createElement('script');_ola.src='/omega-living-art.js';_ola.setAttribute('data-omega-living-art','1');_ola.defer=true;__omegaIdleAppend(_ola);}

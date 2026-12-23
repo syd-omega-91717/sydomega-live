@@ -28,8 +28,8 @@
    MOUNT: <section data-omega-panels='[["water","WATER","/water.html"],...]'
            data-omega-panels-label="Trackers"></section>
    GROUPS: a fourth item, ["grades","GRADES","/grades.html","DESIGNS"], files the tab under a group button; only
-           the chosen group's tabs show. data-omega-panels-home="THE CLIMB" adds a first button that closes
-           the open panel and returns to the host's own content.
+           the tools are listed by group in a menu behind one button. data-omega-panels-home="THE CLIMB" adds a
+           button beside it that closes the open panel and returns to the host's own content.
    URL:   #water opens that tab; a tab that fails to load shows a link to the
           full page instead of an empty box. Reduced motion: no animation here.
    ========================================================================== */
@@ -70,7 +70,14 @@
       '.op-tab[aria-selected="true"]{color:#0A0A0F;background:#C9A84C;border-color:#C9A84C}',
       '.op-tab:focus-visible,.op-open:focus-visible{outline:2px solid #C9A84C;outline-offset:3px}',
       '.op-tab[aria-pressed="true"]{color:#E8C966;border-color:#C9A84C}',
-      '.op-tabs[hidden],.op-tab[hidden]{display:none}',
+      '.op-pick.op-on{color:#0A0A0F;background:#C9A84C;border-color:#C9A84C}',
+      '.op-row{flex-wrap:wrap}',
+      '.op-menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin:0 0 14px;padding:14px;border:1px solid rgba(201,168,76,.3);border-radius:8px;background:rgba(10,10,15,.96)}',
+      '.op-menu[hidden]{display:none}',
+      '.op-col{display:flex;flex-direction:column;gap:6px;min-width:0}',
+      '.op-col-h{color:#B8B6AE;font:12px/1 var(--M,"Courier Prime",monospace);letter-spacing:2px;padding:0 0 4px}',
+      '.op-col .op-tab{text-align:left}',
+      '.op-col .op-tab[aria-current="true"]{color:#0A0A0F;background:#C9A84C;border-color:#C9A84C}',
       '.op-stage{min-width:0}',
       '.op-stage:empty{display:none}',
       '.op-bar{display:flex;align-items:center;justify-content:flex-end;gap:12px;margin:0 0 10px;font:12px/1.4 var(--M,"Courier Prime",monospace);letter-spacing:1.4px;color:#B8B6AE}',
@@ -478,6 +485,8 @@
           document.head.appendChild(c);
           panel.styles.push(c);
         });
+        /* omega-flags.js scans once, at load. Content added later stays hidden, switched on or not, until scanned. */
+        if (window.OmegaFlags && window.OmegaFlags.scan) window.OmegaFlags.scan(stage);
         return runScripts(doc, src, markup, panel).then(function () {
           if (my !== token) return;
           var ready = panel.ready.slice();
@@ -526,37 +535,42 @@
     host.appendChild(stage);
 
     var buttons = {};
-    var groups = {}, groupOf = {}, groupBar = null, homeBtn = null;
     var homeLabel = host.getAttribute('data-omega-panels-home');
+    /* GROUPED mount: the tools sit in a menu behind one button, so the host adds a single row, not two. */
+    var grouped = tabs.some(function (t) { return t[3]; });
+    var picker = null, homeBtn = null;
 
-    function showGroup(name) {
-      Object.keys(groups).forEach(function (g) { groups[g].setAttribute('aria-pressed', g === name ? 'true' : 'false'); });
-      Object.keys(buttons).forEach(function (k) { buttons[k].hidden = groupOf[k] !== name; });
-      bar.hidden = !name;
+    function showMenu(on) {
+      if (!picker) return;
+      bar.hidden = !on;
+      picker.setAttribute('aria-expanded', on ? 'true' : 'false');
     }
-    function atHome(on) {
-      if (homeBtn) homeBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    /* which tool is open: tabs say aria-selected, menu entries aria-current */
+    function mark(key) {
+      Object.keys(buttons).forEach(function (k) {
+        if (!grouped) buttons[k].setAttribute('aria-selected', k === key ? 'true' : 'false');
+        else if (k === key) buttons[k].setAttribute('aria-current', 'true');
+        else buttons[k].removeAttribute('aria-current');
+      });
+      if (!grouped) return;
+      var tab = tabs.filter(function (t) { return t[0] === key; })[0];
+      picker.textContent = (tab ? tab[1] : (host.getAttribute('data-omega-panels-label') || 'Tools').toUpperCase()) + ' \u25BE';
+      picker.classList.toggle('op-on', !!tab);
+      if (homeBtn) homeBtn.setAttribute('aria-pressed', tab ? 'false' : 'true');
+      showMenu(false);
     }
 
     /* keep the chosen tab in view in the one-row phone strip: scrollLeft only, never the page. Called again
        once the panel is in, because the approval guard can leave the strip unmeasured at first. */
     function centerTab(key) {
       var bt = buttons[key];
-      if (bt && bar.clientWidth) bar.scrollLeft = Math.max(0, bt.offsetLeft - (bar.clientWidth - bt.offsetWidth) / 2);
+      if (!grouped && bt && bar.clientWidth) bar.scrollLeft = Math.max(0, bt.offsetLeft - (bar.clientWidth - bt.offsetWidth) / 2);
     }
 
     var v = view(stage, {
-      opening: function (key) {
-        if (groupBar) showGroup(groupOf[key]);
-        atHome(false);
-        Object.keys(buttons).forEach(function (k) { buttons[k].setAttribute('aria-selected', k === key ? 'true' : 'false'); });
-        centerTab(key);
-      },
+      opening: function (key) { mark(key); centerTab(key); },
       loaded: function (key) { centerTab(key); },
-      closed: function () {
-        atHome(true);
-        Object.keys(buttons).forEach(function (k) { buttons[k].setAttribute('aria-selected', 'false'); });
-      }
+      closed: function () { mark(null); }
     });
 
     function close() { v.close(); }
@@ -570,40 +584,51 @@
     tabs.forEach(function (t) {
       var b = el('button', 'op-tab', t[1]);
       b.type = 'button';
-      b.setAttribute('role', 'tab');
-      b.setAttribute('aria-selected', 'false');
+      if (!grouped) { b.setAttribute('role', 'tab'); b.setAttribute('aria-selected', 'false'); }
       b.addEventListener('click', function () {
-        if (v.current() === t[0]) { close(); history.replaceState(null, '', location.pathname + location.search); }
+        if (v.current() === t[0] && grouped) showMenu(false);
+        else if (v.current() === t[0]) { close(); history.replaceState(null, '', location.pathname + location.search); }
         else { open(t[0]); history.replaceState(null, '', '#' + t[0]); }
       });
       buttons[t[0]] = b;
       bar.appendChild(b);
-      if (t[3]) groupOf[t[0]] = t[3];
     });
 
-    var groupNames = tabs.map(function (t) { return t[3]; }).filter(function (g, i, a) { return g && a.indexOf(g) === i; });
-    if (groupNames.length) {
-      groupBar = el('div', 'op-tabs op-groups');
-      groupBar.setAttribute('role', 'group');
-      groupBar.setAttribute('aria-label', (host.getAttribute('data-omega-panels-label') || 'Tools') + ' groups');
+    if (grouped) {
+      var row = el('div', 'op-tabs op-row');
       if (homeLabel) {
         homeBtn = el('button', 'op-tab', homeLabel);
         homeBtn.type = 'button';
         homeBtn.addEventListener('click', function () {
-          close(); showGroup(null); history.replaceState(null, '', location.pathname + location.search);
+          close(); showMenu(false); history.replaceState(null, '', location.pathname + location.search);
         });
-        groupBar.appendChild(homeBtn);
+        row.appendChild(homeBtn);
       }
-      groupNames.forEach(function (g) {
-        var gb = el('button', 'op-tab', g);
-        gb.type = 'button';
-        gb.addEventListener('click', function () { showGroup(g); });
-        groups[g] = gb;
-        groupBar.appendChild(gb);
+      picker = el('button', 'op-tab op-pick');
+      picker.type = 'button';
+      picker.setAttribute('aria-haspopup', 'true');
+      picker.addEventListener('click', function () { showMenu(bar.hidden); });
+      row.appendChild(picker);
+      host.insertBefore(row, bar);
+
+      bar.className = 'op-menu';
+      bar.removeAttribute('role');
+      stage.removeAttribute('role');
+      tabs.map(function (t) { return t[3]; }).filter(function (g, i, a) { return g && a.indexOf(g) === i; }).forEach(function (g) {
+        var col = el('div', 'op-col');
+        col.setAttribute('role', 'group');
+        col.setAttribute('aria-label', g);
+        col.appendChild(el('div', 'op-col-h', g));
+        tabs.forEach(function (t) { if (t[3] === g) col.appendChild(buttons[t[0]]); });
+        bar.appendChild(col);
       });
-      host.insertBefore(groupBar, bar);
-      showGroup(null);
-      atHome(true);
+      host.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && !bar.hidden) { showMenu(false); picker.focus(); }
+      });
+      document.addEventListener('click', function (e) {
+        if (!bar.hidden && !bar.contains(e.target) && e.target !== picker) showMenu(false);
+      });
+      mark(null);
     }
 
     function fromHash() {

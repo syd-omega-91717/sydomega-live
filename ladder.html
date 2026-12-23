@@ -20,7 +20,7 @@
     </div>
 
     <div class="pad lad">
-      <section class="lad-views" data-omega-panels-label="Ladder views" data-omega-panels-home="THE CLIMB"
+      <section class="lad-views" data-omega-panels-label="Views" data-omega-panels-home="THE CLIMB"
         data-omega-panels='[["grades","GRADES","/grades.html","DESIGNS"],["levels","LEVELS","/levels.html","DESIGNS"],["phases","PHASES","/phases.html","DESIGNS"],["ascension","ASCENSION","/ascension.html","DESIGNS"],["ascend","GROW","/ascend.html","DESIGNS"],["evolution","EVOLUTION","/evolution.html","DESIGNS"],["honors","HONORS","/honors.html","HONORS"],["achieve","ACHIEVE","/achieve.html","HONORS"],["leaderboard","LEADERBOARD","/leaderboard.html","HONORS"],["my-quests","MY QUESTS","/my-quests.html","QUESTS"],["quest-progress","QUEST PROGRESS","/quest-progress.html","QUESTS"],["covenant","MONTHLY COVENANT","/covenant.html","QUESTS"],["seasonal-events","SEASONAL EVENTS","/seasonal-events.html","QUESTS"],["hercules","HERCULES","/hercules.html","QUESTS"],["domain-mastery","DOMAIN MASTERY","/domain-mastery.html","MASTERY"],["kings","KINGS LATTICE","/kings.html","MASTERY"],["triads","12 TRIADS","/triads.html","MASTERY"],["matrix","MATRIX","/matrix.html","MASTERY"],["cosmetics","COSMETICS","/cosmetics.html","MASTERY"],["contributions","CONTRIBUTIONS","/contributions.html","MASTERY"]]'></section>
       <div class="lad-climb">
       <!-- WHERE YOU STAND -->
@@ -61,7 +61,10 @@
 .lad{display:flex;flex-direction:column;gap:16px}
 .lad-views{margin:0}
 .lad-climb{display:flex;flex-direction:column;gap:16px}
-.lad:has(.lad-views .op-tab[aria-selected="true"]) > .lad-climb{display:none}
+.lad:has(.lad-views .op-tab[aria-current="true"]) > .lad-climb{display:none}
+/* The picker already names the view: the hosted page's own title bar and the full-page link repeat it. */
+/* A feature-flagged page shows only its title bar while the flag is off, so it keeps it. */
+.lad-views .op-stage:not(:has([data-omega-flag])) .topbar,.lad-views .op-bar{display:none}
 .lad-now{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:22px;align-items:center}
 .lad-auth b{display:block;font-family:var(--D);font-size:clamp(30px,5vw,46px);color:var(--gold);line-height:1}
 .lad-auth span,.lad-gate span,.lad-sim-out span{font-family:var(--M);font-size:12px;letter-spacing:1.5px;color:var(--muted)}

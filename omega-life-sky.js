@@ -23,13 +23,14 @@ const SHELL = '<div class="sky-head"><h2 id="sky-h">Your Sky</h2><small>Private 
   '<div class="sky-stage"><svg class="sky-rings" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">' + RINGS + '</svg>' +
   '<div class="sky-sun"></div><div class="sky-field"></div>' +
   '<p class="sky-empty" hidden>Your sky is empty.</p><div class="sky-peek" hidden></div></div>' +
-  '<div class="sky-tap" hidden><div class="sky-moods" role="group" aria-label="How is today"></div><div class="sky-energy" role="group" aria-label="Energy today"></div></div>' +
-  '<div class="sky-read" hidden><h3>What your days say</h3><div class="sky-trail" role="img"></div><ul class="sky-notes"></ul></div>' +
+  '<div class="sky-tap" hidden><div class="sky-q"><span aria-hidden="true">How is today?</span><div class="sky-moods" role="group" aria-label="How is today"></div></div>' +
+  '<div class="sky-q"><span aria-hidden="true">Energy</span><div class="sky-energy" role="group" aria-label="Energy today"></div></div></div>' +
   '<div class="sky-planets" role="group" aria-label="Add to your sky"></div>' +
   '<form class="sky-add" autocomplete="off" hidden><input type="text" maxlength="140" required><button class="btn btn-fill" type="submit" data-omega-task-id="mylife.sky.add">Add</button></form>' +
   '<p class="sky-msg" role="status" aria-live="polite"></p>' +
-  '<div class="sky-quest"><span class="sky-light" role="img" data-t="Mood"></span><span class="sky-light" role="img" data-t="New star"></span><span class="sky-light" role="img" data-t="Open a star"></span>' +
-  '<b>Mood &middot; new star &middot; open a star</b><button class="btn btn-fill sky-film" type="button" data-omega-task-id="mylife.sky.film" hidden>Watch today&rsquo;s film</button></div>' +
+  '<div class="sky-read" hidden><h3>What your days say</h3><div class="sky-trail" role="img"></div><ul class="sky-notes"></ul></div>' +
+  '<div class="sky-quest"><b>Today:</b><span class="sky-light" data-t="Log mood">Log mood</span><span class="sky-light" data-t="Add a star">Add a star</span><span class="sky-light" data-t="Open a star">Open a star</span>' +
+  '<button class="btn btn-fill sky-film" type="button" data-omega-task-id="mylife.sky.film" hidden>Watch today&rsquo;s film</button></div>' +
   '<div class="sky-screen" hidden></div>';
 let sb = null, stars = [], days = [], today = null, open = null, adding = null;
 
@@ -55,6 +56,7 @@ async function gate(c) {
   const on = {}; keys.forEach((k, n) => { on[k] = !res[n].error && res[n].data === true; });
   $('.sky-tap').hidden = !on.daily;
   root.querySelectorAll('.sky-planet').forEach((b) => { b.hidden = !(b.dataset.k === 'goal' || b.dataset.k === 'dream' ? on.goals : on.items); });
+  if (on.goals || on.items) $('.sky-empty').textContent = 'Your sky is empty. Add your first star below.';
 }
 /* The list views below loaded before this write; they are reloaded the next time they are opened. */
 function stale() { root.dataset.stale = '1'; }

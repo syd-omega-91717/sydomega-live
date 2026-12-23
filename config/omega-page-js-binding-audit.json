@@ -9445,6 +9445,7 @@
         "omega-ecosystem-home.js",
         "omega-esc.js",
         "omega-genesis-command.js",
+        "omega-life-core.js",
         "omega-life-sky.js",
         "omega-life-today.js",
         "omega-morph.js",

@@ -40,7 +40,7 @@ async function flagOn(key) {
   const r = await c.rpc('get_platform_flag', { p_key: key });
   return (flagCache[key] = !r.error && r.data === true);
 }
-const COPIED = 'Copied to Personal Context as a snapshot taken now. AI cannot see it: you decide that for this copy in Personal Context (Life page). Deleting the original later does not delete the copy.';
+const COPIED = 'Copied to Personal Context as a snapshot taken now. AI cannot see it: you decide that for this copy in Personal Context (Life page). Deleting the original entry deletes this copy too.';
 const UPDATED = 'Updated your copy in Personal Context. Because its content changed, AI permission for that copy was switched off; turn it on again there if you want.';
 const STALE_COPY = 'The copy in Personal Context was changed somewhere else, so it was not updated. Reload and try again.';
 
@@ -73,6 +73,20 @@ async function share(key, row) {
   return { ok: true, msg: old ? UPDATED : COPIED };
 }
 
+/* removeCopies(table, rowId) -> { ok, count }. Deletes the Personal Context copies of one entry, or of every entry of
+   that table when rowId is null. Pages call it BEFORE deleting the original, and keep the original if it fails, so an
+   AI-readable copy never outlives what the member believes is gone. Hand-written notes carry no origin and are not matched.
+   Not gated on a flag: erasure is always allowed. */
+async function removeCopies(table, rowId) {
+  const c = await client(); if (!c) return { ok: false, count: 0 };
+  const { data: sess } = await c.auth.getSession();
+  if (!sess || !sess.session) return { ok: false, count: 0 };
+  const origin = { origin: 'my-life', table };
+  if (rowId) origin.row_id = rowId;
+  const res = await c.from(CTX).delete().eq('user_id', sess.session.user.id).contains('metadata', origin).select('id');
+  return res.error ? { ok: false, count: 0 } : { ok: true, count: (res.data || []).length };
+}
+
 /* Adds the "Copy to Personal Context" button to a row's button group, only while the section's own flag is on (so a dormant
    section offers nothing). say(text, cls) is the page's own message line. */
 async function addShareButton(btns, key, row, say) {
@@ -87,19 +101,42 @@ async function addShareButton(btns, key, row, say) {
   btns.appendChild(b);
 }
 
+/* What Personal Context holds, so "Export everything" includes it. */
+const CONTEXT = [
+  { key: 'items', label: 'Personal Context notes', table: CTX, cols: 'id,title,context_kind,content,sensitivity,source_kind,source_label,tags,metadata,ai_processing_allowed,ai_consent_at,review_status,user_confirmed,expires_at,created_at,updated_at' },
+  { key: 'links', label: 'links between notes', table: 'omega_personal_context_links', cols: 'id,from_item_id,to_item_id,relation_kind,source_kind,user_confirmed,note,created_at' },
+  { key: 'consent_history', label: 'consent history', table: 'omega_personal_context_consent_events', cols: 'id,consent_key,decision,policy_version,created_at' },
+  { key: 'consent_settings', label: 'consent settings', table: 'omega_personal_context_preferences', cols: 'ai_personalization_enabled,web_research_enabled,proactive_alerts_enabled,sensitive_data_processing_enabled,consent_version,consent_updated_at,created_at' }
+];
+const PAGE = 500;
+/* Every row, page by page: one unpaged read is silently cut at the server's row limit. Null on any error. */
+async function readAll(c, table, cols) {
+  let rows = [];
+  for (;;) {
+    let q = c.from(table).select(cols).order('created_at', { ascending: true });
+    if (cols.startsWith('id,')) q = q.order('id', { ascending: true });
+    const res = await q.range(rows.length, rows.length + PAGE - 1);
+    if (res.error) return null;
+    const page = res.data || [];
+    rows = rows.concat(page);
+    if (page.length < PAGE) return rows;
+  }
+}
+
 async function exportAll() {
   const c = await client(); if (!c) return say('Could not reach your account.', 'err');
-  const out = { exported_at: new Date().toISOString(), sections: {} }, failed = [];
-  for (const s of SECTIONS) {
-    const res = await c.from(s.table).select(s.cols).order('created_at', { ascending: true });
-    if (res.error) { failed.push(s.label); continue; }
-    out.sections[s.key] = res.data || [];
+  const out = { exported_at: new Date().toISOString(), sections: {}, personal_context: {} }, failed = [];
+  for (const [list, into] of [[SECTIONS, out.sections], [CONTEXT, out.personal_context]]) {
+    for (const s of list) {
+      const rows = await readAll(c, s.table, s.cols);
+      if (rows === null) failed.push(s.label); else into[s.key] = rows;
+    }
   }
   if (failed.length) return say('Could not read: ' + failed.join(', ') + '. Nothing was exported, so you do not get an incomplete file by mistake.', 'err');
   const blob = new Blob([JSON.stringify(out, null, 2)], { type: 'application/json' });
   const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'my-whole-life-file.json';
   document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
-  say('Exported ' + SECTIONS.length + ' sections.', 'ok');
+  say('Exported ' + SECTIONS.length + ' sections and your Personal Context (' + out.personal_context.items.length + ' notes).', 'ok');
 }
 
 async function eraseAll() {
@@ -130,6 +167,6 @@ function mount() {
   $('lc-export').addEventListener('click', exportAll);
   $('lc-erase').addEventListener('click', eraseAll);
 }
-window.OmegaLife = { sections: SECTIONS.map((s) => ({ key: s.key, label: s.label, table: s.table, flag: s.flag, never_ai: !!s.never_ai, copyable: !!(s.share && !s.never_ai) })), shareable: shareable, share: share, addShareButton: addShareButton };
+window.OmegaLife = { removeCopies: removeCopies, sections: SECTIONS.map((s) => ({ key: s.key, label: s.label, table: s.table, flag: s.flag, never_ai: !!s.never_ai, copyable: !!(s.share && !s.never_ai) })), shareable: shareable, share: share, addShareButton: addShareButton };
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount); else mount();
 })();

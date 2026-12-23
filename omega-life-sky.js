@@ -209,10 +209,13 @@ async function setStatus(s, status) {
 }
 
 async function remove(s) {
-  if (!confirm(tr('sky_delete_confirm', 'Delete "{title}"? This cannot be undone.', { title: s.title }))) return;
+  if (!confirm(tr('sky_delete_confirm', 'Delete "{title}" and any copy of it in Personal Context? This cannot be undone.', { title: s.title }))) return;
   const c = await client(); if (!c) return say(tr('sky_err_account', 'Could not reach your account.'), true);
+  /* The AI-readable copy goes first; if that cannot be done, the entry stays. */
+  const copy = window.OmegaLife ? await window.OmegaLife.removeCopies(s.table, s.id) : { ok: false };
+  if (!copy.ok) return say(tr('sky_err_copy', 'Could not remove its copy in Personal Context, so nothing was deleted.'), true);
   const res = await c.from(s.table).delete().eq('id', s.id).select('id');
-  if (res.error || !res.data || !res.data.length) return say(tr('sky_err_delete', 'Could not delete it. It is still saved.'), true);
+  if (res.error || !res.data || !res.data.length) return say(copy.count ? tr('sky_err_delete_copied', 'Its copy in Personal Context was removed, but the entry is still saved.') : tr('sky_err_delete', 'Could not delete it. It is still saved.'), true);
   stars = stars.filter((x) => x.id !== s.id); $('.sky-peek').hidden = true; stale(); draw(); say(tr('sky_deleted', 'Deleted.'));
 }
 

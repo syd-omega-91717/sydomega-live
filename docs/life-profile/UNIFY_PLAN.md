@@ -1,6 +1,7 @@
 # One place to write, one switch for the advisor
 
-**Status: AWAITING-HUMAN-REVIEW. No code, schema, data or flag is changed by this document.**
+**Status: steps 1 and 2 approved by the owner and built (2026-12-23); steps 3 and 4 AWAITING-HUMAN-REVIEW.**
+No schema, data or flag is changed. "Problems found" 1 and 2 describe the state before steps 1 and 2.
 Risk class: HIGH (consent over personal data). Date: 2026-12-23.
 
 ## Recommendation

@@ -20,6 +20,9 @@
     </div>
 
     <div class="pad lad">
+      <section class="lad-views" data-omega-panels-label="Ladder views" data-omega-panels-home="THE CLIMB"
+        data-omega-panels='[["grades","GRADES","/grades.html","DESIGNS"],["levels","LEVELS","/levels.html","DESIGNS"],["phases","PHASES","/phases.html","DESIGNS"],["ascension","ASCENSION","/ascension.html","DESIGNS"],["ascend","GROW","/ascend.html","DESIGNS"],["evolution","EVOLUTION","/evolution.html","DESIGNS"],["honors","HONORS","/honors.html","HONORS"],["achieve","ACHIEVE","/achieve.html","HONORS"],["leaderboard","LEADERBOARD","/leaderboard.html","HONORS"],["my-quests","MY QUESTS","/my-quests.html","QUESTS"],["quest-progress","QUEST PROGRESS","/quest-progress.html","QUESTS"],["covenant","MONTHLY COVENANT","/covenant.html","QUESTS"],["seasonal-events","SEASONAL EVENTS","/seasonal-events.html","QUESTS"],["hercules","HERCULES","/hercules.html","QUESTS"],["domain-mastery","DOMAIN MASTERY","/domain-mastery.html","MASTERY"],["kings","KINGS LATTICE","/kings.html","MASTERY"],["triads","12 TRIADS","/triads.html","MASTERY"],["matrix","MATRIX","/matrix.html","MASTERY"],["cosmetics","COSMETICS","/cosmetics.html","MASTERY"],["contributions","CONTRIBUTIONS","/contributions.html","MASTERY"]]'></section>
+      <div class="lad-climb">
       <!-- WHERE YOU STAND -->
       <section class="lad-now">
         <div class="lad-auth"><b id="lad-auth">&ndash;</b><span>AUTHORITY</span></div>
@@ -49,12 +52,16 @@
           <div class="lad-sim-out"><b id="lad-sim-auth">&ndash;</b><span id="lad-sim-gate">&nbsp;</span></div>
         </section>
       </div>
+      </div>
     </div>
   </main>
 </div>
 
 <style>
 .lad{display:flex;flex-direction:column;gap:16px}
+.lad-views{margin:0}
+.lad-climb{display:flex;flex-direction:column;gap:16px}
+.lad:has(.lad-views .op-tab[aria-selected="true"]) > .lad-climb{display:none}
 .lad-now{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:22px;align-items:center}
 .lad-auth b{display:block;font-family:var(--D);font-size:clamp(30px,5vw,46px);color:var(--gold);line-height:1}
 .lad-auth span,.lad-gate span,.lad-sim-out span{font-family:var(--M);font-size:12px;letter-spacing:1.5px;color:var(--muted)}
@@ -106,6 +113,7 @@
 @media (prefers-reduced-motion:reduce){.lad-rung.here{animation:none}.lad-mark{transition:none}}
 </style>
 
+<script src="/omega-panels.js" defer></script>
 <script type="module" src="/omega-ladder-climb.js"></script>
 <script type="module" src="/omega-analytics-init.js"></script><script type="module" src="/omega-speed-insights-init.js"></script><section id="access-load-error" hidden role="alert" aria-live="assertive" style="max-width:620px;margin:10vh auto;padding:24px;border:1px solid var(--crim);color:var(--ink);background:var(--void2);font-family:var(--M);line-height:1.7"><h1 style="color:var(--crim);font-size:16px;letter-spacing:2px">ACCESS VERIFICATION UNAVAILABLE</h1><p>Your session or member profile could not be verified. This page remains locked. Check your connection and retry.</p><a id="access-load-retry" href="/ladder.html" class="btn btn-fill" style="display:inline-block;margin-top:16px;text-align:center">RETRY</a></section>
 </body>

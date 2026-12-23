@@ -1289,5 +1289,7 @@
   "sky_day_6": "Zaterdagen",
   "sky_note_concern": "“{title}” staat al {n} dagen open. Wat zou helpen? Voeg het toe als behoefte.",
   "sky_note_seen": "Je checkte {n} van de laatste 7 dagen in.",
-  "sky_note_start": "Tik hierboven op een gezicht om te beginnen. Patronen verschijnen zodra er genoeg dagen zijn."
+  "sky_note_start": "Tik hierboven op een gezicht om te beginnen. Patronen verschijnen zodra er genoeg dagen zijn.",
+  "life_fold_identity": "IDENTITEIT EN VOORTGANG",
+  "life_fold_context": "PRIVÉCONTEXT: NOTITIES, IMPORT, EXPORT"
 }

@@ -1289,5 +1289,7 @@
   "sky_day_6": "sábados",
   "sky_note_concern": "“{title}” lleva {n} días abierto. ¿Qué ayudaría? Añádelo como necesidad.",
   "sky_note_seen": "Registraste {n} de los últimos 7 días.",
-  "sky_note_start": "Toca una cara arriba para empezar. Los patrones aparecen cuando hay días suficientes."
+  "sky_note_start": "Toca una cara arriba para empezar. Los patrones aparecen cuando hay días suficientes.",
+  "life_fold_identity": "IDENTIDAD Y PROGRESO",
+  "life_fold_context": "CONTEXTO PRIVADO: NOTAS, IMPORTAR, EXPORTAR"
 }

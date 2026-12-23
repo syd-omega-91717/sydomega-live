@@ -1289,5 +1289,7 @@
   "sky_day_6": "samedis",
   "sky_note_concern": "« {title} » est ouvert depuis {n} jours. Qu’est-ce qui aiderait ? Ajoutez-le comme besoin.",
   "sky_note_seen": "Vous avez fait le point {n} jours sur les 7 derniers.",
-  "sky_note_start": "Touchez un visage ci-dessus pour commencer. Les tendances apparaissent quand il y a assez de jours."
+  "sky_note_start": "Touchez un visage ci-dessus pour commencer. Les tendances apparaissent quand il y a assez de jours.",
+  "life_fold_identity": "IDENTITÉ ET PROGRÈS",
+  "life_fold_context": "CONTEXTE PRIVÉ : NOTES, IMPORT, EXPORT"
 }

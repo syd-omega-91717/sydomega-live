@@ -1356,7 +1356,9 @@ var T_EN={
 "sky_day_6":"Saturdays",
 "sky_note_concern":"“{title}” has been open for {n} days. What would help? Add it as a need.",
 "sky_note_seen":"You checked in on {n} of the last 7 days.",
-"sky_note_start":"Tap a face above to start. Patterns appear once there are enough days to show one."
+"sky_note_start":"Tap a face above to start. Patterns appear once there are enough days to show one.",
+"life_fold_identity":"IDENTITY & PROGRESS",
+"life_fold_context":"PRIVATE CONTEXT: NOTES, IMPORT, EXPORT"
 };
 
 /* T is the merged dictionary in the original {key:{lang:string}} shape, so

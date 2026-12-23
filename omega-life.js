@@ -1,6 +1,9 @@
 /* Ω LIFE — member-facing, read-only integration of canonical life primitives. */
 (function(){
 'use strict';
+/* Two long blocks of life.html are folded. A link that points inside one (nav.js: /life.html#personal-context) opens it. */
+function reveal(){var t=location.hash&&document.getElementById(location.hash.slice(1)),d=t&&t.closest('details');if(!d||d.open)return;d.open=true;setTimeout(function(){t.scrollIntoView();},400);}
+reveal();window.addEventListener('hashchange',reveal);
 function set(id,text){var e=document.getElementById(id);if(e)e.textContent=text;}
 function clear(e){if(e)e.replaceChildren();}
 function add(parent,tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;parent.appendChild(e);return e;}

@@ -1289,5 +1289,7 @@
   "sky_day_6": "周六",
   "sky_note_concern": "“{title}”已搁置 {n} 天。什么能帮到你？把它作为“需要”添加。",
   "sky_note_seen": "最近 7 天你记录了 {n} 天。",
-  "sky_note_start": "点选上方表情即可开始。记录够多天后就会显示规律。"
+  "sky_note_start": "点选上方表情即可开始。记录够多天后就会显示规律。",
+  "life_fold_identity": "身份与进展",
+  "life_fold_context": "私密背景：笔记、导入、导出"
 }

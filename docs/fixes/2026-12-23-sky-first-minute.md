@@ -10,3 +10,7 @@ run its overlay intercepted the dashboard's first tap.
 
 **Evidence:** headless Chromium with an in-memory stub (not production RLS), `dashboard.html` at 1366 and `mylife.html` at
 390: all three steps and the reading, no page errors, no horizontal overflow. `scripts/tests/test_life_sky_first.py`.
+
+**After review on #1822:** the tour now waits until the Sky reports `data-ready` (checked with a 7s flag delay on the
+dashboard: no tour over the guide); skip/close is remembered per account id; the guide's strings are in `T_EN` and all six
+packs (Arabic render checked). The rest of the Sky is still English only.

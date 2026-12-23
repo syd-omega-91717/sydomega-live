@@ -1271,7 +1271,25 @@ var T_EN={
 "tip_gate":"Your gate is the level you have reached. There are 12, from INITIATE to APEX, and each one unlocks more of the platform.",
 "tip_element":"Your element comes from your birth sign. It tints the platform to you.",
 "profile_placeholder_character_name":"Your sovereign name...",
-"profile_placeholder_legacy_statement":"What you pass forward..."
+"profile_placeholder_legacy_statement":"What you pass forward...",
+"sky_first_kicker":"Your first minute",
+"sky_first_mood":"Tap the face that fits today.",
+"sky_first_goal":"Name one thing you want to reach.",
+"sky_first_concern":"Name one thing weighing on you.",
+"sky_first_skip":"Skip",
+"sky_first_reading":"Your first reading",
+"sky_first_today":"Today feels:",
+"sky_first_want":"You want:",
+"sky_first_mind":"On your mind:",
+"sky_first_heavy":"A heavy day counts too. If it keeps up, talk to someone you trust.",
+"sky_first_next":"One next step: name one thing that would help. Patterns come after a few more days.",
+"sky_first_need":"Name what would help",
+"sky_first_show":"Show my sky",
+"sky_mood_1":"Heavy",
+"sky_mood_2":"Low",
+"sky_mood_3":"Even",
+"sky_mood_4":"Good",
+"sky_mood_5":"Bright"
 };
 
 /* T is the merged dictionary in the original {key:{lang:string}} shape, so

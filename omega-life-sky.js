@@ -33,7 +33,7 @@ const SHELL = '<div class="sky-head"><h2 id="sky-h">Your Sky</h2><small>Private 
   '<div class="sky-quest"><b>Today:</b><span class="sky-light" data-t="Log mood">Log mood</span><span class="sky-light" data-t="Add a star">Add a star</span><span class="sky-light" data-t="Open a star">Open a star</span>' +
   '<button class="btn btn-fill sky-film" type="button" data-omega-task-id="mylife.sky.film" hidden>Watch today&rsquo;s film</button></div>' +
   '<div class="sky-screen" hidden></div>';
-let sb = null, stars = [], days = [], today = null, open = null, adding = null, guided = false, step = null;
+let sb = null, stars = [], days = [], today = null, open = null, adding = null, guided = false, step = null, uid = '';
 
 const $ = (s) => root.querySelector(s);
 function el(tag, cls, text) { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; }
@@ -77,6 +77,7 @@ async function load() {
   if (!c) return say('Could not reach your account. Reload to try again.', true);
   const { data: sess } = await c.auth.getSession();
   if (!sess || !sess.session) return say('Sign in to see your sky.', true);
+  uid = (sess.session.user && sess.session.user.id) || '';
   await gate(c);
   loadedDay = dayStr(new Date());
   const [g, i, d] = await Promise.all([
@@ -105,8 +106,11 @@ function firstStep(entry, items, entries, now) {
   if (!items.some((s) => s.kind === 'concern')) return 'concern';
   return 'done';
 }
-function firstOver(set) { try { if (set) localStorage.setItem('omega_sky_first', '1'); return localStorage.getItem('omega_sky_first') === '1'; } catch (e) { return !!set; } }
+/* Skipping or closing it is remembered per account, so a second member on the same browser still gets it. */
+function firstOver(set) { const k = 'omega_sky_first_' + uid; try { if (set) localStorage.setItem(k, '1'); return localStorage.getItem(k) === '1'; } catch (e) { return !!set; } }
 function endFirst() { firstOver(true); guided = false; drawGuide(); }
+/* The first minute's words come from the language packs; English here is what shows until a pack is loaded. */
+function tr(key, en) { const i = window.OmegaI18n, v = i && i.t(key); return v && v !== key ? v : en; }
 function drawGuide() {
   const box = $('.sky-first'), next = guided && !firstOver() ? firstStep(today, stars, days, new Date()) : null;
   const moved = next !== step, was = step; step = next; clear(box); box.hidden = !next;
@@ -115,24 +119,25 @@ function drawGuide() {
   if (next === 'done') {
     if (moved && was) $('.sky-add').hidden = true;
     const find = (a, b) => stars.filter((s) => s.kind === a || s.kind === b).pop();
-    box.appendChild(el('h3', '', 'Your first reading'));
+    box.appendChild(el('h3', '', tr('sky_first_reading', 'Your first reading')));
     const list = el('ul');
-    list.appendChild(el('li', '', 'Today feels: ' + MOODS[today.mood - 1][0] + '.'));
-    list.appendChild(el('li', '', 'You want: ' + find('goal', 'dream').title));
-    list.appendChild(el('li', '', 'On your mind: ' + find('concern').title));
+    list.appendChild(el('li', '', tr('sky_first_today', 'Today feels:') + ' ' + tr('sky_mood_' + today.mood, MOODS[today.mood - 1][0])));
+    list.appendChild(el('li', '', tr('sky_first_want', 'You want:') + ' ' + find('goal', 'dream').title));
+    list.appendChild(el('li', '', tr('sky_first_mind', 'On your mind:') + ' ' + find('concern').title));
     box.appendChild(list);
-    box.appendChild(el('p', '', (today.mood <= 2 ? 'A heavy day counts too. If it keeps up, talk to someone you trust. ' : '') + 'One next step: name one thing that would help. Patterns come after a few more days.'));
+    box.appendChild(el('p', '', (today.mood <= 2 ? tr('sky_first_heavy', 'A heavy day counts too. If it keeps up, talk to someone you trust.') + ' ' : '') +
+      tr('sky_first_next', 'One next step: name one thing that would help. Patterns come after a few more days.')));
     const row = el('div', 'sky-row');
-    row.appendChild(btn('btn btn-fill', 'Name what would help', () => { endFirst(); ask('need'); }));
-    row.appendChild(btn('btn', 'Show my sky', endFirst));
+    row.appendChild(btn('btn btn-fill', tr('sky_first_need', 'Name what would help'), () => { endFirst(); ask('need'); }));
+    row.appendChild(btn('btn', tr('sky_first_show', 'Show my sky'), endFirst));
     box.appendChild(row);
     if (moved && was) box.scrollIntoView({ block: 'center' });
     return;
   }
   const n = { mood: 1, goal: 2, concern: 3 }[next];
-  box.appendChild(el('small', '', 'Your first minute \u00b7 ' + n + ' of 3'));
-  box.appendChild(el('strong', '', { mood: 'Tap the face that fits today.', goal: 'Name one thing you want to reach.', concern: 'Name one thing weighing on you.' }[next]));
-  box.appendChild(btn('sky-skip', 'Skip', endFirst));
+  box.appendChild(el('small', '', tr('sky_first_kicker', 'Your first minute') + ' \u00b7 ' + n + '/3'));
+  box.appendChild(el('strong', '', tr('sky_first_' + next, { mood: 'Tap the face that fits today.', goal: 'Name one thing you want to reach.', concern: 'Name one thing weighing on you.' }[next])));
+  box.appendChild(btn('sky-skip', tr('sky_first_skip', 'Skip'), endFirst));
   if (next === 'mood') $('.sky-add').hidden = true;
   else if (moved) ask(next, !was);
 }
@@ -357,7 +362,10 @@ function build(el0) {
 
 function mount(target) {
   if (!target || root) return;
-  build(target); draw(); load();
+  build(target); draw();
+  /* data-ready tells the page tour that it is now known whether the first minute is on screen. */
+  load().finally(() => { root.dataset.ready = '1'; });
+  document.addEventListener('omega:lang', () => drawGuide());
   /* A tab left open overnight shows the new day when it is looked at again. */
   document.addEventListener('visibilitychange', () => { if (!document.hidden && loadedDay && loadedDay !== dayStr(new Date())) { today = null; load(); } });
 }

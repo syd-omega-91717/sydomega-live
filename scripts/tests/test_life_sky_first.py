@@ -1,0 +1,42 @@
+"""The Sky's first minute asks for mood, goal and concern in turn, and never returns for a member with older entries."""
+import json
+import shutil
+import subprocess
+import unittest
+from pathlib import Path
+
+SKY = Path(__file__).resolve().parents[2] / "omega-life-sky.js"
+RUN = """
+global.window = {}; global.document = { getElementById: () => null };
+require(process.argv[1]);
+const [entry, items, entries] = JSON.parse(process.argv[2]);
+console.log(JSON.stringify(window.OmegaSky.firstStep(entry, items, entries, new Date(2026, 11, 22, 12))));
+"""
+TODAY = {"entry_date": "2026-12-22", "mood": 3}
+
+
+def star(kind, made="2026-12-22T12:00:00"):
+    return {"kind": kind, "made": made}
+
+
+def step(entry, items=(), entries=()):
+    out = subprocess.run(["node", "-e", RUN, str(SKY), json.dumps([entry, list(items), list(entries)])],
+                         capture_output=True, text=True, check=True)
+    return json.loads(out.stdout)
+
+
+@unittest.skipUnless(shutil.which("node"), "node not installed")
+class LifeSkyFirstMinute(unittest.TestCase):
+    def test_steps_run_in_order(self):
+        self.assertEqual(step(None), "mood")
+        self.assertEqual(step(TODAY, [], [TODAY]), "goal")
+        self.assertEqual(step(TODAY, [star("goal")], [TODAY]), "concern")
+        self.assertEqual(step(TODAY, [star("dream"), star("concern")], [TODAY]), "done")
+
+    def test_older_entries_end_it(self):
+        self.assertIsNone(step(None, [star("goal", "2026-12-01T12:00:00")]))
+        self.assertIsNone(step(None, [], [{"entry_date": "2026-12-01", "mood": 4}]))
+
+
+if __name__ == "__main__":
+    unittest.main()

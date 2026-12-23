@@ -23,6 +23,7 @@ const SHELL = '<div class="sky-head"><h2 id="sky-h">Your Sky</h2><small>Private 
   '<div class="sky-stage"><svg class="sky-rings" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">' + RINGS + '</svg>' +
   '<div class="sky-sun"></div><div class="sky-field"></div>' +
   '<p class="sky-empty" hidden>Your sky is empty.</p><div class="sky-peek" hidden></div></div>' +
+  '<div class="sky-first" hidden></div>' +
   '<div class="sky-tap" hidden><div class="sky-q"><span aria-hidden="true">How is today?</span><div class="sky-moods" role="group" aria-label="How is today"></div></div>' +
   '<div class="sky-q"><span aria-hidden="true">Energy</span><div class="sky-energy" role="group" aria-label="Energy today"></div></div></div>' +
   '<div class="sky-planets" role="group" aria-label="Add to your sky"></div>' +
@@ -32,7 +33,7 @@ const SHELL = '<div class="sky-head"><h2 id="sky-h">Your Sky</h2><small>Private 
   '<div class="sky-quest"><b>Today:</b><span class="sky-light" data-t="Log mood">Log mood</span><span class="sky-light" data-t="Add a star">Add a star</span><span class="sky-light" data-t="Open a star">Open a star</span>' +
   '<button class="btn btn-fill sky-film" type="button" data-omega-task-id="mylife.sky.film" hidden>Watch today&rsquo;s film</button></div>' +
   '<div class="sky-screen" hidden></div>';
-let sb = null, stars = [], days = [], today = null, open = null, adding = null;
+let sb = null, stars = [], days = [], today = null, open = null, adding = null, guided = false, step = null;
 
 const $ = (s) => root.querySelector(s);
 function el(tag, cls, text) { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; }
@@ -55,6 +56,7 @@ async function gate(c) {
   const res = await Promise.all(keys.map((k) => c.rpc('get_platform_flag', { p_key: FLAGS[k] })));
   const on = {}; keys.forEach((k, n) => { on[k] = !res[n].error && res[n].data === true; });
   $('.sky-tap').hidden = !on.daily;
+  guided = on.goals && on.items && on.daily;
   root.querySelectorAll('.sky-planet').forEach((b) => { b.hidden = !(b.dataset.k === 'goal' || b.dataset.k === 'dream' ? on.goals : on.items); });
   if (on.goals || on.items) $('.sky-empty').textContent = 'Your sky is empty. Add your first star below.';
 }
@@ -82,7 +84,7 @@ async function load() {
     c.from('member_profile_items').select('id,section,title,note,status,created_at').order('created_at', { ascending: true }),
     c.from('member_daily_entries').select('id,entry_date,mood,energy,updated_at').order('entry_date', { ascending: false }).limit(60)
   ]);
-  if (g.error || i.error || d.error) say('Part of your sky could not be loaded. Reload to try again.', true);
+  if (g.error || i.error || d.error) { guided = false; say('Part of your sky could not be loaded. Reload to try again.', true); }
   stars = (g.data || []).map((r) => star('member_goals', r.kind, r))
     .concat((i.data || []).map((r) => star('member_profile_items', r.section, r)))
     .filter((s) => KINDS[s.kind] && s.status !== 'dropped');
@@ -90,6 +92,49 @@ async function load() {
   today = days.find((r) => r.entry_date === loadedDay) || null;
   $('.sky-read').hidden = !!d.error || $('.sky-tap').hidden;
   draw();
+}
+
+/* ---- the first minute: mood, one goal, one concern, then those three read back ----
+   Which step comes next is worked out from the saved rows, so a reload resumes it. It ends for good once anything is older
+   than today, or the member skips or closes it. */
+function firstStep(entry, items, entries, now) {
+  const t = dayStr(now);
+  if (entries.some((e) => e.entry_date < t) || items.some((s) => dayStr(new Date(s.made)) < t)) return null;
+  if (!(entry && entry.mood)) return 'mood';
+  if (!items.some((s) => s.kind === 'goal' || s.kind === 'dream')) return 'goal';
+  if (!items.some((s) => s.kind === 'concern')) return 'concern';
+  return 'done';
+}
+function firstOver(set) { try { if (set) localStorage.setItem('omega_sky_first', '1'); return localStorage.getItem('omega_sky_first') === '1'; } catch (e) { return !!set; } }
+function endFirst() { firstOver(true); guided = false; drawGuide(); }
+function drawGuide() {
+  const box = $('.sky-first'), next = guided && !firstOver() ? firstStep(today, stars, days, new Date()) : null;
+  const moved = next !== step, was = step; step = next; clear(box); box.hidden = !next;
+  root.classList.toggle('first', !!next && next !== 'done');
+  if (!next) return;
+  if (next === 'done') {
+    if (moved && was) $('.sky-add').hidden = true;
+    const find = (a, b) => stars.filter((s) => s.kind === a || s.kind === b).pop();
+    box.appendChild(el('h3', '', 'Your first reading'));
+    const list = el('ul');
+    list.appendChild(el('li', '', 'Today feels: ' + MOODS[today.mood - 1][0] + '.'));
+    list.appendChild(el('li', '', 'You want: ' + find('goal', 'dream').title));
+    list.appendChild(el('li', '', 'On your mind: ' + find('concern').title));
+    box.appendChild(list);
+    box.appendChild(el('p', '', (today.mood <= 2 ? 'A heavy day counts too. If it keeps up, talk to someone you trust. ' : '') + 'One next step: name one thing that would help. Patterns come after a few more days.'));
+    const row = el('div', 'sky-row');
+    row.appendChild(btn('btn btn-fill', 'Name what would help', () => { endFirst(); ask('need'); }));
+    row.appendChild(btn('btn', 'Show my sky', endFirst));
+    box.appendChild(row);
+    if (moved && was) box.scrollIntoView({ block: 'center' });
+    return;
+  }
+  const n = { mood: 1, goal: 2, concern: 3 }[next];
+  box.appendChild(el('small', '', 'Your first minute \u00b7 ' + n + ' of 3'));
+  box.appendChild(el('strong', '', { mood: 'Tap the face that fits today.', goal: 'Name one thing you want to reach.', concern: 'Name one thing weighing on you.' }[next]));
+  box.appendChild(btn('sky-skip', 'Skip', endFirst));
+  if (next === 'mood') $('.sky-add').hidden = true;
+  else if (moved) ask(next, !was);
 }
 
 /* ---- the sky ---- */
@@ -110,7 +155,7 @@ function draw(newId) {
     field.appendChild(b);
   });
   $('.sky-empty').hidden = stars.length > 0;
-  drawSun(); drawQuest(); drawRead();
+  drawSun(); drawQuest(); drawRead(); drawGuide();
 }
 
 function drawSun() {
@@ -234,16 +279,16 @@ async function save(field, value) {
   const res = await (row ? t().update(patch).eq('id', row.id).eq('updated_at', row.updated_at) : t().insert(patch)).select(cols);
   if (res.error || !res.data || !res.data.length) return say('Not saved. Reload the page and tap again.', true);
   today = res.data[0]; stale(); days = [today].concat(days.filter((r) => r.entry_date !== today.entry_date));
-  drawSun(); drawQuest(); drawRead(); say('Saved.');
+  drawSun(); drawQuest(); drawRead(); drawGuide(); say('Saved.');
 }
 
 /* ---- one line: a new star ---- */
-function ask(kind) {
+function ask(kind, quiet) {
   adding = kind;
   const f = $('.sky-add'); f.hidden = false; f.style.setProperty('--c', KINDS[kind].col);
   const input = f.querySelector('input'); input.placeholder = KINDS[kind].ask; input.setAttribute('aria-label', KINDS[kind].ask);
   root.querySelectorAll('.sky-planet').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.k === kind)));
-  input.focus();
+  if (!quiet) input.focus();
 }
 
 async function add(e) {
@@ -316,6 +361,6 @@ function mount(target) {
   /* A tab left open overnight shows the new day when it is looked at again. */
   document.addEventListener('visibilitychange', () => { if (!document.hidden && loadedDay && loadedDay !== dayStr(new Date())) { today = null; load(); } });
 }
-window.OmegaSky = { mount, notice };
+window.OmegaSky = { mount, notice, firstStep };
 if (document.getElementById('sky')) mount(document.getElementById('sky'));
 })();

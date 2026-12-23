@@ -234,6 +234,8 @@
       _scheduled[name] = true;
       var delay = delayMs != null ? delayMs : 3000;
       setTimeout(function(){
+        /* The Sky's first minute owns a new member's screen; the tour waits for a later visit. */
+        if(document.querySelector('.sky.first')) return;
         if(_tours[name] && _tours[name].length) API.start(name);
       }, delay);
     },

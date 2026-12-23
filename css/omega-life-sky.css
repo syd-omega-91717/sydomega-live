@@ -92,3 +92,13 @@ body #main-content:has(>.ml-wrap)>.topbar{display:none!important}
 .sky-notes{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px;font-size:15px;color:var(--ink,#ddd)}
 .sky-notes li{padding-left:14px;border-left:3px solid rgba(255,255,255,.25);overflow-wrap:anywhere}
 .sky-notes li.good{border-color:var(--green,#3fb68b)}.sky-notes li.warn{border-color:var(--crim,#e5484d)}.sky-notes li.tip{border-color:var(--gold,#C9A84C)}
+/* The first minute: one question at a time, the rest of the Sky waits. */
+.sky-first{margin:14px 0;padding:14px 16px;border-radius:18px;border:1px solid var(--gold,#C9A84C);background:rgba(201,168,76,.1);display:flex;flex-direction:column;gap:8px;animation:sky-rise .25s ease-out}
+.sky-first small{color:var(--muted,#9aa);font-size:13px;letter-spacing:.1em;text-transform:uppercase}
+.sky-first strong{font-size:20px;color:var(--ink,#eee)}
+.sky-first h3{margin:0;font-family:var(--D);font-size:19px;color:var(--gold,#C9A84C)}
+.sky-first ul{margin:0;padding-left:18px;color:var(--ink,#ddd);overflow-wrap:anywhere}
+.sky-first p{margin:0;color:var(--ink,#ddd)}
+.sky-skip{align-self:flex-start;background:none!important;border:0!important;box-shadow:none!important;padding:6px 0;color:var(--muted,#9aa);text-decoration:underline;cursor:pointer;font-size:14px}
+.sky.first .sky-stage,.sky.compact.first .sky-stage{height:180px}
+.sky.first .sky-planets,.sky.first .sky-q+.sky-q,.sky.first .sky-quest,.sky.first .sky-read,.sky.first .sky-empty{display:none}

@@ -185,9 +185,9 @@ function drawSun() {
 }
 
 function show(s) {
-  open = s; looked(true); drawQuest();
+  open = s; looked(true); drawQuest(); closeAgree();
   const card = $('.sky-peek'); clear(card); card.hidden = false; card.style.setProperty('--c', KINDS[s.kind].col);
-  const x = btn('sky-x', '\u00d7', () => { card.hidden = true; open = null; }); x.setAttribute('aria-label', tr('sky_close', 'Close'));
+  const x = btn('sky-x', '\u00d7', () => { card.hidden = true; open = null; closeAgree(); }); x.setAttribute('aria-label', tr('sky_close', 'Close'));
   card.appendChild(x);
   card.appendChild(el('small', '', kindName(s.kind) + (s.status === 'active' ? '' : ' \u00b7 ' + tr('sky_done_tag', 'done'))));
   card.appendChild(el('strong', '', s.title));
@@ -197,7 +197,69 @@ function show(s) {
   row.appendChild(btn('btn btn-fill', s.status === 'active' ? tr('sky_done', 'Done') : tr('sky_reopen', 'Reopen'), () => setStatus(s, s.status === 'active' ? doneWord : 'active')));
   row.appendChild(btn('btn', tr('sky_delete', 'Delete'), () => remove(s)));
   card.appendChild(row);
+  advisorControl(card, s);
   x.focus();
+}
+
+/* ---- "let the advisor use this": one star at a time, off until the member says so (dormant behind a platform flag) ---- */
+const ADVISOR_KEY = { member_goals: 'goals', member_profile_items: 'items' };
+let advisorLive = false;
+function privacyLine() {
+  $('.sky-head small').textContent = advisorLive ? tr('sky_private_ai', 'Private to your account \u00b7 read by AI only for stars you allow') : tr('sky_private', 'Private to your account \u00b7 not read by AI');
+}
+
+async function advisorControl(card, s) {
+  const life = window.OmegaLife, key = ADVISOR_KEY[s.table];
+  if (!life || !key || !(await life.advisorEnabled())) return;
+  const state = await life.advisorState(key, s.id);
+  if (open !== s || card.querySelector('.sky-ai') || !state.ok) return;
+  const box = el('div', 'sky-ai'), label = el('label', ''), input = el('input', '');
+  box.setAttribute('data-no-clamp', '');
+  input.type = 'checkbox'; input.className = 'sky-check'; input.checked = state.on; input.setAttribute('data-omega-task-id', 'mylife.sky.advisor');
+  label.appendChild(input); label.appendChild(el('span', '', tr('sky_ai_label', 'Let the advisor use this')));
+  box.appendChild(label);
+  box.appendChild(el('p', '', tr('sky_ai_help', 'The assistant may use it when your question shares a word with it. An AI provider then receives it.')));
+  card.appendChild(box);
+  const failed = () => say(tr('sky_ai_err', 'Could not change that. Check the switch again.'), true);
+  const turnOn = async () => {
+    const r = await life.advisorOn(key, s.id);
+    if (r.ok) { input.checked = true; return say(r.edited ? tr('sky_ai_used_edited', 'On. The advisor gets your edited copy from Personal Context.') : tr('sky_ai_on', 'On for this star.')); }
+    input.checked = false;
+    if (r.need) return open === s ? askConsent(r.need, turnOn) : undefined;
+    failed();
+  };
+  input.addEventListener('change', async () => {
+    closeAgree();
+    input.disabled = true;
+    if (input.checked) await turnOn();
+    else {
+      const r = await life.advisorOff(key, s.id);
+      if (r.ok) say(r.kept ? tr('sky_ai_off_kept', 'Off. Your edited copy stays in Personal Context.') : tr('sky_ai_off_removed', 'Off. The advisor\u2019s copy is deleted.'));
+      else { input.checked = true; failed(); }
+    }
+    input.disabled = false;
+  });
+}
+
+/* The account-level agreement, shown in full the first time, below the sky where there is room to read it. Nothing is
+   switched on unless the member presses Allow. */
+function closeAgree() { const p = root.querySelector('.sky-consent'); if (p) p.remove(); }
+
+function askConsent(need, then) {
+  closeAgree();
+  const panel = el('div', 'sky-consent');
+  panel.setAttribute('data-no-clamp', ''); /* consent is read in full, never folded behind "More" (omega-readmore.js) */
+  if (need.ai) panel.appendChild(el('p', '', tr('sky_ai_consent', 'First, allow AI personalisation for your account. The assistant can then also send an AI provider your sign, rank and matrix values, short notes it saved about your earlier use (and it may save new ones), and the Personal Context notes you allow one by one. You can switch this off on the Life page. What was already sent cannot be taken back.')));
+  if (need.sensitive) panel.appendChild(el('p', '', tr('sky_ai_consent_sensitive', 'This one is highly sensitive. It needs a second permission, for highly sensitive notes.')));
+  const row = el('div', 'sky-row');
+  const allow = btn('btn btn-fill', tr('sky_ai_allow', 'Allow'), async () => {
+    allow.disabled = true;
+    const r = await window.OmegaLife.advisorConsent(need);
+    if (!r.ok) { allow.disabled = false; return say(tr('sky_ai_err', 'Could not change that. Check the switch again.'), true); }
+    panel.remove(); then();
+  });
+  row.appendChild(allow); row.appendChild(btn('btn', tr('sky_ai_not_now', 'Not now'), () => panel.remove()));
+  panel.appendChild(row); $('.sky-stage').after(panel); panel.scrollIntoView({ block: 'nearest' }); allow.focus({ preventScroll: true });
 }
 
 async function setStatus(s, status) {
@@ -206,6 +268,8 @@ async function setStatus(s, status) {
   if (res.error || !res.data || !res.data.length) return say(tr('sky_err_change', 'Could not change it. It is as it was.'), true);
   s.status = status; stale(); draw(); show(s); say(status === 'active' ? tr('sky_reopened', 'Reopened.') : tr('sky_done_nice', 'Done. Nice.'));
   if (status !== 'active') burst(s);
+  const copy = window.OmegaLife ? await window.OmegaLife.syncCopy(s.table, s.id) : { ok: true };
+  if (!copy.ok) say(tr('sky_ai_sync_fail', 'Saved, but the advisor\u2019s copy could not be updated.'), true);
 }
 
 async function remove(s) {
@@ -216,7 +280,7 @@ async function remove(s) {
   if (!copy.ok) return say(tr('sky_err_copy', 'Could not remove its copy in Personal Context, so nothing was deleted.'), true);
   const res = await c.from(s.table).delete().eq('id', s.id).select('id');
   if (res.error || !res.data || !res.data.length) return say(copy.count ? tr('sky_err_delete_copied', 'Its copy in Personal Context was removed, but the entry is still saved.') : tr('sky_err_delete', 'Could not delete it. It is still saved.'), true);
-  stars = stars.filter((x) => x.id !== s.id); $('.sky-peek').hidden = true; stale(); draw(); say(tr('sky_deleted', 'Deleted.'));
+  stars = stars.filter((x) => x.id !== s.id); $('.sky-peek').hidden = true; closeAgree(); stale(); draw(); say(tr('sky_deleted', 'Deleted.'));
 }
 
 function burst(s) {
@@ -349,7 +413,7 @@ function relabel() {
   const text = (sel, v) => { $(sel).textContent = v; };
   const aria = (sel, v) => { $(sel).setAttribute('aria-label', v); };
   text('#sky-h', tr('sky_title', 'Your Sky'));
-  text('.sky-head small', tr('sky_private', 'Private to your account \u00b7 not read by AI'));
+  privacyLine();
   const q = root.querySelectorAll('.sky-q > span');
   q[0].textContent = tr('sky_how', 'How is today?'); q[1].textContent = tr('sky_energy', 'Energy');
   aria('.sky-moods', q[0].textContent); aria('.sky-energy', tr('sky_energy_today', 'Energy today'));
@@ -386,6 +450,7 @@ function build(el0) {
     const k = KINDS[key], b = btn('sky-planet', null, () => ask(key)); b.dataset.k = key; b.style.setProperty('--c', k.col); b.setAttribute('aria-pressed', 'false');
     const orb = el('span', 'sky-globe'); orb.appendChild(svg([k.icon])); b.appendChild(orb); b.appendChild(el('span', '', k.label)); planets.appendChild(b);
   });
+  if (window.OmegaLife) window.OmegaLife.advisorEnabled().then((on) => { advisorLive = on; privacyLine(); });
   $('.sky-add').addEventListener('submit', add);
   $('.sky-film').addEventListener('click', film);
   const lists = document.getElementById('sky-lists');
@@ -402,7 +467,7 @@ function mount(target) {
   build(target); relabel(); draw();
   /* data-ready tells the page tour that it is now known whether the first minute is on screen. */
   load().finally(() => { root.dataset.ready = '1'; });
-  document.addEventListener('omega:lang', () => { relabel(); $('.sky-peek').hidden = true; say(''); draw(); });
+  document.addEventListener('omega:lang', () => { relabel(); $('.sky-peek').hidden = true; closeAgree(); say(''); draw(); });
   /* A tab left open overnight shows the new day when it is looked at again. */
   document.addEventListener('visibilitychange', () => { if (!document.hidden && loadedDay && loadedDay !== dayStr(new Date())) { today = null; load(); } });
 }

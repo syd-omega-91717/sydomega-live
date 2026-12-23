@@ -102,3 +102,11 @@ body #main-content:has(>.ml-wrap)>.topbar{display:none!important}
 .sky-skip{align-self:flex-start;background:none!important;border:0!important;box-shadow:none!important;padding:6px 0;color:var(--muted,#9aa);text-decoration:underline;cursor:pointer;font-size:14px}
 .sky.first .sky-stage,.sky.compact.first .sky-stage{height:180px}
 .sky.first .sky-planets,.sky.first .sky-q+.sky-q,.sky.first .sky-quest,.sky.first .sky-read,.sky.first .sky-empty{display:none}
+.sky-ai{margin-top:10px;font-size:13px;line-height:1.55}
+.sky-ai label{display:flex;gap:8px;align-items:center;min-height:32px;cursor:pointer}
+.sky .sky-check{appearance:auto;flex:none;width:20px;height:20px;min-height:0;margin:0;padding:0;accent-color:var(--gold,#C9A84C)}
+.sky-consent{margin-top:12px;padding:14px 16px;border:1px solid var(--gold,#C9A84C);border-radius:14px;font-size:14px;line-height:1.6}
+.sky-consent p{margin:0 0 10px}
+.sky-ai p{margin:4px 0 8px;opacity:.8}
+.sky .sky-peek{max-height:92%;overflow-y:auto}
+.sky-peek .sky-ai p{max-height:none;overflow:visible;color:var(--ink,#eee);opacity:.8}

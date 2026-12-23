@@ -1,6 +1,16 @@
 # One place to write, one switch for the advisor
 
-**Status: steps 1 and 2 approved by the owner and built (2026-12-23); steps 3 and 4 AWAITING-HUMAN-REVIEW.**
+**Status: steps 1 to 3 approved by the owner and built (2026-12-23); step 3 is dormant behind
+`life_advisor_switch_enabled`; step 4 AWAITING-HUMAN-REVIEW.**
+
+Step 3 differs from the table below in one way: switching off deletes only a copy the platform wrote. A copy the member
+edited in Personal Context is kept, with AI off. `privacy.html` now names Anthropic and OpenAI (the router supports both).
+
+Turn it on with:
+`insert into public.platform_settings (key, bool_value) values ('life_advisor_switch_enabled', true) on conflict (key) do update set bool_value = true;`
+
+**Before turning the flag on:** `omega_ai_requests` shows 12 requests, all blocked with `ai_provider_not_configured`
+(last 2026-12-06). Set the provider key and confirm one real answer first.
 No schema, data or flag is changed. "Problems found" 1 and 2 describe the state before steps 1 and 2.
 Risk class: HIGH (consent over personal data). Date: 2026-12-23.
 

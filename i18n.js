@@ -1460,21 +1460,23 @@ function ownText(el){
    applied unconditionally, exactly as before. */
 function apply(lang){
   var baseLang = (lang === 'en');
+  /* In English the authored text is left alone. el.omegaOriginal keeps what an element said before this engine replaced
+     it, so switching back restores exactly that instead of leaving the other language on screen. */
   document.querySelectorAll('[data-i18n]').forEach(function(el){
     var key=el.getAttribute('data-i18n');
     var entry=T[key];
     if(entry){
       var txt=entry[lang]||entry['en']||key;
-      if(el.tagName==='INPUT'||el.tagName==='TEXTAREA'){
-        if(baseLang && (el.getAttribute('placeholder')||'').trim()) return;
-        el.placeholder=txt;
-      } else if(el.tagName==='IMG'){
-        if(baseLang && (el.getAttribute('alt')||'').trim()) return;
-        el.alt=txt;
-      } else {
-        if(baseLang && ownText(el)) return;
-        setOwnText(el,txt);
+      var attr=(el.tagName==='INPUT'||el.tagName==='TEXTAREA')?'placeholder':(el.tagName==='IMG'?'alt':'');
+      var now=attr?(el.getAttribute(attr)||''):ownText(el);
+      if(baseLang){
+        if(el.omegaOriginal) txt=el.omegaOriginal;
+        else if(now.trim()) return;
+      } else if(el.omegaOriginal===undefined){
+        el.omegaOriginal=now;
       }
+      if(attr) el.setAttribute(attr,txt);
+      else setOwnText(el,txt);
     }
   });
 

@@ -150,7 +150,7 @@ function setMuted(m){
   document.querySelectorAll('[data-ambient-toggle]').forEach(function(el){
     el.setAttribute('aria-pressed',String(!m));
     el.setAttribute('title',m?'Enable ambient sound':'Disable ambient sound');
-    el.textContent=m?'♪ SOUND OFF':'♪ SOUND ON';
+    el.textContent=el.getAttribute('data-ambient-toggle')==='drawer'?(m?'♪ OFF':'♪ ON'):(m?'♪ SOUND OFF':'♪ SOUND ON');
   });
 }
 
@@ -201,7 +201,7 @@ function __audioDock(attr,auto,title,label,text,css){
   function mount(){
     var bar=visibleTopbar(); if(!bar) return false;
     var own=document.querySelector('['+attr+'="'+auto+'"]');
-    if(!own&&document.querySelector('['+attr+']')) return true;   /* a page-supplied control already exists */
+    if(!own&&document.querySelector('['+attr+']:not([data-ambient-toggle="drawer"])')) return true;   /* a page-supplied control already exists */
     if(own){ if(own.offsetWidth>0) return true; bar.appendChild(own); return true; }
     var b=document.createElement('button');
     b.setAttribute(attr,auto); b.setAttribute('aria-pressed','false');

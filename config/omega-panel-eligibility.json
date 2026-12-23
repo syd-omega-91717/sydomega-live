@@ -1,6 +1,6 @@
 {
   "counts": {
-    "hostable": 217,
+    "hostable": 215,
     "needs-fix": 0,
     "navigates-away": 10,
     "standalone-by-policy": 7,
@@ -47,14 +47,6 @@
         "text": 2931
       },
       "sha": "64153cd54ed2",
-      "status": "hostable"
-    },
-    "achievements": {
-      "measured": {
-        "errors": 0,
-        "text": 573
-      },
-      "sha": "ecc2aea76dbf",
       "status": "hostable"
     },
     "ad-network": {
@@ -191,14 +183,6 @@
         "text": 229
       },
       "sha": "054a2baef1ce",
-      "status": "hostable"
-    },
-    "awards": {
-      "measured": {
-        "errors": 0,
-        "text": 1799
-      },
-      "sha": "03d295df5e6b",
       "status": "hostable"
     },
     "beacon": {

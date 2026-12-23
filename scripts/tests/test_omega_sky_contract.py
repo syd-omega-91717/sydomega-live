@@ -7,7 +7,7 @@ ROOT = Path(__file__).resolve().parents[2]
 JS = (ROOT / "omega-sculpture.js").read_text(encoding="utf-8")
 SKY = JS[JS.index("/* ── SKY ─"):JS.index("SCENES.sky = function")]
 SCENE = JS[JS.index("SCENES.sky = function"):JS.index("/* ══", JS.index("SCENES.sky = function"))]
-PAGE = (ROOT / "achievements.html").read_text(encoding="utf-8")
+PAGE = (ROOT / "honors.html").read_text(encoding="utf-8")
 
 
 class OmegaSkyContract(unittest.TestCase):
@@ -29,7 +29,7 @@ class OmegaSkyContract(unittest.TestCase):
     def test_links_are_wired_after_the_records_arrive(self):
         self.assertIn("m.scene.ready.then(function () { wireNavigation(m);", JS)
 
-    def test_mounted_on_achievements(self):
+    def test_mounted_on_honors(self):
         self.assertIn('data-omega-sculpture="sky"', PAGE)
 
 

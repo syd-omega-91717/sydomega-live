@@ -14,7 +14,7 @@
       ['\u25B2', 'Ascend', '/ascend.html'],
       ['\u2605', 'Achieve', '/achieve.html'],
       ['\u2605', 'Honors', '/honors.html'],
-      ['\u2666', 'Achievements', '/achievements.html'],
+      ['\u2666', 'Achievements', '/honors.html#record'],
       ['\u2637', 'Gates', '/elements.html#gates'],
       ['\u2609', 'Elements', '/elements.html'],
       ['\u25B3', 'Exam Hall', '/exam.html'],

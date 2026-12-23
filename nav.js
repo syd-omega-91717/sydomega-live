@@ -41,7 +41,7 @@
     'autonomous-insights':'govern',    'knowledge-loom':'govern',
     life:'life',govern:'govern',arena:'arena',order:'order',intel:'intel','simulation-arena':'arena',chatbot:'command',
     'interface-omni':'order',
-    analytics:'intel',achieve:'achieve','achieve-home':'achieve',achievements:'achieve',leaderboard:'achieve',
+    analytics:'intel',achieve:'achieve','achieve-home':'achieve',leaderboard:'achieve',
     'quest-progress':'achieve','domain-mastery':'achieve','covenant':'achieve','seasonal-events':'achieve',
     cosmetics:'achieve','my-quests':'achieve',
     archive:'archive',bloodline:'archive',character:'archive',charter:'archive',
@@ -61,7 +61,7 @@
     /* Navigation/IA-audit remediation: the 64 pages found reachable only via
        dashboard.html/intelligence.html's own quick-link grids, folded into the
        persistent sidebar by theme (REPOSITORY_AUDIT.md §9). */
-    affirmations:'life',body:'life',breath:'life',fasting:'life',gratitude:'life',habits:'life',journal:'life',mylife:'life',dreams:'life',mood:'life',nutrition:'life',oath:'life',physiology:'life',rituals:'life',sleep:'life',stoic:'life',targets:'life',water:'life',weekly:'life',workout:'life',expenses:'invest',wealth:'invest',contacts:'command',decisions:'command',missions:'command',network:'command',notes:'command',projects:'command',quotes:'command',time:'command',vision:'command',chronicle:'cosmos',dna:'cosmos',graph:'cosmos','graph-admin':'intel',map:'cosmos',mirror:'cosmos',oracle:'cosmos',realm:'cosmos',rune:'cosmos',tribe:'cosmos',atlas:'intel',cipher:'intel',codex:'intel',mindmap:'intel',nexus:'intel',pulse:'intel',sigma:'intel',signal:'intel',architect:'ascend',clarity:'ascend',flashcard:'ascend',focus:'ascend',forge:'ascend',library:'ascend',mentors:'ascend',principles:'ascend',reading:'ascend',skills:'ascend',vocabulary:'ascend','standing-dashboard':'ascend',maintenance:'govern',ops:'govern',queue:'arena',awards:'achieve',publications:'media','omega-platform-navigator':'govern',
+    affirmations:'life',body:'life',breath:'life',fasting:'life',gratitude:'life',habits:'life',journal:'life',mylife:'life',dreams:'life',mood:'life',nutrition:'life',oath:'life',physiology:'life',rituals:'life',sleep:'life',stoic:'life',targets:'life',water:'life',weekly:'life',workout:'life',expenses:'invest',wealth:'invest',contacts:'command',decisions:'command',missions:'command',network:'command',notes:'command',projects:'command',quotes:'command',time:'command',vision:'command',chronicle:'cosmos',dna:'cosmos',graph:'cosmos','graph-admin':'intel',map:'cosmos',mirror:'cosmos',oracle:'cosmos',realm:'cosmos',rune:'cosmos',tribe:'cosmos',atlas:'intel',cipher:'intel',codex:'intel',mindmap:'intel',nexus:'intel',pulse:'intel',sigma:'intel',signal:'intel',architect:'ascend',clarity:'ascend',flashcard:'ascend',focus:'ascend',forge:'ascend',library:'ascend',mentors:'ascend',principles:'ascend',reading:'ascend',skills:'ascend',vocabulary:'ascend','standing-dashboard':'ascend',maintenance:'govern',ops:'govern',queue:'arena',publications:'media','omega-platform-navigator':'govern',
     'sovereign-core':'command'
   };
 
@@ -139,10 +139,10 @@
           ['wallet','WALLET','/wallet.html'],['revenue','REVENUE','/revenue.html'],['income','INCOME','/income.html'],
           ['expenses','EXPENSES','/expenses.html','folded'],['wealth','WEALTH','/wealth.html'],['ledger','ASSET LEDGER','/ledger.html'],['subscriptions','SUBSCRIPTIONS','/subscriptions.html','folded']]},
     {key:'achieve',icon:'\u265A', label:'ACHIEVE', href:'/achieve.html', col:'#C9A84C',
-     sub:[['achieve-home','ACHIEVE HOME','/achieve.html'],['ladder','LADDER','/ladder.html'],['achievements','ACHIEVEMENTS','/achievements.html'],['leaderboard','LEADERBOARD','/leaderboard.html'],['quest-progress','QUEST PROGRESS','/quest-progress.html'],['my-quests','MY QUESTS','/my-quests.html'],['cosmetics','COSMETICS','/cosmetics.html','folded'],['domain-mastery','DOMAIN MASTERY','/domain-mastery.html','folded'],['covenant','MONTHLY COVENANT','/covenant.html','folded'],['seasonal-events','SEASONAL EVENTS','/seasonal-events.html','folded'],
+     sub:[['achieve-home','ACHIEVE HOME','/achieve.html'],['ladder','LADDER','/ladder.html'],['achievements-alias-2','MY RECORD','/honors.html#record'],['leaderboard','LEADERBOARD','/leaderboard.html'],['quest-progress','QUEST PROGRESS','/quest-progress.html'],['my-quests','MY QUESTS','/my-quests.html'],['cosmetics','COSMETICS','/cosmetics.html','folded'],['domain-mastery','DOMAIN MASTERY','/domain-mastery.html','folded'],['covenant','MONTHLY COVENANT','/covenant.html','folded'],['seasonal-events','SEASONAL EVENTS','/seasonal-events.html','folded'],
           ['grades','GRADES','/grades.html','folded'],['levels','LEVELS','/levels.html','folded'],['phases','PHASES','/phases.html','folded'],
           ['ascension','ASCENSION','/ascension.html','folded'],['kings','KINGS LATTICE','/kings.html','folded'],['triads','TRIADS','/triads.html','folded'],
-          ['awards','AWARDS','/awards.html','folded'],['hercules','HERCULES LABORS','/hercules.html']]},
+          ['awards-alias-1','AWARDS','/honors.html#awards','folded'],['hercules','HERCULES LABORS','/hercules.html']]},
     {key:'archive',icon:'\u2735', label:'ARCHIVE', href:'/archive.html',     col:'#3fb27f',
      sub:[['archive','ARCHIVE WORKSPACE','/archive.html'],['heritage','HERITAGE','/heritage.html'],['bloodline','BLOODLINE','/bloodline.html'],['character','CHARACTER','/character.html','folded'],
           ['identity','IDENTITY','/identity.html','folded'],['passport','PASSPORT','/passport.html'],['kyc','KYC','/kyc.html','folded'],
@@ -466,7 +466,7 @@
     invest:['invest','investment','portfolio','treasury','revenue','wallet','expenses','wealth'],
     /* grades, levels, phases, ascension and grid sit beside ladder.html again
        (owner decision 2026-10-19: their own designs come back to the menu). */
-    achieve:['ladder','achieve','achievements','my-quests','gates','ascension','phases','levels','grades','grid'],
+    achieve:['ladder','achieve','achievements-alias-2','my-quests','gates','ascension','phases','levels','grades','grid'],
     archive:['archive','heritage','credentials','kyc','membership'],
     media:['media','movies','series','publications','visual-atlas','trailers']
   };
@@ -494,7 +494,7 @@
   var GROUP_COMPACT={
     identity:['profile','settings','security','membership'],
     life:['life','mylife','dreams','habits','journal'],
-    ascend:['ascend','academy','courses','focus','achievements'],
+    ascend:['ascend','academy','courses','focus','achievements-alias-1'],
     cosmos:['cosmos','horoscope','media','movies'],
     vault:['vault','wallet','expenses','portfolio','subscriptions']
   };

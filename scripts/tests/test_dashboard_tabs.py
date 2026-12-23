@@ -6,8 +6,8 @@ Two separate failures sat under every `data-tab-action` button:
      injects it as a dynamic script that runs AFTER that event, so the listener was never installed. Measured in a
      browser: readyState 'complete', click does nothing; re-fire DOMContentLoaded and the same click works. Four pages
      were affected: dashboard, achievements, automation, leaderboard.
-  2. achievements.html wraps its whole script in an IIFE, so its `switchTab` was private and the handler
-     (which calls window.switchTab) could not reach it even once the listener existed.
+  2. achievements.html (since merged into honors.html) wrapped its whole script in an IIFE, so its `switchTab` was
+     private and the handler (which calls window.switchTab) could not reach it even once the listener existed.
 
 The dashboard retains its established TODAY-first member loop. GENESIS / COMMAND is a first-class workspace tab immediately after TODAY. Existing tab hashes continue to select their original panels. These are source contracts; the tab interaction contract is additionally exercised by the dashboard keyboard-navigation implementation.
 """
@@ -46,7 +46,7 @@ class EveryTabPageReachesItsHandler(unittest.TestCase):
         return [p for p in sorted(ROOT.glob("*.html")) if "data-tab-action" in p.read_text(encoding="utf-8", errors="ignore")]
 
     def test_there_are_pages_to_check(self):
-        self.assertGreaterEqual(len(self.pages()), 4)
+        self.assertGreaterEqual(len(self.pages()), 3)
 
     def test_each_page_exposes_a_global_tab_function(self):
         for p in self.pages():
@@ -54,11 +54,6 @@ class EveryTabPageReachesItsHandler(unittest.TestCase):
             exported = re.search(r"window\.(?:setTab|switchTab)\s*=|registerTabHandler\(", s)
             top_level = re.search(r"(?m)^function (?:setTab|switchTab)\(", s)
             self.assertTrue(exported or top_level, p.name + ": data-tab-action buttons but no global setTab/switchTab")
-
-    def test_achievements_exports_switchtab_from_inside_its_iife(self):
-        s = read("achievements.html")
-        self.assertIn("window.switchTab=switchTab;", s)
-        self.assertLess(s.index("function switchTab(id,btn)"), s.index("window.switchTab=switchTab;"))
 
 
 class DashboardOpensOnToday(unittest.TestCase):

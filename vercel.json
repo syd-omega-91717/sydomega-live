@@ -106,6 +106,26 @@
       "permanent": true
     },
     {
+      "source": "/achievements",
+      "destination": "/honors#record",
+      "permanent": true
+    },
+    {
+      "source": "/achievements.html",
+      "destination": "/honors#record",
+      "permanent": true
+    },
+    {
+      "source": "/awards",
+      "destination": "/honors#awards",
+      "permanent": true
+    },
+    {
+      "source": "/awards.html",
+      "destination": "/honors#awards",
+      "permanent": true
+    },
+    {
       "source": "/payments",
       "destination": "/subscriptions#payments",
       "permanent": true

@@ -2477,7 +2477,7 @@
   var SKY_KINDS = {
     task:        { lat: 0,  colour: 'cyan',   size: 0.09,  href: '/missions.html',     word: 'Task' },
     lesson:      { lat: 26, colour: 'bright', size: 0.10,  href: '/academy.html',      word: 'Lesson' },
-    certificate: { lat: 50, colour: 'gold',   size: 0.17,  href: '/achievements.html', word: 'Certificate' }
+    certificate: { lat: 50, colour: 'gold',   size: 0.17,  href: '/honors.html#record', word: 'Certificate' }
   };
   var SKY_CAP = 400;
 

@@ -46,7 +46,6 @@
     'lab':          {cap:'INNOVATION_LAB',        domain:'Research',    owner:'Historian',  kpis:['oss_adopted','experiments_running'],               slo:{p95:400,  avail:99.5}},
     'feed':         {cap:'ACTIVITY_STREAM',       domain:'Social',      owner:'Beacon',     kpis:['posts_today','engagement_rate'],                   slo:{p95:600,  avail:99.5}},
     'profile':      {cap:'MEMBER_IDENTITY',       domain:'Identity',    owner:'Sentinel',   kpis:['profile_completeness','kyc_status'],               slo:{p95:600,  avail:99.9}},
-    'achievements': {cap:'ACHIEVEMENT_SYSTEM',    domain:'Progression', owner:'Tutor',      kpis:['gates_reached','trophies_earned'],                 slo:{p95:500,  avail:99.5}},
     'compliance':   {cap:'COMPLIANCE_ENGINE',     domain:'Compliance',  owner:'Auditor',    kpis:['policies_active','violations_open'],               slo:{p95:500,  avail:99.9}},
     'intelligence': {cap:'AI_INTELLIGENCE',       domain:'AI',          owner:'Oracle',     kpis:['models_active','inference_latency'],              slo:{p95:1500, avail:99.0}},
     'automation':   {cap:'AUTOMATION_ENGINE',     domain:'Operations',  owner:'Proxy',      kpis:['workflows_run','success_rate'],                    slo:{p95:300,  avail:99.5}},

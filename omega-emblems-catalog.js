@@ -247,18 +247,6 @@ window.OmegaEmblems = (() => {
         <circle cx="32" cy="36" r="3" fill="currentColor"/>
       </svg>`
     },
-    'achievements.html': {
-      name: 'Trophy',
-      domain: 'ASCEND',
-      color: '--cyan',
-      svg: `<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
-        <path d="M12 20h40v4c0 8-4 12-8 12h-24c-4 0-8-4-8-12z"
-              stroke="currentColor" stroke-width="2" fill="none"/>
-        <path d="M20 32v8c0 2 2 4 4 4h16c2 0 4-2 4-4v-8"
-              stroke="currentColor" stroke-width="2" fill="none"/>
-        <rect x="28" y="40" width="8" height="8" rx="1" fill="currentColor"/>
-      </svg>`
-    },
     'leaderboard.html': {
       name: 'Podium',
       domain: 'ASCEND',

@@ -228,7 +228,6 @@
     "achieve": {
       "canonical": "/achieve.html",
       "capabilities": [
-        "achievements",
         "my-quests",
         "quest-progress",
         "leaderboard",
@@ -240,7 +239,6 @@
         "ascension",
         "kings",
         "triads",
-        "awards",
         "hercules"
       ]
     },

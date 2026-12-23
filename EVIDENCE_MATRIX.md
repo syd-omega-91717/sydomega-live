@@ -37,29 +37,27 @@ This scanner reads the repository. It has no database connection, so:
 | class | pages |
 |---|---:|
 | `BUILT` | 107 |
-| `PARTIAL` | 39 |
-| `LOCAL_ONLY` | 45 |
-| `STATIC` | 38 |
+| `PARTIAL` | 41 |
+| `LOCAL_ONLY` | 46 |
+| `STATIC` | 39 |
 | `BROKEN` | 1 |
 | `UNREACHABLE` | 7 |
-| **total** | **237** |
+| **total** | **241** |
 
 ## BUILT (107)
 
 | page | evidence |
 |---|---|
 | `achieve.html` | reads/writes 6 tables; 1 auth call |
-| `achievements.html` | reads/writes 5 tables; 1 auth call |
 | `advertising.html` | reads/writes 2 tables; 2 auth calls |
 | `agent-operations.html` | reads/writes 1 table, 1 edge fn; 1 auth call |
 | `agents.html` | reads/writes 1 table, 1 edge fn; 1 auth call |
 | `analytics.html` | reads/writes 2 tables, 2 rpc; 1 auth call |
-| `approvals.html` | reads/writes 1 table, 1 storage bucket, 10 rpc; 1 auth call |
+| `approvals.html` | reads/writes 2 tables, 1 storage bucket, 11 rpc; 1 auth call |
 | `arena.html` | reads/writes 1 table, 1 rpc; 1 auth call |
 | `ascend.html` | reads/writes 4 tables; 1 auth call |
 | `automation.html` | reads/writes 3 tables; 1 auth call |
 | `autonomous-insights.html` | reads/writes 3 tables |
-| `awards.html` | reads/writes 1 table; 1 auth call |
 | `beacon.html` | reads/writes 2 tables; 1 auth call |
 | `blockchain.html` | reads/writes 1 table, 1 rpc; 1 auth call |
 | `character.html` | reads/writes 5 tables, 2 rpc; 1 auth call |
@@ -79,6 +77,7 @@ This scanner reads the repository. It has no database connection, so:
 | `design-system.html` | reads/writes 1 table; 1 auth call |
 | `dna.html` | reads/writes 1 table; 1 auth call |
 | `domain-mastery.html` | reads/writes 1 table; 1 auth call |
+| `dreams.html` | reads/writes 1 table, 1 rpc; 4 auth calls |
 | `ecosystem.html` | reads/writes 1 table; 1 auth call |
 | `elements.html` | reads/writes 1 table; 3 auth calls |
 | `enterprise.html` | reads/writes 3 tables, 1 rpc; 1 auth call |
@@ -102,6 +101,7 @@ This scanner reads the repository. It has no database connection, so:
 | `knowledge-loom.html` | reads/writes 1 table; 1 auth call |
 | `knowledge.html` | reads/writes 1 table; 1 auth call |
 | `kyc.html` | reads/writes 1 table; 1 auth call |
+| `ladder.html` | reads/writes 4 tables, 1 rpc; 1 auth call |
 | `leaderboard.html` | reads/writes 2 tables, 1 rpc, 1 edge fn; 1 auth call |
 | `ledger.html` | reads/writes 2 tables; 1 auth call |
 | `life.html` | reads/writes 11 tables, 1 rpc; 5 auth calls |
@@ -156,7 +156,7 @@ This scanner reads the repository. It has no database connection, so:
 | `world.html` | reads/writes 6 tables; 3 auth calls |
 | `worlds.html` | reads/writes 1 edge fn |
 
-## PARTIAL (39)
+## PARTIAL (41)
 
 | page | evidence |
 |---|---|
@@ -168,9 +168,9 @@ This scanner reads the repository. It has no database connection, so:
 | `contributions.html` | reads/writes 1 table; 1 auth call; also 3 localStorage writes; 1 key eligible for the `member_state` mirror; 2 keys built at runtime — mirror eligibility unresolved by static scan |
 | `control-center.html` | reads/writes 4 tables; 1 auth call; also 1 localStorage write; 1 key NOT `omega`-prefixed, so NOT mirrored |
 | `cosmos.html` | reads/writes 1 table, 2 edge fn; 7 auth calls; also 1 localStorage write; 1 key eligible for the `member_state` mirror |
-| `dashboard.html` | reads/writes 12 tables, 6 rpc, 1 edge fn; 6 auth calls; also 2 localStorage writes; 1 key eligible for the `member_state` mirror; 1 key built at runtime — mirror eligibility unresolved by static scan |
+| `dashboard.html` | reads/writes 16 tables, 6 rpc, 1 edge fn; 8 auth calls; also 4 localStorage writes; 3 keys eligible for the `member_state` mirror; 1 key excluded by `SKIP`/`NO_MIRROR` policy |
 | `family.html` | reads/writes 4 tables; 6 auth calls; also 1 localStorage write; 1 key eligible for the `member_state` mirror |
-| `focus.html` | reads/writes 1 table; 1 auth call; also 2 localStorage writes; 2 keys eligible for the `member_state` mirror |
+| `focus.html` | reads/writes 1 table; 2 auth calls; also 4 localStorage writes; 3 keys eligible for the `member_state` mirror; 1 key excluded by `SKIP`/`NO_MIRROR` policy |
 | `forge.html` | reads/writes 1 table; 1 auth call; also 1 localStorage write; 1 key eligible for the `member_state` mirror |
 | `gaming.html` | reads/writes 2 tables; 3 auth calls; also 2 localStorage writes; 2 keys eligible for the `member_state` mirror |
 | `governance.html` | reads/writes 1 table; 1 auth call; also 3 localStorage writes; 1 key eligible for the `member_state` mirror; 2 keys built at runtime — mirror eligibility unresolved by static scan |
@@ -186,21 +186,23 @@ This scanner reads the repository. It has no database connection, so:
 | `matrix.html` | reads/writes 2 tables, 1 rpc; 7 auth calls; also 1 localStorage write; 1 key eligible for the `member_state` mirror |
 | `media.html` | reads/writes 2 tables, 1 rpc; 7 auth calls; also 1 localStorage write; 1 key eligible for the `member_state` mirror |
 | `mirror.html` | reads/writes 1 table; 1 auth call; also 1 localStorage write; 1 key eligible for the `member_state` mirror |
+| `mylife.html` | reads/writes 4 tables, 1 rpc; 10 auth calls; also 1 localStorage write; 1 key eligible for the `member_state` mirror |
 | `notifications.html` | reads/writes 2 tables; 1 auth call; also 5 localStorage writes; 2 keys eligible for the `member_state` mirror; 3 keys built at runtime — mirror eligibility unresolved by static scan |
 | `oath.html` | reads/writes 2 tables; 1 auth call; also 1 localStorage write; 1 key eligible for the `member_state` mirror |
 | `pantheons.html` | reads/writes 1 table; 1 auth call; also 1 localStorage write; 1 key eligible for the `member_state` mirror |
 | `pending.html` | reads/writes 1 table; 6 auth calls; also 1 localStorage write; 1 key eligible for the `member_state` mirror |
-| `profile.html` | reads/writes 5 tables, 11 rpc; 19 auth calls; also 4 localStorage writes; 1 key eligible for the `member_state` mirror; 3 keys excluded by `SKIP`/`NO_MIRROR` policy |
+| `profile.html` | reads/writes 7 tables, 10 rpc, 1 edge fn; 19 auth calls; also 4 localStorage writes; 1 key eligible for the `member_state` mirror; 3 keys excluded by `SKIP`/`NO_MIRROR` policy |
 | `publications.html` | reads/writes 1 table; 1 auth call; also 1 localStorage write; 1 key eligible for the `member_state` mirror |
 | `reset.html` | reads/writes 1 table; 6 auth calls; also 1 localStorage write; 1 key eligible for the `member_state` mirror |
+| `saga.html` | reads/writes 1 table; 1 auth call; also 2 localStorage writes; 1 key eligible for the `member_state` mirror; 1 key built at runtime — mirror eligibility unresolved by static scan |
 | `search.html` | reads/writes 1 table; 1 auth call; also 1 localStorage write; 1 key built at runtime — mirror eligibility unresolved by static scan |
 | `series.html` | reads/writes 1 table; 1 auth call; also 1 localStorage write; 1 key eligible for the `member_state` mirror |
 | `targets.html` | reads/writes 2 tables; 1 auth call; also 6 localStorage writes; 6 keys eligible for the `member_state` mirror |
 | `terms.html` | reads/writes 1 table; 6 auth calls; also 1 localStorage write; 1 key eligible for the `member_state` mirror |
 | `treasury.html` | reads/writes 1 table; 1 auth call; also 7 localStorage writes; 3 keys excluded by `SKIP`/`NO_MIRROR` policy; 4 keys built at runtime — mirror eligibility unresolved by static scan |
-| `weekly.html` | reads/writes 1 edge fn; also 2 localStorage writes; 1 key eligible for the `member_state` mirror; 1 key built at runtime — mirror eligibility unresolved by static scan |
+| `weekly.html` | reads/writes 4 tables, 1 edge fn; 1 auth call; also 2 localStorage writes; 1 key eligible for the `member_state` mirror; 1 key built at runtime — mirror eligibility unresolved by static scan |
 
-## LOCAL_ONLY (45)
+## LOCAL_ONLY (46)
 
 | page | evidence |
 |---|---|
@@ -221,11 +223,12 @@ This scanner reads the repository. It has no database connection, so:
 | `game-omega-civilization.html` | 1 localStorage write, no table/rpc/edge call of its own; no page-level export path; 1 key eligible for the `member_state` mirror |
 | `game-origins-bridge.html` | 1 localStorage write, no table/rpc/edge call of its own; no page-level export path; 1 key eligible for the `member_state` mirror |
 | `game-origins.html` | 1 localStorage write, no table/rpc/edge call of its own; no page-level export path; 1 key built at runtime — mirror eligibility unresolved by static scan |
+| `game-twelve-coins.html` | 2 localStorage writes, no table/rpc/edge call of its own; no page-level export path; 1 key NOT `omega`-prefixed, so NOT mirrored; 1 key built at runtime — mirror eligibility unresolved by static scan |
 | `gratitude.html` | 1 localStorage write, no table/rpc/edge call of its own; no page-level export path; 1 key eligible for the `member_state` mirror |
 | `journal.html` | 5 localStorage writes, no table/rpc/edge call of its own; no page-level export path; 5 keys eligible for the `member_state` mirror |
 | `lab.html` | 2 localStorage writes, no table/rpc/edge call of its own; no page-level export path; 2 keys eligible for the `member_state` mirror |
-| `ladder.html` | 1 localStorage write, no table/rpc/edge call of its own; no page-level export path; 1 key built at runtime — mirror eligibility unresolved by static scan |
 | `library.html` | 1 localStorage write, no table/rpc/edge call of its own; no page-level export path; 1 key eligible for the `member_state` mirror |
+| `manga.html` | 1 localStorage write, no table/rpc/edge call of its own; no page-level export path; 1 key eligible for the `member_state` mirror |
 | `mentors.html` | 2 localStorage writes, no table/rpc/edge call of its own; no page-level export path; 2 keys eligible for the `member_state` mirror |
 | `mindmap.html` | 1 localStorage write, no table/rpc/edge call of its own; no page-level export path; 1 key eligible for the `member_state` mirror |
 | `mood.html` | 1 localStorage write, no table/rpc/edge call of its own; no page-level export path; 1 key eligible for the `member_state` mirror |
@@ -250,7 +253,7 @@ This scanner reads the repository. It has no database connection, so:
 | `wealth.html` | 7 localStorage writes, no table/rpc/edge call of its own; has an OmegaLocalBackup export path; 5 keys excluded by `SKIP`/`NO_MIRROR` policy; 2 keys built at runtime — mirror eligibility unresolved by static scan |
 | `workout.html` | 1 localStorage write, no table/rpc/edge call of its own; no page-level export path; 1 key eligible for the `member_state` mirror |
 
-## STATIC (38)
+## STATIC (39)
 
 | page | evidence |
 |---|---|
@@ -269,6 +272,7 @@ This scanner reads the repository. It has no database connection, so:
 | `design-lab.html` | no backend call, no stored state |
 | `design-showcase.html` | no backend call, no stored state |
 | `enter.html` | no backend call, no stored state |
+| `game-zodiac-wars.html` | no backend call, no stored state |
 | `gateway.html` | no backend call, no stored state |
 | `guide.html` | no backend call, no stored state |
 | `healthz.html` | no backend call, no stored state |
@@ -314,7 +318,7 @@ This scanner reads the repository. It has no database connection, so:
 ## Edge Functions
 
 Deployment state is cross-referenced to \`docs/runtime/supabase-edge-functions-live.json\`,
-captured **2026-11-22T09:24:00.000Z**. This is a dated provider snapshot, not a live invocation test.
+captured **2026-12-08T20:53:25.787Z**. This is a dated provider snapshot, not a live invocation test.
 \`MISSING_DEPLOYMENT\` means a source/client/server invocation exists but the runtime manifest marks the function local-only or omits it.
 \`UNWIRED\` means the manifest marks the function deployed but this scan found no client/server call path; \`LOCAL_ONLY\` means source-only with no call path.
 
@@ -325,7 +329,7 @@ captured **2026-11-22T09:24:00.000Z**. This is a dated provider snapshot, not a 
 | `concierge` | `WIRED` | deployed in runtime manifest; client invocation found |
 | `concierge-orchestrator` | `UNWIRED` | runtime manifest marks DEPLOYED, but no client/server invocation evidence was found |
 | `content-delivery` | `WIRED` | deployed in runtime manifest; client invocation found |
-| `content-ingest` | `WIRED` | deployed in runtime manifest; client invocation found |
+| `content-ingest` | `MISSING_DEPLOYMENT` | invocation reference exists, but function is absent from the runtime manifest |
 | `event-ingest` | `LOCAL_ONLY` | source exists; runtime manifest marks LOCAL_ONLY and no call path was found |
 | `evidence-graph` | `UNWIRED` | runtime manifest marks DEPLOYED, but no client/server invocation evidence was found |
 | `graphify-ai-ingest` | `MISSING_DEPLOYMENT` | runtime manifest marks LOCAL_ONLY, but an invocation reference exists; deployment is missing |
@@ -352,8 +356,8 @@ captured **2026-11-22T09:24:00.000Z**. This is a dated provider snapshot, not a 
 
 | | count |
 |---|---:|
-| tables + views declared in `supabase/` | 235 |
-| functions declared in `supabase/` | 206 |
+| tables + views declared in `supabase/` | 239 |
+| functions declared in `supabase/` | 207 |
 | tables defined in more than one root SQL file | 46 |
 
 Duplicate definitions are a source-of-truth hazard, not necessarily a
@@ -428,10 +432,19 @@ live; a stale snapshot produces false findings in both directions.
 
 | relations declared in `supabase/` | absent from the live snapshot | of those, read by a page |
 |---|---|---|
-| 235 | 2 | 0 |
+| 239 | 6 | 4 |
 
-**No absent relation is read by any page.** Nothing is silently
-empty on this axis today.
+### Absent live AND read by client code — silent empty state
+
+These ship to members today. Every query against them returns no
+rows and no error.
+
+| relation | read by |
+|---|---|
+| `member_daily_entries` | `dashboard.html`, `mylife.html`, `weekly.html` |
+| `member_goals` | `dashboard.html`, `dreams.html`, `mylife.html`, `weekly.html` |
+| `member_people` | `dashboard.html`, `mylife.html`, `weekly.html` |
+| `member_profile_items` | `dashboard.html`, `mylife.html`, `weekly.html` |
 
 ### Absent live, read by nothing — declared and never applied
 

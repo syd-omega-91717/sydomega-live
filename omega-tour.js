@@ -353,27 +353,6 @@
     },
   ]);
 
-  /* Achievements page tour */
-  API.register('achievements', [
-    {
-      target: '.topbar',
-      title: 'SOVEREIGN ACHIEVEMENTS',
-      text: 'Your authority ring tracks your position from INITIATE to APEX. Achievement honors (Trophies, Medals, Certificates) are awarded as your axes progress.',
-      placement: 'bottom'
-    },
-    {
-      target: '.grid',
-      title: 'YOUR HONORS',
-      text: '<b style="color:#E2C86D">Trophies</b> = Axis B milestones. <b style="color:#00E5FF">Medals</b> = Axis C milestones. <b style="color:#3fb27f">Certificates</b> = Axis A milestones. Maximum 12 of each (36 total) at full APEX.',
-      placement: 'bottom'
-    },
-    {
-      target: '#milestone-grid',
-      title: 'AUTHORITY MILESTONES',
-      text: 'The 12 gates you\'ve reached are highlighted in gold. Each gate represents a verified authority threshold — from INITIATE at 2.3197 to APEX at 27.8367.',
-      placement: 'top'
-    },
-  ]);
 
   /* Publishing page tour */
   API.register('publishing', [

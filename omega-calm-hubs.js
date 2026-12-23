@@ -34,17 +34,26 @@
     try { return new URL(href, location.href).pathname.toLowerCase(); } catch (e) { return ''; }
   }
 
+  /* Which page a link ends up showing: a hub's ?omega_module=x.html and a plain /x.html are the same destination. */
+  function target(href) {
+    try {
+      var u = new URL(href, location.href);
+      var m = u.searchParams.get('omega_module');
+      return m ? '/' + m.replace(/^\//, '').toLowerCase() + u.hash : u.pathname.toLowerCase() + u.hash;
+    } catch (e) { return href; }
+  }
+
   function collect() {
-    var seen = {}, out = [];
+    var seen = {}, shown = {}, out = [];
     function add(a, fromWorkspace) {
       var name = (a.textContent || '').replace(/^[\s\u03A9]+/, '').trim();
       var href = a.getAttribute('href') || '';
       if (!name || !href || href.charAt(0) === '#') return;
       var isHome = pathOf(href) === '/' + path && href.indexOf('omega_module=') < 0;
       if (isHome) return;                                   /* the hub's own "Ω HOME" link */
-      var key = name.toLowerCase().replace(/[^a-z0-9]/g, '');
-      if (seen[key]) return;
-      seen[key] = 1;
+      var key = name.toLowerCase().replace(/[^a-z0-9]/g, ''), to = target(href);
+      if (seen[key] || shown[to]) return;                   /* one page, one tile, whatever it is called */
+      seen[key] = 1; shown[to] = 1;
       out.push({ name: name, href: href });
     }
     /* The workspace sub-nav is the hub's curated primary list; the picker is the longer tail. */
@@ -55,8 +64,10 @@
     [].forEach.call(document.querySelectorAll('#hub-tools button'), function (b) {
       var name = (b.textContent || '').trim();
       var key = name.toLowerCase().replace(/[^a-z0-9]/g, '');
-      if (!name || seen[key]) return;
-      seen[key] = 1;
+      /* #hub-tools labels are the page slug in words (omega-single-page-workspaces.js label()). */
+      var to = '/' + name.toLowerCase().replace(/\s+/g, '-') + '.html';
+      if (!name || seen[key] || shown[to]) return;
+      seen[key] = 1; shown[to] = 1;
       out.push({ name: name, btn: b });
     });
     return out;

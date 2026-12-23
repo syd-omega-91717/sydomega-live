@@ -793,6 +793,13 @@
         /* Phone header: HOME is in the bottom bar, SOUND and MUSIC are in MENU. Touch devices only -- a narrow
            desktop window has neither the bar nor the menu. */
         'html:not(.omega-desktop-pointer) #omega-tb-nav a.tnav-btn,html:not(.omega-desktop-pointer) .topbar [data-ambient-toggle],html:not(.omega-desktop-pointer) .topbar [data-music-toggle]{display:none!important}',
+        /* Title bar in two rows: BACK with the title, then the small controls. The long subtitle keeps two lines
+           (the full text stays in the page for screen readers). */
+        'html:not(.omega-desktop-pointer) .topbar{flex-wrap:wrap;row-gap:8px;column-gap:6px;padding:12px 10px!important}',
+        'html:not(.omega-desktop-pointer) .topbar>#omega-tb-nav{order:-2;margin:0}',
+        'html:not(.omega-desktop-pointer) .topbar>.t{order:-1;flex:1 1 calc(100% - 100px);min-width:0}',
+        'html:not(.omega-desktop-pointer) .topbar>.t small{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}',
+        'html:not(.omega-desktop-pointer) .topbar>.omega-live-pulse{display:none}',
       '}',
     ].join('');
     (document.head||document.documentElement).appendChild(mcs);

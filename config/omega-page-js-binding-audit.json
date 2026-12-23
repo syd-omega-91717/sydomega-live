@@ -21222,6 +21222,7 @@
         "omega-analytics-init.js",
         "omega-ladder-climb.js",
         "omega-morph.js",
+        "omega-panels.js",
         "omega-speed-insights-init.js"
       ],
       "external_scripts": [],

@@ -27,6 +27,9 @@
 
    MOUNT: <section data-omega-panels='[["water","WATER","/water.html"],...]'
            data-omega-panels-label="Trackers"></section>
+   GROUPS: a fourth item, ["grades","GRADES","/grades.html","DESIGNS"], files the tab under a group button; only
+           the chosen group's tabs show. data-omega-panels-home="THE CLIMB" adds a first button that closes
+           the open panel and returns to the host's own content.
    URL:   #water opens that tab; a tab that fails to load shows a link to the
           full page instead of an empty box. Reduced motion: no animation here.
    ========================================================================== */
@@ -36,6 +39,14 @@
 
   var SKIP_SCRIPT = /(^|\/)(bg|nav|omega-morph|omega-analytics-init|omega-speed-insights-init|omega-sparkline)\.js(\?|$)/;
   var SKIP_STYLE_ID = /^omega-vt/;
+  /* Page scripts that build the view when they are evaluated. They must run on every open, not once; the value is
+     the run-once guard global to clear first. */
+  var RERUN = {
+    '/omega-ladder.js': 'OmegaLadder',
+    '/omega-achieve-native.js': 'OmegaAchieveNative',
+    '/omega-achieve-boot.js': '',
+    '/omega-ascend-native.js': ''
+  };
   var docCache = {};
   var extLoaded = {};
 
@@ -58,6 +69,8 @@
       '.op-tab:hover{color:#E8C966;border-color:rgba(201,168,76,.5)}',
       '.op-tab[aria-selected="true"]{color:#0A0A0F;background:#C9A84C;border-color:#C9A84C}',
       '.op-tab:focus-visible,.op-open:focus-visible{outline:2px solid #C9A84C;outline-offset:3px}',
+      '.op-tab[aria-pressed="true"]{color:#E8C966;border-color:#C9A84C}',
+      '.op-tabs[hidden],.op-tab[hidden]{display:none}',
       '.op-stage{min-width:0}',
       '.op-stage:empty{display:none}',
       '.op-bar{display:flex;align-items:center;justify-content:flex-end;gap:12px;margin:0 0 10px;font:12px/1.4 var(--M,"Courier Prime",monospace);letter-spacing:1.4px;color:#B8B6AE}',
@@ -305,13 +318,18 @@
      it gets a throw-away query string, a fresh evaluation, and the panel stays current until it has run. */
   var extSeq = 0;
   function loadExternal(url, isModule, panel) {
+    var rerun = Object.prototype.hasOwnProperty.call(RERUN, url);
+    if (rerun && RERUN[url]) window[RERUN[url]] = undefined;
     if (!isModule) {
-      if (extLoaded[url] || document.querySelector('script[src="' + url + '"]')) return Promise.resolve();
+      if (!rerun && (extLoaded[url] || document.querySelector('script[src="' + url + '"]'))) return Promise.resolve();
       return new Promise(function (res) {
         var s = document.createElement('script');
         s.src = url;
-        s.onload = function () { extLoaded[url] = 1; res(); };
+        s.onload = function () { extLoaded[url] = 1; if (rerun) s.parentNode && s.parentNode.removeChild(s); res(); };
         s.onerror = function () { res(); };
+        cur = rerun ? panel : null;
+        var done = res;
+        res = function () { cur = null; done(); };
         document.body.appendChild(s);
       });
     }
@@ -439,6 +457,10 @@
           holder.appendChild(document.importNode(n, true));
         });
         Array.prototype.forEach.call(stage.querySelectorAll('script'), function (s) { s.parentNode.removeChild(s); });
+        /* The host already has its own skip-link target; a second one is a duplicate id. */
+        if (document.getElementById('main-content')) {
+          Array.prototype.forEach.call(stage.querySelectorAll('#main-content'), function (m) { m.removeAttribute('id'); });
+        }
         /* Authored elements outside the wrapper -- modals, overlays, toasts -- are looked up by id too, and
            are position:fixed on the real page, so the stage is a fine home. Navigation and the host's own
            chrome (aside, omega-*) are left out, and so is anything that contains the wrapper. */
@@ -504,6 +526,17 @@
     host.appendChild(stage);
 
     var buttons = {};
+    var groups = {}, groupOf = {}, groupBar = null, homeBtn = null;
+    var homeLabel = host.getAttribute('data-omega-panels-home');
+
+    function showGroup(name) {
+      Object.keys(groups).forEach(function (g) { groups[g].setAttribute('aria-pressed', g === name ? 'true' : 'false'); });
+      Object.keys(buttons).forEach(function (k) { buttons[k].hidden = groupOf[k] !== name; });
+      bar.hidden = !name;
+    }
+    function atHome(on) {
+      if (homeBtn) homeBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
 
     /* keep the chosen tab in view in the one-row phone strip: scrollLeft only, never the page. Called again
        once the panel is in, because the approval guard can leave the strip unmeasured at first. */
@@ -514,11 +547,14 @@
 
     var v = view(stage, {
       opening: function (key) {
+        if (groupBar) showGroup(groupOf[key]);
+        atHome(false);
         Object.keys(buttons).forEach(function (k) { buttons[k].setAttribute('aria-selected', k === key ? 'true' : 'false'); });
         centerTab(key);
       },
       loaded: function (key) { centerTab(key); },
       closed: function () {
+        atHome(true);
         Object.keys(buttons).forEach(function (k) { buttons[k].setAttribute('aria-selected', 'false'); });
       }
     });
@@ -542,13 +578,47 @@
       });
       buttons[t[0]] = b;
       bar.appendChild(b);
+      if (t[3]) groupOf[t[0]] = t[3];
     });
+
+    var groupNames = tabs.map(function (t) { return t[3]; }).filter(function (g, i, a) { return g && a.indexOf(g) === i; });
+    if (groupNames.length) {
+      groupBar = el('div', 'op-tabs op-groups');
+      groupBar.setAttribute('role', 'group');
+      groupBar.setAttribute('aria-label', (host.getAttribute('data-omega-panels-label') || 'Tools') + ' groups');
+      if (homeLabel) {
+        homeBtn = el('button', 'op-tab', homeLabel);
+        homeBtn.type = 'button';
+        homeBtn.addEventListener('click', function () {
+          close(); showGroup(null); history.replaceState(null, '', location.pathname + location.search);
+        });
+        groupBar.appendChild(homeBtn);
+      }
+      groupNames.forEach(function (g) {
+        var gb = el('button', 'op-tab', g);
+        gb.type = 'button';
+        gb.addEventListener('click', function () { showGroup(g); });
+        groups[g] = gb;
+        groupBar.appendChild(gb);
+      });
+      host.insertBefore(groupBar, bar);
+      showGroup(null);
+      atHome(true);
+    }
 
     function fromHash() {
       var k = decodeURIComponent((location.hash || '').replace(/^#/, ''));
       if (k && buttons[k]) { open(k, true); }
     }
     window.addEventListener('hashchange', fromHash);
+    /* A hosted page's own tabs write their own fragment (#all, #science). Put the open tool's fragment back, so a
+       reload or a shared link returns to the same tool. A sibling tool's key is left alone: that is a real link. */
+    stage.addEventListener('click', function () {
+      setTimeout(function () {
+        var k = v.current(), h = (location.hash || '').slice(1);
+        if (k && h !== k && !buttons[h]) history.replaceState(history.state, '', '#' + k);
+      }, 0);
+    });
     fromHash();
     host.__omegaPanels = { open: open, close: close, has: function (k) { return !!buttons[k]; }, current: function () { return v.current(); } };
   }

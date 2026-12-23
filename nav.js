@@ -138,8 +138,8 @@
      sub:[['invest','INVEST WORKSPACE','/invest.html'],['investment','INVESTMENT ENGINE','/investment.html'],['portfolio','PORTFOLIO','/portfolio.html'],['treasury','TREASURY','/treasury.html'],
           ['wallet','WALLET','/wallet.html'],['revenue','REVENUE','/revenue.html'],['income','INCOME','/income.html'],
           ['expenses','EXPENSES','/expenses.html','folded'],['wealth','WEALTH','/wealth.html'],['ledger','ASSET LEDGER','/ledger.html'],['subscriptions','SUBSCRIPTIONS','/subscriptions.html','folded']]},
-    {key:'achieve',icon:'\u265A', label:'ACHIEVE', href:'/achieve.html', col:'#C9A84C',
-     sub:[['achieve-home','ACHIEVE HOME','/achieve.html'],['ladder','LADDER','/ladder.html'],['achievements-alias-2','MY RECORD','/honors.html#record'],['leaderboard','LEADERBOARD','/leaderboard.html'],['quest-progress','QUEST PROGRESS','/quest-progress.html'],['my-quests','MY QUESTS','/my-quests.html'],['cosmetics','COSMETICS','/cosmetics.html','folded'],['domain-mastery','DOMAIN MASTERY','/domain-mastery.html','folded'],['covenant','MONTHLY COVENANT','/covenant.html','folded'],['seasonal-events','SEASONAL EVENTS','/seasonal-events.html','folded'],
+    {key:'achieve',icon:'\u265A', label:'ACHIEVE', href:'/ladder.html', col:'#C9A84C',
+     sub:[['ladder','LADDER','/ladder.html'],['achieve-home','ACHIEVE HOME','/achieve.html','folded'],['achievements-alias-2','MY RECORD','/honors.html#record'],['leaderboard','LEADERBOARD','/leaderboard.html'],['quest-progress','QUEST PROGRESS','/quest-progress.html'],['my-quests','MY QUESTS','/my-quests.html'],['cosmetics','COSMETICS','/cosmetics.html','folded'],['domain-mastery','DOMAIN MASTERY','/domain-mastery.html','folded'],['covenant','MONTHLY COVENANT','/covenant.html','folded'],['seasonal-events','SEASONAL EVENTS','/seasonal-events.html','folded'],
           ['grades','GRADES','/grades.html','folded'],['levels','LEVELS','/levels.html','folded'],['phases','PHASES','/phases.html','folded'],
           ['ascension','ASCENSION','/ascension.html','folded'],['kings','KINGS LATTICE','/kings.html','folded'],['triads','TRIADS','/triads.html','folded'],
           ['awards-alias-1','AWARDS','/honors.html#awards','folded'],['hercules','HERCULES LABORS','/hercules.html']]},
@@ -464,12 +464,19 @@
     arena:['arena','sovereign-ai','agent-network','analytics'],
     govern:['govern','control-center','observatory','enterprise','knowledge-loom','architecture'],
     invest:['invest','investment','portfolio','treasury','revenue','wallet','expenses','wealth'],
-    /* grades, levels, phases, ascension and grid sit beside ladder.html again
-       (owner decision 2026-10-19: their own designs come back to the menu). */
-    achieve:['ladder','achieve','achievements-alias-2','my-quests','gates','ascension','phases','levels','grades','grid'],
+    /* Owner decision 2026-12-23: the progression pages are tabs of ladder.html (LADDER_TABS), each keeping its own
+       design. This replaces the 2026-10-19 decision that listed grades, levels, phases and ascension beside it. */
+    achieve:['ladder','achievements-alias-2'],
     archive:['archive','heritage','credentials','kyc','membership'],
     media:['media','movies','series','publications','visual-atlas','trailers']
   };
+  /* These files are still the content of ladder.html's tabs; the menu opens them there, not on their own.
+     scripts/tests/test_ladder_tabs.py holds this list to ladder.html's. */
+  var LADDER_TABS=['grades','levels','phases','ascension','ascend','evolution','honors','achieve','leaderboard','my-quests','quest-progress','covenant','seasonal-events','hercules','domain-mastery','kings','triads','matrix','cosmetics','contributions'];
+  SECTIONS.forEach(function(sec){sec.sub.forEach(function(x){
+    var f=/^\/([\w-]+)\.html$/.exec(x[2]);
+    if(f&&LADDER_TABS.indexOf(f[1])>-1){x[2]='/ladder.html#'+f[1];if(x[0]!=='ascend')x[3]='folded';}
+  });});
   function compactSub(sec){
     var wanted=sec.compact||COMPACT[sec.key]||[];
     var byKey={};sec.sub.forEach(function(x){byKey[x[0]]=x;});

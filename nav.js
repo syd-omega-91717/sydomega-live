@@ -790,6 +790,9 @@
         'canvas,svg{max-width:100%}',
         'pre,code{max-width:100%;overflow-x:auto}',
         '.topbar .t small{display:block;font-size:12px;line-height:1.5;margin-top:3px;white-space:normal}',
+        /* Phone header: HOME is in the bottom bar, SOUND and MUSIC are in MENU. Touch devices only -- a narrow
+           desktop window has neither the bar nor the menu. */
+        'html:not(.omega-desktop-pointer) #omega-tb-nav a.tnav-btn,html:not(.omega-desktop-pointer) .topbar [data-ambient-toggle],html:not(.omega-desktop-pointer) .topbar [data-music-toggle]{display:none!important}',
       '}',
     ].join('');
     (document.head||document.documentElement).appendChild(mcs);
@@ -851,10 +854,10 @@
     /* DRAWER QUICK — search, concierge and the command palette are folded out
        of the section lists, so on a phone this row is their only entry. */
     var dq=document.createElement('div');dq.className='drawer-quick';
-    dq.style.cssText='display:flex;gap:6px;padding:10px 14px;border-bottom:1px solid rgba(201,168,76,.15)';
+    dq.style.cssText='display:flex;flex-wrap:wrap;gap:6px;padding:10px 14px;border-bottom:1px solid rgba(201,168,76,.15)';
     [['/search.html','⌕ SEARCH'],['/chatbot.html','✦ CONCIERGE'],[null,'⌘ COMMAND']].forEach(function(q){
       var el=document.createElement(q[0]?'a':'button');el.className='ds-link drawer-quick-item';el.textContent=q[1];
-      el.style.cssText='flex:1;min-height:44px;display:flex;align-items:center;justify-content:center;padding:0 4px;border:1px solid rgba(201,168,76,.22);border-radius:7px;background:rgba(201,168,76,.05);color:#E8C97A;font:12px "Courier Prime",monospace;letter-spacing:1px;text-decoration:none;cursor:pointer';
+      el.style.cssText='flex:1 0 30%;min-height:44px;display:flex;align-items:center;justify-content:center;padding:0 4px;border:1px solid rgba(201,168,76,.22);border-radius:7px;background:rgba(201,168,76,.05);color:#E8C97A;font:12px "Courier Prime",monospace;letter-spacing:1px;text-decoration:none;cursor:pointer';
       if(q[0])el.href=q[0];else{el.type='button';el.addEventListener('click',function(){closeDrawer();if(window.OmegaCommandPalette)window.OmegaCommandPalette.open();});}
       dq.appendChild(el);
     });
@@ -867,6 +870,13 @@
     dMus.textContent='\u266C OFF';
     dMus.style.cssText=dq.lastChild.style.cssText;
     dq.appendChild(dMus);
+    /* Ambient sound, likewise: omega-ambient.js's click delegate and label sync cover [data-ambient-toggle]. */
+    var dSnd=document.createElement('button');dSnd.type='button';dSnd.className='ds-link drawer-quick-item';
+    dSnd.setAttribute('data-ambient-toggle','drawer');dSnd.setAttribute('aria-pressed','false');
+    dSnd.setAttribute('aria-label','Toggle ambient sound');dSnd.title='Enable ambient sound';
+    dSnd.textContent='\u266A OFF';
+    dSnd.style.cssText=dMus.style.cssText;
+    dq.appendChild(dSnd);
     drawer.appendChild(dq);
     /* ALL PAGES — omega-menu.js's searchable launcher. Its own hamburger button
        is hidden on a phone (bg.js, "Phone chrome budget"), so without this row the
@@ -926,7 +936,7 @@
     }
     window.__closeOmegaDrawer=closeDrawer;
     /* Close drawer on navigation */
-    document.querySelectorAll('.ds-link:not([data-music-toggle]),.dss-head').forEach(function(a){
+    document.querySelectorAll('.ds-link:not([data-music-toggle]):not([data-ambient-toggle]),.dss-head').forEach(function(a){
       a.addEventListener('click',function(){setTimeout(closeDrawer,100);});
     });
   }

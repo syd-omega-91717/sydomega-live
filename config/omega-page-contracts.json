@@ -9,7 +9,7 @@
     "source_content_audited": true,
     "production_complete_requires_authorization_and_evidence": true
   },
-  "page_count": 243,
+  "page_count": 241,
   "contracts": [
     {
       "page_id": "404",
@@ -285,90 +285,6 @@
           "forms": 0,
           "inputs": 0,
           "links": 17
-        },
-        "media_evidence": {
-          "images": 0,
-          "video": 0,
-          "audio": 0,
-          "iframes": 0
-        }
-      }
-    },
-    {
-      "page_id": "achievements",
-      "path": "achievements.html",
-      "contract_state": "EVIDENCE_CONTRACT",
-      "authority": "REPOSITORY_SOURCE_EVIDENCE_ONLY",
-      "workspace": "UNVERIFIED",
-      "domain": "Achievement",
-      "primary_role": "Recognition",
-      "purpose": "&#937; SYD OMEGA 91717 &mdash; Achievements",
-      "data_sources": {
-        "supabase_tables": [
-          "certificates",
-          "medals",
-          "profiles",
-          "task_completions",
-          "trophies"
-        ],
-        "supabase_rpcs": []
-      },
-      "capabilities": [
-        "UNVERIFIED"
-      ],
-      "tasks": {
-        "state": "OPEN_TASK",
-        "ids": [
-          "PAGE::achievements::REVIEW"
-        ]
-      },
-      "authorization": "UNVERIFIED",
-      "truth_states": [
-        "UNVERIFIED"
-      ],
-      "asset_requirements": "UNVERIFIED",
-      "events": "UNVERIFIED",
-      "failure_paths": "UNVERIFIED",
-      "accessibility": "UNVERIFIED",
-      "responsive": "UNVERIFIED",
-      "traceability": {
-        "page_source": "achievements.html",
-        "source_content_audited": true,
-        "script_evidence": [
-          "/bg.js",
-          "/omega-analytics-init.js",
-          "/omega-esc.js",
-          "/omega-morph.js",
-          "/omega-speed-insights-init.js"
-        ],
-        "data_evidence": {
-          "supabase_tables": [
-            "certificates",
-            "medals",
-            "profiles",
-            "task_completions",
-            "trophies"
-          ],
-          "supabase_rpcs": []
-        },
-        "capability_registry_matches": [],
-        "domain_candidates": [
-          {
-            "domain": "Achievement",
-            "primary_role": "Recognition"
-          }
-        ]
-      },
-      "evidence": {
-        "filesystem_present": true,
-        "source_content_audited": true,
-        "source_audited_at": "CI_RUNTIME",
-        "method": "direct HTML source inspection",
-        "interactive_evidence": {
-          "buttons": 6,
-          "forms": 0,
-          "inputs": 6,
-          "links": 0
         },
         "media_evidence": {
           "images": 0,
@@ -1481,76 +1397,6 @@
           "forms": 0,
           "inputs": 0,
           "links": 0
-        },
-        "media_evidence": {
-          "images": 0,
-          "video": 0,
-          "audio": 0,
-          "iframes": 0
-        }
-      }
-    },
-    {
-      "page_id": "awards",
-      "path": "awards.html",
-      "contract_state": "EVIDENCE_CONTRACT",
-      "authority": "REPOSITORY_SOURCE_EVIDENCE_ONLY",
-      "workspace": "UNVERIFIED",
-      "domain": "UNVERIFIED",
-      "primary_role": "UNVERIFIED",
-      "purpose": "&#937; SYD OMEGA 91717 &mdash; Awards",
-      "data_sources": {
-        "supabase_tables": [
-          "profiles"
-        ],
-        "supabase_rpcs": []
-      },
-      "capabilities": [
-        "UNVERIFIED"
-      ],
-      "tasks": {
-        "state": "OPEN_TASK",
-        "ids": [
-          "PAGE::awards::REVIEW"
-        ]
-      },
-      "authorization": "UNVERIFIED",
-      "truth_states": [
-        "UNVERIFIED"
-      ],
-      "asset_requirements": "UNVERIFIED",
-      "events": "UNVERIFIED",
-      "failure_paths": "UNVERIFIED",
-      "accessibility": "UNVERIFIED",
-      "responsive": "UNVERIFIED",
-      "traceability": {
-        "page_source": "awards.html",
-        "source_content_audited": true,
-        "script_evidence": [
-          "/bg.js",
-          "/omega-analytics-init.js",
-          "/omega-morph.js",
-          "/omega-speed-insights-init.js"
-        ],
-        "data_evidence": {
-          "supabase_tables": [
-            "profiles"
-          ],
-          "supabase_rpcs": []
-        },
-        "capability_registry_matches": [],
-        "domain_candidates": []
-      },
-      "evidence": {
-        "filesystem_present": true,
-        "source_content_audited": true,
-        "source_audited_at": "CI_RUNTIME",
-        "method": "direct HTML source inspection",
-        "interactive_evidence": {
-          "buttons": 4,
-          "forms": 0,
-          "inputs": 0,
-          "links": 2
         },
         "media_evidence": {
           "images": 0,
@@ -3870,6 +3716,7 @@
           "/omega-ecosystem-home.js",
           "/omega-esc.js",
           "/omega-genesis-command.js",
+          "/omega-life-sky.js",
           "/omega-life-today.js",
           "/omega-morph.js",
           "/omega-sparkline.js",
@@ -3918,7 +3765,7 @@
           "buttons": 28,
           "forms": 0,
           "inputs": 14,
-          "links": 21
+          "links": 22
         },
         "media_evidence": {
           "images": 0,
@@ -4637,6 +4484,7 @@
           "/omega-analytics-init.js",
           "/omega-canvas-hidpi.js",
           "/omega-morph.js",
+          "/omega-returning.js",
           "/omega-speed-insights-init.js"
         ],
         "data_evidence": "UNVERIFIED",
@@ -5701,7 +5549,7 @@
           "buttons": 4,
           "forms": 0,
           "inputs": 0,
-          "links": 1
+          "links": 2
         },
         "media_evidence": {
           "images": 0,
@@ -5761,7 +5609,7 @@
           "buttons": 4,
           "forms": 0,
           "inputs": 1,
-          "links": 1
+          "links": 2
         },
         "media_evidence": {
           "images": 0,
@@ -7480,6 +7328,7 @@
           "/omega-analytics-init.js",
           "/omega-canvas-hidpi.js",
           "/omega-demo-video.js",
+          "/omega-honors-record.js",
           "/omega-honors-vault.js",
           "/omega-morph.js",
           "/omega-speed-insights-init.js"
@@ -7502,10 +7351,10 @@
         "source_audited_at": "CI_RUNTIME",
         "method": "direct HTML source inspection",
         "interactive_evidence": {
-          "buttons": 8,
+          "buttons": 9,
           "forms": 0,
           "inputs": 0,
-          "links": 1
+          "links": 3
         },
         "media_evidence": {
           "images": 0,
@@ -7873,7 +7722,9 @@
           "/bg.js",
           "/omega-analytics-init.js",
           "/omega-cinematic-system.js",
+          "/omega-landing.js",
           "/omega-morph.js",
+          "/omega-returning.js",
           "/omega-speed-insights-init.js",
           "/omega-visual-runtime.js"
         ],
@@ -7890,7 +7741,7 @@
           "buttons": 0,
           "forms": 0,
           "inputs": 0,
-          "links": 62
+          "links": 49
         },
         "media_evidence": {
           "images": 0,
@@ -9126,7 +8977,7 @@
           "buttons": 4,
           "forms": 2,
           "inputs": 17,
-          "links": 5
+          "links": 8
         },
         "media_evidence": {
           "images": 0,
@@ -10267,6 +10118,7 @@
         "script_evidence": [
           "/bg.js",
           "/omega-life-core.js",
+          "/omega-life-sky.js",
           "/omega-morph.js",
           "/omega-mylife-daily.js",
           "/omega-mylife-overview.js",
@@ -12067,7 +11919,7 @@
           "buttons": 8,
           "forms": 0,
           "inputs": 5,
-          "links": 2
+          "links": 4
         },
         "media_evidence": {
           "images": 0,
@@ -12092,7 +11944,9 @@
           "character_records",
           "evolution_events",
           "leaderboard_snapshots",
-          "profiles"
+          "medals",
+          "profiles",
+          "trophies"
         ],
         "supabase_rpcs": [
           "get_all_members",
@@ -12147,7 +12001,9 @@
             "character_records",
             "evolution_events",
             "leaderboard_snapshots",
-            "profiles"
+            "medals",
+            "profiles",
+            "trophies"
           ],
           "supabase_rpcs": [
             "get_all_members",
@@ -16635,8 +16491,8 @@
     }
   ],
   "audit_summary": {
-    "page_count": 243,
-    "source_audited_pages": 243,
+    "page_count": 241,
+    "source_audited_pages": 241,
     "remaining_source_audit_pages": 0,
     "truth_and_authorization_still_unverified": true
   }

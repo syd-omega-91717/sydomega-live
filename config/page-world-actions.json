@@ -7,7 +7,7 @@
   ],
   "purpose": "Canonical page-to-world action map. It assigns every deployed HTML page a role, purpose bridge, action set, outcome, district and existing navigation destinations without inventing backend state.",
   "sourceOfTruth": "The page implementation remains authoritative for actual behavior; this registry is a navigation/gameplay contract only.",
-  "pageCount": 214,
+  "pageCount": 212,
   "pages": [
     {
       "page": "404.html",
@@ -26,7 +26,7 @@
       "districtName": "THE GENESIS QUARTER",
       "entry": "/404.html",
       "mission": "/missions.html",
-      "reward": "/achievements.html"
+      "reward": "/honors.html#record"
     },
     {
       "page": "academy.html",
@@ -46,7 +46,7 @@
       "districtName": "THE ACADEMY CAMPUS",
       "entry": "/academy.html",
       "mission": "/missions.html",
-      "reward": "/achievements.html"
+      "reward": "/honors.html#record"
     },
     {
       "page": "account.html",
@@ -65,26 +65,7 @@
       "districtName": "THE GENESIS QUARTER",
       "entry": "/account.html",
       "mission": "/missions.html",
-      "reward": "/achievements.html"
-    },
-    {
-      "page": "achievements.html",
-      "slug": "achievements",
-      "archetype": "command",
-      "role": "Navigator",
-      "verb": "DIRECT",
-      "primaryAction": "decide",
-      "actions": [
-        "decide",
-        "accept mission",
-        "review standing"
-      ],
-      "successOutcome": "mission accepted",
-      "district": "arena",
-      "districtName": "THE GAME ARENA",
-      "entry": "/achievements.html",
-      "mission": "/missions.html",
-      "reward": "/achievements.html"
+      "reward": "/honors.html#record"
     },
     {
       "page": "ad-network.html",
@@ -103,7 +84,7 @@
       "districtName": "THE GENESIS QUARTER",
       "entry": "/ad-network.html",
       "mission": "/missions.html",
-      "reward": "/achievements.html"
+      "reward": "/honors.html#record"
     },
     {
       "page": "advertising.html",
@@ -122,7 +103,7 @@
       "districtName": "THE GENESIS QUARTER",
       "entry": "/advertising.html",
       "mission": "/missions.html",
-      "reward": "/achievements.html"
+      "reward": "/honors.html#record"
     },
     {
       "page": "affirmations.html",
@@ -141,7 +122,7 @@
       "districtName": "THE WELLNESS DISTRICT",
       "entry": "/affirmations.html",
       "mission": "/missions.html",
-      "reward": "/achievements.html"
+      "reward": "/honors.html#record"
     },
     {
       "page": "agent-network.html",
@@ -160,7 +141,7 @@
       "districtName": "THE GENESIS QUARTER",
       "entry": "/agent-network.html",
       "mission": "/missions.html",
-      "reward": "/achievements.html"
+      "reward": "/honors.html#record"
     },
     {
       "page": "agent-operations.html",
@@ -179,7 +160,7 @@
       "districtName": "THE GENESIS QUARTER",
       "entry": "/agent-operations.html",
       "mission": "/missions.html",
-      "reward": "/achievements.html"
+      "reward": "/honors.html#record"
     },
     {
       "page": "agents.html",
@@ -199,7 +180,7 @@
       "districtName": "THE INTELLIGENCE HUB",
       "entry": "/agents.html",
       "mission": "/missions.html",
-      "reward": "/achievements.html"
+      "reward": "/honors.html#record"
     },
     {
       "page": "analytics.html",
@@ -219,7 +200,7 @@
       "districtName": "THE INTELLIGENCE HUB",
       "entry": "/analytics.html",
       "mission": "/missions.html",
-      "reward": "/achievements.html"
+      "reward": "/honors.html#record"
     },
     {
       "page": "approvals.html",
@@ -239,7 +220,7 @@
       "districtName": "THE GENESIS QUARTER",
       "entry": "/approvals.html",
       "mission": "/missions.html",
-      "reward": "/achievements.html"
+      "reward": "/honors.html#record"
     },
     {
       "page": "architect.html",
@@ -258,7 +239,7 @@
       "districtName": "THE GENESIS QUARTER",
       "entry": "/architect.html",
       "mission": "/missions.html",
-      "reward": "/achievements.html"
+      "reward": "/honors.html#record"
     },
     {
       "page": "architecture.html",
@@ -277,7 +258,7 @@
       "districtName": "THE GENESIS QUARTER",
       "entry": "/architecture.html",
       "mission": "/missions.html",
-      "reward": "/achievements.html"
+      "reward": "/honors.html#record"
     },
     {
       "page": "arena.html",
@@ -316,7 +297,7 @@
       "districtName": "THE GENESIS QUARTER",
       "entry": "/ascension.html",
       "mission": "/missions.html",
-      "reward": "/achievements.html"
+      "reward": "/honors.html#record"
     },
     {
       "page": "atlas.html",
@@ -335,7 +316,7 @@
       "districtName": "THE GENESIS QUARTER",
       "entry": "/atlas.html",
       "mission": "/missions.html",
-      "reward": "/achievements.html"
+      "reward": "/honors.html#record"
     },
     {
       "page": "automation.html",
@@ -354,7 +335,7 @@
       "districtName": "THE GENESIS QUARTER",
       "entry": "/automation.html",
       "mission": "/missions.html",
-      "reward": "/achievements.html"
+      "reward": "/honors.html#record"
     },
     {
       "page": "autonomous-insights.html",
@@ -373,26 +354,7 @@
       "districtName": "THE GENESIS QUARTER",
       "entry": "/autonomous-insights.html",
       "mission": "/missions.html",
-      "reward": "/achievements.html"
-    },
-    {
-      "page": "awards.html",
-      "slug": "awards",
-      "archetype": "command",
-      "role": "Navigator",
-      "verb": "DIRECT",
-      "primaryAction": "decide",
-      "actions": [
-        "decide",
-        "accept mission",
-        "review standing"
-      ],
-      "successOutcome": "mission accepted",
-      "district": "arena",
-      "districtName": "THE GAME ARENA",
-      "entry": "/awards.html",
-      "mission": "/missions.html",
-      "reward": "/achievements.html"
+      "reward": "/honors.html#record"
     },
     {
       "page": "beacon.html",
@@ -411,7 +373,7 @@
       "districtName": "THE GENESIS QUARTER",
       "entry": "/beacon.html",
       "mission": "/missions.html",
-      "reward": "/achievements.html"
+      "reward": "/honors.html#record"
     },
     {
       "page": "blockchain.html",
@@ -431,7 +393,7 @@
       "districtName": "THE INTELLIGENCE HUB",
       "entry": "/blockchain.html",
       "mission": "/missions.html",
-      "reward": "/achievements.html"
+      "reward": "/honors.html#record"
     },
     {
       "page": "bloodline.html",
@@ -450,7 +412,7 @@
       "districtName": "THE HERITAGE ARCHIVE",
       "entry": "/bloodline.html",
       "mission": "/missions.html",
-      "reward": "/achievements.html"
+      "reward": "/honors.html#record"
     },
     {
       "page": "body.html",
@@ -469,7 +431,7 @@
       "districtName": "THE GENESIS QUARTER",
       "entry": "/body.html",
       "mission": "/missions.html",
-      "reward": "/achievements.html"
+      "reward": "/honors.html#record"
     },
     {
       "page": "breath.html",
@@ -488,7 +450,7 @@
       "districtName": "THE GENESIS QUARTER",
       "entry": "/breath.html",
       "mission": "/missions.html",
-      "reward": "/achievements.html"
+      "reward": "/honors.html#record"
     },
     {
       "page": "character.html",
@@ -507,7 +469,7 @@
       "districtName": "THE GENESIS QUARTER",
       "entry": "/character.html",
       "mission": "/missions.html",
-      "reward": "/achievements.html"
+      "reward": "/honors.html#record"
     },
     {
       "page": "characters.html",
@@ -526,7 +488,7 @@
       "districtName": "THE GENESIS QUARTER",
       "entry": "/characters.html",
       "mission": "/missions.html",
-      "reward": "/achievements.html"
+      "reward": "/honors.html#record"
     },
     {
       "page": "charter.html",
@@ -546,7 +508,7 @@
       "districtName": "THE GENESIS QUARTER",
       "entry": "/charter.html",
       "mission": "/missions.html",
-      "reward": "/achievements.html"
+      "reward": "/honors.html#record"
     },
     {
       "page": "chatbot.html",
@@ -565,7 +527,7 @@
       "districtName": "THE GENESIS QUARTER",
       "entry": "/chatbot.html",
       "mission": "/missions.html",
-      "reward": "/achievements.html"
+      "reward": "/honors.html#record"
     },
     {
       "page": "chronicle.html",
@@ -584,7 +546,7 @@
       "districtName": "THE MEDIA CITADEL",
       "entry": "/chronicle.html",
       "mission": "/missions.html",
-      "reward": "/achievements.html"
+      "reward": "/honors.html#record"
     },
     {
       "page": "cipher.html",
@@ -603,7 +565,7 @@
       "districtName": "THE GENESIS QUARTER",
       "entry": "/cipher.html",
       "mission": "/missions.html",
-      "reward": "/achievements.html"
+      "reward": "/honors.html#record"
     },
     {
       "page": "city.html",
@@ -622,7 +584,7 @@
       "districtName": "THE VOID OBSERVATORY",
       "entry": "/city.html",
       "mission": "/missions.html",
-      "reward": "/achievements.html"
+      "reward": "/honors.html#record"
     },
     {
       "page": "clarity.html",
@@ -641,7 +603,7 @@
       "districtName": "THE GENESIS QUARTER",
       "entry": "/clarity.html",
       "mission": "/missions.html",
-      "reward": "/achievements.html"
+      "reward": "/honors.html#record"
     },
     {
       "page": "codex.html",
@@ -661,7 +623,7 @@
       "districtName": "THE ACADEMY CAMPUS",
       "entry": "/codex.html",
       "mission": "/missions.html",
-      "reward": "/achievements.html"
+      "reward": "/honors.html#record"
     },
     {
       "page": "command.html",
@@ -680,7 +642,7 @@
       "districtName": "THE GENESIS QUARTER",
       "entry": "/command.html",
       "mission": "/missions.html",
-      "reward": "/achievements.html"
+      "reward": "/honors.html#record"
     },
     {
       "page": "compliance.html",
@@ -700,7 +662,7 @@
       "districtName": "THE GENESIS QUARTER",
       "entry": "/compliance.html",
       "mission": "/missions.html",
-      "reward": "/achievements.html"
+      "reward": "/honors.html#record"
     },
     {
       "page": "consultancy.html",
@@ -719,7 +681,7 @@
       "districtName": "THE SOVEREIGN EXCHANGE",
       "entry": "/consultancy.html",
       "mission": "/missions.html",
-      "reward": "/achievements.html"
+      "reward": "/honors.html#record"
     },
     {
       "page": "contacts.html",
@@ -739,7 +701,7 @@
       "districtName": "THE HERITAGE ARCHIVE",
       "entry": "/contacts.html",
       "mission": "/missions.html",
-      "reward": "/achievements.html"
+      "reward": "/honors.html#record"
     },
     {
       "page": "contracts.html",
@@ -758,7 +720,7 @@
       "districtName": "THE SOVEREIGN EXCHANGE",
       "entry": "/contracts.html",
       "mission": "/missions.html",
-      "reward": "/achievements.html"
+      "reward": "/honors.html#record"
     },
     {
       "page": "contributions.html",
@@ -778,7 +740,7 @@
       "districtName": "THE GENESIS QUARTER",
       "entry": "/contributions.html",
       "mission": "/missions.html",
-      "reward": "/achievements.html"
+      "reward": "/honors.html#record"
     },
     {
       "page": "control-plane.html",
@@ -797,7 +759,7 @@
       "districtName": "THE GENESIS QUARTER",
       "entry": "/control-plane.html",
       "mission": "/missions.html",
-      "reward": "/achievements.html"
+      "reward": "/honors.html#record"
     },
     {
       "page": "cosmos.html",
@@ -816,7 +778,7 @@
       "districtName": "THE VOID OBSERVATORY",
       "entry": "/cosmos.html",
       "mission": "/missions.html",
-      "reward": "/achievements.html"
+      "reward": "/honors.html#record"
     },
     {
       "page": "council.html",
@@ -835,7 +797,7 @@
       "districtName": "THE GENESIS QUARTER",
       "entry": "/council.html",
       "mission": "/missions.html",
-      "reward": "/achievements.html"
+      "reward": "/honors.html#record"
     },
     {
       "page": "courses.html",
@@ -854,7 +816,7 @@
       "districtName": "THE GENESIS QUARTER",
       "entry": "/courses.html",
       "mission": "/missions.html",
-      "reward": "/achievements.html"
+      "reward": "/honors.html#record"
     },
     {
       "page": "creator.html",
@@ -874,7 +836,7 @@
       "districtName": "THE GENESIS QUARTER",
       "entry": "/creator.html",
       "mission": "/missions.html",
-      "reward": "/achievements.html"
+      "reward": "/honors.html#record"
     },
     {
       "page": "credentials.html",
@@ -893,7 +855,7 @@
       "districtName": "THE GENESIS QUARTER",
       "entry": "/credentials.html",
       "mission": "/missions.html",
-      "reward": "/achievements.html"
+      "reward": "/honors.html#record"
     },
     {
       "page": "dashboard.html",
@@ -912,7 +874,7 @@
       "districtName": "THE GENESIS QUARTER",
       "entry": "/dashboard.html",
       "mission": "/missions.html",
-      "reward": "/achievements.html"
+      "reward": "/honors.html#record"
     },
     {
       "page": "decisions.html",
@@ -931,7 +893,7 @@
       "districtName": "THE GENESIS QUARTER",
       "entry": "/decisions.html",
       "mission": "/missions.html",
-      "reward": "/achievements.html"
+      "reward": "/honors.html#record"
     },
     {
       "page": "design-showcase.html",
@@ -950,7 +912,7 @@
       "districtName": "THE GENESIS QUARTER",
       "entry": "/design-showcase.html",
       "mission": "/missions.html",
-      "reward": "/achievements.html"
+      "reward": "/honors.html#record"
     },
     {
       "page": "design-system.html",
@@ -970,7 +932,7 @@
       "districtName": "THE GENESIS QUARTER",
       "entry": "/design-system.html",
       "mission": "/missions.html",
-      "reward": "/achievements.html"
+      "reward": "/honors.html#record"
     },
     {
       "page": "dna.html",
@@ -989,7 +951,7 @@
       "districtName": "THE GENESIS QUARTER",
       "entry": "/dna.html",
       "mission": "/missions.html",
-      "reward": "/achievements.html"
+      "reward": "/honors.html#record"
     },
     {
       "page": "ecosystem.html",
@@ -1009,7 +971,7 @@
       "districtName": "THE GENESIS QUARTER",
       "entry": "/ecosystem.html",
       "mission": "/missions.html",
-      "reward": "/achievements.html"
+      "reward": "/honors.html#record"
     },
     {
       "page": "elements.html",
@@ -1028,7 +990,7 @@
       "districtName": "THE VOID OBSERVATORY",
       "entry": "/elements.html",
       "mission": "/missions.html",
-      "reward": "/achievements.html"
+      "reward": "/honors.html#record"
     },
     {
       "page": "enter.html",
@@ -1047,7 +1009,7 @@
       "districtName": "THE GENESIS QUARTER",
       "entry": "/enter.html",
       "mission": "/missions.html",
-      "reward": "/achievements.html"
+      "reward": "/honors.html#record"
     },
     {
       "page": "enterprise.html",
@@ -1067,7 +1029,7 @@
       "districtName": "THE GENESIS QUARTER",
       "entry": "/enterprise.html",
       "mission": "/missions.html",
-      "reward": "/achievements.html"
+      "reward": "/honors.html#record"
     },
     {
       "page": "eternity.html",
@@ -1086,7 +1048,7 @@
       "districtName": "THE GENESIS QUARTER",
       "entry": "/eternity.html",
       "mission": "/missions.html",
-      "reward": "/achievements.html"
+      "reward": "/honors.html#record"
     },
     {
       "page": "events.html",
@@ -1105,7 +1067,7 @@
       "districtName": "THE HERITAGE ARCHIVE",
       "entry": "/events.html",
       "mission": "/missions.html",
-      "reward": "/achievements.html"
+      "reward": "/honors.html#record"
     },
     {
       "page": "evidence.html",
@@ -1124,7 +1086,7 @@
       "districtName": "THE GENESIS QUARTER",
       "entry": "/evidence.html",
       "mission": "/missions.html",
-      "reward": "/achievements.html"
+      "reward": "/honors.html#record"
     },
     {
       "page": "evolution.html",
@@ -1143,7 +1105,7 @@
       "districtName": "THE GENESIS QUARTER",
       "entry": "/evolution.html",
       "mission": "/missions.html",
-      "reward": "/achievements.html"
+      "reward": "/honors.html#record"
     },
     {
       "page": "exam.html",
@@ -1163,7 +1125,7 @@
       "districtName": "THE ACADEMY CAMPUS",
       "entry": "/exam.html",
       "mission": "/missions.html",
-      "reward": "/achievements.html"
+      "reward": "/honors.html#record"
     },
     {
       "page": "expenses.html",
@@ -1183,7 +1145,7 @@
       "districtName": "THE GENESIS QUARTER",
       "entry": "/expenses.html",
       "mission": "/missions.html",
-      "reward": "/achievements.html"
+      "reward": "/honors.html#record"
     },
     {
       "page": "factions.html",
@@ -1203,7 +1165,7 @@
       "districtName": "THE HERITAGE ARCHIVE",
       "entry": "/factions.html",
       "mission": "/missions.html",
-      "reward": "/achievements.html"
+      "reward": "/honors.html#record"
     },
     {
       "page": "family.html",
@@ -1223,7 +1185,7 @@
       "districtName": "THE HERITAGE ARCHIVE",
       "entry": "/family.html",
       "mission": "/missions.html",
-      "reward": "/achievements.html"
+      "reward": "/honors.html#record"
     },
     {
       "page": "fasting.html",
@@ -1242,7 +1204,7 @@
       "districtName": "THE GENESIS QUARTER",
       "entry": "/fasting.html",
       "mission": "/missions.html",
-      "reward": "/achievements.html"
+      "reward": "/honors.html#record"
     },
     {
       "page": "feed.html",
@@ -1262,7 +1224,7 @@
       "districtName": "THE HERITAGE ARCHIVE",
       "entry": "/feed.html",
       "mission": "/missions.html",
-      "reward": "/achievements.html"
+      "reward": "/honors.html#record"
     },
     {
       "page": "flashcard.html",
@@ -1282,7 +1244,7 @@
       "districtName": "THE ACADEMY CAMPUS",
       "entry": "/flashcard.html",
       "mission": "/missions.html",
-      "reward": "/achievements.html"
+      "reward": "/honors.html#record"
     },
     {
       "page": "focus.html",
@@ -1301,7 +1263,7 @@
       "districtName": "THE GENESIS QUARTER",
       "entry": "/focus.html",
       "mission": "/missions.html",
-      "reward": "/achievements.html"
+      "reward": "/honors.html#record"
     },
     {
       "page": "forge.html",
@@ -1321,7 +1283,7 @@
       "districtName": "THE GENESIS QUARTER",
       "entry": "/forge.html",
       "mission": "/missions.html",
-      "reward": "/achievements.html"
+      "reward": "/honors.html#record"
     },
     {
       "page": "frontend/platform/platform.html",
@@ -1340,7 +1302,7 @@
       "districtName": "THE GENESIS QUARTER",
       "entry": "/frontend/platform/platform.html",
       "mission": "/missions.html",
-      "reward": "/achievements.html"
+      "reward": "/honors.html#record"
     },
     {
       "page": "gaming.html",
@@ -1379,7 +1341,7 @@
       "districtName": "THE GENESIS QUARTER",
       "entry": "/gateway.html",
       "mission": "/missions.html",
-      "reward": "/achievements.html"
+      "reward": "/honors.html#record"
     },
     {
       "page": "governance.html",
@@ -1399,7 +1361,7 @@
       "districtName": "THE GENESIS QUARTER",
       "entry": "/governance.html",
       "mission": "/missions.html",
-      "reward": "/achievements.html"
+      "reward": "/honors.html#record"
     },
     {
       "page": "grades.html",
@@ -1419,7 +1381,7 @@
       "districtName": "THE ACADEMY CAMPUS",
       "entry": "/grades.html",
       "mission": "/missions.html",
-      "reward": "/achievements.html"
+      "reward": "/honors.html#record"
     },
     {
       "page": "graph-admin.html",
@@ -1439,7 +1401,7 @@
       "districtName": "THE INTELLIGENCE HUB",
       "entry": "/graph-admin.html",
       "mission": "/missions.html",
-      "reward": "/achievements.html"
+      "reward": "/honors.html#record"
     },
     {
       "page": "graph-anomalies.html",
@@ -1459,7 +1421,7 @@
       "districtName": "THE INTELLIGENCE HUB",
       "entry": "/graph-anomalies.html",
       "mission": "/missions.html",
-      "reward": "/achievements.html"
+      "reward": "/honors.html#record"
     },
     {
       "page": "graph-centrality.html",
@@ -1479,7 +1441,7 @@
       "districtName": "THE INTELLIGENCE HUB",
       "entry": "/graph-centrality.html",
       "mission": "/missions.html",
-      "reward": "/achievements.html"
+      "reward": "/honors.html#record"
     },
     {
       "page": "graph-evidence.html",
@@ -1499,7 +1461,7 @@
       "districtName": "THE INTELLIGENCE HUB",
       "entry": "/graph-evidence.html",
       "mission": "/missions.html",
-      "reward": "/achievements.html"
+      "reward": "/honors.html#record"
     },
     {
       "page": "graph-explorer.html",
@@ -1519,7 +1481,7 @@
       "districtName": "THE INTELLIGENCE HUB",
       "entry": "/graph-explorer.html",
       "mission": "/missions.html",
-      "reward": "/achievements.html"
+      "reward": "/honors.html#record"
     },
     {
       "page": "graph-timeline.html",
@@ -1539,7 +1501,7 @@
       "districtName": "THE INTELLIGENCE HUB",
       "entry": "/graph-timeline.html",
       "mission": "/missions.html",
-      "reward": "/achievements.html"
+      "reward": "/honors.html#record"
     },
     {
       "page": "graph.html",
@@ -1559,7 +1521,7 @@
       "districtName": "THE INTELLIGENCE HUB",
       "entry": "/graph.html",
       "mission": "/missions.html",
-      "reward": "/achievements.html"
+      "reward": "/honors.html#record"
     },
     {
       "page": "graphify.html",
@@ -1579,7 +1541,7 @@
       "districtName": "THE INTELLIGENCE HUB",
       "entry": "/graphify.html",
       "mission": "/missions.html",
-      "reward": "/achievements.html"
+      "reward": "/honors.html#record"
     },
     {
       "page": "gratitude.html",
@@ -1598,7 +1560,7 @@
       "districtName": "THE GENESIS QUARTER",
       "entry": "/gratitude.html",
       "mission": "/missions.html",
-      "reward": "/achievements.html"
+      "reward": "/honors.html#record"
     },
     {
       "page": "guide.html",
@@ -1617,7 +1579,7 @@
       "districtName": "THE GENESIS QUARTER",
       "entry": "/guide.html",
       "mission": "/missions.html",
-      "reward": "/achievements.html"
+      "reward": "/honors.html#record"
     },
     {
       "page": "habits.html",
@@ -1636,7 +1598,7 @@
       "districtName": "THE WELLNESS DISTRICT",
       "entry": "/habits.html",
       "mission": "/missions.html",
-      "reward": "/achievements.html"
+      "reward": "/honors.html#record"
     },
     {
       "page": "hall.html",
@@ -1655,7 +1617,7 @@
       "districtName": "THE MEDIA CITADEL",
       "entry": "/hall.html",
       "mission": "/missions.html",
-      "reward": "/achievements.html"
+      "reward": "/honors.html#record"
     },
     {
       "page": "health.html",
@@ -1674,7 +1636,7 @@
       "districtName": "THE WELLNESS DISTRICT",
       "entry": "/health.html",
       "mission": "/missions.html",
-      "reward": "/achievements.html"
+      "reward": "/honors.html#record"
     },
     {
       "page": "healthz.html",
@@ -1693,7 +1655,7 @@
       "districtName": "THE GENESIS QUARTER",
       "entry": "/healthz.html",
       "mission": "/missions.html",
-      "reward": "/achievements.html"
+      "reward": "/honors.html#record"
     },
     {
       "page": "hercules.html",
@@ -1712,7 +1674,7 @@
       "districtName": "THE GENESIS QUARTER",
       "entry": "/hercules.html",
       "mission": "/missions.html",
-      "reward": "/achievements.html"
+      "reward": "/honors.html#record"
     },
     {
       "page": "heritage.html",
@@ -1732,7 +1694,7 @@
       "districtName": "THE MEDIA CITADEL",
       "entry": "/heritage.html",
       "mission": "/missions.html",
-      "reward": "/achievements.html"
+      "reward": "/honors.html#record"
     },
     {
       "page": "honors.html",
@@ -1751,7 +1713,7 @@
       "districtName": "THE GAME ARENA",
       "entry": "/honors.html",
       "mission": "/missions.html",
-      "reward": "/achievements.html"
+      "reward": "/honors.html#record"
     },
     {
       "page": "horoscope.html",
@@ -1770,7 +1732,7 @@
       "districtName": "THE GENESIS QUARTER",
       "entry": "/horoscope.html",
       "mission": "/missions.html",
-      "reward": "/achievements.html"
+      "reward": "/honors.html#record"
     },
     {
       "page": "houses.html",
@@ -1789,7 +1751,7 @@
       "districtName": "THE GENESIS QUARTER",
       "entry": "/houses.html",
       "mission": "/missions.html",
-      "reward": "/achievements.html"
+      "reward": "/honors.html#record"
     },
     {
       "page": "identity.html",
@@ -1808,7 +1770,7 @@
       "districtName": "THE GENESIS QUARTER",
       "entry": "/identity.html",
       "mission": "/missions.html",
-      "reward": "/achievements.html"
+      "reward": "/honors.html#record"
     },
     {
       "page": "income.html",
@@ -1828,7 +1790,7 @@
       "districtName": "THE GENESIS QUARTER",
       "entry": "/income.html",
       "mission": "/missions.html",
-      "reward": "/achievements.html"
+      "reward": "/honors.html#record"
     },
     {
       "page": "index.html",
@@ -1847,7 +1809,7 @@
       "districtName": "THE GENESIS QUARTER",
       "entry": "/index.html",
       "mission": "/missions.html",
-      "reward": "/achievements.html"
+      "reward": "/honors.html#record"
     },
     {
       "page": "intelligence.html",
@@ -1867,7 +1829,7 @@
       "districtName": "THE INTELLIGENCE HUB",
       "entry": "/intelligence.html",
       "mission": "/missions.html",
-      "reward": "/achievements.html"
+      "reward": "/honors.html#record"
     },
     {
       "page": "interface-omni.html",
@@ -1886,7 +1848,7 @@
       "districtName": "THE GENESIS QUARTER",
       "entry": "/interface-omni.html",
       "mission": "/missions.html",
-      "reward": "/achievements.html"
+      "reward": "/honors.html#record"
     },
     {
       "page": "investment.html",
@@ -1906,7 +1868,7 @@
       "districtName": "THE GENESIS QUARTER",
       "entry": "/investment.html",
       "mission": "/missions.html",
-      "reward": "/achievements.html"
+      "reward": "/honors.html#record"
     },
     {
       "page": "journal.html",
@@ -1925,7 +1887,7 @@
       "districtName": "THE WELLNESS DISTRICT",
       "entry": "/journal.html",
       "mission": "/missions.html",
-      "reward": "/achievements.html"
+      "reward": "/honors.html#record"
     },
     {
       "page": "kings.html",
@@ -1944,7 +1906,7 @@
       "districtName": "THE GENESIS QUARTER",
       "entry": "/kings.html",
       "mission": "/missions.html",
-      "reward": "/achievements.html"
+      "reward": "/honors.html#record"
     },
     {
       "page": "knowledge.html",
@@ -1964,7 +1926,7 @@
       "districtName": "THE ACADEMY CAMPUS",
       "entry": "/knowledge.html",
       "mission": "/missions.html",
-      "reward": "/achievements.html"
+      "reward": "/honors.html#record"
     },
     {
       "page": "kyc.html",
@@ -1984,7 +1946,7 @@
       "districtName": "THE GENESIS QUARTER",
       "entry": "/kyc.html",
       "mission": "/missions.html",
-      "reward": "/achievements.html"
+      "reward": "/honors.html#record"
     },
     {
       "page": "lab.html",
@@ -2004,7 +1966,7 @@
       "districtName": "THE GENESIS QUARTER",
       "entry": "/lab.html",
       "mission": "/missions.html",
-      "reward": "/achievements.html"
+      "reward": "/honors.html#record"
     },
     {
       "page": "leaderboard.html",
@@ -2044,7 +2006,7 @@
       "districtName": "THE GENESIS QUARTER",
       "entry": "/ledger.html",
       "mission": "/missions.html",
-      "reward": "/achievements.html"
+      "reward": "/honors.html#record"
     },
     {
       "page": "levels.html",
@@ -2063,7 +2025,7 @@
       "districtName": "THE GENESIS QUARTER",
       "entry": "/levels.html",
       "mission": "/missions.html",
-      "reward": "/achievements.html"
+      "reward": "/honors.html#record"
     },
     {
       "page": "library.html",
@@ -2083,7 +2045,7 @@
       "districtName": "THE ACADEMY CAMPUS",
       "entry": "/library.html",
       "mission": "/missions.html",
-      "reward": "/achievements.html"
+      "reward": "/honors.html#record"
     },
     {
       "page": "maintenance.html",
@@ -2103,7 +2065,7 @@
       "districtName": "THE INTELLIGENCE HUB",
       "entry": "/maintenance.html",
       "mission": "/missions.html",
-      "reward": "/achievements.html"
+      "reward": "/honors.html#record"
     },
     {
       "page": "map.html",
@@ -2122,7 +2084,7 @@
       "districtName": "THE VOID OBSERVATORY",
       "entry": "/map.html",
       "mission": "/missions.html",
-      "reward": "/achievements.html"
+      "reward": "/honors.html#record"
     },
     {
       "page": "marketing.html",
@@ -2141,7 +2103,7 @@
       "districtName": "THE GENESIS QUARTER",
       "entry": "/marketing.html",
       "mission": "/missions.html",
-      "reward": "/achievements.html"
+      "reward": "/honors.html#record"
     },
     {
       "page": "marketplace.html",
@@ -2161,7 +2123,7 @@
       "districtName": "THE SOVEREIGN EXCHANGE",
       "entry": "/marketplace.html",
       "mission": "/missions.html",
-      "reward": "/achievements.html"
+      "reward": "/honors.html#record"
     },
     {
       "page": "matrix.html",
@@ -2180,7 +2142,7 @@
       "districtName": "THE VOID OBSERVATORY",
       "entry": "/matrix.html",
       "mission": "/missions.html",
-      "reward": "/achievements.html"
+      "reward": "/honors.html#record"
     },
     {
       "page": "media.html",
@@ -2200,7 +2162,7 @@
       "districtName": "THE MEDIA CITADEL",
       "entry": "/media.html",
       "mission": "/missions.html",
-      "reward": "/achievements.html"
+      "reward": "/honors.html#record"
     },
     {
       "page": "membership.html",
@@ -2219,7 +2181,7 @@
       "districtName": "THE GENESIS QUARTER",
       "entry": "/membership.html",
       "mission": "/missions.html",
-      "reward": "/achievements.html"
+      "reward": "/honors.html#record"
     },
     {
       "page": "mentors.html",
@@ -2238,7 +2200,7 @@
       "districtName": "THE GENESIS QUARTER",
       "entry": "/mentors.html",
       "mission": "/missions.html",
-      "reward": "/achievements.html"
+      "reward": "/honors.html#record"
     },
     {
       "page": "mindmap.html",
@@ -2257,7 +2219,7 @@
       "districtName": "THE GENESIS QUARTER",
       "entry": "/mindmap.html",
       "mission": "/missions.html",
-      "reward": "/achievements.html"
+      "reward": "/honors.html#record"
     },
     {
       "page": "mirror.html",
@@ -2276,7 +2238,7 @@
       "districtName": "THE GENESIS QUARTER",
       "entry": "/mirror.html",
       "mission": "/missions.html",
-      "reward": "/achievements.html"
+      "reward": "/honors.html#record"
     },
     {
       "page": "missions.html",
@@ -2295,7 +2257,7 @@
       "districtName": "THE GENESIS QUARTER",
       "entry": "/missions.html",
       "mission": "/missions.html",
-      "reward": "/achievements.html"
+      "reward": "/honors.html#record"
     },
     {
       "page": "monitoring-dashboard.html",
@@ -2314,7 +2276,7 @@
       "districtName": "THE GENESIS QUARTER",
       "entry": "/monitoring-dashboard.html",
       "mission": "/missions.html",
-      "reward": "/achievements.html"
+      "reward": "/honors.html#record"
     },
     {
       "page": "mood.html",
@@ -2333,7 +2295,7 @@
       "districtName": "THE WELLNESS DISTRICT",
       "entry": "/mood.html",
       "mission": "/missions.html",
-      "reward": "/achievements.html"
+      "reward": "/honors.html#record"
     },
     {
       "page": "movies.html",
@@ -2352,7 +2314,7 @@
       "districtName": "THE GENESIS QUARTER",
       "entry": "/movies.html",
       "mission": "/missions.html",
-      "reward": "/achievements.html"
+      "reward": "/honors.html#record"
     },
     {
       "page": "network.html",
@@ -2371,7 +2333,7 @@
       "districtName": "THE GENESIS QUARTER",
       "entry": "/network.html",
       "mission": "/missions.html",
-      "reward": "/achievements.html"
+      "reward": "/honors.html#record"
     },
     {
       "page": "news.html",
@@ -2390,7 +2352,7 @@
       "districtName": "THE GENESIS QUARTER",
       "entry": "/news.html",
       "mission": "/missions.html",
-      "reward": "/achievements.html"
+      "reward": "/honors.html#record"
     },
     {
       "page": "nexus.html",
@@ -2409,7 +2371,7 @@
       "districtName": "THE GENESIS QUARTER",
       "entry": "/nexus.html",
       "mission": "/missions.html",
-      "reward": "/achievements.html"
+      "reward": "/honors.html#record"
     },
     {
       "page": "notes.html",
@@ -2428,7 +2390,7 @@
       "districtName": "THE GENESIS QUARTER",
       "entry": "/notes.html",
       "mission": "/missions.html",
-      "reward": "/achievements.html"
+      "reward": "/honors.html#record"
     },
     {
       "page": "notifications.html",
@@ -2447,7 +2409,7 @@
       "districtName": "THE GENESIS QUARTER",
       "entry": "/notifications.html",
       "mission": "/missions.html",
-      "reward": "/achievements.html"
+      "reward": "/honors.html#record"
     },
     {
       "page": "nutrition.html",
@@ -2466,7 +2428,7 @@
       "districtName": "THE WELLNESS DISTRICT",
       "entry": "/nutrition.html",
       "mission": "/missions.html",
-      "reward": "/achievements.html"
+      "reward": "/honors.html#record"
     },
     {
       "page": "oath.html",
@@ -2485,7 +2447,7 @@
       "districtName": "THE GENESIS QUARTER",
       "entry": "/oath.html",
       "mission": "/missions.html",
-      "reward": "/achievements.html"
+      "reward": "/honors.html#record"
     },
     {
       "page": "observatory.html",
@@ -2504,7 +2466,7 @@
       "districtName": "THE INTELLIGENCE HUB",
       "entry": "/observatory.html",
       "mission": "/missions.html",
-      "reward": "/achievements.html"
+      "reward": "/honors.html#record"
     },
     {
       "page": "offline.html",
@@ -2523,7 +2485,7 @@
       "districtName": "THE GENESIS QUARTER",
       "entry": "/offline.html",
       "mission": "/missions.html",
-      "reward": "/achievements.html"
+      "reward": "/honors.html#record"
     },
     {
       "page": "ops.html",
@@ -2542,7 +2504,7 @@
       "districtName": "THE GENESIS QUARTER",
       "entry": "/ops.html",
       "mission": "/missions.html",
-      "reward": "/achievements.html"
+      "reward": "/honors.html#record"
     },
     {
       "page": "oracle.html",
@@ -2562,7 +2524,7 @@
       "districtName": "THE INTELLIGENCE HUB",
       "entry": "/oracle.html",
       "mission": "/missions.html",
-      "reward": "/achievements.html"
+      "reward": "/honors.html#record"
     },
     {
       "page": "pantheons.html",
@@ -2581,7 +2543,7 @@
       "districtName": "THE GENESIS QUARTER",
       "entry": "/pantheons.html",
       "mission": "/missions.html",
-      "reward": "/achievements.html"
+      "reward": "/honors.html#record"
     },
     {
       "page": "passport.html",
@@ -2600,7 +2562,7 @@
       "districtName": "THE GENESIS QUARTER",
       "entry": "/passport.html",
       "mission": "/missions.html",
-      "reward": "/achievements.html"
+      "reward": "/honors.html#record"
     },
     {
       "page": "pending.html",
@@ -2619,7 +2581,7 @@
       "districtName": "THE GENESIS QUARTER",
       "entry": "/pending.html",
       "mission": "/missions.html",
-      "reward": "/achievements.html"
+      "reward": "/honors.html#record"
     },
     {
       "page": "phases.html",
@@ -2638,7 +2600,7 @@
       "districtName": "THE GENESIS QUARTER",
       "entry": "/phases.html",
       "mission": "/missions.html",
-      "reward": "/achievements.html"
+      "reward": "/honors.html#record"
     },
     {
       "page": "physiology.html",
@@ -2657,7 +2619,7 @@
       "districtName": "THE GENESIS QUARTER",
       "entry": "/physiology.html",
       "mission": "/missions.html",
-      "reward": "/achievements.html"
+      "reward": "/honors.html#record"
     },
     {
       "page": "points.html",
@@ -2676,7 +2638,7 @@
       "districtName": "THE GENESIS QUARTER",
       "entry": "/points.html",
       "mission": "/missions.html",
-      "reward": "/achievements.html"
+      "reward": "/honors.html#record"
     },
     {
       "page": "portfolio.html",
@@ -2696,7 +2658,7 @@
       "districtName": "THE SOVEREIGN EXCHANGE",
       "entry": "/portfolio.html",
       "mission": "/missions.html",
-      "reward": "/achievements.html"
+      "reward": "/honors.html#record"
     },
     {
       "page": "prediction.html",
@@ -2716,7 +2678,7 @@
       "districtName": "THE VOID OBSERVATORY",
       "entry": "/prediction.html",
       "mission": "/missions.html",
-      "reward": "/achievements.html"
+      "reward": "/honors.html#record"
     },
     {
       "page": "principles.html",
@@ -2735,7 +2697,7 @@
       "districtName": "THE GENESIS QUARTER",
       "entry": "/principles.html",
       "mission": "/missions.html",
-      "reward": "/achievements.html"
+      "reward": "/honors.html#record"
     },
     {
       "page": "privacy.html",
@@ -2754,7 +2716,7 @@
       "districtName": "THE GENESIS QUARTER",
       "entry": "/privacy.html",
       "mission": "/missions.html",
-      "reward": "/achievements.html"
+      "reward": "/honors.html#record"
     },
     {
       "page": "profile.html",
@@ -2773,7 +2735,7 @@
       "districtName": "THE GENESIS QUARTER",
       "entry": "/profile.html",
       "mission": "/missions.html",
-      "reward": "/achievements.html"
+      "reward": "/honors.html#record"
     },
     {
       "page": "project-studio.html",
@@ -2793,7 +2755,7 @@
       "districtName": "THE GENESIS QUARTER",
       "entry": "/project-studio.html",
       "mission": "/missions.html",
-      "reward": "/achievements.html"
+      "reward": "/honors.html#record"
     },
     {
       "page": "projects.html",
@@ -2813,7 +2775,7 @@
       "districtName": "THE GENESIS QUARTER",
       "entry": "/projects.html",
       "mission": "/missions.html",
-      "reward": "/achievements.html"
+      "reward": "/honors.html#record"
     },
     {
       "page": "publications.html",
@@ -2832,7 +2794,7 @@
       "districtName": "THE MEDIA CITADEL",
       "entry": "/publications.html",
       "mission": "/missions.html",
-      "reward": "/achievements.html"
+      "reward": "/honors.html#record"
     },
     {
       "page": "publishing.html",
@@ -2852,7 +2814,7 @@
       "districtName": "THE GENESIS QUARTER",
       "entry": "/publishing.html",
       "mission": "/missions.html",
-      "reward": "/achievements.html"
+      "reward": "/honors.html#record"
     },
     {
       "page": "pulse.html",
@@ -2871,7 +2833,7 @@
       "districtName": "THE GENESIS QUARTER",
       "entry": "/pulse.html",
       "mission": "/missions.html",
-      "reward": "/achievements.html"
+      "reward": "/honors.html#record"
     },
     {
       "page": "queue.html",
@@ -2890,7 +2852,7 @@
       "districtName": "THE GENESIS QUARTER",
       "entry": "/queue.html",
       "mission": "/missions.html",
-      "reward": "/achievements.html"
+      "reward": "/honors.html#record"
     },
     {
       "page": "quotes.html",
@@ -2909,7 +2871,7 @@
       "districtName": "THE GENESIS QUARTER",
       "entry": "/quotes.html",
       "mission": "/missions.html",
-      "reward": "/achievements.html"
+      "reward": "/honors.html#record"
     },
     {
       "page": "reading.html",
@@ -2928,7 +2890,7 @@
       "districtName": "THE ACADEMY CAMPUS",
       "entry": "/reading.html",
       "mission": "/missions.html",
-      "reward": "/achievements.html"
+      "reward": "/honors.html#record"
     },
     {
       "page": "realm.html",
@@ -2947,7 +2909,7 @@
       "districtName": "THE VOID OBSERVATORY",
       "entry": "/realm.html",
       "mission": "/missions.html",
-      "reward": "/achievements.html"
+      "reward": "/honors.html#record"
     },
     {
       "page": "realms.html",
@@ -2966,7 +2928,7 @@
       "districtName": "THE GENESIS QUARTER",
       "entry": "/realms.html",
       "mission": "/missions.html",
-      "reward": "/achievements.html"
+      "reward": "/honors.html#record"
     },
     {
       "page": "recovery.html",
@@ -2985,7 +2947,7 @@
       "districtName": "THE GENESIS QUARTER",
       "entry": "/recovery.html",
       "mission": "/missions.html",
-      "reward": "/achievements.html"
+      "reward": "/honors.html#record"
     },
     {
       "page": "replay.html",
@@ -3004,7 +2966,7 @@
       "districtName": "THE GENESIS QUARTER",
       "entry": "/replay.html",
       "mission": "/missions.html",
-      "reward": "/achievements.html"
+      "reward": "/honors.html#record"
     },
     {
       "page": "research.html",
@@ -3024,7 +2986,7 @@
       "districtName": "THE INTELLIGENCE HUB",
       "entry": "/research.html",
       "mission": "/missions.html",
-      "reward": "/achievements.html"
+      "reward": "/honors.html#record"
     },
     {
       "page": "reset.html",
@@ -3043,7 +3005,7 @@
       "districtName": "THE GENESIS QUARTER",
       "entry": "/reset.html",
       "mission": "/missions.html",
-      "reward": "/achievements.html"
+      "reward": "/honors.html#record"
     },
     {
       "page": "revenue.html",
@@ -3062,7 +3024,7 @@
       "districtName": "THE GENESIS QUARTER",
       "entry": "/revenue.html",
       "mission": "/missions.html",
-      "reward": "/achievements.html"
+      "reward": "/honors.html#record"
     },
     {
       "page": "rituals.html",
@@ -3081,7 +3043,7 @@
       "districtName": "THE GENESIS QUARTER",
       "entry": "/rituals.html",
       "mission": "/missions.html",
-      "reward": "/achievements.html"
+      "reward": "/honors.html#record"
     },
     {
       "page": "roadmap.html",
@@ -3100,7 +3062,7 @@
       "districtName": "THE GENESIS QUARTER",
       "entry": "/roadmap.html",
       "mission": "/missions.html",
-      "reward": "/achievements.html"
+      "reward": "/honors.html#record"
     },
     {
       "page": "root/audit-report.html",
@@ -3119,7 +3081,7 @@
       "districtName": "THE GENESIS QUARTER",
       "entry": "/root/audit-report.html",
       "mission": "/missions.html",
-      "reward": "/achievements.html"
+      "reward": "/honors.html#record"
     },
     {
       "page": "root/dashboard/dashboard.html",
@@ -3138,7 +3100,7 @@
       "districtName": "THE GENESIS QUARTER",
       "entry": "/root/dashboard/dashboard.html",
       "mission": "/missions.html",
-      "reward": "/achievements.html"
+      "reward": "/honors.html#record"
     },
     {
       "page": "root/portal.html",
@@ -3157,7 +3119,7 @@
       "districtName": "THE GENESIS QUARTER",
       "entry": "/root/portal.html",
       "mission": "/missions.html",
-      "reward": "/achievements.html"
+      "reward": "/honors.html#record"
     },
     {
       "page": "rune.html",
@@ -3176,7 +3138,7 @@
       "districtName": "THE GENESIS QUARTER",
       "entry": "/rune.html",
       "mission": "/missions.html",
-      "reward": "/achievements.html"
+      "reward": "/honors.html#record"
     },
     {
       "page": "sculpture.html",
@@ -3195,7 +3157,7 @@
       "districtName": "THE GENESIS QUARTER",
       "entry": "/sculpture.html",
       "mission": "/missions.html",
-      "reward": "/achievements.html"
+      "reward": "/honors.html#record"
     },
     {
       "page": "search.html",
@@ -3215,7 +3177,7 @@
       "districtName": "THE INTELLIGENCE HUB",
       "entry": "/search.html",
       "mission": "/missions.html",
-      "reward": "/achievements.html"
+      "reward": "/honors.html#record"
     },
     {
       "page": "series.html",
@@ -3235,7 +3197,7 @@
       "districtName": "THE MEDIA CITADEL",
       "entry": "/series.html",
       "mission": "/missions.html",
-      "reward": "/achievements.html"
+      "reward": "/honors.html#record"
     },
     {
       "page": "services.html",
@@ -3255,7 +3217,7 @@
       "districtName": "THE SOVEREIGN EXCHANGE",
       "entry": "/services.html",
       "mission": "/missions.html",
-      "reward": "/achievements.html"
+      "reward": "/honors.html#record"
     },
     {
       "page": "settings.html",
@@ -3275,7 +3237,7 @@
       "districtName": "THE GENESIS QUARTER",
       "entry": "/settings.html",
       "mission": "/missions.html",
-      "reward": "/achievements.html"
+      "reward": "/honors.html#record"
     },
     {
       "page": "sigil.html",
@@ -3294,7 +3256,7 @@
       "districtName": "THE GENESIS QUARTER",
       "entry": "/sigil.html",
       "mission": "/missions.html",
-      "reward": "/achievements.html"
+      "reward": "/honors.html#record"
     },
     {
       "page": "sigma.html",
@@ -3313,7 +3275,7 @@
       "districtName": "THE GENESIS QUARTER",
       "entry": "/sigma.html",
       "mission": "/missions.html",
-      "reward": "/achievements.html"
+      "reward": "/honors.html#record"
     },
     {
       "page": "signal.html",
@@ -3332,7 +3294,7 @@
       "districtName": "THE GENESIS QUARTER",
       "entry": "/signal.html",
       "mission": "/missions.html",
-      "reward": "/achievements.html"
+      "reward": "/honors.html#record"
     },
     {
       "page": "skills.html",
@@ -3351,7 +3313,7 @@
       "districtName": "THE ACADEMY CAMPUS",
       "entry": "/skills.html",
       "mission": "/missions.html",
-      "reward": "/achievements.html"
+      "reward": "/honors.html#record"
     },
     {
       "page": "sleep.html",
@@ -3370,7 +3332,7 @@
       "districtName": "THE WELLNESS DISTRICT",
       "entry": "/sleep.html",
       "mission": "/missions.html",
-      "reward": "/achievements.html"
+      "reward": "/honors.html#record"
     },
     {
       "page": "social.html",
@@ -3390,7 +3352,7 @@
       "districtName": "THE HERITAGE ARCHIVE",
       "entry": "/social.html",
       "mission": "/missions.html",
-      "reward": "/achievements.html"
+      "reward": "/honors.html#record"
     },
     {
       "page": "sovereign-ai.html",
@@ -3410,7 +3372,7 @@
       "districtName": "THE INTELLIGENCE HUB",
       "entry": "/sovereign-ai.html",
       "mission": "/missions.html",
-      "reward": "/achievements.html"
+      "reward": "/honors.html#record"
     },
     {
       "page": "sovereign-covenant.html",
@@ -3430,7 +3392,7 @@
       "districtName": "THE GENESIS QUARTER",
       "entry": "/sovereign-covenant.html",
       "mission": "/missions.html",
-      "reward": "/achievements.html"
+      "reward": "/honors.html#record"
     },
     {
       "page": "sovereigns.html",
@@ -3449,7 +3411,7 @@
       "districtName": "THE HERITAGE ARCHIVE",
       "entry": "/sovereigns.html",
       "mission": "/missions.html",
-      "reward": "/achievements.html"
+      "reward": "/honors.html#record"
     },
     {
       "page": "stoic.html",
@@ -3468,7 +3430,7 @@
       "districtName": "THE GENESIS QUARTER",
       "entry": "/stoic.html",
       "mission": "/missions.html",
-      "reward": "/achievements.html"
+      "reward": "/honors.html#record"
     },
     {
       "page": "studio.html",
@@ -3487,7 +3449,7 @@
       "districtName": "THE GENESIS QUARTER",
       "entry": "/studio.html",
       "mission": "/missions.html",
-      "reward": "/achievements.html"
+      "reward": "/honors.html#record"
     },
     {
       "page": "subscriptions.html",
@@ -3506,7 +3468,7 @@
       "districtName": "THE SOVEREIGN EXCHANGE",
       "entry": "/subscriptions.html",
       "mission": "/missions.html",
-      "reward": "/achievements.html"
+      "reward": "/honors.html#record"
     },
     {
       "page": "targets.html",
@@ -3525,7 +3487,7 @@
       "districtName": "THE GENESIS QUARTER",
       "entry": "/targets.html",
       "mission": "/missions.html",
-      "reward": "/achievements.html"
+      "reward": "/honors.html#record"
     },
     {
       "page": "terms.html",
@@ -3545,7 +3507,7 @@
       "districtName": "THE GENESIS QUARTER",
       "entry": "/terms.html",
       "mission": "/missions.html",
-      "reward": "/achievements.html"
+      "reward": "/honors.html#record"
     },
     {
       "page": "time.html",
@@ -3564,7 +3526,7 @@
       "districtName": "THE GENESIS QUARTER",
       "entry": "/time.html",
       "mission": "/missions.html",
-      "reward": "/achievements.html"
+      "reward": "/honors.html#record"
     },
     {
       "page": "trailers.html",
@@ -3584,7 +3546,7 @@
       "districtName": "THE MEDIA CITADEL",
       "entry": "/trailers.html",
       "mission": "/missions.html",
-      "reward": "/achievements.html"
+      "reward": "/honors.html#record"
     },
     {
       "page": "travel.html",
@@ -3603,7 +3565,7 @@
       "districtName": "THE GENESIS QUARTER",
       "entry": "/travel.html",
       "mission": "/missions.html",
-      "reward": "/achievements.html"
+      "reward": "/honors.html#record"
     },
     {
       "page": "treasury.html",
@@ -3623,7 +3585,7 @@
       "districtName": "THE GENESIS QUARTER",
       "entry": "/treasury.html",
       "mission": "/missions.html",
-      "reward": "/achievements.html"
+      "reward": "/honors.html#record"
     },
     {
       "page": "triads.html",
@@ -3642,7 +3604,7 @@
       "districtName": "THE GENESIS QUARTER",
       "entry": "/triads.html",
       "mission": "/missions.html",
-      "reward": "/achievements.html"
+      "reward": "/honors.html#record"
     },
     {
       "page": "tribe.html",
@@ -3661,7 +3623,7 @@
       "districtName": "THE HERITAGE ARCHIVE",
       "entry": "/tribe.html",
       "mission": "/missions.html",
-      "reward": "/achievements.html"
+      "reward": "/honors.html#record"
     },
     {
       "page": "universe.html",
@@ -3680,7 +3642,7 @@
       "districtName": "THE VOID OBSERVATORY",
       "entry": "/universe.html",
       "mission": "/missions.html",
-      "reward": "/achievements.html"
+      "reward": "/honors.html#record"
     },
     {
       "page": "vault.html",
@@ -3700,7 +3662,7 @@
       "districtName": "THE GENESIS QUARTER",
       "entry": "/vault.html",
       "mission": "/missions.html",
-      "reward": "/achievements.html"
+      "reward": "/honors.html#record"
     },
     {
       "page": "verify-deployment.html",
@@ -3719,7 +3681,7 @@
       "districtName": "THE GENESIS QUARTER",
       "entry": "/verify-deployment.html",
       "mission": "/missions.html",
-      "reward": "/achievements.html"
+      "reward": "/honors.html#record"
     },
     {
       "page": "verify-modules.html",
@@ -3738,7 +3700,7 @@
       "districtName": "THE GENESIS QUARTER",
       "entry": "/verify-modules.html",
       "mission": "/missions.html",
-      "reward": "/achievements.html"
+      "reward": "/honors.html#record"
     },
     {
       "page": "vision.html",
@@ -3757,7 +3719,7 @@
       "districtName": "THE GENESIS QUARTER",
       "entry": "/vision.html",
       "mission": "/missions.html",
-      "reward": "/achievements.html"
+      "reward": "/honors.html#record"
     },
     {
       "page": "visual-atlas.html",
@@ -3776,7 +3738,7 @@
       "districtName": "THE GENESIS QUARTER",
       "entry": "/visual-atlas.html",
       "mission": "/missions.html",
-      "reward": "/achievements.html"
+      "reward": "/honors.html#record"
     },
     {
       "page": "vocabulary.html",
@@ -3795,7 +3757,7 @@
       "districtName": "THE GENESIS QUARTER",
       "entry": "/vocabulary.html",
       "mission": "/missions.html",
-      "reward": "/achievements.html"
+      "reward": "/honors.html#record"
     },
     {
       "page": "wallet.html",
@@ -3815,7 +3777,7 @@
       "districtName": "THE SOVEREIGN EXCHANGE",
       "entry": "/wallet.html",
       "mission": "/missions.html",
-      "reward": "/achievements.html"
+      "reward": "/honors.html#record"
     },
     {
       "page": "water.html",
@@ -3834,7 +3796,7 @@
       "districtName": "THE GENESIS QUARTER",
       "entry": "/water.html",
       "mission": "/missions.html",
-      "reward": "/achievements.html"
+      "reward": "/honors.html#record"
     },
     {
       "page": "wealth.html",
@@ -3853,7 +3815,7 @@
       "districtName": "THE GENESIS QUARTER",
       "entry": "/wealth.html",
       "mission": "/missions.html",
-      "reward": "/achievements.html"
+      "reward": "/honors.html#record"
     },
     {
       "page": "web/templates/admin_console.html",
@@ -3873,7 +3835,7 @@
       "districtName": "THE GENESIS QUARTER",
       "entry": "/web/templates/admin_console.html",
       "mission": "/missions.html",
-      "reward": "/achievements.html"
+      "reward": "/honors.html#record"
     },
     {
       "page": "web/templates/leaderboard.html",
@@ -3912,7 +3874,7 @@
       "districtName": "THE GENESIS QUARTER",
       "entry": "/web/templates/sovereign_health.html",
       "mission": "/missions.html",
-      "reward": "/achievements.html"
+      "reward": "/honors.html#record"
     },
     {
       "page": "web/templates/system_health.html",
@@ -3932,7 +3894,7 @@
       "districtName": "THE GENESIS QUARTER",
       "entry": "/web/templates/system_health.html",
       "mission": "/missions.html",
-      "reward": "/achievements.html"
+      "reward": "/honors.html#record"
     },
     {
       "page": "weekly.html",
@@ -3951,7 +3913,7 @@
       "districtName": "THE GENESIS QUARTER",
       "entry": "/weekly.html",
       "mission": "/missions.html",
-      "reward": "/achievements.html"
+      "reward": "/honors.html#record"
     },
     {
       "page": "workout.html",
@@ -3970,7 +3932,7 @@
       "districtName": "THE WELLNESS DISTRICT",
       "entry": "/workout.html",
       "mission": "/missions.html",
-      "reward": "/achievements.html"
+      "reward": "/honors.html#record"
     },
     {
       "page": "world-shell.html",
@@ -3989,7 +3951,7 @@
       "districtName": "THE GENESIS QUARTER",
       "entry": "/world-shell.html",
       "mission": "/missions.html",
-      "reward": "/achievements.html"
+      "reward": "/honors.html#record"
     },
     {
       "page": "world.html",
@@ -4008,7 +3970,7 @@
       "districtName": "THE GENESIS QUARTER",
       "entry": "/world.html",
       "mission": "/missions.html",
-      "reward": "/achievements.html"
+      "reward": "/honors.html#record"
     }
   ],
   "$schema": "./page-world-actions.schema.json"

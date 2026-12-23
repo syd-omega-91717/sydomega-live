@@ -2,10 +2,10 @@
   "schema_version": 1,
   "name": "Ω Page JavaScript Binding Audit",
   "status": "STATIC_SOURCE_CORRELATION_ONLY",
-  "page_count": 243,
-  "control_count": 2407,
-  "direct_binding_count": 269,
-  "delegated_binding_count": 871,
+  "page_count": 241,
+  "control_count": 2383,
+  "direct_binding_count": 270,
+  "delegated_binding_count": 865,
   "missing_local_script_count": 0,
   "pages": [
     {
@@ -794,188 +794,6 @@
           "source": "nav.js",
           "target": "document",
           "event": "keydown"
-        }
-      ],
-      "truth_boundary": "Static source correlation only; does not prove callback execution, backend authorization, success, or production deployment."
-    },
-    {
-      "page": "achievements.html",
-      "control_count": 12,
-      "controls_with_static_direct_bindings": 0,
-      "unmatched_controls": [
-        1,
-        2,
-        3,
-        4,
-        5,
-        6,
-        7,
-        8,
-        9,
-        10,
-        11,
-        12
-      ],
-      "controls": [
-        {
-          "control_id": 1,
-          "tag": "button",
-          "id": null,
-          "classes": [
-            "act",
-            "tab-btn"
-          ],
-          "attributes": {
-            "data-tab": "board",
-            "data-tab-action": "board"
-          },
-          "type": null,
-          "name": null
-        },
-        {
-          "control_id": 2,
-          "tag": "button",
-          "id": null,
-          "classes": [
-            "tab-btn"
-          ],
-          "attributes": {
-            "data-tab": "create",
-            "data-tab-action": "create"
-          },
-          "type": null,
-          "name": null
-        },
-        {
-          "control_id": 3,
-          "tag": "button",
-          "id": null,
-          "classes": [
-            "tab-btn"
-          ],
-          "attributes": {
-            "data-tab": "log",
-            "data-tab-action": "log"
-          },
-          "type": null,
-          "name": null
-        },
-        {
-          "control_id": 4,
-          "tag": "button",
-          "id": null,
-          "classes": [
-            "tab-btn"
-          ],
-          "attributes": {
-            "data-tab": "science",
-            "data-tab-action": "science"
-          },
-          "type": null,
-          "name": null
-        },
-        {
-          "control_id": 5,
-          "tag": "input",
-          "id": "c-name",
-          "classes": [],
-          "attributes": {},
-          "type": "text",
-          "name": null
-        },
-        {
-          "control_id": 6,
-          "tag": "input",
-          "id": "c-desc",
-          "classes": [],
-          "attributes": {},
-          "type": "text",
-          "name": null
-        },
-        {
-          "control_id": 7,
-          "tag": "input",
-          "id": "c-icon",
-          "classes": [],
-          "attributes": {},
-          "type": "text",
-          "name": null
-        },
-        {
-          "control_id": 8,
-          "tag": "select",
-          "id": "c-cat",
-          "classes": [],
-          "attributes": {},
-          "type": null,
-          "name": null
-        },
-        {
-          "control_id": 9,
-          "tag": "select",
-          "id": "c-rarity",
-          "classes": [],
-          "attributes": {},
-          "type": null,
-          "name": null
-        },
-        {
-          "control_id": 10,
-          "tag": "select",
-          "id": "c-unlock",
-          "classes": [],
-          "attributes": {},
-          "type": null,
-          "name": null
-        },
-        {
-          "control_id": 11,
-          "tag": "button",
-          "id": null,
-          "classes": [
-            "btn-primary"
-          ],
-          "attributes": {},
-          "type": null,
-          "name": null
-        },
-        {
-          "control_id": 12,
-          "tag": "button",
-          "id": null,
-          "classes": [
-            "btn-secondary"
-          ],
-          "attributes": {},
-          "type": null,
-          "name": null
-        }
-      ],
-      "scripts": [
-        "bg.js",
-        "omega-analytics-init.js",
-        "omega-esc.js",
-        "omega-morph.js",
-        "omega-speed-insights-init.js"
-      ],
-      "external_scripts": [],
-      "missing_local_scripts": [],
-      "direct_bindings": [],
-      "delegated_bindings": [
-        {
-          "source": "bg.js",
-          "target": "document",
-          "event": "click"
-        },
-        {
-          "source": "bg.js",
-          "target": "document",
-          "event": "click"
-        },
-        {
-          "source": "bg.js",
-          "target": "document",
-          "event": "click"
         }
       ],
       "truth_boundary": "Static source correlation only; does not prove callback execution, backend authorization, success, or production deployment."
@@ -3716,111 +3534,6 @@
       "scripts": [
         "bg.js",
         "omega-morph.js"
-      ],
-      "external_scripts": [],
-      "missing_local_scripts": [],
-      "direct_bindings": [],
-      "delegated_bindings": [
-        {
-          "source": "bg.js",
-          "target": "document",
-          "event": "click"
-        },
-        {
-          "source": "bg.js",
-          "target": "document",
-          "event": "click"
-        },
-        {
-          "source": "bg.js",
-          "target": "document",
-          "event": "click"
-        }
-      ],
-      "truth_boundary": "Static source correlation only; does not prove callback execution, backend authorization, success, or production deployment."
-    },
-    {
-      "page": "awards.html",
-      "control_count": 6,
-      "controls_with_static_direct_bindings": 0,
-      "unmatched_controls": [
-        1,
-        2,
-        3,
-        4,
-        5,
-        6
-      ],
-      "controls": [
-        {
-          "control_id": 1,
-          "tag": "button",
-          "id": null,
-          "classes": [
-            "active",
-            "tab-btn"
-          ],
-          "attributes": {},
-          "type": null,
-          "name": null
-        },
-        {
-          "control_id": 2,
-          "tag": "button",
-          "id": null,
-          "classes": [
-            "tab-btn"
-          ],
-          "attributes": {},
-          "type": null,
-          "name": null
-        },
-        {
-          "control_id": 3,
-          "tag": "button",
-          "id": null,
-          "classes": [
-            "tab-btn"
-          ],
-          "attributes": {},
-          "type": null,
-          "name": null
-        },
-        {
-          "control_id": 4,
-          "tag": "button",
-          "id": null,
-          "classes": [
-            "tab-btn"
-          ],
-          "attributes": {},
-          "type": null,
-          "name": null
-        },
-        {
-          "control_id": 5,
-          "tag": "a",
-          "id": null,
-          "classes": [],
-          "attributes": {},
-          "type": null,
-          "name": null
-        },
-        {
-          "control_id": 6,
-          "tag": "a",
-          "id": null,
-          "classes": [],
-          "attributes": {},
-          "type": null,
-          "name": null
-        }
-      ],
-      "scripts": [
-        "bg.js",
-        "omega-analytics-init.js",
-        "omega-morph.js",
-        "omega-speed-insights-init.js"
       ],
       "external_scripts": [],
       "missing_local_scripts": [],
@@ -9732,6 +9445,7 @@
         "omega-ecosystem-home.js",
         "omega-esc.js",
         "omega-genesis-command.js",
+        "omega-life-sky.js",
         "omega-life-today.js",
         "omega-morph.js",
         "omega-sparkline.js",
@@ -11186,6 +10900,7 @@
         "omega-analytics-init.js",
         "omega-canvas-hidpi.js",
         "omega-morph.js",
+        "omega-returning.js",
         "omega-speed-insights-init.js"
       ],
       "external_scripts": [],
@@ -13729,14 +13444,15 @@
     },
     {
       "page": "game-last-galactic-empire.html",
-      "control_count": 5,
+      "control_count": 6,
       "controls_with_static_direct_bindings": 0,
       "unmatched_controls": [
         1,
         2,
         3,
         4,
-        5
+        5,
+        6
       ],
       "controls": [
         {
@@ -13752,6 +13468,17 @@
         },
         {
           "control_id": 2,
+          "tag": "a",
+          "id": null,
+          "classes": [
+            "gl-jump"
+          ],
+          "attributes": {},
+          "type": null,
+          "name": null
+        },
+        {
+          "control_id": 3,
           "tag": "button",
           "id": "gl-advise",
           "classes": [
@@ -13764,7 +13491,7 @@
           "name": null
         },
         {
-          "control_id": 3,
+          "control_id": 4,
           "tag": "button",
           "id": "gl-end",
           "classes": [
@@ -13777,7 +13504,7 @@
           "name": null
         },
         {
-          "control_id": 4,
+          "control_id": 5,
           "tag": "button",
           "id": "gl-undo",
           "classes": [
@@ -13790,7 +13517,7 @@
           "name": null
         },
         {
-          "control_id": 5,
+          "control_id": 6,
           "tag": "button",
           "id": "gl-new",
           "classes": [
@@ -13838,7 +13565,7 @@
     },
     {
       "page": "game-omega-civilization.html",
-      "control_count": 6,
+      "control_count": 7,
       "controls_with_static_direct_bindings": 0,
       "unmatched_controls": [
         1,
@@ -13846,7 +13573,8 @@
         3,
         4,
         5,
-        6
+        6,
+        7
       ],
       "controls": [
         {
@@ -13862,6 +13590,17 @@
         },
         {
           "control_id": 2,
+          "tag": "a",
+          "id": null,
+          "classes": [
+            "oc-jump"
+          ],
+          "attributes": {},
+          "type": null,
+          "name": null
+        },
+        {
+          "control_id": 3,
           "tag": "button",
           "id": "oc-ask",
           "classes": [
@@ -13874,7 +13613,7 @@
           "name": null
         },
         {
-          "control_id": 3,
+          "control_id": 4,
           "tag": "input",
           "id": "oc-audit",
           "classes": [],
@@ -13883,7 +13622,7 @@
           "name": null
         },
         {
-          "control_id": 4,
+          "control_id": 5,
           "tag": "button",
           "id": "oc-end",
           "classes": [
@@ -13896,7 +13635,7 @@
           "name": null
         },
         {
-          "control_id": 5,
+          "control_id": 6,
           "tag": "button",
           "id": "oc-undo",
           "classes": [
@@ -13909,7 +13648,7 @@
           "name": null
         },
         {
-          "control_id": 6,
+          "control_id": 7,
           "tag": "button",
           "id": "oc-new",
           "classes": [
@@ -17275,8 +17014,8 @@
     },
     {
       "page": "honors.html",
-      "control_count": 9,
-      "controls_with_static_direct_bindings": 2,
+      "control_count": 12,
+      "controls_with_static_direct_bindings": 3,
       "unmatched_controls": [
         1,
         2,
@@ -17284,7 +17023,9 @@
         4,
         5,
         6,
-        9
+        10,
+        11,
+        12
       ],
       "controls": [
         {
@@ -17295,7 +17036,9 @@
             "active",
             "filter-btn"
           ],
-          "attributes": {},
+          "attributes": {
+            "data-omega-task-id": "honors.filter.all"
+          },
           "type": null,
           "name": null
         },
@@ -17306,7 +17049,9 @@
           "classes": [
             "filter-btn"
           ],
-          "attributes": {},
+          "attributes": {
+            "data-omega-task-id": "honors.filter.trophy"
+          },
           "type": null,
           "name": null
         },
@@ -17317,7 +17062,9 @@
           "classes": [
             "filter-btn"
           ],
-          "attributes": {},
+          "attributes": {
+            "data-omega-task-id": "honors.filter.medal"
+          },
           "type": null,
           "name": null
         },
@@ -17328,7 +17075,9 @@
           "classes": [
             "filter-btn"
           ],
-          "attributes": {},
+          "attributes": {
+            "data-omega-task-id": "honors.filter.cert"
+          },
           "type": null,
           "name": null
         },
@@ -17339,7 +17088,9 @@
           "classes": [
             "filter-btn"
           ],
-          "attributes": {},
+          "attributes": {
+            "data-omega-task-id": "honors.filter.badge"
+          },
           "type": null,
           "name": null
         },
@@ -17350,12 +17101,25 @@
           "classes": [
             "filter-btn"
           ],
-          "attributes": {},
+          "attributes": {
+            "data-omega-task-id": "honors.filter.grade"
+          },
           "type": null,
           "name": null
         },
         {
           "control_id": 7,
+          "tag": "button",
+          "id": "honors-to-vault",
+          "classes": [],
+          "attributes": {
+            "data-omega-task-id": "honors.vault.open"
+          },
+          "type": "button",
+          "name": null
+        },
+        {
+          "control_id": 8,
           "tag": "button",
           "id": "hn-share-card-btn",
           "classes": [],
@@ -17364,7 +17128,7 @@
           "name": null
         },
         {
-          "control_id": 8,
+          "control_id": 9,
           "tag": "button",
           "id": "vt-share",
           "classes": [
@@ -17375,7 +17139,25 @@
           "name": null
         },
         {
-          "control_id": 9,
+          "control_id": 10,
+          "tag": "a",
+          "id": null,
+          "classes": [],
+          "attributes": {},
+          "type": null,
+          "name": null
+        },
+        {
+          "control_id": 11,
+          "tag": "a",
+          "id": null,
+          "classes": [],
+          "attributes": {},
+          "type": null,
+          "name": null
+        },
+        {
+          "control_id": 12,
           "tag": "a",
           "id": null,
           "classes": [],
@@ -17390,6 +17172,7 @@
         "omega-analytics-init.js",
         "omega-canvas-hidpi.js",
         "omega-demo-video.js",
+        "omega-honors-record.js",
         "omega-honors-vault.js",
         "omega-morph.js",
         "omega-speed-insights-init.js"
@@ -17403,9 +17186,19 @@
           "selector": "hn-share-card-btn",
           "selector_method": "getElementById",
           "control_ids": [
-            7
+            8
           ],
           "binding_kind": "direct_variable"
+        },
+        {
+          "source": "<inline>",
+          "event": "click",
+          "selector": "honors-to-vault",
+          "selector_method": "getElementById",
+          "control_ids": [
+            7
+          ],
+          "binding_kind": "direct_chain"
         },
         {
           "source": "omega-honors-vault.js",
@@ -17413,7 +17206,7 @@
           "selector": "vt-share",
           "selector_method": "getElementById",
           "control_ids": [
-            8
+            9
           ],
           "binding_kind": "direct_variable"
         },
@@ -18092,7 +17885,7 @@
     },
     {
       "page": "index.html",
-      "control_count": 62,
+      "control_count": 49,
       "controls_with_static_direct_bindings": 0,
       "unmatched_controls": [
         1,
@@ -18143,20 +17936,7 @@
         46,
         47,
         48,
-        49,
-        50,
-        51,
-        52,
-        53,
-        54,
-        55,
-        56,
-        57,
-        58,
-        59,
-        60,
-        61,
-        62
+        49
       ],
       "controls": [
         {
@@ -18338,7 +18118,8 @@
           "tag": "a",
           "id": null,
           "classes": [
-            "omega-figure-seal"
+            "ohz-tile",
+            "omega-depth-card"
           ],
           "attributes": {},
           "type": null,
@@ -18349,8 +18130,8 @@
           "tag": "a",
           "id": null,
           "classes": [
-            "omega-figure-card",
-            "omega-figure-card-primary"
+            "ohz-tile",
+            "omega-depth-card"
           ],
           "attributes": {},
           "type": null,
@@ -18361,7 +18142,8 @@
           "tag": "a",
           "id": null,
           "classes": [
-            "omega-figure-card"
+            "ohz-tile",
+            "omega-depth-card"
           ],
           "attributes": {},
           "type": null,
@@ -18372,7 +18154,8 @@
           "tag": "a",
           "id": null,
           "classes": [
-            "omega-figure-card"
+            "ohz-tile",
+            "omega-depth-card"
           ],
           "attributes": {},
           "type": null,
@@ -18383,7 +18166,8 @@
           "tag": "a",
           "id": null,
           "classes": [
-            "omega-figure-card"
+            "ohz-tile",
+            "omega-depth-card"
           ],
           "attributes": {},
           "type": null,
@@ -18394,7 +18178,8 @@
           "tag": "a",
           "id": null,
           "classes": [
-            "omega-figure-card"
+            "ohz-tile",
+            "omega-depth-card"
           ],
           "attributes": {},
           "type": null,
@@ -18405,7 +18190,8 @@
           "tag": "a",
           "id": null,
           "classes": [
-            "omega-figure-card"
+            "ohz-tile",
+            "omega-depth-card"
           ],
           "attributes": {},
           "type": null,
@@ -18416,7 +18202,8 @@
           "tag": "a",
           "id": null,
           "classes": [
-            "omega-figure-card"
+            "ohz-tile",
+            "omega-depth-card"
           ],
           "attributes": {},
           "type": null,
@@ -18427,7 +18214,8 @@
           "tag": "a",
           "id": null,
           "classes": [
-            "omega-figure-card"
+            "ohz-tile",
+            "omega-depth-card"
           ],
           "attributes": {},
           "type": null,
@@ -18438,8 +18226,7 @@
           "tag": "a",
           "id": null,
           "classes": [
-            "ohz-tile",
-            "omega-depth-card"
+            "ohz-btn"
           ],
           "attributes": {},
           "type": null,
@@ -18450,8 +18237,7 @@
           "tag": "a",
           "id": null,
           "classes": [
-            "ohz-tile",
-            "omega-depth-card"
+            "ohz-dir-l"
           ],
           "attributes": {},
           "type": null,
@@ -18462,8 +18248,7 @@
           "tag": "a",
           "id": null,
           "classes": [
-            "ohz-tile",
-            "omega-depth-card"
+            "ohz-dir-l"
           ],
           "attributes": {},
           "type": null,
@@ -18474,8 +18259,7 @@
           "tag": "a",
           "id": null,
           "classes": [
-            "ohz-tile",
-            "omega-depth-card"
+            "ohz-dir-l"
           ],
           "attributes": {},
           "type": null,
@@ -18486,8 +18270,7 @@
           "tag": "a",
           "id": null,
           "classes": [
-            "ohz-tile",
-            "omega-depth-card"
+            "ohz-dir-l"
           ],
           "attributes": {},
           "type": null,
@@ -18498,8 +18281,7 @@
           "tag": "a",
           "id": null,
           "classes": [
-            "ohz-tile",
-            "omega-depth-card"
+            "ohz-dir-l"
           ],
           "attributes": {},
           "type": null,
@@ -18510,8 +18292,7 @@
           "tag": "a",
           "id": null,
           "classes": [
-            "ohz-tile",
-            "omega-depth-card"
+            "ohz-dir-l"
           ],
           "attributes": {},
           "type": null,
@@ -18522,8 +18303,7 @@
           "tag": "a",
           "id": null,
           "classes": [
-            "ohz-tile",
-            "omega-depth-card"
+            "ohz-dir-l"
           ],
           "attributes": {},
           "type": null,
@@ -18534,8 +18314,7 @@
           "tag": "a",
           "id": null,
           "classes": [
-            "ohz-tile",
-            "omega-depth-card"
+            "ohz-dir-l"
           ],
           "attributes": {},
           "type": null,
@@ -18546,7 +18325,7 @@
           "tag": "a",
           "id": null,
           "classes": [
-            "ohz-btn"
+            "ohz-dir-l"
           ],
           "attributes": {},
           "type": null,
@@ -18623,7 +18402,7 @@
           "tag": "a",
           "id": null,
           "classes": [
-            "ohz-dir-l"
+            "ohz-navlink"
           ],
           "attributes": {},
           "type": null,
@@ -18634,7 +18413,7 @@
           "tag": "a",
           "id": null,
           "classes": [
-            "ohz-dir-l"
+            "ohz-navlink"
           ],
           "attributes": {},
           "type": null,
@@ -18645,7 +18424,7 @@
           "tag": "a",
           "id": null,
           "classes": [
-            "ohz-dir-l"
+            "ohz-navlink"
           ],
           "attributes": {},
           "type": null,
@@ -18656,7 +18435,7 @@
           "tag": "a",
           "id": null,
           "classes": [
-            "ohz-dir-l"
+            "ohz-mobile-nav-item"
           ],
           "attributes": {},
           "type": null,
@@ -18667,7 +18446,7 @@
           "tag": "a",
           "id": null,
           "classes": [
-            "ohz-dir-l"
+            "ohz-mobile-nav-item"
           ],
           "attributes": {},
           "type": null,
@@ -18678,7 +18457,7 @@
           "tag": "a",
           "id": null,
           "classes": [
-            "ohz-dir-l"
+            "ohz-mobile-nav-item"
           ],
           "attributes": {},
           "type": null,
@@ -18689,7 +18468,7 @@
           "tag": "a",
           "id": null,
           "classes": [
-            "ohz-dir-l"
+            "ohz-mobile-nav-item"
           ],
           "attributes": {},
           "type": null,
@@ -18700,7 +18479,7 @@
           "tag": "a",
           "id": null,
           "classes": [
-            "ohz-dir-l"
+            "ohz-mobile-nav-item"
           ],
           "attributes": {},
           "type": null,
@@ -18708,149 +18487,6 @@
         },
         {
           "control_id": 49,
-          "tag": "a",
-          "id": null,
-          "classes": [
-            "ohz-dir-l"
-          ],
-          "attributes": {},
-          "type": null,
-          "name": null
-        },
-        {
-          "control_id": 50,
-          "tag": "a",
-          "id": null,
-          "classes": [
-            "omega-discovery-card"
-          ],
-          "attributes": {},
-          "type": null,
-          "name": null
-        },
-        {
-          "control_id": 51,
-          "tag": "a",
-          "id": null,
-          "classes": [
-            "omega-discovery-card"
-          ],
-          "attributes": {},
-          "type": null,
-          "name": null
-        },
-        {
-          "control_id": 52,
-          "tag": "a",
-          "id": null,
-          "classes": [
-            "omega-discovery-card"
-          ],
-          "attributes": {},
-          "type": null,
-          "name": null
-        },
-        {
-          "control_id": 53,
-          "tag": "a",
-          "id": null,
-          "classes": [
-            "omega-discovery-card"
-          ],
-          "attributes": {},
-          "type": null,
-          "name": null
-        },
-        {
-          "control_id": 54,
-          "tag": "a",
-          "id": null,
-          "classes": [
-            "ohz-navlink"
-          ],
-          "attributes": {},
-          "type": null,
-          "name": null
-        },
-        {
-          "control_id": 55,
-          "tag": "a",
-          "id": null,
-          "classes": [
-            "ohz-navlink"
-          ],
-          "attributes": {},
-          "type": null,
-          "name": null
-        },
-        {
-          "control_id": 56,
-          "tag": "a",
-          "id": null,
-          "classes": [
-            "ohz-navlink"
-          ],
-          "attributes": {},
-          "type": null,
-          "name": null
-        },
-        {
-          "control_id": 57,
-          "tag": "a",
-          "id": null,
-          "classes": [
-            "ohz-mobile-nav-item"
-          ],
-          "attributes": {},
-          "type": null,
-          "name": null
-        },
-        {
-          "control_id": 58,
-          "tag": "a",
-          "id": null,
-          "classes": [
-            "ohz-mobile-nav-item"
-          ],
-          "attributes": {},
-          "type": null,
-          "name": null
-        },
-        {
-          "control_id": 59,
-          "tag": "a",
-          "id": null,
-          "classes": [
-            "ohz-mobile-nav-item"
-          ],
-          "attributes": {},
-          "type": null,
-          "name": null
-        },
-        {
-          "control_id": 60,
-          "tag": "a",
-          "id": null,
-          "classes": [
-            "ohz-mobile-nav-item"
-          ],
-          "attributes": {},
-          "type": null,
-          "name": null
-        },
-        {
-          "control_id": 61,
-          "tag": "a",
-          "id": null,
-          "classes": [
-            "ohz-mobile-nav-item"
-          ],
-          "attributes": {},
-          "type": null,
-          "name": null
-        },
-        {
-          "control_id": 62,
           "tag": "a",
           "id": null,
           "classes": [
@@ -18867,6 +18503,7 @@
         "omega-cinematic-system.js",
         "omega-landing.js",
         "omega-morph.js",
+        "omega-returning.js",
         "omega-speed-insights-init.js",
         "omega-visual-runtime.js"
       ],
@@ -25833,6 +25470,7 @@
       "scripts": [
         "bg.js",
         "omega-life-core.js",
+        "omega-life-sky.js",
         "omega-morph.js",
         "omega-mylife-daily.js",
         "omega-mylife-overview.js",
@@ -30158,7 +29796,7 @@
     },
     {
       "page": "privacy.html",
-      "control_count": 15,
+      "control_count": 17,
       "controls_with_static_direct_bindings": 0,
       "unmatched_controls": [
         1,
@@ -30175,7 +29813,9 @@
         12,
         13,
         14,
-        15
+        15,
+        16,
+        17
       ],
       "controls": [
         {
@@ -30279,6 +29919,24 @@
         },
         {
           "control_id": 11,
+          "tag": "a",
+          "id": null,
+          "classes": [],
+          "attributes": {},
+          "type": null,
+          "name": null
+        },
+        {
+          "control_id": 12,
+          "tag": "a",
+          "id": null,
+          "classes": [],
+          "attributes": {},
+          "type": null,
+          "name": null
+        },
+        {
+          "control_id": 13,
           "tag": "button",
           "id": "privacy-export",
           "classes": [
@@ -30290,7 +29948,7 @@
           "name": null
         },
         {
-          "control_id": 12,
+          "control_id": 14,
           "tag": "button",
           "id": "privacy-view",
           "classes": [
@@ -30302,7 +29960,7 @@
           "name": null
         },
         {
-          "control_id": 13,
+          "control_id": 15,
           "tag": "button",
           "id": "privacy-erasure",
           "classes": [
@@ -30314,7 +29972,7 @@
           "name": null
         },
         {
-          "control_id": 14,
+          "control_id": 16,
           "tag": "input",
           "id": "erasure-input",
           "classes": [],
@@ -30323,7 +29981,7 @@
           "name": null
         },
         {
-          "control_id": 15,
+          "control_id": 17,
           "tag": "button",
           "id": null,
           "classes": [

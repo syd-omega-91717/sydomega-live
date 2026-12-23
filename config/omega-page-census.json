@@ -160,15 +160,15 @@
         "/omega-morph.js"
       ],
       "assets": [
-        "/achievements.html",
         "/ascension.html",
-        "/awards.html",
         "/bg.js",
         "/covenant.html",
         "/domain-mastery.html",
         "/grades.html",
         "/hercules.html",
         "/honors.html",
+        "/honors.html#awards",
+        "/honors.html#record",
         "/honors.html#vault",
         "/kings.html",
         "/leaderboard.html",
@@ -191,52 +191,6 @@
         "forms": 0,
         "links": 17,
         "inputs": 0
-      },
-      "media": {
-        "images": 0,
-        "video": 0,
-        "audio": 0,
-        "iframes": 0
-      },
-      "signals": {
-        "localStorage": false,
-        "uploads": false,
-        "downloads": false,
-        "events": false,
-        "truth_state": true
-      }
-    },
-    {
-      "page_id": "achievements",
-      "path": "/home/user/sydomega-live/achievements.html",
-      "scripts": [
-        "/bg.js",
-        "/omega-analytics-init.js",
-        "/omega-esc.js",
-        "/omega-morph.js",
-        "/omega-speed-insights-init.js"
-      ],
-      "assets": [
-        "/bg.js",
-        "/manifest.json",
-        "/omega-analytics-init.js",
-        "/omega-esc.js",
-        "/omega-morph.js",
-        "/omega-speed-insights-init.js"
-      ],
-      "supabase_tables": [
-        "certificates",
-        "medals",
-        "profiles",
-        "task_completions",
-        "trophies"
-      ],
-      "supabase_rpcs": [],
-      "interactive": {
-        "buttons": 6,
-        "forms": 0,
-        "links": 0,
-        "inputs": 6
       },
       "media": {
         "images": 0,
@@ -969,49 +923,6 @@
         "downloads": false,
         "events": false,
         "truth_state": false
-      }
-    },
-    {
-      "page_id": "awards",
-      "path": "/home/user/sydomega-live/awards.html",
-      "scripts": [
-        "/bg.js",
-        "/omega-analytics-init.js",
-        "/omega-morph.js",
-        "/omega-speed-insights-init.js"
-      ],
-      "assets": [
-        "/account.html",
-        "/achievements.html",
-        "/bg.js",
-        "/honors.html#vault",
-        "/omega-analytics-init.js",
-        "/omega-morph.js",
-        "/omega-speed-insights-init.js",
-        "/pending.html"
-      ],
-      "supabase_tables": [
-        "profiles"
-      ],
-      "supabase_rpcs": [],
-      "interactive": {
-        "buttons": 4,
-        "forms": 0,
-        "links": 2,
-        "inputs": 0
-      },
-      "media": {
-        "images": 0,
-        "video": 0,
-        "audio": 0,
-        "iframes": 0
-      },
-      "signals": {
-        "localStorage": false,
-        "uploads": false,
-        "downloads": false,
-        "events": false,
-        "truth_state": true
       }
     },
     {
@@ -2394,6 +2305,8 @@
       "scripts": [
         "/bg.js",
         "/omega-analytics-init.js",
+        "/omega-calm-home.js",
+        "/omega-calm-switch.js",
         "/omega-canvas-hidpi.js",
         "/omega-character-card.js",
         "/omega-collapse.js",
@@ -2404,6 +2317,8 @@
         "/omega-ecosystem-home.js",
         "/omega-esc.js",
         "/omega-genesis-command.js",
+        "/omega-life-sky.js",
+        "/omega-life-today.js",
         "/omega-morph.js",
         "/omega-sparkline.js",
         "/omega-speed-insights-init.js",
@@ -2416,6 +2331,8 @@
         "/bg.js",
         "/body.html",
         "/character.html",
+        "/css/omega-calm.css",
+        "/css/omega-life-sky.css",
         "/data-observatory.html",
         "/decisions.html",
         "/ecosystem.html",
@@ -2427,9 +2344,13 @@
         "/gratitude.html",
         "/journal.html",
         "/manifest.json",
+        "/mood.html",
         "/movies.html",
+        "/mylife.html",
         "/observatory.html",
         "/omega-analytics-init.js",
+        "/omega-calm-home.js",
+        "/omega-calm-switch.js",
         "/omega-canvas-hidpi.js",
         "/omega-character-card.js",
         "/omega-collapse.js",
@@ -2442,6 +2363,8 @@
         "/omega-esc.js",
         "/omega-genesis-command.css",
         "/omega-genesis-command.js",
+        "/omega-life-sky.js",
+        "/omega-life-today.js",
         "/omega-morph.js",
         "/omega-readable-layout-v2.css",
         "/omega-sparkline.js",
@@ -2468,9 +2391,9 @@
         "owner_security_status"
       ],
       "interactive": {
-        "buttons": 27,
+        "buttons": 28,
         "forms": 0,
-        "links": 20,
+        "links": 22,
         "inputs": 14
       },
       "media": {
@@ -2766,6 +2689,43 @@
       }
     },
     {
+      "page_id": "dreams",
+      "path": "/home/user/sydomega-live/dreams.html",
+      "scripts": [
+        "/bg.js",
+        "/omega-dreams.js",
+        "/omega-life-core.js",
+        "/omega-morph.js"
+      ],
+      "assets": [
+        "/bg.js",
+        "/omega-dreams.js",
+        "/omega-life-core.js",
+        "/omega-morph.js"
+      ],
+      "supabase_tables": [],
+      "supabase_rpcs": [],
+      "interactive": {
+        "buttons": 3,
+        "forms": 1,
+        "links": 0,
+        "inputs": 4
+      },
+      "media": {
+        "images": 0,
+        "video": 0,
+        "audio": 0,
+        "iframes": 0
+      },
+      "signals": {
+        "localStorage": false,
+        "uploads": false,
+        "downloads": false,
+        "events": false,
+        "truth_state": false
+      }
+    },
+    {
       "page_id": "ecosystem",
       "path": "/home/user/sydomega-live/ecosystem.html",
       "scripts": [
@@ -2859,6 +2819,7 @@
         "/omega-analytics-init.js",
         "/omega-canvas-hidpi.js",
         "/omega-morph.js",
+        "/omega-returning.js",
         "/omega-speed-insights-init.js"
       ],
       "assets": [
@@ -2871,6 +2832,7 @@
         "/omega-analytics-init.js",
         "/omega-canvas-hidpi.js",
         "/omega-morph.js",
+        "/omega-returning.js",
         "/omega-speed-insights-init.js",
         "/reset.html",
         "/security.html",
@@ -3519,6 +3481,7 @@
         "/omega-morph.js"
       ],
       "assets": [
+        "#gl-charter",
         "/bg.js",
         "/guide.html",
         "/manifest.json",
@@ -3531,7 +3494,7 @@
       "interactive": {
         "buttons": 4,
         "forms": 0,
-        "links": 1,
+        "links": 2,
         "inputs": 0
       },
       "media": {
@@ -3558,6 +3521,7 @@
         "/omega-morph.js"
       ],
       "assets": [
+        "#oc-plan",
         "/bg.js",
         "/guide.html",
         "/manifest.json",
@@ -3570,7 +3534,7 @@
       "interactive": {
         "buttons": 4,
         "forms": 0,
-        "links": 1,
+        "links": 2,
         "inputs": 1
       },
       "media": {
@@ -4628,11 +4592,14 @@
         "/omega-analytics-init.js",
         "/omega-canvas-hidpi.js",
         "/omega-demo-video.js",
+        "/omega-honors-record.js",
         "/omega-honors-vault.js",
         "/omega-morph.js",
         "/omega-speed-insights-init.js"
       ],
       "assets": [
+        "#record",
+        "#vault",
         "/account.html",
         "/bg.js",
         "/evolution.html",
@@ -4640,6 +4607,7 @@
         "/omega-analytics-init.js",
         "/omega-canvas-hidpi.js",
         "/omega-demo-video.js",
+        "/omega-honors-record.js",
         "/omega-honors-vault.js",
         "/omega-morph.js",
         "/omega-speed-insights-init.js"
@@ -4652,9 +4620,9 @@
       ],
       "supabase_rpcs": [],
       "interactive": {
-        "buttons": 8,
+        "buttons": 9,
         "forms": 0,
-        "links": 1,
+        "links": 3,
         "inputs": 0
       },
       "media": {
@@ -4668,7 +4636,7 @@
         "uploads": false,
         "downloads": false,
         "events": false,
-        "truth_state": false
+        "truth_state": true
       }
     },
     {
@@ -4851,7 +4819,9 @@
         "/bg.js",
         "/omega-analytics-init.js",
         "/omega-cinematic-system.js",
+        "/omega-landing.js",
         "/omega-morph.js",
+        "/omega-returning.js",
         "/omega-speed-insights-init.js",
         "/omega-visual-runtime.js"
       ],
@@ -4869,7 +4839,6 @@
         "/creator.html",
         "/dashboard.html",
         "/enter.html",
-        "/evidence.html",
         "/family.html",
         "/frontend/platform/platform.html",
         "/governance.html",
@@ -4884,7 +4853,9 @@
         "/omega-cinematic-system.css",
         "/omega-cinematic-system.js",
         "/omega-landing-system.css",
+        "/omega-landing.js",
         "/omega-morph.js",
+        "/omega-returning.js",
         "/omega-speed-insights-init.js",
         "/omega-visual-runtime.js",
         "/omega-visual-universe.css",
@@ -4902,15 +4873,14 @@
         "/web/templates/leaderboard.html",
         "/web/templates/sovereign_health.html",
         "/web/templates/system_health.html",
-        "/world-shell.html",
-        "/world.html"
+        "/world-shell.html"
       ],
       "supabase_tables": [],
       "supabase_rpcs": [],
       "interactive": {
         "buttons": 0,
         "forms": 0,
-        "links": 62,
+        "links": 49,
         "inputs": 0
       },
       "media": {
@@ -5505,16 +5475,17 @@
       "scripts": [
         "/bg.js",
         "/omega-analytics-init.js",
-        "/omega-ladder.js",
+        "/omega-ladder-climb.js",
         "/omega-morph.js",
         "/omega-speed-insights-init.js"
       ],
       "assets": [
         "#main-content",
         "/bg.js",
+        "/ladder.html",
         "/manifest.json",
         "/omega-analytics-init.js",
-        "/omega-ladder.js",
+        "/omega-ladder-climb.js",
         "/omega-morph.js",
         "/omega-speed-insights-init.js"
       ],
@@ -5523,7 +5494,7 @@
       "interactive": {
         "buttons": 1,
         "forms": 0,
-        "links": 1,
+        "links": 2,
         "inputs": 0
       },
       "media": {
@@ -5537,7 +5508,7 @@
         "uploads": false,
         "downloads": false,
         "events": false,
-        "truth_state": false
+        "truth_state": true
       }
     },
     {
@@ -5727,6 +5698,9 @@
         "/omega-sparkline.js"
       ],
       "assets": [
+        "#life-name",
+        "#mana-total",
+        "#relearn-count",
         "/bg.js",
         "/intelligence.html#personal-context",
         "/knowledge-loom.html",
@@ -5751,7 +5725,7 @@
       "interactive": {
         "buttons": 4,
         "forms": 2,
-        "links": 5,
+        "links": 8,
         "inputs": 17
       },
       "media": {
@@ -6411,6 +6385,7 @@
         "/bg.js",
         "/omega-analytics-init.js",
         "/omega-cinematic-audio.js",
+        "/omega-film-scripts.js",
         "/omega-morph.js",
         "/omega-spatial-realms.js",
         "/omega-speed-insights-init.js",
@@ -6445,6 +6420,7 @@
         "/movies.html",
         "/omega-analytics-init.js",
         "/omega-cinematic-audio.js",
+        "/omega-film-scripts.js",
         "/omega-morph.js",
         "/omega-spatial-realms.js",
         "/omega-speed-insights-init.js",
@@ -6499,6 +6475,52 @@
         "forms": 1,
         "links": 0,
         "inputs": 4
+      },
+      "media": {
+        "images": 0,
+        "video": 0,
+        "audio": 0,
+        "iframes": 0
+      },
+      "signals": {
+        "localStorage": false,
+        "uploads": false,
+        "downloads": false,
+        "events": false,
+        "truth_state": false
+      }
+    },
+    {
+      "page_id": "mylife",
+      "path": "/home/user/sydomega-live/mylife.html",
+      "scripts": [
+        "/bg.js",
+        "/omega-life-core.js",
+        "/omega-life-sky.js",
+        "/omega-morph.js",
+        "/omega-mylife-daily.js",
+        "/omega-mylife-overview.js",
+        "/omega-mylife-people.js",
+        "/omega-mylife.js"
+      ],
+      "assets": [
+        "/bg.js",
+        "/css/omega-life-sky.css",
+        "/omega-life-core.js",
+        "/omega-life-sky.js",
+        "/omega-morph.js",
+        "/omega-mylife-daily.js",
+        "/omega-mylife-overview.js",
+        "/omega-mylife-people.js",
+        "/omega-mylife.js"
+      ],
+      "supabase_tables": [],
+      "supabase_rpcs": [],
+      "interactive": {
+        "buttons": 11,
+        "forms": 3,
+        "links": 0,
+        "inputs": 13
       },
       "media": {
         "images": 0,
@@ -6913,12 +6935,15 @@
       "scripts": [
         "/bg.js",
         "/nav.js",
+        "/omega-calm-navigator.js",
         "/omega-morph.js",
         "/omega-platform-filters.js"
       ],
       "assets": [
         "/bg.js",
+        "/css/omega-calm-navigator.css",
         "/nav.js",
+        "/omega-calm-navigator.js",
         "/omega-morph.js",
         "/omega-platform-filters.js"
       ],
@@ -7596,6 +7621,8 @@
       ],
       "assets": [
         "/bg.js",
+        "/dreams.html",
+        "/mylife.html",
         "/omega-analytics-init.js",
         "/omega-export.js",
         "/omega-morph.js",
@@ -7614,7 +7641,7 @@
       "interactive": {
         "buttons": 8,
         "forms": 0,
-        "links": 2,
+        "links": 4,
         "inputs": 5
       },
       "media": {
@@ -7682,7 +7709,9 @@
         "character_records",
         "evolution_events",
         "leaderboard_snapshots",
-        "profiles"
+        "medals",
+        "profiles",
+        "trophies"
       ],
       "supabase_rpcs": [
         "get_all_members",
@@ -10265,6 +10294,7 @@
         "/bg.js",
         "/omega-analytics-init.js",
         "/omega-canvas-hidpi.js",
+        "/omega-life-week.js",
         "/omega-morph.js",
         "/omega-speed-insights-init.js",
         "/omega-today.js",
@@ -10274,6 +10304,7 @@
         "/bg.js",
         "/omega-analytics-init.js",
         "/omega-canvas-hidpi.js",
+        "/omega-life-week.js",
         "/omega-morph.js",
         "/omega-speed-insights-init.js",
         "/omega-today.js",

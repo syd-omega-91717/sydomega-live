@@ -263,7 +263,7 @@
   },
   "rules": [
     {
-      "match": "=achieve|=achievements|=my-quests|=quest-progress|=seasonal-events|=ladder",
+      "match": "=achieve|=my-quests|=quest-progress|=seasonal-events|=ladder",
       "archetype": "gaming"
     },
     {
@@ -367,7 +367,6 @@
     "academy": "knowledge",
     "account": "identity",
     "achieve": "gaming",
-    "achievements": "gaming",
     "ad-network": "finance",
     "advertising": "finance",
     "affirmations": "identity",
@@ -385,7 +384,6 @@
     "atlas": "intelligence",
     "automation": "intelligence",
     "autonomous-insights": "governance",
-    "awards": "gaming",
     "beacon": "command",
     "blockchain": "finance",
     "bloodline": "identity",

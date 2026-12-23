@@ -76,34 +76,6 @@
    ]
   },
   {
-   "a": "achieve",
-   "b": "dashboard",
-   "weight": 6,
-   "shared_pages": [],
-   "shared_relations": [
-    "table:certificates",
-    "table:evolution_events",
-    "table:medals",
-    "table:omega_platform_evidence",
-    "table:task_completions",
-    "table:trophies"
-   ]
-  },
-  {
-   "a": "achieve",
-   "b": "profile",
-   "weight": 6,
-   "shared_pages": [],
-   "shared_relations": [
-    "table:certificates",
-    "table:evolution_events",
-    "table:leaderboard_snapshots",
-    "table:medals",
-    "table:task_completions",
-    "table:trophies"
-   ]
-  },
-  {
    "a": "intel",
    "b": "life",
    "weight": 5,
@@ -155,11 +127,23 @@
   },
   {
    "a": "achieve",
-   "b": "cosmos",
-   "weight": 2,
+   "b": "dashboard",
+   "weight": 3,
    "shared_pages": [],
    "shared_relations": [
-    "table:certificates",
+    "table:evolution_events",
+    "table:omega_platform_evidence",
+    "table:task_completions"
+   ]
+  },
+  {
+   "a": "achieve",
+   "b": "profile",
+   "weight": 3,
+   "shared_pages": [],
+   "shared_relations": [
+    "table:evolution_events",
+    "table:leaderboard_snapshots",
     "table:task_completions"
    ]
   },
@@ -316,6 +300,15 @@
   {
    "a": "achieve",
    "b": "arena",
+   "weight": 1,
+   "shared_pages": [],
+   "shared_relations": [
+    "table:task_completions"
+   ]
+  },
+  {
+   "a": "achieve",
+   "b": "cosmos",
    "weight": 1,
    "shared_pages": [],
    "shared_relations": [

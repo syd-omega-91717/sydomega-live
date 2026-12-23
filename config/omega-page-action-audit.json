@@ -2,13 +2,13 @@
   "schema_version": 1,
   "name": "Ω Page Action / Task Audit",
   "status": "SOURCE_EVIDENCE_ONLY",
-  "page_count": 243,
-  "action_count": 1354,
+  "page_count": 241,
+  "action_count": 1345,
   "counts": {
-    "AVAILABLE_WITHOUT_MUTATION": 241,
-    "GOVERNED": 92,
+    "AVAILABLE_WITHOUT_MUTATION": 235,
+    "GOVERNED": 99,
     "UNAVAILABLE": 0,
-    "UNMAPPED": 1021
+    "UNMAPPED": 1011
   },
   "actions": [
     {
@@ -403,166 +403,6 @@
       },
       "page": "account",
       "path": "account.html"
-    },
-    {
-      "action_id": 1,
-      "kind": "button",
-      "state": "UNMAPPED",
-      "task_id": null,
-      "capability_id": null,
-      "explicit_unavailable_reason": null,
-      "identity": {
-        "data-tab": "board",
-        "data-tab-action": "board",
-        "text": "◆ BOARD"
-      },
-      "evidence": {
-        "disabled": false,
-        "onclick": false,
-        "onsubmit": false,
-        "javascript_href": false,
-        "navigation_target": null,
-        "non_mutating_handler": null,
-        "download": false,
-        "data_task_marker": false,
-        "data_capability_marker": false,
-        "capability_registered": false
-      },
-      "page": "achievements",
-      "path": "achievements.html"
-    },
-    {
-      "action_id": 2,
-      "kind": "button",
-      "state": "UNMAPPED",
-      "task_id": null,
-      "capability_id": null,
-      "explicit_unavailable_reason": null,
-      "identity": {
-        "data-tab": "create",
-        "data-tab-action": "create",
-        "text": "◆ CREATE"
-      },
-      "evidence": {
-        "disabled": false,
-        "onclick": false,
-        "onsubmit": false,
-        "javascript_href": false,
-        "navigation_target": null,
-        "non_mutating_handler": null,
-        "download": false,
-        "data_task_marker": false,
-        "data_capability_marker": false,
-        "capability_registered": false
-      },
-      "page": "achievements",
-      "path": "achievements.html"
-    },
-    {
-      "action_id": 3,
-      "kind": "button",
-      "state": "UNMAPPED",
-      "task_id": null,
-      "capability_id": null,
-      "explicit_unavailable_reason": null,
-      "identity": {
-        "data-tab": "log",
-        "data-tab-action": "log",
-        "text": "◆ LOG"
-      },
-      "evidence": {
-        "disabled": false,
-        "onclick": false,
-        "onsubmit": false,
-        "javascript_href": false,
-        "navigation_target": null,
-        "non_mutating_handler": null,
-        "download": false,
-        "data_task_marker": false,
-        "data_capability_marker": false,
-        "capability_registered": false
-      },
-      "page": "achievements",
-      "path": "achievements.html"
-    },
-    {
-      "action_id": 4,
-      "kind": "button",
-      "state": "UNMAPPED",
-      "task_id": null,
-      "capability_id": null,
-      "explicit_unavailable_reason": null,
-      "identity": {
-        "data-tab": "science",
-        "data-tab-action": "science",
-        "text": "◆ SCIENCE"
-      },
-      "evidence": {
-        "disabled": false,
-        "onclick": false,
-        "onsubmit": false,
-        "javascript_href": false,
-        "navigation_target": null,
-        "non_mutating_handler": null,
-        "download": false,
-        "data_task_marker": false,
-        "data_capability_marker": false,
-        "capability_registered": false
-      },
-      "page": "achievements",
-      "path": "achievements.html"
-    },
-    {
-      "action_id": 5,
-      "kind": "button",
-      "state": "UNMAPPED",
-      "task_id": null,
-      "capability_id": null,
-      "explicit_unavailable_reason": null,
-      "identity": {
-        "onclick": "createAchievement()",
-        "text": "CREATE"
-      },
-      "evidence": {
-        "disabled": false,
-        "onclick": true,
-        "onsubmit": false,
-        "javascript_href": false,
-        "navigation_target": null,
-        "non_mutating_handler": null,
-        "download": false,
-        "data_task_marker": false,
-        "data_capability_marker": false,
-        "capability_registered": false
-      },
-      "page": "achievements",
-      "path": "achievements.html"
-    },
-    {
-      "action_id": 6,
-      "kind": "button",
-      "state": "UNMAPPED",
-      "task_id": null,
-      "capability_id": null,
-      "explicit_unavailable_reason": null,
-      "identity": {
-        "onclick": "clearCreate()",
-        "text": "CLEAR"
-      },
-      "evidence": {
-        "disabled": false,
-        "onclick": true,
-        "onsubmit": false,
-        "javascript_href": false,
-        "navigation_target": null,
-        "non_mutating_handler": null,
-        "download": false,
-        "data_task_marker": false,
-        "data_capability_marker": false,
-        "capability_registered": false
-      },
-      "page": "achievements",
-      "path": "achievements.html"
     },
     {
       "action_id": 1,
@@ -3069,110 +2909,6 @@
       },
       "page": "autonomous-insights",
       "path": "autonomous-insights.html"
-    },
-    {
-      "action_id": 1,
-      "kind": "button",
-      "state": "UNMAPPED",
-      "task_id": null,
-      "capability_id": null,
-      "explicit_unavailable_reason": null,
-      "identity": {
-        "onclick": "setTab('awards')",
-        "text": "ALL AWARDS"
-      },
-      "evidence": {
-        "disabled": false,
-        "onclick": true,
-        "onsubmit": false,
-        "javascript_href": false,
-        "navigation_target": null,
-        "non_mutating_handler": null,
-        "download": false,
-        "data_task_marker": false,
-        "data_capability_marker": false,
-        "capability_registered": false
-      },
-      "page": "awards",
-      "path": "awards.html"
-    },
-    {
-      "action_id": 2,
-      "kind": "button",
-      "state": "UNMAPPED",
-      "task_id": null,
-      "capability_id": null,
-      "explicit_unavailable_reason": null,
-      "identity": {
-        "onclick": "setTab('honours')",
-        "text": "HONOURS"
-      },
-      "evidence": {
-        "disabled": false,
-        "onclick": true,
-        "onsubmit": false,
-        "javascript_href": false,
-        "navigation_target": null,
-        "non_mutating_handler": null,
-        "download": false,
-        "data_task_marker": false,
-        "data_capability_marker": false,
-        "capability_registered": false
-      },
-      "page": "awards",
-      "path": "awards.html"
-    },
-    {
-      "action_id": 3,
-      "kind": "button",
-      "state": "UNMAPPED",
-      "task_id": null,
-      "capability_id": null,
-      "explicit_unavailable_reason": null,
-      "identity": {
-        "onclick": "setTab('milestones')",
-        "text": "MILESTONES"
-      },
-      "evidence": {
-        "disabled": false,
-        "onclick": true,
-        "onsubmit": false,
-        "javascript_href": false,
-        "navigation_target": null,
-        "non_mutating_handler": null,
-        "download": false,
-        "data_task_marker": false,
-        "data_capability_marker": false,
-        "capability_registered": false
-      },
-      "page": "awards",
-      "path": "awards.html"
-    },
-    {
-      "action_id": 4,
-      "kind": "button",
-      "state": "UNMAPPED",
-      "task_id": null,
-      "capability_id": null,
-      "explicit_unavailable_reason": null,
-      "identity": {
-        "onclick": "setTab('science')",
-        "text": "SCIENCE"
-      },
-      "evidence": {
-        "disabled": false,
-        "onclick": true,
-        "onsubmit": false,
-        "javascript_href": false,
-        "navigation_target": null,
-        "non_mutating_handler": null,
-        "download": false,
-        "data_task_marker": false,
-        "data_capability_marker": false,
-        "capability_registered": false
-      },
-      "page": "awards",
-      "path": "awards.html"
     },
     {
       "action_id": 1,
@@ -14754,11 +14490,12 @@
     {
       "action_id": 1,
       "kind": "button",
-      "state": "AVAILABLE_WITHOUT_MUTATION",
-      "task_id": null,
+      "state": "GOVERNED",
+      "task_id": "honors.filter.all",
       "capability_id": null,
       "explicit_unavailable_reason": null,
       "identity": {
+        "data-omega-task-id": "honors.filter.all",
         "onclick": "filterHonors('all',this)",
         "text": "All"
       },
@@ -14768,9 +14505,9 @@
         "onsubmit": false,
         "javascript_href": false,
         "navigation_target": null,
-        "non_mutating_handler": "filterHonors",
+        "non_mutating_handler": null,
         "download": false,
-        "data_task_marker": false,
+        "data_task_marker": true,
         "data_capability_marker": false,
         "capability_registered": false
       },
@@ -14780,11 +14517,12 @@
     {
       "action_id": 2,
       "kind": "button",
-      "state": "AVAILABLE_WITHOUT_MUTATION",
-      "task_id": null,
+      "state": "GOVERNED",
+      "task_id": "honors.filter.trophy",
       "capability_id": null,
       "explicit_unavailable_reason": null,
       "identity": {
+        "data-omega-task-id": "honors.filter.trophy",
         "onclick": "filterHonors('trophy',this)",
         "text": "Trophies"
       },
@@ -14794,9 +14532,9 @@
         "onsubmit": false,
         "javascript_href": false,
         "navigation_target": null,
-        "non_mutating_handler": "filterHonors",
+        "non_mutating_handler": null,
         "download": false,
-        "data_task_marker": false,
+        "data_task_marker": true,
         "data_capability_marker": false,
         "capability_registered": false
       },
@@ -14806,11 +14544,12 @@
     {
       "action_id": 3,
       "kind": "button",
-      "state": "AVAILABLE_WITHOUT_MUTATION",
-      "task_id": null,
+      "state": "GOVERNED",
+      "task_id": "honors.filter.medal",
       "capability_id": null,
       "explicit_unavailable_reason": null,
       "identity": {
+        "data-omega-task-id": "honors.filter.medal",
         "onclick": "filterHonors('medal',this)",
         "text": "Medals"
       },
@@ -14820,9 +14559,9 @@
         "onsubmit": false,
         "javascript_href": false,
         "navigation_target": null,
-        "non_mutating_handler": "filterHonors",
+        "non_mutating_handler": null,
         "download": false,
-        "data_task_marker": false,
+        "data_task_marker": true,
         "data_capability_marker": false,
         "capability_registered": false
       },
@@ -14832,11 +14571,12 @@
     {
       "action_id": 4,
       "kind": "button",
-      "state": "AVAILABLE_WITHOUT_MUTATION",
-      "task_id": null,
+      "state": "GOVERNED",
+      "task_id": "honors.filter.cert",
       "capability_id": null,
       "explicit_unavailable_reason": null,
       "identity": {
+        "data-omega-task-id": "honors.filter.cert",
         "onclick": "filterHonors('cert',this)",
         "text": "Certificates"
       },
@@ -14846,9 +14586,9 @@
         "onsubmit": false,
         "javascript_href": false,
         "navigation_target": null,
-        "non_mutating_handler": "filterHonors",
+        "non_mutating_handler": null,
         "download": false,
-        "data_task_marker": false,
+        "data_task_marker": true,
         "data_capability_marker": false,
         "capability_registered": false
       },
@@ -14858,11 +14598,12 @@
     {
       "action_id": 5,
       "kind": "button",
-      "state": "AVAILABLE_WITHOUT_MUTATION",
-      "task_id": null,
+      "state": "GOVERNED",
+      "task_id": "honors.filter.badge",
       "capability_id": null,
       "explicit_unavailable_reason": null,
       "identity": {
+        "data-omega-task-id": "honors.filter.badge",
         "onclick": "filterHonors('badge',this)",
         "text": "Level Badges"
       },
@@ -14872,9 +14613,9 @@
         "onsubmit": false,
         "javascript_href": false,
         "navigation_target": null,
-        "non_mutating_handler": "filterHonors",
+        "non_mutating_handler": null,
         "download": false,
-        "data_task_marker": false,
+        "data_task_marker": true,
         "data_capability_marker": false,
         "capability_registered": false
       },
@@ -14884,11 +14625,12 @@
     {
       "action_id": 6,
       "kind": "button",
-      "state": "AVAILABLE_WITHOUT_MUTATION",
-      "task_id": null,
+      "state": "GOVERNED",
+      "task_id": "honors.filter.grade",
       "capability_id": null,
       "explicit_unavailable_reason": null,
       "identity": {
+        "data-omega-task-id": "honors.filter.grade",
         "onclick": "filterHonors('grade',this)",
         "text": "Grade Cards"
       },
@@ -14898,9 +14640,9 @@
         "onsubmit": false,
         "javascript_href": false,
         "navigation_target": null,
-        "non_mutating_handler": "filterHonors",
+        "non_mutating_handler": null,
         "download": false,
-        "data_task_marker": false,
+        "data_task_marker": true,
         "data_capability_marker": false,
         "capability_registered": false
       },
@@ -14909,6 +14651,34 @@
     },
     {
       "action_id": 7,
+      "kind": "button",
+      "state": "GOVERNED",
+      "task_id": "honors.vault.open",
+      "capability_id": null,
+      "explicit_unavailable_reason": null,
+      "identity": {
+        "id": "honors-to-vault",
+        "type": "button",
+        "data-omega-task-id": "honors.vault.open",
+        "text": "your Vault"
+      },
+      "evidence": {
+        "disabled": false,
+        "onclick": false,
+        "onsubmit": false,
+        "javascript_href": false,
+        "navigation_target": null,
+        "non_mutating_handler": null,
+        "download": false,
+        "data_task_marker": true,
+        "data_capability_marker": false,
+        "capability_registered": false
+      },
+      "page": "honors",
+      "path": "honors.html"
+    },
+    {
+      "action_id": 8,
       "kind": "button",
       "state": "UNMAPPED",
       "task_id": null,
@@ -14935,7 +14705,7 @@
       "path": "honors.html"
     },
     {
-      "action_id": 8,
+      "action_id": 9,
       "kind": "button",
       "state": "UNMAPPED",
       "task_id": null,

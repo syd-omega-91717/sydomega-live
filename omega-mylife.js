@@ -85,10 +85,13 @@ async function setStatus(r, status) {
 }
 
 async function remove(r) {
-  if (!confirm('Delete this entry?')) return;
+  if (!confirm('Delete this entry and any copy of it in Personal Context?')) return;
   const c = await client(); if (!c) return say('Could not reach your account.', 'err');
+  /* The AI-readable copy goes first; if that cannot be done, the entry stays. */
+  const copy = window.OmegaLife ? await window.OmegaLife.removeCopies('member_profile_items', r.id) : { ok: false };
+  if (!copy.ok) return say('Could not remove its copy in Personal Context, so nothing was deleted.', 'err');
   const res = await c.from('member_profile_items').delete().eq('id', r.id).select('id');
-  if (res.error || !res.data || !res.data.length) return say('Could not delete it. It is still saved.', 'err');
+  if (res.error || !res.data || !res.data.length) return say(copy.count ? 'Its copy in Personal Context was removed, but the entry is still saved.' : 'Could not delete it. It is still saved.', 'err');
   rows = rows.filter((x) => x.id !== r.id); render(); say('Deleted.', 'ok');
 }
 
@@ -118,12 +121,14 @@ $('ml-export').addEventListener('click', async () => {
 });
 
 $('ml-erase').addEventListener('click', async () => {
-  if (!confirm('Erase ALL your work, interests, concerns and needs? This cannot be undone.')) return;
+  if (!confirm('Erase ALL your work, interests, concerns and needs? Their copies in Personal Context are deleted too. This cannot be undone.')) return;
   const c = await client(); if (!c) return say('Could not reach your account.', 'err');
   const { data: sess } = await c.auth.getSession();
   if (!sess || !sess.session) return say('Sign in first.', 'err');
+  const copies = window.OmegaLife ? await window.OmegaLife.removeCopies('member_profile_items', null) : { ok: false };
+  if (!copies.ok) return say('Could not remove the copies in Personal Context, so nothing was erased.', 'err');
   const res = await c.from('member_profile_items').delete().eq('user_id', sess.session.user.id).select('id');
-  if (res.error) return say('Could not erase. Nothing was removed.', 'err');
+  if (res.error) return say(copies.count ? 'Copies in Personal Context were removed, but your entries were not erased.' : 'Could not erase. Nothing was removed.', 'err');
   rows = []; render(); say('Erased ' + (res.data || []).length + ' item(s).', 'ok');
 });
 

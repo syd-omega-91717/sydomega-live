@@ -84,4 +84,5 @@ real database (another member and the owner cannot read, change or delete the co
 3. Step 4: may free text of concerns be sent to the model, or titles only? (Recommended: titles only first.)
 4. The 16 old `ai_memory` rows: delete, or keep? (Recommended: delete; they are not needed and predate consent. This
    cannot be undone, and is not done by any step above.)
-5. Does the privacy notice name the model provider as a processor? Settle before step 3 reaches members other than you.
+5. `privacy.html` and `terms.html` do not mention Anthropic, the model provider. Add it before step 3 reaches members
+   other than you.

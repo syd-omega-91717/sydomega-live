@@ -33,9 +33,18 @@ const SHELL = '<div class="sky-head"><h2 id="sky-h">Your Sky</h2><small>Private 
   '<div class="sky-quest"><b>Today:</b><span class="sky-light" data-t="Log mood">Log mood</span><span class="sky-light" data-t="Add a star">Add a star</span><span class="sky-light" data-t="Open a star">Open a star</span>' +
   '<button class="btn btn-fill sky-film" type="button" data-omega-task-id="mylife.sky.film" hidden>Watch today&rsquo;s film</button></div>' +
   '<div class="sky-screen" hidden></div>';
-let sb = null, stars = [], days = [], today = null, open = null, adding = null, guided = false, step = null, uid = '';
+let sb = null, stars = [], days = [], today = null, open = null, adding = null, guided = false, step = null, uid = '', canAdd = false;
 
 const $ = (s) => root.querySelector(s);
+/* Words come from the language packs; the English here is what shows until a pack is loaded. {name} is filled in one pass, so
+   a member's own text that contains braces is left alone. */
+function tr(key, en, vars) {
+  const i = window.OmegaI18n, v = i && i.t(key), s = v && v !== key ? v : en;
+  return vars ? s.replace(/\{(\w+)\}/g, (m, n) => (n in vars ? vars[n] : m)) : s;
+}
+const moodName = (v) => tr('sky_mood_' + v, MOODS[v - 1][0]);
+const kindName = (k) => tr('sky_kind_' + k, KINDS[k].label);
+const kindAsk = (k) => tr('sky_ask_' + k, KINDS[k].ask);
 function el(tag, cls, text) { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; }
 function btn(cls, text, fn) { const b = el('button', cls, text); b.type = 'button'; if (fn) b.addEventListener('click', fn); return b; }
 function svg(paths, cls) {
@@ -58,7 +67,8 @@ async function gate(c) {
   $('.sky-tap').hidden = !on.daily;
   guided = on.goals && on.items && on.daily;
   root.querySelectorAll('.sky-planet').forEach((b) => { b.hidden = !(b.dataset.k === 'goal' || b.dataset.k === 'dream' ? on.goals : on.items); });
-  if (on.goals || on.items) $('.sky-empty').textContent = 'Your sky is empty. Add your first star below.';
+  canAdd = on.goals || on.items;
+  emptyText();
 }
 /* The list views below loaded before this write; they are reloaded the next time they are opened. */
 function stale() { root.dataset.stale = '1'; }
@@ -74,9 +84,9 @@ function star(table, kind, r) { return { table, kind, id: r.id, title: r.title, 
 
 async function load() {
   const c = await client();
-  if (!c) return say('Could not reach your account. Reload to try again.', true);
+  if (!c) return say(tr('sky_err_account_reload', 'Could not reach your account. Reload to try again.'), true);
   const { data: sess } = await c.auth.getSession();
-  if (!sess || !sess.session) return say('Sign in to see your sky.', true);
+  if (!sess || !sess.session) return say(tr('sky_err_signin', 'Sign in to see your sky.'), true);
   uid = (sess.session.user && sess.session.user.id) || '';
   await gate(c);
   loadedDay = dayStr(new Date());
@@ -85,7 +95,7 @@ async function load() {
     c.from('member_profile_items').select('id,section,title,note,status,created_at').order('created_at', { ascending: true }),
     c.from('member_daily_entries').select('id,entry_date,mood,energy,updated_at').order('entry_date', { ascending: false }).limit(60)
   ]);
-  if (g.error || i.error || d.error) { guided = false; say('Part of your sky could not be loaded. Reload to try again.', true); }
+  if (g.error || i.error || d.error) { guided = false; say(tr('sky_err_partial', 'Part of your sky could not be loaded. Reload to try again.'), true); }
   stars = (g.data || []).map((r) => star('member_goals', r.kind, r))
     .concat((i.data || []).map((r) => star('member_profile_items', r.section, r)))
     .filter((s) => KINDS[s.kind] && s.status !== 'dropped');
@@ -109,8 +119,6 @@ function firstStep(entry, items, entries, now) {
 /* Skipping or closing it is remembered per account, so a second member on the same browser still gets it. */
 function firstOver(set) { const k = 'omega_sky_first_' + uid; try { if (set) localStorage.setItem(k, '1'); return localStorage.getItem(k) === '1'; } catch (e) { return !!set; } }
 function endFirst() { firstOver(true); guided = false; drawGuide(); }
-/* The first minute's words come from the language packs; English here is what shows until a pack is loaded. */
-function tr(key, en) { const i = window.OmegaI18n, v = i && i.t(key); return v && v !== key ? v : en; }
 function drawGuide() {
   const box = $('.sky-first'), next = guided && !firstOver() ? firstStep(today, stars, days, new Date()) : null;
   const moved = next !== step, was = step; step = next; clear(box); box.hidden = !next;
@@ -121,7 +129,7 @@ function drawGuide() {
     const find = (a, b) => stars.filter((s) => s.kind === a || s.kind === b).pop();
     box.appendChild(el('h3', '', tr('sky_first_reading', 'Your first reading')));
     const list = el('ul');
-    list.appendChild(el('li', '', tr('sky_first_today', 'Today feels:') + ' ' + tr('sky_mood_' + today.mood, MOODS[today.mood - 1][0])));
+    list.appendChild(el('li', '', tr('sky_first_today', 'Today feels:') + ' ' + moodName(today.mood)));
     list.appendChild(el('li', '', tr('sky_first_want', 'You want:') + ' ' + find('goal', 'dream').title));
     list.appendChild(el('li', '', tr('sky_first_mind', 'On your mind:') + ' ' + find('concern').title));
     box.appendChild(list);
@@ -154,7 +162,7 @@ function draw(newId) {
     b.style.top = (50 + Math.sin(a) * RADII[k.ring]) + '%';
     b.style.setProperty('--c', k.col);
     b.style.animationDelay = (-(n % 7) * 0.9) + 's';
-    b.setAttribute('aria-label', k.label + ': ' + s.title);
+    b.setAttribute('aria-label', kindName(s.kind) + ': ' + s.title);
     b.title = s.title;
     b.appendChild(svg([k.icon]));
     field.appendChild(b);
@@ -168,7 +176,7 @@ function drawSun() {
   const m = today && today.mood;
   sun.dataset.mood = m || 0;
   sun.appendChild(face(m ? MOODS[m - 1][1] : 'M8 15h8', 'sky-face'));
-  sun.appendChild(el('span', '', m ? MOODS[m - 1][0] : 'Today'));
+  sun.appendChild(el('span', '', m ? moodName(m) : tr('sky_today', 'Today:').replace(/\s*[:：]$/, '')));
   root.querySelectorAll('.sky-orb').forEach((b) => b.setAttribute('aria-pressed', String(Number(b.dataset.v) === m)));
   root.querySelectorAll('.sky-bolt').forEach((b) => {
     b.classList.toggle('lit', !!(today && today.energy >= Number(b.dataset.v)));
@@ -179,33 +187,33 @@ function drawSun() {
 function show(s) {
   open = s; looked(true); drawQuest();
   const card = $('.sky-peek'); clear(card); card.hidden = false; card.style.setProperty('--c', KINDS[s.kind].col);
-  const x = btn('sky-x', '\u00d7', () => { card.hidden = true; open = null; }); x.setAttribute('aria-label', 'Close');
+  const x = btn('sky-x', '\u00d7', () => { card.hidden = true; open = null; }); x.setAttribute('aria-label', tr('sky_close', 'Close'));
   card.appendChild(x);
-  card.appendChild(el('small', '', KINDS[s.kind].label + (s.status === 'active' ? '' : ' \u00b7 done')));
+  card.appendChild(el('small', '', kindName(s.kind) + (s.status === 'active' ? '' : ' \u00b7 ' + tr('sky_done_tag', 'done'))));
   card.appendChild(el('strong', '', s.title));
   if (s.note) card.appendChild(el('p', '', s.note));
   const row = el('div', 'sky-row');
   const doneWord = s.table === 'member_goals' ? 'done' : 'resolved';
-  row.appendChild(btn('btn btn-fill', s.status === 'active' ? 'Done' : 'Reopen', () => setStatus(s, s.status === 'active' ? doneWord : 'active')));
-  row.appendChild(btn('btn', 'Delete', () => remove(s)));
+  row.appendChild(btn('btn btn-fill', s.status === 'active' ? tr('sky_done', 'Done') : tr('sky_reopen', 'Reopen'), () => setStatus(s, s.status === 'active' ? doneWord : 'active')));
+  row.appendChild(btn('btn', tr('sky_delete', 'Delete'), () => remove(s)));
   card.appendChild(row);
   x.focus();
 }
 
 async function setStatus(s, status) {
-  const c = await client(); if (!c) return say('Could not reach your account.', true);
+  const c = await client(); if (!c) return say(tr('sky_err_account', 'Could not reach your account.'), true);
   const res = await c.from(s.table).update({ status, updated_at: new Date().toISOString() }).eq('id', s.id).select('id,status');
-  if (res.error || !res.data || !res.data.length) return say('Could not change it. It is as it was.', true);
-  s.status = status; stale(); draw(); show(s); say(status === 'active' ? 'Reopened.' : 'Done. Nice.');
+  if (res.error || !res.data || !res.data.length) return say(tr('sky_err_change', 'Could not change it. It is as it was.'), true);
+  s.status = status; stale(); draw(); show(s); say(status === 'active' ? tr('sky_reopened', 'Reopened.') : tr('sky_done_nice', 'Done. Nice.'));
   if (status !== 'active') burst(s);
 }
 
 async function remove(s) {
-  if (!confirm('Delete "' + s.title + '"? This cannot be undone.')) return;
-  const c = await client(); if (!c) return say('Could not reach your account.', true);
+  if (!confirm(tr('sky_delete_confirm', 'Delete "{title}"? This cannot be undone.', { title: s.title }))) return;
+  const c = await client(); if (!c) return say(tr('sky_err_account', 'Could not reach your account.'), true);
   const res = await c.from(s.table).delete().eq('id', s.id).select('id');
-  if (res.error || !res.data || !res.data.length) return say('Could not delete it. It is still saved.', true);
-  stars = stars.filter((x) => x.id !== s.id); $('.sky-peek').hidden = true; stale(); draw(); say('Deleted.');
+  if (res.error || !res.data || !res.data.length) return say(tr('sky_err_delete', 'Could not delete it. It is still saved.'), true);
+  stars = stars.filter((x) => x.id !== s.id); $('.sky-peek').hidden = true; stale(); draw(); say(tr('sky_deleted', 'Deleted.'));
 }
 
 function burst(s) {
@@ -232,13 +240,13 @@ function notice(entries, items, now) {
     .sort((a, b) => dayNum(b.entry_date) - dayNum(a.entry_date));
   const moods = list.filter((e) => e.mood);
   if (moods.length >= 3 && moods.slice(0, 3).every((e) => e.mood <= 2) && t - dayNum(moods[0].entry_date) <= 3) {
-    add('warn', 'Your last three moods were low. If that keeps up, talk to someone you trust.');
+    add('warn', tr('sky_note_low', 'Your last three moods were low. If that keeps up, talk to someone you trust.'));
   }
   const span = (from, to) => moods.filter((e) => { const ago = t - dayNum(e.entry_date); return ago >= from && ago <= to; }).map((e) => e.mood);
   const week = span(0, 6), before = span(7, 13);
   if (week.length >= 3 && before.length >= 3) {
     const diff = mean(week) - mean(before);
-    if (Math.abs(diff) >= 0.5) add(diff > 0 ? 'good' : 'warn', 'Your mood is ' + (diff > 0 ? 'higher' : 'lower') + ' than the week before (' + mean(week).toFixed(1) + ' against ' + mean(before).toFixed(1) + ' of 5).');
+    if (Math.abs(diff) >= 0.5) add(diff > 0 ? 'good' : 'warn', tr(diff > 0 ? 'sky_note_up' : 'sky_note_down', 'Your mood is ' + (diff > 0 ? 'higher' : 'lower') + ' than the week before ({a} against {b} of 5).', { a: mean(week).toFixed(1), b: mean(before).toFixed(1) }));
   }
   const power = list.filter((e) => e.energy);
   if (power.length >= 14) {
@@ -246,13 +254,13 @@ function notice(entries, items, now) {
     power.forEach((e) => by[new Date(dayNum(e.entry_date) * 864e5).getUTCDay()].push(e.energy));
     const all = mean(power.map((e) => e.energy));
     const best = by.map((v, i) => ({ i, n: v.length, m: v.length ? mean(v) : 0 })).filter((x) => x.n >= 3).sort((a, b) => b.m - a.m)[0];
-    if (best && best.m - all >= 0.5) add('good', WEEKDAYS[best.i] + ' tend to be your highest-energy days. Put the hard thing there.');
+    if (best && best.m - all >= 0.5) add('good', tr('sky_note_weekday', '{day} tend to be your highest-energy days. Put the hard thing there.', { day: tr('sky_day_' + best.i, WEEKDAYS[best.i]) }));
   }
   const old = items.filter((s) => s.kind === 'concern' && s.status === 'active' && t - dayNum(dayStr(new Date(s.made))) >= 14)[0];
-  if (old) add('tip', '\u201c' + old.title + '\u201d has been open for ' + (t - dayNum(dayStr(new Date(old.made)))) + ' days. What would help? Add it as a need.');
+  if (old) add('tip', tr('sky_note_concern', '\u201c{title}\u201d has been open for {n} days. What would help? Add it as a need.', { title: old.title, n: t - dayNum(dayStr(new Date(old.made))) }));
   const seen = list.filter((e) => t - dayNum(e.entry_date) <= 6).length;
-  if (seen) add('info', 'You checked in on ' + seen + ' of the last 7 days.');
-  else add('info', 'Tap a face above to start. Patterns appear once there are enough days to show one.');
+  if (seen) add('info', tr('sky_note_seen', 'You checked in on {n} of the last 7 days.', { n: seen }));
+  else add('info', tr('sky_note_start', 'Tap a face above to start. Patterns appear once there are enough days to show one.'));
   return out;
 }
 function drawRead() {
@@ -260,10 +268,10 @@ function drawRead() {
   let logged = 0;
   for (let ago = 29; ago >= 0; ago--) {
     const e = days.find((r) => dayNum(r.entry_date) === t - ago), dot = el('i', 'sky-day');
-    if (e && e.mood) { dot.dataset.mood = e.mood; dot.style.height = (20 + e.mood * 16) + '%'; dot.title = e.entry_date + ': ' + MOODS[e.mood - 1][0]; logged++; }
+    if (e && e.mood) { dot.dataset.mood = e.mood; dot.style.height = (20 + e.mood * 16) + '%'; dot.title = e.entry_date + ': ' + moodName(e.mood); logged++; }
     trail.appendChild(dot);
   }
-  trail.setAttribute('aria-label', 'Mood over the last 30 days: ' + logged + ' of 30 days logged');
+  trail.setAttribute('aria-label', tr('sky_trail_aria', 'Mood over the last 30 days: {n} of 30 days logged', { n: logged }));
   notice(days, stars, now).forEach((n) => notes.appendChild(el('li', n.tone, n.text)));
 }
 
@@ -271,27 +279,27 @@ function drawRead() {
    Taps run one after another, and each reads the row for the day it is NOW before writing: two quick taps cannot collide,
    and a page left open past midnight cannot overwrite yesterday. */
 function check(field, value) {
-  queue = queue.then(() => save(field, value)).catch(() => say('Not saved. Reload the page and tap again.', true));
+  queue = queue.then(() => save(field, value)).catch(() => say(tr('sky_err_save', 'Not saved. Reload the page and tap again.'), true));
   return queue;
 }
 async function save(field, value) {
-  const c = await client(); if (!c) return say('Could not reach your account.', true);
+  const c = await client(); if (!c) return say(tr('sky_err_account', 'Could not reach your account.'), true);
   const day = dayStr(new Date()), cols = 'id,entry_date,mood,energy,updated_at', t = () => c.from('member_daily_entries');
   const found = await t().select(cols).eq('entry_date', day);
-  if (found.error) return say('Not saved. Reload the page and tap again.', true);
+  if (found.error) return say(tr('sky_err_save', 'Not saved. Reload the page and tap again.'), true);
   const row = (found.data || [])[0] || null, patch = {}; patch[field] = value;
   if (row) patch.updated_at = new Date().toISOString(); else patch.entry_date = day;
   const res = await (row ? t().update(patch).eq('id', row.id).eq('updated_at', row.updated_at) : t().insert(patch)).select(cols);
-  if (res.error || !res.data || !res.data.length) return say('Not saved. Reload the page and tap again.', true);
+  if (res.error || !res.data || !res.data.length) return say(tr('sky_err_save', 'Not saved. Reload the page and tap again.'), true);
   today = res.data[0]; stale(); days = [today].concat(days.filter((r) => r.entry_date !== today.entry_date));
-  drawSun(); drawQuest(); drawRead(); drawGuide(); say('Saved.');
+  drawSun(); drawQuest(); drawRead(); drawGuide(); say(tr('sky_saved', 'Saved.'));
 }
 
 /* ---- one line: a new star ---- */
 function ask(kind, quiet) {
   adding = kind;
   const f = $('.sky-add'); f.hidden = false; f.style.setProperty('--c', KINDS[kind].col);
-  const input = f.querySelector('input'); input.placeholder = KINDS[kind].ask; input.setAttribute('aria-label', KINDS[kind].ask);
+  const input = f.querySelector('input'); input.placeholder = kindAsk(kind); input.setAttribute('aria-label', kindAsk(kind));
   root.querySelectorAll('.sky-planet').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.k === kind)));
   if (!quiet) input.focus();
 }
@@ -301,23 +309,23 @@ async function add(e) {
   const f = $('.sky-add'), input = f.querySelector('input'), send = f.querySelector('button');
   const title = input.value.trim(), kind = adding;
   if (!title || !kind) return;
-  const c = await client(); if (!c) return say('Could not reach your account.', true);
+  const c = await client(); if (!c) return say(tr('sky_err_account', 'Could not reach your account.'), true);
   const goal = kind === 'goal' || kind === 'dream';
   const table = goal ? 'member_goals' : 'member_profile_items';
   send.disabled = true;
   const res = await c.from(table).insert(goal ? { kind, title, horizon: 'someday' } : { section: kind, title })
     .select(goal ? 'id,kind,title,note,status,created_at' : 'id,section,title,note,status,created_at');
   send.disabled = false;
-  if (res.error || !res.data || !res.data.length) return say('Could not save it. Your words are still here.', true);
+  if (res.error || !res.data || !res.data.length) return say(tr('sky_err_add', 'Could not save it. Your words are still here.'), true);
   const s = star(table, kind, res.data[0]);
-  stars.push(s); input.value = ''; stale(); draw(s.id); burst(s); say(KINDS[kind].label + ' added to your sky.');
+  stars.push(s); input.value = ''; stale(); draw(s.id); burst(s); say(tr('sky_added', '{kind} added to your sky.', { kind: kindName(kind) }));
 }
 
 /* ---- daily quest: three lights, then a film ---- */
 function drawQuest() {
   const now = dayStr(new Date());
   const lit = [!!(today && today.mood), stars.some((s) => dayStr(new Date(s.made)) === now), looked()];
-  root.querySelectorAll('.sky-light').forEach((n, i) => { n.classList.toggle('lit', lit[i]); n.setAttribute('aria-label', n.dataset.t + (lit[i] ? ': done' : ': not yet')); });
+  root.querySelectorAll('.sky-light').forEach((n, i) => { n.classList.toggle('lit', lit[i]); n.setAttribute('aria-label', n.textContent + ': ' + (lit[i] ? tr('sky_q_done', 'done') : tr('sky_q_todo', 'not yet'))); });
   $('.sky-film').hidden = !lit.every(Boolean);
 }
 
@@ -328,6 +336,32 @@ function film() {
   v.controls = true; v.playsInline = true; v.poster = '/assets/movies/franchise-' + n + '.jpg'; v.src = '/assets/movies/franchise-' + n + '.mp4';
   box.appendChild(v);
   const p = v.play(); if (p && p.catch) p.catch(() => {});
+}
+
+function emptyText() {
+  $('.sky-empty').textContent = canAdd ? tr('sky_empty_add', 'Your sky is empty. Add your first star below.') : tr('sky_empty', 'Your sky is empty.');
+}
+/* Everything that was written once when the Sky was built, so a language change reaches it too. */
+function relabel() {
+  const text = (sel, v) => { $(sel).textContent = v; };
+  const aria = (sel, v) => { $(sel).setAttribute('aria-label', v); };
+  text('#sky-h', tr('sky_title', 'Your Sky'));
+  text('.sky-head small', tr('sky_private', 'Private to your account \u00b7 not read by AI'));
+  const q = root.querySelectorAll('.sky-q > span');
+  q[0].textContent = tr('sky_how', 'How is today?'); q[1].textContent = tr('sky_energy', 'Energy');
+  aria('.sky-moods', q[0].textContent); aria('.sky-energy', tr('sky_energy_today', 'Energy today'));
+  aria('.sky-planets', tr('sky_add_group', 'Add to your sky'));
+  text('.sky-add button', tr('sky_add', 'Add'));
+  text('.sky-read h3', tr('sky_days_say', 'What your days say'));
+  text('.sky-quest b', tr('sky_today', 'Today:'));
+  const lights = [['sky_q_mood', 'Log mood'], ['sky_q_add', 'Add a star'], ['sky_q_open', 'Open a star']];
+  root.querySelectorAll('.sky-light').forEach((n, i) => { n.textContent = tr(lights[i][0], lights[i][1]); });
+  text('.sky-film', tr('sky_film', 'Watch today\u2019s film'));
+  root.querySelectorAll('.sky-orb').forEach((b) => { const m = moodName(Number(b.dataset.v)); b.setAttribute('aria-label', tr('sky_mood_aria', 'Mood: {mood}', { mood: m })); b.title = m; });
+  root.querySelectorAll('.sky-bolt').forEach((b) => b.setAttribute('aria-label', tr('sky_energy_aria', 'Energy {n} of 5', { n: b.dataset.v })));
+  root.querySelectorAll('.sky-planet').forEach((b) => { b.lastChild.textContent = kindName(b.dataset.k); });
+  if (adding) { const input = $('.sky-add input'); input.placeholder = kindAsk(adding); input.setAttribute('aria-label', kindAsk(adding)); }
+  emptyText();
 }
 
 function build(el0) {
@@ -362,10 +396,10 @@ function build(el0) {
 
 function mount(target) {
   if (!target || root) return;
-  build(target); draw();
+  build(target); relabel(); draw();
   /* data-ready tells the page tour that it is now known whether the first minute is on screen. */
   load().finally(() => { root.dataset.ready = '1'; });
-  document.addEventListener('omega:lang', () => drawGuide());
+  document.addEventListener('omega:lang', () => { relabel(); $('.sky-peek').hidden = true; say(''); draw(); });
   /* A tab left open overnight shows the new day when it is looked at again. */
   document.addEventListener('visibilitychange', () => { if (!document.hidden && loadedDay && loadedDay !== dayStr(new Date())) { today = null; load(); } });
 }

@@ -88,7 +88,12 @@
     [/agent|oracle|copilot|\bai\b|neural/, 'M12 4v3M6 9h12v9H6zM9.500 13v1M14.500 13v1M3 12v3M21 12v3'],
     [/pantheon|temple|govern|council|law|charter/, 'M3 9l9-5 9 5zM6 10v8M10 10v8M14 10v8M18 10v8M3 20h18'],
     [/chronicle|journal|log|note|archive|library|book|learn|academy/, 'M4 5c3-1 6-1 8 1 2-2 5-2 8-1v13c-3-1-6-1-8 1-2-2-5-2-8-1zM12 6v13'],
-    [/vault|wallet|income|money|invest|token|subscri|finance|market/, 'M4 7h16v12H4zM4 10h16M16 14h1'],
+    [/subscri/, 'M5 9a7 7 0 0112-3l2 2M19 4v4h-4M19 15a7 7 0 01-12 3l-2-2M5 20v-4h4'],
+    [/market|shop|store/, 'M4 9l2-5h12l2 5zM5 9v11h14V9M10 20v-6h4v6'],
+    [/ledger|statement|expense/, 'M6 3h12v18H6zM9 8h6M9 12h6M9 16h4'],
+    [/vault|wallet|income|money|invest|token|finance/, 'M4 7h16v12H4zM4 10h16M16 14h1'],
+    [/physio|body|workout|fitness/, 'M3 12h4l2-6 4 12 2-6h6'],
+    [/nutrition|food|diet|fasting/, 'M12 8c-4-3-8 0-7 5s4 9 7 7c3 2 6-2 7-7s-3-8-7-5zM12 8c0-3 1-4 3-5'],
     [/habit|goal|mission|achiev|honor|award|trophy|challenge/, 'M8 4h8v5a4 4 0 01-8 0zM8 6H4c0 3 2 4 4 4M16 6h4c0 3-2 4-4 4M12 13v4M8 20h8'],
     [/life|health|body|sleep|mood|breath|wellness/, 'M12 20s-7-4.4-7-10a4 4 0 017-2.400A4 4 0 0119 10c0 5.600-7 10-7 10z'],
     [/family|social|community|circle|member|people|order|guild/, 'M9 11a3 3 0 100-6 3 3 0 000 6zM17 12a2.500 2.500 0 100-5M3 19c1-4 3-5 6-5s5 1 6 5M16 14c3 0 4 2 5 4'],
@@ -195,7 +200,11 @@
       grid = el('nav', 'calm-hub-grid');
       grid.setAttribute('aria-label', 'Main modules');
       wrap.appendChild(head); wrap.appendChild(art()); wrap.appendChild(grid);
-      con.parentNode.insertBefore(wrap, con);
+      /* The page says what it is first; the tiles sit under its title. A hub with no header of its own keeps the old spot. */
+      var title = hubRoot.querySelector(':scope > .topbar, :scope > header, :scope > section.hero, :scope > .profile-hero') ||
+        hubRoot.querySelector(':scope > div > header, :scope > div > section.hero, :scope > div > .hero, :scope > div > [class$="-hero"]');
+      if (title) title.parentNode.insertBefore(wrap, title.nextSibling);
+      else con.parentNode.insertBefore(wrap, con);
       /* Only now may CSS hide the originals: a hub with no strip must keep its bands (they are its only module list). */
       hubRoot.classList.add('calm-hub-ready');
     }

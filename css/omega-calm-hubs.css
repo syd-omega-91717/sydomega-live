@@ -47,3 +47,24 @@ html:not([data-omega-calm]) .calm-hub{display:none!important}
 .calm-hub.calm-hub-lean .calm-hub-grid,.calm-hub.calm-hub-lean .calm-hub-head h2{display:none}
 .calm-hub.calm-hub-lean{margin-bottom:10px}
 .calm-hub.calm-hub-lean .calm-hub-head{justify-content:flex-end}
+
+/* One compact strip under the page title (2026-12-24). The strip was 494px tall and sat above the title, so a hub's
+   content started about a screen down. The section emblem is left to the 3-D signet the hub already draws. */
+.calm-hub{padding:12px clamp(8px,1.5vw,16px) 14px}
+.calm-hub-head{margin-bottom:6px}
+.calm-hub-art{display:none}
+.calm-hub-grid{grid-template-columns:repeat(auto-fit,minmax(102px,1fr));gap:8px 4px}
+.calm-hub-tile{gap:8px;padding:6px 2px}
+.calm-hub-orb{width:56px;height:56px}
+.calm-hub-orb svg{width:26px;height:26px}
+.calm-hub-name{font-size:13px;letter-spacing:0;text-transform:none}
+@media (max-width:640px){.calm-hub-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.calm-hub-orb{width:48px;height:48px}.calm-hub-orb svg{width:22px;height:22px}.calm-hub-name{letter-spacing:0;text-transform:none;font-size:12px}}
+
+/* A hub's title bar keeps its title and Home/Back. Internal codes, the authority score and the header widgets are for
+   Calm off. The 3-D signet stays, at a height that lets the content show on the first screen. */
+html[data-omega-calm] .omega-domain-hub-root.calm-hub-ready > .topbar > :not(.t):not(.topbar-title):not(#omega-tb-nav),
+html[data-omega-calm] .omega-domain-hub-root.calm-hub-ready > .topbar .t > small{display:none!important}
+html[data-omega-calm] .omega-domain-hub-root.calm-hub-ready > .osc-stage{min-height:140px!important;height:140px!important}
+/* The canvas carries its own inline height, so sizing the box alone cuts the signet in half. */
+html[data-omega-calm] .omega-domain-hub-root.calm-hub-ready > .osc-stage canvas{height:140px!important}
+#life-truth{white-space:normal;max-width:100%}

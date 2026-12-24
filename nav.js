@@ -409,9 +409,12 @@
         hubParentPaths.indexOf(window.parent.location.pathname)!==-1;
     }catch(error){return false;}
   }
+  /* Off: every page is served X-Frame-Options: DENY, so a module routed into its hub's frame showed an empty box.
+     Links go to the page itself (bg.js then opens a tabbed page inside its hub). */
+  var HUB_FRAMING=false;
   function workspaceHref(rawHref){
     try{
-      if(isEmbeddedView()) return rawHref;
+      if(!HUB_FRAMING || isEmbeddedView()) return rawHref;
       var url=new URL(rawHref,window.location.href);
       if(url.origin!==window.location.origin || url.pathname===window.location.pathname) return rawHref;
       var file=url.pathname.split('/').pop()||'';

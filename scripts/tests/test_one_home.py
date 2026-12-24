@@ -49,6 +49,12 @@ class OneHomeTest(unittest.TestCase):
     def test_full_page_link_in_a_tab_is_not_redirected(self):
         self.assertIn("full.search = '?full=1'", read('omega-panels.js'))
 
+    def test_hubs_do_not_frame_pages_the_headers_forbid(self):
+        if '"DENY"' not in read('vercel.json'):
+            self.skipTest('framing is allowed')
+        for name in ('nav.js', 'omega-domain-hubs.js'):
+            self.assertIn('var HUB_FRAMING=false;', read(name), name)
+
 
 if __name__ == '__main__':
     unittest.main()

@@ -23,3 +23,10 @@ message, and at 390px the tool is on the first screen. Tile tap, close and reope
 ## Not verified
 Production, a real member's data, and using each tool's forms inside the hub after arriving by redirect.
 The 215 pages the registry calls hostable were not re-measured; only the 88 already tabbed moved.
+
+## Follow-up: module links opened an empty frame
+`nav.js` rewrote a link to another section's page into `<hub>?omega_module=<page>`, and `omega-domain-hubs.js` showed it in
+an iframe. Every page is served `X-Frame-Options: DENY` and `frame-ancestors 'none'`. Reproduced in Chromium by adding those
+headers to the local server: the frame held `chrome-error://chromewebdata/`. Both now use `HUB_FRAMING=false`: links open
+the page (a tabbed page then opens in its hub). Allowing same-origin framing instead would loosen a security header; not done.
+Not verified against the live site.

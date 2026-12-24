@@ -58,7 +58,7 @@ html:not([data-omega-calm]) .calm-hub{display:none!important}
 .calm-hub-orb{width:56px;height:56px}
 .calm-hub-orb svg{width:26px;height:26px}
 .calm-hub-name{font-size:13px;letter-spacing:0;text-transform:none}
-@media (max-width:640px){.calm-hub-orb{width:48px;height:48px}.calm-hub-orb svg{width:22px;height:22px}.calm-hub-name{letter-spacing:0;text-transform:none}}
+@media (max-width:640px){.calm-hub-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.calm-hub-orb{width:48px;height:48px}.calm-hub-orb svg{width:22px;height:22px}.calm-hub-name{letter-spacing:0;text-transform:none;font-size:12px}}
 
 /* A hub's title bar keeps its title and Home/Back. Internal codes, the authority score and the header widgets are for
    Calm off. The 3-D signet stays, at a height that lets the content show on the first screen. */

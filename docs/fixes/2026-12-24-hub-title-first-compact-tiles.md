@@ -7,3 +7,5 @@
 **Verified.** Headless Chromium with the stubbed Supabase, 1440×900 and 390×844, before and after, on the hub pages.
 
 **Not verified.** No real member, no production render, no usage data on whether anyone relied on the hidden header widgets while in Calm view.
+
+**Review follow-up.** The new unscoped `auto-fit` rule overrode the phone column count, so a 390px phone showed two tiles per row. The phone rule now states four; checked at 360 and 390 on the hub pages, with no mid-word breaks or horizontal overflow.

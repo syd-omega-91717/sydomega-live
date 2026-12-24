@@ -1279,7 +1279,7 @@
   "sky_ai_on": "Activé pour cette étoile.",
   "sky_ai_off_kept": "Désactivé. Votre copie modifiée reste dans le Contexte personnel.",
   "sky_ai_off_removed": "Désactivé. La copie du conseiller est supprimée.",
-  "sky_ai_consent": "Autorisez d’abord la personnalisation par IA pour votre compte. L’assistant peut alors aussi envoyer à un fournisseur d’IA votre signe, votre rang et vos valeurs de matrice, de courtes notes qu’il a enregistrées sur vos usages passés (et il peut en enregistrer de nouvelles), et les notes du Contexte personnel que vous autorisez une par une. Vous pouvez le désactiver sur la page Vie. Ce qui a déjà été envoyé ne peut pas être repris.",
+  "sky_ai_consent": "Autorisez d’abord la personnalisation par IA pour votre compte. L’assistant peut alors aussi envoyer à un fournisseur d’IA votre signe, votre rang, vos valeurs de matrice et votre score d’autorité, de courtes notes qu’il a enregistrées sur vos usages passés (et il peut en enregistrer de nouvelles), et les notes du Contexte personnel que vous autorisez une par une. Vous pouvez le désactiver sur la page Vie. Ce qui a déjà été envoyé ne peut pas être repris.",
   "sky_ai_consent_sensitive": "Celle-ci est très sensible. Elle demande une seconde autorisation, pour les notes très sensibles.",
   "sky_ai_allow": "Autoriser",
   "sky_ai_not_now": "Pas maintenant",

@@ -247,14 +247,16 @@ function closeAgree() { const p = root.querySelector('.sky-consent'); if (p) p.r
 
 function askConsent(need, then) {
   closeAgree();
+  /* One permission per press: highly sensitive processing is asked for on its own, after AI personalisation. */
+  const step = need.ai ? { ai: true, sensitive: false } : { ai: false, sensitive: true };
   const panel = el('div', 'sky-consent');
   panel.setAttribute('data-no-clamp', ''); /* consent is read in full, never folded behind "More" (omega-readmore.js) */
-  if (need.ai) panel.appendChild(el('p', '', tr('sky_ai_consent', 'First, allow AI personalisation for your account. The assistant can then also send an AI provider your sign, rank and matrix values, short notes it saved about your earlier use (and it may save new ones), and the Personal Context notes you allow one by one. You can switch this off on the Life page. What was already sent cannot be taken back.')));
-  if (need.sensitive) panel.appendChild(el('p', '', tr('sky_ai_consent_sensitive', 'This one is highly sensitive. It needs a second permission, for highly sensitive notes.')));
+  if (step.ai) panel.appendChild(el('p', '', tr('sky_ai_consent', 'First, allow AI personalisation for your account. The assistant can then also send an AI provider your sign, rank, matrix values and authority score, short notes it saved about your earlier use (and it may save new ones), and the Personal Context notes you allow one by one. You can switch this off on the Life page. What was already sent cannot be taken back.')));
+  if (step.sensitive) panel.appendChild(el('p', '', tr('sky_ai_consent_sensitive', 'This one is highly sensitive. It needs a second permission, for highly sensitive notes.')));
   const row = el('div', 'sky-row');
   const allow = btn('btn btn-fill', tr('sky_ai_allow', 'Allow'), async () => {
     allow.disabled = true;
-    const r = await window.OmegaLife.advisorConsent(need);
+    const r = await window.OmegaLife.advisorConsent(step);
     if (!r.ok) { allow.disabled = false; return say(tr('sky_ai_err', 'Could not change that. Check the switch again.'), true); }
     panel.remove(); then();
   });

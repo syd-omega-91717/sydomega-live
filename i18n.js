@@ -1346,7 +1346,7 @@ var T_EN={
 "sky_ai_on":"On for this star.",
 "sky_ai_off_kept":"Off. Your edited copy stays in Personal Context.",
 "sky_ai_off_removed":"Off. The advisor’s copy is deleted.",
-"sky_ai_consent":"First, allow AI personalisation for your account. The assistant can then also send an AI provider your sign, rank and matrix values, short notes it saved about your earlier use (and it may save new ones), and the Personal Context notes you allow one by one. You can switch this off on the Life page. What was already sent cannot be taken back.",
+"sky_ai_consent":"First, allow AI personalisation for your account. The assistant can then also send an AI provider your sign, rank, matrix values and authority score, short notes it saved about your earlier use (and it may save new ones), and the Personal Context notes you allow one by one. You can switch this off on the Life page. What was already sent cannot be taken back.",
 "sky_ai_consent_sensitive":"This one is highly sensitive. It needs a second permission, for highly sensitive notes.",
 "sky_ai_allow":"Allow",
 "sky_ai_not_now":"Not now",

@@ -1279,7 +1279,7 @@
   "sky_ai_on": "Aan voor deze ster.",
   "sky_ai_off_kept": "Uit. Je bewerkte kopie blijft in Persoonlijke context.",
   "sky_ai_off_removed": "Uit. De kopie van de adviseur is verwijderd.",
-  "sky_ai_consent": "Sta eerst AI-personalisatie toe voor je account. De assistent kan dan ook je sterrenbeeld, rang en matrixwaarden naar een AI-aanbieder sturen, korte notities die hij over je eerdere gebruik heeft bewaard (en hij kan nieuwe bewaren), en de notities uit Persoonlijke context die je één voor één toestaat. Je kunt dit uitzetten op de pagina Leven. Wat al verzonden is, kan niet worden teruggehaald.",
+  "sky_ai_consent": "Sta eerst AI-personalisatie toe voor je account. De assistent kan dan ook je sterrenbeeld, rang, matrixwaarden en autoriteitsscore naar een AI-aanbieder sturen, korte notities die hij over je eerdere gebruik heeft bewaard (en hij kan nieuwe bewaren), en de notities uit Persoonlijke context die je één voor één toestaat. Je kunt dit uitzetten op de pagina Leven. Wat al verzonden is, kan niet worden teruggehaald.",
   "sky_ai_consent_sensitive": "Deze is zeer gevoelig. Er is een tweede toestemming nodig, voor zeer gevoelige notities.",
   "sky_ai_allow": "Toestaan",
   "sky_ai_not_now": "Niet nu",

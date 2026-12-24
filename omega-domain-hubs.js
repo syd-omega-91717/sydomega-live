@@ -223,7 +223,8 @@
     root.insertBefore(shell,root.firstChild);
 
     var showAllState=false,activePath='';
-    function openModule(row,moduleQuery,moduleHash){
+    var HUB_FRAMING=false;   /* see nav.js: the frame is refused by this site's own headers */
+    function openModule(row,moduleQuery,moduleHash,fromAddress){
       setCollapsed(false);
       if(!row) return;
       activePath=row.path;
@@ -244,6 +245,7 @@
       frameUrl.hash=moduleHash||'';
       standaloneUrl.hash=moduleHash||'';
       openLink.href=standaloneUrl.pathname+standaloneUrl.search+standaloneUrl.hash;
+      if(!HUB_FRAMING){ window.location[fromAddress?'replace':'assign'](openLink.href); return; }
       frame.title=humanize(row.page_id)+' module';
       frame.src=frameUrl.pathname+frameUrl.search+frameUrl.hash;
       view.classList.add('is-open');
@@ -304,7 +306,7 @@
     var requested=params.get('omega_module');
     if(requested){
       var initial=rows.filter(function(row){return row.path===requested;})[0];
-      if(initial) openModule(initial,params.get('omega_module_query')||'',window.location.hash);
+      if(initial) openModule(initial,params.get('omega_module_query')||'',window.location.hash,true);
     }
   }
 

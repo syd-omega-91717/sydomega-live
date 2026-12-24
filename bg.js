@@ -54,6 +54,34 @@
   };
 })();
 
+/* -- ONE HOME PER PAGE ------------------------------------------------------
+   These pages already open as a tab inside their hub (omega-panels.js), so their
+   own address goes there and the member has one place for each. The files stay:
+   the tab reads them. Left alone: an address with ?query or #anchor, a framed
+   page, Calm off, omega_onehome='0', and automated browsers unless omega_onehome='1'
+   (the render and canvas checks open these pages directly).
+   scripts/tests/test_one_home.py holds this table equal to the tabs. */
+(function(){
+  var H={
+    life:'body workout sleep mood breath habits fasting gratitude water affirmations stoic rituals',
+    achieve:'leaderboard domain-mastery grades levels phases ascension kings triads hercules',
+    ascend:'academy focus contributions evolution clarity flashcard library mentors principles reading skills vocabulary architect forge',
+    cosmos:'horoscope elements dna graph mirror oracle realm rune tribe realms sculpture cosmic-ledger',
+    order:'family heritage bloodline hall sovereigns factions city',
+    services:'consultancy publishing marketing events social studio creation-studio',
+    intel:'intelligence automation atlas cipher codex mindmap nexus pulse sigma signal news',
+    govern:'governance roadmap ecosystem knowledge knowledge-loom maintenance control-center platform-kernel agent-operations ops architecture autonomous-insights lab design-system design-showcase design-lab'
+  };
+  try{
+    if(window.top!==window||location.search||location.hash) return;
+    var f=localStorage.getItem('omega_onehome');
+    if(localStorage.getItem('omega_calm')==='0'||f==='0'||(navigator.webdriver&&f!=='1')) return;
+    var k=location.pathname.replace(/^\//,'').replace(/\.html$/,'');
+    for(var h in H){ if((' '+H[h]+' ').indexOf(' '+k+' ')>-1){ location.replace('/'+h+'.html#'+k); return; } }
+  }catch(e){}
+})();
+
+
 /* Embedded specialist modules render inside their domain hub without a second
    global navigation shell. Set this before the visual/navigation modules run. */
 (function(){

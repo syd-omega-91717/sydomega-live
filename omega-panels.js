@@ -444,7 +444,7 @@
         stage.textContent = '';
         var top = el('div', 'op-bar');
         var full = el('a', 'op-open', 'OPEN FULL PAGE \u2197');
-        full.href = src;
+        full.href = src + '?full=1';
         top.appendChild(full);
         stage.appendChild(top);
         var ser = new XMLSerializer();
@@ -547,6 +547,7 @@
     }
     /* which tool is open: tabs say aria-selected, menu entries aria-current */
     function mark(key) {
+      host.classList.toggle('op-live', !!key);   /* Calm hubs hide the tool area until a tool is open */
       Object.keys(buttons).forEach(function (k) {
         if (!grouped) buttons[k].setAttribute('aria-selected', k === key ? 'true' : 'false');
         else if (k === key) buttons[k].setAttribute('aria-current', 'true');

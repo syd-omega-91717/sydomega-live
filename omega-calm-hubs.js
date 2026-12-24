@@ -68,7 +68,7 @@
       var to = '/' + name.toLowerCase().replace(/\s+/g, '-') + '.html';
       if (!name || seen[key] || shown[to]) return;
       seen[key] = 1; shown[to] = 1;
-      out.push({ name: name, btn: b });
+      out.push({ name: name, btn: b, key: to.slice(1, -5) });
     });
     return out;
   }
@@ -141,14 +141,6 @@
 
   var wrap = null, grid = null, allBtn = null, hubRoot = null, total = 0, sig = '', closedLabel = '';
 
-  /* A button tile renders its module panel into the hub's own host, which the strip hides, so open the hub first. */
-  function openAll() {
-    if (!hubRoot || hubRoot.classList.contains('calm-hub-open')) return;
-    hubRoot.classList.add('calm-hub-open');
-    allBtn.setAttribute('aria-expanded', 'true');
-    allBtn.firstChild.nodeValue = 'Fewer modules';
-  }
-
   function fill(links) {
     var shown = Math.min(links.length, MAX_TILES);
     var con = document.querySelector('.omega-domain-hub-console');
@@ -160,7 +152,8 @@
     while (grid.firstChild) grid.removeChild(grid.firstChild);
     links.slice(0, MAX_TILES).forEach(function (l, i) {
       var a = l.btn ? el('button', 'calm-hub-tile') : el('a', 'calm-hub-tile');
-      if (l.btn) { a.type = 'button'; a.addEventListener('click', function () { openAll(); l.btn.click(); }); }
+      /* The address is the switch: omega-panels opens the tool and scrolls to it. */
+      if (l.btn) { a.type = 'button'; a.addEventListener('click', function () { if (location.hash === '#' + l.key) l.btn.click(); else location.hash = l.key; }); }
       else a.href = l.href;
       a.style.setProperty('--i', i);
       var orb = el('span', 'calm-hub-orb'); orb.setAttribute('aria-hidden', 'true'); orb.appendChild(iconFor(l.name));
@@ -209,6 +202,9 @@
       hubRoot.classList.add('calm-hub-ready');
     }
     fill(links);
+    /* An open tool appears under the strip, not above the page title where omega-single-page-workspaces.js put it. */
+    var tools = document.getElementById('hub-tools');
+    if (tools && wrap.nextElementSibling !== tools) wrap.parentNode.insertBefore(tools, wrap.nextSibling);
     var own = ownCardNames(), shown = links.slice(0, MAX_TILES), hit = 0;
     shown.forEach(function (l) { if (own[norm(l.name)]) hit++; });
     wrap.classList.toggle('calm-hub-lean', shown.length > 0 && hit >= 6 && hit * 10 >= shown.length * 7);

@@ -57,6 +57,12 @@
     {k:['token','arenite'],a:'ARENITE is the founder token (Aries). Each of the 12 zodiac signs has its own token. The total supply is 10 billion ΩSYD tokens, with 51% permanently locked by the Sovereign Founder.'},
   ];
 
+  /* A pre-written answer must say so: unlabelled, a member cannot tell it from the advisor's. */
+  function cannedNote(){
+    var k='ai_canned_reply',i=window.OmegaI18n,v=i&&i.t(k);
+    return v&&v!==k?v:'Not from the AI: the advisor is unavailable. This is a built-in guide answer.';
+  }
+
   function localReply(q){
     q=q.toLowerCase();
     for(var i=0;i<KB.length;i++){
@@ -204,7 +210,7 @@
 
     /* A command is a generation task; the keyword guide cannot perform it, so say
        so rather than answer something else as if it were the result. */
-    var fallback=cmd?'The /'+cmd.c+' command needs the AI concierge, which is unavailable right now (offline, not signed in, or the request was declined). Nothing was generated — try again shortly.':localReply(userMsg);
+    var fallback=cmd?'The /'+cmd.c+' command needs the AI concierge, which is unavailable right now (offline, not signed in, or the request was declined). Nothing was generated — try again shortly.':cannedNote()+'\n\n'+localReply(userMsg);
     /* Simulate token arrival for fallback response too */
     for(var i=0;i<fallback.length;i++){
       (function(idx){

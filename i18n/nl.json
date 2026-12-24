@@ -1284,6 +1284,8 @@
   "sky_ai_allow": "Toestaan",
   "sky_ai_not_now": "Niet nu",
   "sky_ai_sync_fail": "Opgeslagen, maar de kopie van de adviseur kon niet worden bijgewerkt.",
+  "ai_canned_reply": "Niet van de AI: de adviseur is niet beschikbaar. Dit is een ingebouwd antwoord uit de gids.",
+  "ai_canned_reading": "Niet van de AI: dit is een kant-en-klare lezing.",
   "sky_err_save": "Niet bewaard. Laad de pagina opnieuw en tik nog eens.",
   "sky_err_add": "Bewaren lukte niet. Je woorden staan er nog.",
   "sky_reopened": "Heropend.",

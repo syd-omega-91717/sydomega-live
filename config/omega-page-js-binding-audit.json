@@ -3,7 +3,7 @@
   "name": "Ω Page JavaScript Binding Audit",
   "status": "STATIC_SOURCE_CORRELATION_ONLY",
   "page_count": 241,
-  "control_count": 2383,
+  "control_count": 2384,
   "direct_binding_count": 270,
   "delegated_binding_count": 867,
   "missing_local_script_count": 0,
@@ -29808,7 +29808,7 @@
     },
     {
       "page": "privacy.html",
-      "control_count": 17,
+      "control_count": 18,
       "controls_with_static_direct_bindings": 0,
       "unmatched_controls": [
         1,
@@ -29827,7 +29827,8 @@
         14,
         15,
         16,
-        17
+        17,
+        18
       ],
       "controls": [
         {
@@ -29949,6 +29950,15 @@
         },
         {
           "control_id": 13,
+          "tag": "a",
+          "id": null,
+          "classes": [],
+          "attributes": {},
+          "type": null,
+          "name": null
+        },
+        {
+          "control_id": 14,
           "tag": "button",
           "id": "privacy-export",
           "classes": [
@@ -29960,7 +29970,7 @@
           "name": null
         },
         {
-          "control_id": 14,
+          "control_id": 15,
           "tag": "button",
           "id": "privacy-view",
           "classes": [
@@ -29972,7 +29982,7 @@
           "name": null
         },
         {
-          "control_id": 15,
+          "control_id": 16,
           "tag": "button",
           "id": "privacy-erasure",
           "classes": [
@@ -29984,7 +29994,7 @@
           "name": null
         },
         {
-          "control_id": 16,
+          "control_id": 17,
           "tag": "input",
           "id": "erasure-input",
           "classes": [],
@@ -29993,7 +30003,7 @@
           "name": null
         },
         {
-          "control_id": 17,
+          "control_id": 18,
           "tag": "button",
           "id": null,
           "classes": [

@@ -81,7 +81,9 @@ async function setStatus(r, status) {
   const c = await client(); if (!c) return say('Could not reach your account.', 'err');
   const res = await c.from('member_profile_items').update({ status, updated_at: new Date().toISOString() }).eq('id', r.id).select(COLS);
   if (res.error || !res.data || !res.data.length) return say('Could not save that change. It was not applied.', 'err');
-  r.status = res.data[0].status; render(); say('Saved.', 'ok');
+  r.status = res.data[0].status; render();
+  const copy = window.OmegaLife ? await window.OmegaLife.syncCopy('member_profile_items', r.id) : { ok: true };
+  say(copy.ok ? 'Saved.' : 'Saved, but its copy in Personal Context could not be updated.', copy.ok ? 'ok' : 'err');
 }
 
 async function remove(r) {

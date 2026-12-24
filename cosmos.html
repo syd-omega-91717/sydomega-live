@@ -1054,6 +1054,12 @@ function getDailyOracle(sign){
   return {energy,axis,gate,ruler};
 }
 
+/* A ready-made reading must say so: unlabelled, it passes for the advisor's. */
+function readyMade(text){
+  const k='ai_canned_reading', i=window.OmegaI18n, v=i&&i.t(k);
+  return (v&&v!==k?v:'Not from the AI: this is a ready-made reading.')+' '+text;
+}
+
 async function getOracleReading(sign, energy, axis, gate){
   const ob=document.getElementById('ob-text');
   try{
@@ -1073,9 +1079,9 @@ async function getOracleReading(sign, energy, axis, gate){
     const data=await r.json();
     const text=(data && (data.reply||data.text)) || null;
     if(text) ob.textContent=text;
-    else ob.textContent='The celestial alignment speaks: '+energy+' is your sovereign directive today. Advance your '+axis+' through conscious sovereign action. The '+sign+' path opens '+gate+' when the frequency resonates at full amplitude.';
+    else ob.textContent=readyMade('The celestial alignment speaks: '+energy+' is your sovereign directive today. Advance your '+axis+' through conscious sovereign action. The '+sign+' path opens '+gate+' when the frequency resonates at full amplitude.');
   }catch(e){
-    ob.textContent='The celestial alignment speaks: '+energy+' is your sovereign directive today. Advance your '+axis+' through conscious sovereign action. The frequency at 9.1717Hz amplifies your '+sign+' signature across all three matrix dimensions.';
+    ob.textContent=readyMade('The celestial alignment speaks: '+energy+' is your sovereign directive today. Advance your '+axis+' through conscious sovereign action. The frequency at 9.1717Hz amplifies your '+sign+' signature across all three matrix dimensions.');
   }
 }
 

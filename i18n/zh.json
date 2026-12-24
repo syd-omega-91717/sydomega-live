@@ -1284,6 +1284,8 @@
   "sky_ai_allow": "允许",
   "sky_ai_not_now": "暂不",
   "sky_ai_sync_fail": "已保存，但顾问的副本无法更新。",
+  "ai_canned_reply": "并非 AI 回答：顾问当前不可用。这是内置指南的预设答案。",
+  "ai_canned_reading": "并非来自 AI：这是一段预设解读。",
   "sky_err_save": "未保存。请刷新页面后再点一次。",
   "sky_err_add": "无法保存，你写的内容还在。",
   "sky_reopened": "已重新打开。",

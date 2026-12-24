@@ -1284,6 +1284,8 @@
   "sky_ai_allow": "Autoriser",
   "sky_ai_not_now": "Pas maintenant",
   "sky_ai_sync_fail": "Enregistré, mais la copie du conseiller n’a pas pu être mise à jour.",
+  "ai_canned_reply": "Pas une réponse de l’IA : le conseiller est indisponible. Ceci est une réponse intégrée du guide.",
+  "ai_canned_reading": "Pas de l’IA : ceci est une lecture toute prête.",
   "sky_err_save": "Non enregistré. Rechargez la page et touchez à nouveau.",
   "sky_err_add": "Impossible de l’enregistrer. Vos mots sont toujours là.",
   "sky_reopened": "Rouvert.",

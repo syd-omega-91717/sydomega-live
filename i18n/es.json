@@ -1284,6 +1284,8 @@
   "sky_ai_allow": "Permitir",
   "sky_ai_not_now": "Ahora no",
   "sky_ai_sync_fail": "Guardado, pero no se pudo actualizar la copia del asesor.",
+  "ai_canned_reply": "No es de la IA: el asesor no está disponible. Es una respuesta integrada de la guía.",
+  "ai_canned_reading": "No es de la IA: es una lectura ya preparada.",
   "sky_err_save": "No se guardó. Recarga la página y vuelve a tocar.",
   "sky_err_add": "No se pudo guardar. Tus palabras siguen aquí.",
   "sky_reopened": "Reabierto.",

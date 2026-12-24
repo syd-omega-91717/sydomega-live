@@ -1351,6 +1351,8 @@ var T_EN={
 "sky_ai_allow":"Allow",
 "sky_ai_not_now":"Not now",
 "sky_ai_sync_fail":"Saved, but the advisor’s copy could not be updated.",
+"ai_canned_reply":"Not from the AI: the advisor is unavailable. This is a built-in guide answer.",
+"ai_canned_reading":"Not from the AI: this is a ready-made reading.",
 "sky_err_save":"Not saved. Reload the page and tap again.",
 "sky_err_add":"Could not save it. Your words are still here.",
 "sky_reopened":"Reopened.",

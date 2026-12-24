@@ -1279,7 +1279,7 @@
   "sky_ai_on": "Activado para esta estrella.",
   "sky_ai_off_kept": "Desactivado. Tu copia editada sigue en Contexto personal.",
   "sky_ai_off_removed": "Desactivado. La copia del asesor se ha eliminado.",
-  "sky_ai_consent": "Primero permite la personalización con IA para tu cuenta. El asistente puede entonces enviar también a un proveedor de IA tu signo, rango y valores de matriz, notas breves que guardó sobre tu uso anterior (y puede guardar nuevas), y las notas de Contexto personal que permitas una a una. Puedes desactivarlo en la página Vida. Lo ya enviado no se puede recuperar.",
+  "sky_ai_consent": "Primero permite la personalización con IA para tu cuenta. El asistente puede entonces enviar también a un proveedor de IA tu signo, rango, valores de matriz y puntuación de autoridad, notas breves que guardó sobre tu uso anterior (y puede guardar nuevas), y las notas de Contexto personal que permitas una a una. Puedes desactivarlo en la página Vida. Lo ya enviado no se puede recuperar.",
   "sky_ai_consent_sensitive": "Esta es muy sensible. Necesita un segundo permiso, para notas muy sensibles.",
   "sky_ai_allow": "Permitir",
   "sky_ai_not_now": "Ahora no",

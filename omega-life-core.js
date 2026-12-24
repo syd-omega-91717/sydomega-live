@@ -61,9 +61,10 @@ async function share(key, row) {
   const body = {
     title: String(row.title || x.label).slice(0, 160), context_kind: spec.kind, content: spec.content, sensitivity: spec.sensitivity,
     source_kind: 'user_authored', source_label: 'My Life snapshot', tags: ['my-life'],
-    metadata: Object.assign({ snapshot_at: new Date().toISOString(), platform_content: spec.content }, origin),
+    metadata: origin,
     ai_processing_allowed: false, ai_consent_at: null, review_status: 'confirmed', user_confirmed: true
   };
+  body.metadata = Object.assign({ snapshot_at: new Date().toISOString(), platform_print: print(body) }, origin);
   const old = ex.data && ex.data[0];
   let res;
   if (old) res = await c.from(CTX).update(body).eq('id', old.id).eq('user_id', uid).eq('updated_at', old.updated_at).select('id');
@@ -90,20 +91,22 @@ async function removeCopies(table, rowId) {
 /* The advisor switch: "Let the advisor use this" on one goal or entry (docs/life-profile/UNIFY_PLAN.md step 3).
    Dormant behind ADVISOR_FLAG. Consent itself is enforced by the database trigger on the context table, not here.
    On = a copy of the entry exists and AI is allowed for it. A copy the member has edited in Personal Context is never
-   overwritten or deleted by the switch: metadata.platform_content records what the platform last wrote. */
+   overwritten or deleted by the switch: metadata.platform_print records every editable field the platform last wrote.
+   All copies of an entry are acted on, because two tabs can each have made one. */
 const ADVISOR_FLAG = 'life_advisor_switch_enabled';
 const PREFS = 'omega_personal_context_preferences';
-const COPY_COLS = 'id,content,sensitivity,metadata,ai_processing_allowed,updated_at';
-const untouched = (copy) => !!copy.metadata && copy.metadata.platform_content === copy.content;
+const COPY_COLS = 'id,title,context_kind,content,sensitivity,tags,metadata,ai_processing_allowed,updated_at';
+function print(f) { return JSON.stringify([f.title, f.context_kind, f.content, f.sensitivity, f.tags || []]); }
+const untouched = (copy) => !!copy.metadata && copy.metadata.platform_print === print(copy);
 async function ctx() {
   const c = await client(); if (!c) return null;
   const { data: sess } = await c.auth.getSession();
   return sess && sess.session ? { c, uid: sess.session.user.id } : null;
 }
-/* { ok, copy } for one entry; ok false means "could not tell", never "no copy". */
-async function findCopy(me, table, id) {
-  const res = await me.c.from(CTX).select(COPY_COLS).eq('user_id', me.uid).contains('metadata', { origin: 'my-life', table, row_id: id }).limit(1);
-  return res.error ? { ok: false } : { ok: true, copy: (res.data && res.data[0]) || null };
+/* { ok, copies } for one entry; ok false means "could not tell", never "no copy". */
+async function findCopies(me, table, id) {
+  const res = await me.c.from(CTX).select(COPY_COLS).eq('user_id', me.uid).contains('metadata', { origin: 'my-life', table, row_id: id });
+  return res.error ? { ok: false } : { ok: true, copies: res.data || [] };
 }
 async function sourceRow(me, key, id) {
   const x = sec(key), res = await me.c.from(x.table).select(x.cols).eq('id', id).maybeSingle();
@@ -111,39 +114,54 @@ async function sourceRow(me, key, id) {
   const spec = x.share(res.data);
   return spec ? { x, row: res.data, spec, title: String(res.data.title || x.label).slice(0, 160) } : null;
 }
-const stamp = (src) => ({ origin: 'my-life', table: src.x.table, row_id: src.row.id, snapshot_at: new Date().toISOString(), platform_content: src.spec.content });
+/* The platform's new title and text for a copy it wrote, with the record that lets it recognise the copy later. */
+function refreshed(src, copy) {
+  const next = { title: src.title, content: src.spec.content };
+  next.metadata = { origin: 'my-life', table: src.x.table, row_id: src.row.id, snapshot_at: new Date().toISOString(), platform_print: print(Object.assign({}, copy, next)) };
+  return next;
+}
 async function updateCopy(me, copy, body) {
   const res = await me.c.from(CTX).update(body).eq('id', copy.id).eq('user_id', me.uid).eq('updated_at', copy.updated_at).select('id');
   return !res.error && !!(res.data && res.data.length);
 }
+/* A copy the platform wrote is deleted; one the member edited stays, with AI off. */
+async function withdraw(me, copy) {
+  if (!untouched(copy)) return (await updateCopy(me, copy, { ai_processing_allowed: false, ai_consent_at: null })) ? { ok: true, kept: true } : { ok: false };
+  const res = await me.c.from(CTX).delete().eq('id', copy.id).eq('user_id', me.uid).select('id');
+  return !res.error && res.data && res.data.length ? { ok: true, kept: false } : { ok: false };
+}
 
 async function advisorState(key, id) {
   const me = await ctx(); if (!me || !shareable(key)) return { ok: false };
-  const f = await findCopy(me, sec(key).table, id);
-  return f.ok ? { ok: true, on: !!(f.copy && f.copy.ai_processing_allowed) } : { ok: false };
+  const f = await findCopies(me, sec(key).table, id);
+  return f.ok ? { ok: true, on: f.copies.some((c) => c.ai_processing_allowed) } : { ok: false };
 }
 
 /* -> { ok: true, edited } or { ok: false, need: { ai, sensitive } } when the account has not agreed yet, or { ok: false }. */
 async function advisorOn(key, id) {
   const me = await ctx(); if (!me || !shareable(key)) return { ok: false };
   const src = await sourceRow(me, key, id); if (!src) return { ok: false };
-  const f = await findCopy(me, src.x.table, id); if (!f.ok) return { ok: false };
+  const f = await findCopies(me, src.x.table, id); if (!f.ok) return { ok: false };
   const pref = await me.c.from(PREFS).select('ai_personalization_enabled,sensitive_data_processing_enabled').eq('user_id', me.uid).maybeSingle();
   if (pref.error) return { ok: false };
-  const sensitivity = f.copy ? f.copy.sensitivity : src.spec.sensitivity;
+  /* An edited copy wins over a platform one: it holds the member's own words. */
+  const copy = f.copies.find((c) => !untouched(c)) || f.copies[0] || null;
+  const sensitivity = copy ? copy.sensitivity : src.spec.sensitivity;
   const need = {
     ai: !(pref.data && pref.data.ai_personalization_enabled === true),
     sensitive: sensitivity === 'highly_sensitive' && !(pref.data && pref.data.sensitive_data_processing_enabled === true)
   };
   if (need.ai || need.sensitive) return { ok: false, need };
+  for (const other of f.copies) if (other !== copy && !(await withdraw(me, other)).ok) return { ok: false };
   const allow = { ai_processing_allowed: true, ai_consent_at: new Date().toISOString() };
-  const fresh = { title: src.title, content: src.spec.content, metadata: stamp(src) };
-  if (f.copy) {
-    const edited = !untouched(f.copy);
-    return (await updateCopy(me, f.copy, edited ? allow : Object.assign(fresh, allow))) ? { ok: true, edited } : { ok: false };
+  if (copy) {
+    const edited = !untouched(copy);
+    return (await updateCopy(me, copy, edited ? allow : Object.assign(refreshed(src, copy), allow))) ? { ok: true, edited } : { ok: false };
   }
-  const res = await me.c.from(CTX).insert(Object.assign({ user_id: me.uid, context_kind: src.spec.kind, sensitivity, source_kind: 'user_authored',
-    source_label: 'My Life snapshot', tags: ['my-life'], review_status: 'confirmed', user_confirmed: true }, fresh, allow)).select('id');
+  const fresh = { title: src.title, content: src.spec.content, context_kind: src.spec.kind, sensitivity, tags: ['my-life'] };
+  const metadata = { origin: 'my-life', table: src.x.table, row_id: src.row.id, snapshot_at: new Date().toISOString(), platform_print: print(fresh) };
+  const res = await me.c.from(CTX).insert(Object.assign({ user_id: me.uid, source_kind: 'user_authored', source_label: 'My Life snapshot',
+    review_status: 'confirmed', user_confirmed: true, metadata }, fresh, allow)).select('id');
   return !res.error && res.data && res.data.length ? { ok: true, edited: false } : { ok: false };
 }
 
@@ -159,24 +177,28 @@ async function advisorConsent(need) {
   return { ok: !res.error && !!(res.data && res.data.length) };
 }
 
-/* Off: a copy the platform wrote is deleted; one the member edited stays, with AI off. */
 async function advisorOff(key, id) {
   const me = await ctx(); if (!me || !shareable(key)) return { ok: false };
-  const f = await findCopy(me, sec(key).table, id); if (!f.ok) return { ok: false };
-  if (!f.copy) return { ok: true, kept: false };
-  if (!untouched(f.copy)) return (await updateCopy(me, f.copy, { ai_processing_allowed: false, ai_consent_at: null })) ? { ok: true, kept: true } : { ok: false };
-  const res = await me.c.from(CTX).delete().eq('id', f.copy.id).eq('user_id', me.uid).select('id');
-  return !res.error && res.data && res.data.length ? { ok: true, kept: false } : { ok: false };
+  const f = await findCopies(me, sec(key).table, id); if (!f.ok) return { ok: false };
+  let kept = false, ok = true;
+  for (const copy of f.copies) {
+    const r = await withdraw(me, copy);
+    ok = ok && r.ok; kept = kept || !!r.kept;
+  }
+  return ok ? { ok: true, kept } : { ok: false };
 }
 
 /* After an entry changes: bring a copy the platform wrote up to date, keeping the permission the member gave it. */
 async function syncCopy(table, id) {
   const x = SECTIONS.find((s) => s.table === table && s.share), me = x && await ctx();
   if (!me) return { ok: false };
-  const f = await findCopy(me, table, id); if (!f.ok) return { ok: false };
-  if (!f.copy || !untouched(f.copy)) return { ok: true };
+  const f = await findCopies(me, table, id); if (!f.ok) return { ok: false };
+  const mine = f.copies.filter(untouched);
+  if (!mine.length) return { ok: true };
   const src = await sourceRow(me, x.key, id); if (!src) return { ok: false };
-  return { ok: await updateCopy(me, f.copy, { title: src.title, content: src.spec.content, metadata: stamp(src) }) };
+  let ok = true;
+  for (const copy of mine) ok = (await updateCopy(me, copy, refreshed(src, copy))) && ok;
+  return { ok };
 }
 
 /* Adds the "Copy to Personal Context" button to a row's button group, only while the section's own flag is on (so a dormant

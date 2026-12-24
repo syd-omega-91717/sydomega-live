@@ -82,6 +82,21 @@ class AdvisorSwitch(unittest.TestCase):
         self.assertEqual(r["db"][ITEMS][0]["content"], "mine")
         self.assertFalse(r["db"][ITEMS][0]["ai_processing_allowed"])
 
+    def test_an_edit_to_any_field_keeps_the_copy(self):
+        for field, value in (("title", "'mine'"), ("sensitivity", "'standard'"), ("tags", "['x']"), ("context_kind", "'other'")):
+            r = self.run_core(AGREE + "await L.advisorOn('goals', 'g1'); db[%r][0].%s = %s; return await L.advisorOff('goals', 'g1');" % (ITEMS, field, value))
+            self.assertEqual(r["out"], {"ok": True, "kept": True}, field)
+
+    def test_off_withdraws_every_copy(self):
+        r = self.run_core(AGREE + "await L.advisorOn('goals', 'g1'); db[%r].push(Object.assign({}, db[%r][0], { id: 'dup' })); return await L.advisorOff('goals', 'g1');" % (ITEMS, ITEMS))
+        self.assertTrue(r["out"]["ok"])
+        self.assertEqual(r["db"][ITEMS], [])
+
+    def test_each_permission_is_asked_on_its_own(self):
+        src = (ROOT / "omega-life-sky.js").read_text(encoding="utf-8")
+        self.assertIn("advisorConsent(step)", src)
+        self.assertIn("need.ai ? { ai: true, sensitive: false }", src)
+
     def test_a_status_change_refreshes_only_an_untouched_copy(self):
         r = self.run_core(AGREE + "await L.advisorOn('goals', 'g1'); db.member_goals[0].status = 'done'; return await L.syncCopy('member_goals', 'g1');")
         copy = r["db"][ITEMS][0]

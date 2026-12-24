@@ -47,7 +47,7 @@ class OneHomeTest(unittest.TestCase):
                 self.assertTrue((ROOT / (k + '.html')).is_file(), k)
 
     def test_full_page_link_in_a_tab_is_not_redirected(self):
-        self.assertIn("full.href = src + '?full=1';", read('omega-panels.js'))
+        self.assertIn("full.search = '?full=1'", read('omega-panels.js'))
 
 
 if __name__ == '__main__':

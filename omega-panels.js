@@ -444,7 +444,8 @@
         stage.textContent = '';
         var top = el('div', 'op-bar');
         var full = el('a', 'op-open', 'OPEN FULL PAGE \u2197');
-        full.href = src + '?full=1';
+        full.href = src;
+        if (!full.search) full.search = '?full=1';   /* bg.js keeps a ?query address on its own page */
         top.appendChild(full);
         stage.appendChild(top);
         var ser = new XMLSerializer();

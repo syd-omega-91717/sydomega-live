@@ -26,6 +26,9 @@ const SHELL = '<div class="sky-head"><h2 id="sky-h">Your Sky</h2><small>Private 
   '<div class="sky-first" hidden></div>' +
   '<div class="sky-tap" hidden><div class="sky-q"><span aria-hidden="true">How is today?</span><div class="sky-moods" role="group" aria-label="How is today"></div></div>' +
   '<div class="sky-q"><span aria-hidden="true">Energy</span><div class="sky-energy" role="group" aria-label="Energy today"></div></div></div>' +
+  '<form class="sky-tell" autocomplete="off" hidden><label for="sky-tell-in">Tell me anything</label><input id="sky-tell-in" class="sky-tell-in" type="text" maxlength="140">' +
+  '<div class="sky-row sky-kinds" role="group" aria-label="Save as"></div>' +
+  '<div class="sky-who" hidden><small>First name only. Nothing else about them is kept.</small><select></select><button class="btn btn-fill" type="submit" data-omega-task-id="mylife.sky.person">Save person</button></div></form>' +
   '<div class="sky-planets" role="group" aria-label="Add to your sky"></div>' +
   '<form class="sky-add" autocomplete="off" hidden><input type="text" maxlength="140" required><button class="btn btn-fill" type="submit" data-omega-task-id="mylife.sky.add">Add</button></form>' +
   '<p class="sky-msg" role="status" aria-live="polite"></p>' +
@@ -33,6 +36,9 @@ const SHELL = '<div class="sky-head"><h2 id="sky-h">Your Sky</h2><small>Private 
   '<div class="sky-quest"><b>Today:</b><span class="sky-light" data-t="Log mood">Log mood</span><span class="sky-light" data-t="Add a star">Add a star</span><span class="sky-light" data-t="Open a star">Open a star</span>' +
   '<button class="btn btn-fill sky-film" type="button" data-omega-task-id="mylife.sky.film" hidden>Watch today&rsquo;s film</button></div>' +
   '<div class="sky-screen" hidden></div>';
+/* "Tell me" (Home only): type first, then say what it is. A person goes to member_people, which keeps a first name and a label. */
+const TELL = ['goal', 'concern', 'need', 'person'];
+const RELS = { partner: 'Partner', parent: 'Parent', child: 'Child', sibling: 'Sibling', relative: 'Relative', friend: 'Friend', colleague: 'Colleague', mentor: 'Mentor', other: 'Other' };
 let sb = null, stars = [], days = [], today = null, open = null, adding = null, guided = false, step = null, uid = '', canAdd = false;
 
 const $ = (s) => root.querySelector(s);
@@ -68,6 +74,15 @@ async function gate(c) {
   guided = on.goals && on.items && on.daily;
   root.querySelectorAll('.sky-planet').forEach((b) => { b.hidden = !(b.dataset.k === 'goal' || b.dataset.k === 'dream' ? on.goals : on.items); });
   canAdd = on.goals || on.items;
+  const tell = $('.sky-tell');
+  if (root.classList.contains('compact')) {
+    const people = await c.rpc('get_platform_flag', { p_key: 'life_profile_people_enabled' });
+    const open = { goal: on.goals, concern: on.items, need: on.items, person: !people.error && people.data === true };
+    tell.querySelectorAll('[data-t]').forEach((b) => { b.hidden = !open[b.dataset.t]; });
+    tell.hidden = !TELL.some((t) => open[t]);
+    tell.querySelector('.sky-more').hidden = !canAdd;
+    root.classList.toggle('telling', !tell.hidden);
+  }
   emptyText();
 }
 /* The list views below loaded before this write; they are reloaded the next time they are opened. */
@@ -376,18 +391,71 @@ function ask(kind, quiet) {
 async function add(e) {
   e.preventDefault();
   const f = $('.sky-add'), input = f.querySelector('input'), send = f.querySelector('button');
-  const title = input.value.trim(), kind = adding;
-  if (!title || !kind) return;
-  const c = await client(); if (!c) return say(tr('sky_err_account', 'Could not reach your account.'), true);
+  if (!adding) return;
+  send.disabled = true;
+  await put(adding, input);
+  send.disabled = false;
+}
+/* The one write for a star. The words stay in the box unless the row really came back. */
+async function put(kind, input) {
+  const title = input.value.trim();
+  if (!title) return false;
+  const c = await client(); if (!c) { say(tr('sky_err_account', 'Could not reach your account.'), true); return false; }
   const goal = kind === 'goal' || kind === 'dream';
   const table = goal ? 'member_goals' : 'member_profile_items';
-  send.disabled = true;
   const res = await c.from(table).insert(goal ? { kind, title, horizon: 'someday' } : { section: kind, title })
     .select(goal ? 'id,kind,title,note,status,created_at' : 'id,section,title,note,status,created_at');
-  send.disabled = false;
-  if (res.error || !res.data || !res.data.length) return say(tr('sky_err_add', 'Could not save it. Your words are still here.'), true);
+  if (res.error || !res.data || !res.data.length) { say(tr('sky_err_add', 'Could not save it. Your words are still here.'), true); return false; }
   const s = star(table, kind, res.data[0]);
   stars.push(s); input.value = ''; stale(); draw(s.id); burst(s); say(tr('sky_added', '{kind} added to your sky.', { kind: kindName(kind) }));
+  return true;
+}
+
+/* ---- Tell me ---- */
+let telling = false;
+async function tell(kind) {
+  const box = $('.sky-tell'), input = box.querySelector('input'), who = box.querySelector('.sky-who');
+  box.querySelectorAll('[data-t]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.t === kind && kind === 'person')));
+  who.hidden = kind !== 'person';
+  input.maxLength = kind === 'person' ? 60 : 140;
+  if (!input.value.trim()) { input.focus(); return say(tr('sky_tell_empty', 'Type it first, then pick what it is.'), true); }
+  if (kind === 'person') { say(''); return who.querySelector('select').focus(); }
+  if (telling) return;
+  telling = true;
+  await put(kind, input);
+  telling = false;
+}
+async function tellPerson(e) {
+  e.preventDefault();
+  const box = $('.sky-tell'), input = box.querySelector('input'), who = box.querySelector('.sky-who');
+  /* Enter in the box before a type is picked saves nothing: the member says what it is. */
+  if (who.hidden) return say(tr('sky_tell_empty', 'Type it first, then pick what it is.'), true);
+  const name = input.value.trim().slice(0, 60), rel = who.querySelector('select').value;
+  if (!name) return say(tr('sky_tell_empty', 'Type it first, then pick what it is.'), true);
+  if (!RELS[rel]) return say(tr('sky_tell_pick', 'Pick how you know them.'), true);
+  const c = await client(); if (!c) return say(tr('sky_err_account', 'Could not reach your account.'), true);
+  const send = who.querySelector('button'); send.disabled = true;
+  const res = await c.from('member_people').insert({ first_name: name, relationship: rel }).select('id');
+  send.disabled = false;
+  if (res.error || !res.data || !res.data.length) return say(tr('sky_err_add', 'Could not save it. Your words are still here.'), true);
+  input.value = ''; input.maxLength = 140; who.hidden = true; who.querySelector('select').value = '';
+  box.querySelectorAll('[data-t]').forEach((b) => b.setAttribute('aria-pressed', 'false'));
+  stale(); say(tr('sky_tell_person_saved', 'Saved to People in my life.'));
+}
+function tellLabels() {
+  const box = $('.sky-tell');
+  box.querySelector('label').textContent = tr('sky_tell_label', 'Tell me anything');
+  box.querySelector('input').placeholder = tr('sky_tell_hint', 'What\u2019s on your mind?');
+  box.querySelector('.sky-kinds').setAttribute('aria-label', tr('sky_tell_as', 'Save as'));
+  const names = { goal: kindName('goal'), concern: tr('sky_tell_worry', 'Worry'), need: kindName('need'), person: tr('sky_tell_person', 'Person') };
+  box.querySelectorAll('[data-t]').forEach((b) => { b.textContent = names[b.dataset.t]; });
+  box.querySelector('.sky-more').textContent = tr('sky_tell_more', 'More kinds');
+  box.querySelector('small').textContent = tr('sky_tell_name', 'First name only. Nothing else about them is kept.');
+  box.querySelector('.sky-who button').textContent = tr('sky_tell_save', 'Save person');
+  const sel = box.querySelector('select'), was = sel.value;
+  clear(sel); sel.setAttribute('aria-label', tr('sky_tell_how', 'How do you know them?'));
+  [''].concat(Object.keys(RELS)).forEach((k) => { const o = el('option', '', k ? tr('sky_rel_' + k, RELS[k]) : tr('sky_tell_how', 'How do you know them?')); o.value = k; sel.appendChild(o); });
+  sel.value = was;
 }
 
 /* ---- daily quest: three lights, then a film ---- */
@@ -430,6 +498,7 @@ function relabel() {
   root.querySelectorAll('.sky-bolt').forEach((b) => b.setAttribute('aria-label', tr('sky_energy_aria', 'Energy {n} of 5', { n: b.dataset.v })));
   root.querySelectorAll('.sky-planet').forEach((b) => { b.lastChild.textContent = kindName(b.dataset.k); });
   if (adding) { const input = $('.sky-add input'); input.placeholder = kindAsk(adding); input.setAttribute('aria-label', kindAsk(adding)); }
+  tellLabels();
   emptyText();
 }
 
@@ -453,6 +522,14 @@ function build(el0) {
     const orb = el('span', 'sky-globe'); orb.appendChild(svg([k.icon])); b.appendChild(orb); b.appendChild(el('span', '', k.label)); planets.appendChild(b);
   });
   if (window.OmegaLife) window.OmegaLife.advisorEnabled().then((on) => { advisorLive = on; privacyLine(); });
+  const kinds = $('.sky-kinds');
+  TELL.forEach((t) => {
+    const b = btn('btn', null, () => tell(t)); b.dataset.t = t; b.hidden = true; b.setAttribute('aria-pressed', 'false');
+    b.setAttribute('data-omega-task-id', 'mylife.sky.tell.' + t); kinds.appendChild(b);
+  });
+  const more = btn('sky-skip sky-more', null, () => more.setAttribute('aria-expanded', String(root.classList.toggle('more'))));
+  more.setAttribute('aria-expanded', 'false'); kinds.appendChild(more);
+  $('.sky-tell').addEventListener('submit', tellPerson);
   $('.sky-add').addEventListener('submit', add);
   $('.sky-film').addEventListener('click', film);
   const lists = document.getElementById('sky-lists');

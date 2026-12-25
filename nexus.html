@@ -228,7 +228,8 @@ var sb=window.__omegaSb||(window.__omegaSb=createClient('https://ydqhzvvoyufiiqv
   var W=0,H=0,seeded=false;
   /* Reduced motion: lay the graph out once per size and hold it still. */
   var still=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
-  function settle(){seedNodes();for(var i=0;i<300;i++)tick();}
+  /* Fewer steps for a large graph: each step is O(nodes^2 + edges) and they all run before the first paint. */
+  function settle(){seedNodes();var steps=Math.max(10,Math.min(300,Math.floor(2e6/(nodes.length*nodes.length+edges.length+1))));for(var i=0;i<steps;i++)tick();}
 
   function stableUnit(id,salt){
     var h=2166136261>>>0;
@@ -379,7 +380,8 @@ var sb=window.__omegaSb||(window.__omegaSb=createClient('https://ydqhzvvoyufiiqv
   setTimeout(function(){document.getElementById('nexus-loading').style.display='none';},600);
   draw();
 
-  window.addEventListener('resize',size);
+  /* size() returns early when the box is unchanged; refit anyway, the pixel ratio may have changed. */
+  window.addEventListener('resize',function(){size();if(W&&H)OmegaCanvas.fit(cv,W,H);});
 
   async function loadActivityFeed(){
     var feed=document.getElementById('nx-feed');

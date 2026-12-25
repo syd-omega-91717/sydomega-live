@@ -58,7 +58,8 @@
       '#omega-install-banner .pwa-dismiss:hover{border-color:rgba(138,134,118,.4);color:rgba(138,134,118,.9)}',
       /* Network offline banner */
       '#omega-offline-banner{',
-        'position:fixed;top:0;left:0;right:0;z-index:9991;',
+        /* role="alert" also matches the platform's toast rule, whose bottom and max-width would stretch this over the screen */
+        'position:fixed;top:0;left:0;right:0;bottom:auto;max-width:none;z-index:9991;',
         'background:#8B0000;color:rgba(233,230,220,.9);',
         'font-family:"Courier Prime",monospace;font-size:12px;letter-spacing:2px;',
         'text-align:center;padding:6px;',

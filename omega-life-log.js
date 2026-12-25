@@ -28,6 +28,8 @@
 
   var FLAG = 'life_core_enabled';
   var DAYS = 14;
+  var HISTORY = 90;   /* what is loaded: the streak, and omega-life-stats.js reads the same rows */
+  var PAGE = 1000;    /* the API returns at most this many rows per request */
 
   /* agg: how a day's entries become one number. sum adds them, last keeps the
      latest, avg averages them. step: what one tap logs. pick: fixed choices.
@@ -97,7 +99,7 @@
     var have = {};
     state.rows.forEach(function (r) { have[r.day] = true; });
     var d = have[today()] ? today() : shift(today(), -1), n = 0;
-    while (have[d] && n < DAYS) { n++; d = shift(d, -1); }
+    while (have[d] && n < HISTORY) { n++; d = shift(d, -1); }
     return n;
   }
 
@@ -262,6 +264,7 @@
     els.streak.appendChild(document.createTextNode('DAY STREAK'));
     KINDS.forEach(function (d) { paintTile(d.k); });
     els.importBtn.disabled = !state.enabled || !state.uid;
+    if (state.loaded) document.dispatchEvent(new CustomEvent('omega:life-rows', { detail: { rows: state.rows, kinds: KINDS, today: today() } }));
   }
 
   function paintTile(kind) {
@@ -405,23 +408,43 @@
     }
     els.importMsg.textContent = added + ' added · ' + (rows.length - added) + ' already here · this browser keeps its copy';
     els.importBtn.disabled = false;
+    var done = els.importMsg.textContent;
     await load();
+    els.importMsg.textContent = done;
+  }
+
+  /* The full trackers save in this browser only. Say how many of their recent entries the account does not have. */
+  function waiting() {
+    if (!state.enabled || !state.uid) return;
+    var have = {}, first = shift(today(), -(HISTORY - 1));
+    state.rows.forEach(function (r) { if (r.client_ref) have[r.client_ref] = true; });
+    var n = localRows().filter(function (r) { return r.day >= first && !have[r.client_ref]; }).length;
+    if (n) els.importMsg.textContent = n + ' tracker ' + (n === 1 ? 'entry is' : 'entries are') + ' saved only in this browser and not counted here. Import adds them.';
   }
 
   /* ---------- reads ---------- */
   async function load() {
-    var r = await state.sb.from('life_entries')
-      .select('id,kind,day,value,note,created_at')
-      .gte('day', shift(today(), -(DAYS - 1)))
-      .order('created_at', { ascending: true })
-      .limit(5000);
-    if (r.error) {
-      els.state.hidden = false;
-      els.state.textContent = 'LOG UNAVAILABLE · ' + (r.error.code || r.error.message);
-      return false;
+    /* Newest first, page by page, so a long history never pushes today's entries past the row limit. */
+    var all = [], r;
+    for (var from = 0; from < PAGE * 10; from += PAGE) {
+      r = await state.sb.from('life_entries')
+        .select('id,kind,day,value,note,created_at,client_ref')
+        .gte('day', shift(today(), -(HISTORY - 1)))
+        .order('created_at', { ascending: false })
+        .order('id', { ascending: false })
+        .range(from, from + PAGE - 1);
+      if (r.error) {
+        els.state.hidden = false;
+        els.state.textContent = 'LOG UNAVAILABLE · ' + (r.error.code || r.error.message);
+        return false;
+      }
+      all = all.concat(r.data || []);
+      if (!r.data || r.data.length < PAGE) break;
     }
-    state.rows = r.data || [];
+    state.rows = all.reverse();
+    state.loaded = true;
     paint();
+    waiting();
     return true;
   }
 

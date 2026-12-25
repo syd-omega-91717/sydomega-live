@@ -72,7 +72,10 @@ async function open(vw,mode){
     writes a time-spent counter every second. dispatchEvent is synchronous, so no timer can land inside this evaluate. */
  const Sim=await pg.evaluate(()=>{const writes=[],P=Storage.prototype,real={setItem:P.setItem,removeItem:P.removeItem,clear:P.clear};
   Object.keys(real).forEach(n=>{P[n]=function(){writes.push(n+' '+(arguments[0]||''));return real[n].apply(this,arguments)}});
+  /* The wrappers miss `localStorage.key = value`, so also compare the two stores, in the same synchronous step. */
+  const snap=()=>JSON.stringify([Object.assign({},localStorage),Object.assign({},sessionStorage)]),before=snap();
   try{const s=document.querySelector('#lad-sliders input');s.value='9';s.dispatchEvent(new Event('input',{bubbles:true}))}finally{Object.assign(P,real)}
+  if(snap()!==before)writes.push('stored values changed');
   return {writes,sim:document.getElementById('lad-sim-auth').textContent,gate:document.getElementById('lad-sim-gate').textContent,ghost:!document.getElementById('lad-ghost').hidden,real:document.getElementById('lad-auth').textContent}});
  ck('WHAT-IF recomputes, is labelled SIMULATED, shows the ghost, leaves the real authority alone',/^SIMULATED/.test(Sim.gate)&&Sim.ghost&&Sim.real==='5.3600'&&Number(Sim.sim)>5.36,Sim);
  ck('the simulation writes nothing',Sim.writes.length===0,Sim.writes);

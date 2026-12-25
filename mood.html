@@ -150,6 +150,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:14px;heigh
       <div class="sect-hd">REFLECTION NOTE</div>
       <textarea class="mood-note" id="mood-note" placeholder="What's shaping your current state? Any insights, events, or intentions..."></textarea>
       <button class="btn-save" onclick="saveEntry()">&#9670; LOG MOOD ENTRY</button>
+      <div data-life-sync-status role="status" style="font-family:var(--M);font-size:12px;letter-spacing:1px;margin-top:8px;min-height:1em"></div>
     </div>
   </div>
 
@@ -228,6 +229,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:14px;heigh
 </main>
 </div>
 
+<script src="/omega-life-sync.js"></script>
 <script src="omega-ui.js"></script>
 <script>
 const MOOD_KEY = 'omega_mood_log';
@@ -419,6 +421,7 @@ function saveEntry(){
   };
   logs.unshift(entry);
   saveLogs(logs);
+  if(window.OmegaLifeSync)window.OmegaLifeSync.save('mood',entry);
   resetForm();
   updateStreak();
   alert('Mood entry logged.');
@@ -490,6 +493,7 @@ function renderHistory(){
 function delEntry(id){
   var logs=loadLogs().filter(function(l){return l.id!==id;});
   saveLogs(logs);
+  if(window.OmegaLifeSync)window.OmegaLifeSync.remove('mood',id);
   renderHistory();
   updateStreak();
 }

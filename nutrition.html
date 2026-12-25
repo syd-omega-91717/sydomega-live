@@ -96,7 +96,7 @@
           <div style="font-family:var(--M);font-size:12px;letter-spacing:2px;color:var(--gold,#C9A84C)">▽ HYDRATION PROTOCOL</div>
           <div><span class="water-count" id="water-count">0</span><span class="water-label"> / 8 GLASSES</span></div>
         </div>
-        <div class="water-cups" id="water-cups"></div>
+        <div class="water-cups" id="water-cups"></div><div data-life-sync-status role="status" style="font-family:var(--M);font-size:12px;letter-spacing:1px;margin-top:8px;min-height:1em"></div>
         <div style="font-family:var(--M);font-size:12px;letter-spacing:1px;color:var(--muted);margin-top:8px">
           TARGET: 8 × 250ml = 2L · CLICK EACH CUP TO TRACK
         </div>
@@ -224,6 +224,7 @@
 
 <script src="omega-ui.js"></script>
 <script src="/omega-esc.js"></script>
+<script src="/omega-life-sync.js"></script>
 <script type="module">
 var escOFF = (window.OmegaEsc && OmegaEsc.esc) || (() => '');
 const LOG_KEY   = 'omega_nutrition_log';
@@ -416,10 +417,12 @@ function toggleCup(i){
   const todayMl=()=>logs.filter(l=>String(l.ts).slice(0,10)===key).reduce((a,l)=>a+(Number(l.ml)||0),0);
   while(todayMl()>wantMl){
     let idx=-1; logs.forEach((l,j)=>{ if(String(l.ts).slice(0,10)===key&&(idx<0||l.ts>=logs[idx].ts)) idx=j; });
-    if(idx<0) break; logs.splice(idx,1);
+    if(idx<0) break; const gone=logs.splice(idx,1)[0];
+    if(window.OmegaLifeSync)window.OmegaLifeSync.remove('water',gone.id||gone.ts);
   }
   const gap=wantMl-todayMl();
-  if(gap>0) logs.push({id:Date.now(),ts:new Date().toISOString(),ml:gap});
+  if(gap>0){const entry={id:Date.now(),ts:new Date().toISOString(),ml:gap};logs.push(entry);
+    if(window.OmegaLifeSync)window.OmegaLifeSync.save('water',entry);}
   localStorage.setItem(WATER_KEY,JSON.stringify(logs));
   renderWater();
 }

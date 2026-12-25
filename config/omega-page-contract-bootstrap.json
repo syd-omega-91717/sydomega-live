@@ -9290,6 +9290,7 @@
           "/omega-life-native-systems.js",
           "/omega-life-stats.js",
           "/omega-life-surface.js",
+          "/omega-life-sync.js",
           "/omega-life.js",
           "/omega-morph.js",
           "/omega-panels.js",
@@ -10302,6 +10303,7 @@
           "/bg.js",
           "/omega-analytics-init.js",
           "/omega-canvas-hidpi.js",
+          "/omega-life-sync.js",
           "/omega-morph.js",
           "/omega-speed-insights-init.js",
           "omega-ui.js"
@@ -10956,6 +10958,7 @@
           "/omega-analytics-init.js",
           "/omega-canvas-hidpi.js",
           "/omega-esc.js",
+          "/omega-life-sync.js",
           "/omega-morph.js",
           "/omega-speed-insights-init.js",
           "omega-ui.js"
@@ -14721,6 +14724,7 @@
           "/bg.js",
           "/omega-analytics-init.js",
           "/omega-canvas-hidpi.js",
+          "/omega-life-sync.js",
           "/omega-morph.js",
           "/omega-speed-insights-init.js",
           "omega-ui.js"
@@ -16642,6 +16646,7 @@
           "/bg.js",
           "/omega-analytics-init.js",
           "/omega-canvas-hidpi.js",
+          "/omega-life-sync.js",
           "/omega-morph.js",
           "/omega-sparkline.js",
           "/omega-speed-insights-init.js",

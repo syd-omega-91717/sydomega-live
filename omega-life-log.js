@@ -347,13 +347,15 @@
       out.push(r);
     }
     function list(key) { var v = readLocal(key); return Array.isArray(v) ? v.filter(function (e) { return e && typeof e === 'object'; }) : []; }
-    list('omega_mood_log').forEach(function (e) {
-      push('mood', e.id || e.ts, dayOf(e.ts), num(e.valence), e.note, { state: e.state || null, energy: num(e.energy), stress: num(e.stress) });
+    /* mood, sleep and water are mapped by omega-life-sync.js, which also sends new entries as they are logged. */
+    [['mood', 'omega_mood_log'], ['sleep', 'omega_sleep_log'], ['water', 'omega_water_log']].forEach(function (p) {
+      list(p[1]).forEach(function (e) {
+        var r = window.OmegaLifeSync && window.OmegaLifeSync.row(p[0], e);
+        if (!r) return;
+        r.user_id = state.uid; r.source = 'import';
+        out.push(r);
+      });
     });
-    list('omega_sleep_log').forEach(function (e) {
-      push('sleep', e.id || e.date, dayOf(e.date), num(e.hours), null, { quality: e.quality == null ? null : e.quality });
-    });
-    list('omega_water_log').forEach(function (e) { push('water', e.id || e.ts, dayOf(e.ts), num(e.ml)); });
     list('omega_workout_log').forEach(function (e) {
       push('workout', e.id || e.ts, dayOf(e.ts), 1, e.notes, { name: e.name || null, exercises: Array.isArray(e.exercises) ? e.exercises.length : 0 });
     });
@@ -481,6 +483,9 @@
       'LOGGING OPENS WHEN LIFE IS SWITCHED ON. UNTIL THEN, ↗ ON EACH TILE OPENS ITS TRACKER.';
     await load();
   }
+
+  /* A tracker open in a tab on this page saved or removed a row: show it. */
+  document.addEventListener('omega:life-saved', function () { if (state.uid && state.sb) load(); });
 
   window.OmegaLifeLog = { kinds: KINDS.map(function (d) { return d.k; }), status: function () {
     return { enabled: state.enabled, signedIn: !!state.uid, rows: state.rows.length, day: state.day };

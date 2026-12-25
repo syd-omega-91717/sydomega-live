@@ -135,8 +135,10 @@
     host.textContent = '';
     host.className = 'ols';
     el('h2', null, 'YOUR NUMBERS', host);
+    var ready = s.patterns.filter(function (p) { return p.ready; });
     if (!s.kinds.length) {
       el('p', null, 'No entries in the last 30 days. Log something above and your numbers appear here.', host);
+      if (ready.length) patterns(host, ready);
       el('p', 'ols-note', 'An average needs 3 logged days, a week-on-week change 3 days in each week, a pattern 5 days on each side.', host);
       return;
     }
@@ -157,7 +159,10 @@
       el('div', 'ols-line', '30 days: ' + (k.month == null ? '' : fmt(k.month) + (k.total ? ' total · ' : ' avg · ')) + k.logged + (k.logged === 1 ? ' day' : ' days') + ' logged', card);
       if (k.logged >= AVG_MIN && !k.total) el('div', 'ols-line', 'range ' + fmt(k.low) + ' to ' + fmt(k.high), card);
     });
-    var ready = s.patterns.filter(function (p) { return p.ready; });
+    patterns(host, ready);
+  }
+
+  function patterns(host, ready) {
     ready.forEach(function (p) {
       /* Under half a point on a ten-point scale is not worth calling a difference. */
       el('p', null, 'Mood averaged ' + fmt(p.a) + ' on days ' + p.yes + ' (' + p.na + ' days) and ' + fmt(p.b) + ' when ' + p.no + ' (' + p.nb + ' days)' +

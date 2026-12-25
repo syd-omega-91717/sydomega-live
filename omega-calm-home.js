@@ -164,6 +164,9 @@
       });
       mw.appendChild(btn);
       anchor.insertAdjacentElement('afterend', mw);
+      /* The Calm switch is a setting, not today's content: it sits with "Show more" instead of above the Sky. */
+      var calmRow = document.getElementById('cs-row');
+      if (calmRow) mw.appendChild(calmRow);
     }
 
     syncName(); syncChips();

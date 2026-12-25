@@ -110,3 +110,14 @@ body #main-content:has(>.ml-wrap)>.topbar{display:none!important}
 .sky-ai p{margin:4px 0 8px;opacity:.8}
 .sky .sky-peek{max-height:92%;overflow-y:auto}
 .sky-peek .sky-ai p{max-height:none;overflow:visible;color:var(--ink,#eee);opacity:.8}
+/* Tell me (Home): one box, then what it is. The other kinds wait behind "More kinds"; My Life keeps its planets. */
+.sky-tell{margin:12px 0;display:flex;flex-direction:column;gap:8px}
+.sky-tell label{font-size:18px;font-weight:700;color:var(--ink,#eee)}
+.sky .sky-tell-in{width:100%;min-width:0;font:17px var(--R);padding:13px 16px;border-radius:999px;border:1px solid var(--gold,#C9A84C);background:rgba(10,10,16,.85);color:var(--ink,#eee)}
+.sky .sky-tell .btn{flex:1;min-width:64px;min-height:46px;border-radius:999px;border:1px solid rgba(201,168,76,.45);background:rgba(201,168,76,.08);color:var(--gold,#C9A84C)}
+.sky .sky-tell .btn[aria-pressed="true"]{background:var(--gold,#C9A84C);color:#14100a}
+.sky .sky-tell .sky-more{align-self:center;flex-basis:100%;text-align:center}
+.sky-who{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.sky-who small{flex-basis:100%;color:var(--muted,#9aa);font-size:13px}
+.sky .sky-who select{flex:1;min-width:0;min-height:44px}
+.sky.telling:not(.more) .sky-planets,.sky.first .sky-tell{display:none}

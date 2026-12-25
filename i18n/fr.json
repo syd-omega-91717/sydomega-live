@@ -1243,6 +1243,8 @@
   "sky_tell_how": "Comment la connaissez-vous ?",
   "sky_tell_save": "Enregistrer la personne",
   "sky_tell_person_saved": "Enregistré dans les personnes de ma vie.",
+  "sky_undo":"Annuler",
+  "sky_undone":"Supprimé. Vos mots sont de retour dans la case.",
   "sky_rel_partner": "Partenaire",
   "sky_rel_parent": "Parent",
   "sky_rel_child": "Enfant",

@@ -1310,6 +1310,8 @@ var T_EN={
 "sky_tell_how":"How do you know them?",
 "sky_tell_save":"Save person",
 "sky_tell_person_saved":"Saved to People in my life.",
+"sky_undo":"Undo",
+"sky_undone":"Removed. Your words are back in the box.",
 "sky_rel_partner":"Partner",
 "sky_rel_parent":"Parent",
 "sky_rel_child":"Child",

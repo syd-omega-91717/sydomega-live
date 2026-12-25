@@ -1243,6 +1243,8 @@
   "sky_tell_how": "आप उन्हें कैसे जानते हैं?",
   "sky_tell_save": "व्यक्ति सहेजें",
   "sky_tell_person_saved": "मेरे जीवन के लोग में सहेजा गया।",
+  "sky_undo":"पूर्ववत करें",
+  "sky_undone":"हटा दिया। आपके शब्द बॉक्स में वापस हैं।",
   "sky_rel_partner": "साथी",
   "sky_rel_parent": "माता-पिता",
   "sky_rel_child": "संतान",

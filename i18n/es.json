@@ -1243,6 +1243,8 @@
   "sky_tell_how": "¿De qué la conoces?",
   "sky_tell_save": "Guardar persona",
   "sky_tell_person_saved": "Guardado en las personas de mi vida.",
+  "sky_undo":"Deshacer",
+  "sky_undone":"Eliminado. Tus palabras han vuelto al cuadro.",
   "sky_rel_partner": "Pareja",
   "sky_rel_parent": "Padre o madre",
   "sky_rel_child": "Hijo o hija",

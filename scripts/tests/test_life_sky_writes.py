@@ -21,5 +21,17 @@ class LifeSkyWrites(unittest.TestCase):
         self.assertTrue(re.search(r"b\.hidden = !\(.*\? on\.goals : on\.items\)", SRC))
 
 
+class TellMeReportsAndUndoes(unittest.TestCase):
+    """The confirmation sits under the box (the Sky's own message line is behind the phone's bottom bar), and Undo is the same delete as Delete."""
+
+    def test_undo_uses_the_shared_delete_and_the_message_is_in_the_form(self):
+        js = (Path(__file__).resolve().parents[2] / "omega-life-sky.js").read_text(encoding="utf-8")
+        self.assertIn('class="sky-told" role="status" aria-live="polite"', js)
+        self.assertIn("if (!(await drop(s))) return near(", js)
+        self.assertIn("if (await drop(s)) say(tr('sky_deleted'", js)
+        drop = js[js.index("async function drop(s)"):js.index("function burst(s)")]
+        self.assertLess(drop.index("removeCopies"), drop.index(".delete()"), "the advisor's copy goes first")
+
+
 if __name__ == "__main__":
     unittest.main()

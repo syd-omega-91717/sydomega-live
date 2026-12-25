@@ -68,3 +68,6 @@ html[data-omega-calm] .omega-domain-hub-root.calm-hub-ready > .osc-stage{min-hei
 /* The canvas carries its own inline height, so sizing the box alone cuts the signet in half. */
 html[data-omega-calm] .omega-domain-hub-root.calm-hub-ready > .osc-stage canvas{height:140px!important}
 #life-truth{white-space:normal;max-width:100%}
+
+/* The strip is a <nav>, and media.html styles every bare `nav` as a 64px fixed top bar. */
+html[data-omega-calm] .calm-hub nav.calm-hub-grid{height:auto;padding:0;background:none;border:0;box-shadow:none;backdrop-filter:none}

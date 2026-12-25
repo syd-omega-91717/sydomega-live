@@ -131,6 +131,7 @@
         </div>
         <div class="form-grp" style="margin-bottom:12px"><label>NOTES</label><textarea id="inNote" placeholder="Stress, caffeine, alcohol, exercise timing…"></textarea></div>
         <button class="btn-gold" onclick="addSleep()">LOG SESSION</button>
+        <div data-life-sync-status role="status" style="font-family:var(--M);font-size:12px;letter-spacing:1px;margin-top:8px;min-height:1em"></div>
       </div>
       <div class="sleep-entries" id="sleepEntries"></div>
 
@@ -248,6 +249,7 @@
 <div class="lf"><span>&#937; SLEEP OPTIMIZATION &middot; SYD OMEGA 91717</span></div>
 </main>
 </div>
+<script src="/omega-life-sync.js"></script>
 <script src="omega-ui.js"></script>
 <script>
 const SLEEP_KEY = 'omega_sleep_log';
@@ -452,13 +454,14 @@ function addSleep(){
   if(!date||!bed||!wake){alert('Fill date, bedtime, and wake time.');return;}
   var hours=hoursSlept(bed,wake);
   if(hours<=0||hours>16){alert('Invalid times.');return;}
-  sleepLog.push({id:Date.now(),date,bedtime:bed,waketime:wake,hours:+hours.toFixed(2),quality:starVal,awakenings:+document.getElementById('inAwake').value||0,supp:document.getElementById('inSupp').value,note:document.getElementById('inNote').value.trim()});
+  var entry;sleepLog.push(entry={id:Date.now(),date,bedtime:bed,waketime:wake,hours:+hours.toFixed(2),quality:starVal,awakenings:+document.getElementById('inAwake').value||0,supp:document.getElementById('inSupp').value,note:document.getElementById('inNote').value.trim()});
   save(SLEEP_KEY,sleepLog);
+  if(window.OmegaLifeSync)window.OmegaLifeSync.save('sleep',entry);
   document.getElementById('inNote').value='';
   renderAll();
 }
 
-function deleteSleep(id){sleepLog=sleepLog.filter(function(e){return e.id!==id;});save(SLEEP_KEY,sleepLog);renderAll();}
+function deleteSleep(id){sleepLog=sleepLog.filter(function(e){return e.id!==id;});save(SLEEP_KEY,sleepLog);if(window.OmegaLifeSync)window.OmegaLifeSync.remove('sleep',id);renderAll();}
 
 function addDream(){
   var date=document.getElementById('dreamDate').value,text=document.getElementById('dreamText').value.trim();

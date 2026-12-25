@@ -93,6 +93,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:14px;heigh
     <div class="sect">
       <div class="sect-hd">QUICK ADD</div>
       <div class="quick-grid" id="quick-grid"></div>
+      <div data-life-sync-status role="status" style="font-family:var(--M);font-size:12px;letter-spacing:1px;margin-top:8px;min-height:1em"></div>
     </div>
 
     <div class="sect">
@@ -132,8 +133,8 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:14px;heigh
     <div class="sect">
       <div class="sect-hd">BACKUP &amp; RESTORE</div>
       <div style="font-family:var(--M);font-size:12px;letter-spacing:.8px;color:var(--dim);line-height:1.7;margin-bottom:12px">
-        Your log, goal, and streak freezes live only in this browser — clearing site data
-        or switching devices loses them permanently. Export a backup periodically.
+        New water entries are also saved to your account when you are signed in. Your goal, streak
+        freezes and this page’s history live in this browser: export a backup periodically.
       </div>
       <button style="font-family:var(--M);font-size:12px;letter-spacing:2px;padding:9px 20px;border:1px solid rgba(201,168,76,.4);color:var(--gold);background:rgba(201,168,76,.08);border-radius:2px;cursor:pointer" onclick="exportWaterBackup()">EXPORT BACKUP</button>
       <button style="font-family:var(--M);font-size:12px;letter-spacing:2px;padding:9px 20px;border:1px solid rgba(201,168,76,.15);color:var(--dim);background:none;border-radius:2px;cursor:pointer" onclick="document.getElementById('water-import-file').click()">IMPORT BACKUP</button>
@@ -200,6 +201,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:14px;heigh
 </main>
 </div>
 
+<script src="/omega-life-sync.js"></script>
 <script src="omega-ui.js"></script>
 <script>
 const WATER_KEY  = 'omega_water_log';
@@ -254,14 +256,17 @@ function setGoal(v){
 /* ─── ADD / DELETE ─── */
 function addWater(ml){
   var logs=loadLogs();
-  logs.push({id:Date.now(),ts:new Date().toISOString(),ml:ml});
+  var entry={id:Date.now(),ts:new Date().toISOString(),ml:ml};
+  logs.push(entry);
   saveLogs(logs);
+  if(window.OmegaLifeSync)window.OmegaLifeSync.save('water',entry);
   renderToday();
 }
 
 function delEntry(id){
   var logs=loadLogs().filter(function(l){return l.id!==id;});
   saveLogs(logs);
+  if(window.OmegaLifeSync)window.OmegaLifeSync.remove('water',id);
   renderToday();
 }
 

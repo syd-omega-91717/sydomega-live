@@ -68,11 +68,14 @@ async function open(vw,mode){
  await pg.click('#lad-rungs .lad-rung:nth-child(5)',{timeout:4000}).catch(()=>{});
  const P=await pg.evaluate(()=>({sel:document.querySelector('#lad-rungs .lad-rung[aria-pressed="true"]')&&document.querySelector('#lad-rungs .lad-rung[aria-pressed="true"]').dataset.i,panel:document.getElementById('lad-panel').textContent}));
  ck('clicking rung 5 opens its panel with its authority gap',P.sel==='4'&&/GATE 5/.test(P.panel)&&/authority to go/.test(P.panel),P);
- const before=await pg.evaluate(()=>JSON.stringify(Object.assign({},localStorage)));
- await pg.evaluate(()=>{const s=document.querySelector('#lad-sliders input');s.value='9';s.dispatchEvent(new Event('input',{bubbles:true}))});
- const Sim=await pg.evaluate(()=>({sim:document.getElementById('lad-sim-auth').textContent,gate:document.getElementById('lad-sim-gate').textContent,ghost:!document.getElementById('lad-ghost').hidden,real:document.getElementById('lad-auth').textContent,ls:JSON.stringify(Object.assign({},localStorage))}));
+ /* Record the writes made WHILE the slider event runs. Comparing all of localStorage before and after failed at random: omega-chrono.js
+    writes a time-spent counter every second. dispatchEvent is synchronous, so no timer can land inside this evaluate. */
+ const Sim=await pg.evaluate(()=>{const writes=[],P=Storage.prototype,real={setItem:P.setItem,removeItem:P.removeItem,clear:P.clear};
+  Object.keys(real).forEach(n=>{P[n]=function(){writes.push(n+' '+(arguments[0]||''));return real[n].apply(this,arguments)}});
+  try{const s=document.querySelector('#lad-sliders input');s.value='9';s.dispatchEvent(new Event('input',{bubbles:true}))}finally{Object.assign(P,real)}
+  return {writes,sim:document.getElementById('lad-sim-auth').textContent,gate:document.getElementById('lad-sim-gate').textContent,ghost:!document.getElementById('lad-ghost').hidden,real:document.getElementById('lad-auth').textContent}});
  ck('WHAT-IF recomputes, is labelled SIMULATED, shows the ghost, leaves the real authority alone',/^SIMULATED/.test(Sim.gate)&&Sim.ghost&&Sim.real==='5.3600'&&Number(Sim.sim)>5.36,Sim);
- ck('the simulation writes nothing',Sim.ls===before,{before,after:Sim.ls});
+ ck('the simulation writes nothing',Sim.writes.length===0,Sim.writes);
  ck('no duplicate ids',L.dup.length===0,L.dup);
  ck('no page errors (member)',errs.length===0,errs);await ctx.close()}
 

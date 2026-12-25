@@ -22233,6 +22233,7 @@
         "nav.js",
         "omega-life-log.js",
         "omega-life-native-systems.js",
+        "omega-life-stats.js",
         "omega-life-surface.js",
         "omega-life.js",
         "omega-morph.js",

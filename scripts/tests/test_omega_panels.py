@@ -41,7 +41,9 @@ NEVER_A_TAB = {
     "kyc", "privacy", "membership", "credentials", "identity", "passport", "health", "graph-admin",
     "observatory", "enterprise", "map",
 }
-NO_TABS_HERE = {"/vault.html", "/invest.html", "/profile.html", "/archive.html", "/arena.html", "/media.html", "/dashboard.html"}
+# Money, identity and the dashboard stay link-only. Media, arena and archive (charter and sigil only, never KYC)
+# got tabs on 2026-12-25 after a per-page comparison (docs/fixes/2026-12-25-media-arena-tabs.md).
+NO_TABS_HERE = {"/vault.html", "/invest.html", "/profile.html", "/dashboard.html"}
 
 
 class OmegaPanels(unittest.TestCase):
@@ -114,10 +116,12 @@ class OmegaPanels(unittest.TestCase):
             self.assertNotIn(hub, NO_TABS_HERE, hub)
             self.assertEqual(NEVER_A_TAB & set(keys), set(), hub)
 
-    def test_a_hub_with_no_main_cannot_host_tabs(self):
-        # the picker (and so the tabs) needs <main>; media.html has none, so it must not claim tabs
-        self.assertNotIn("<main", (ROOT / "media.html").read_text(encoding="utf-8"))
-        self.assertNotIn("/media.html", panel_map())
+    def test_a_hub_with_tabs_has_a_column_the_picker_can_find(self):
+        # media.html marks its content column with role="main" and has no <main> element
+        self.assertIn("document.querySelector('main,[role=main]')", WS)
+        for hub in panel_map():
+            html = (ROOT / hub.lstrip("/")).read_text(encoding="utf-8")
+            self.assertTrue("<main" in html or 'role="main"' in html, hub)
 
     def test_the_picker_loads_the_module_only_when_a_hub_has_tabs(self):
         self.assertIn("script[src=\"/omega-panels.js\"]", WS)

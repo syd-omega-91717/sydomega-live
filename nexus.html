@@ -226,6 +226,9 @@ var sb=window.__omegaSb||(window.__omegaSb=createClient('https://ydqhzvvoyufiiqv
      A measurement of 0 means "not laid out yet", not "zero wide", so size()
      KEEPS THE LAST GOOD SIZE and waits for the observer to fire again. */
   var W=0,H=0,seeded=false;
+  /* Reduced motion: lay the graph out once per size and hold it still. */
+  var still=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
+  function settle(){seedNodes();for(var i=0;i<300;i++)tick();}
 
   function stableUnit(id,salt){
     var h=2166136261>>>0;
@@ -250,7 +253,8 @@ var sb=window.__omegaSb||(window.__omegaSb=createClient('https://ydqhzvvoyufiiqv
     var oldW=W,oldH=H;
     W=w;H=h;OmegaCanvas.fit(cv,W,H);  /* assigning the store also clears it; the
                                          rAF loop repaints on the next frame */
-    if(!seeded){seedNodes();seeded=true;}
+    if(still){settle();seeded=true;}
+    else if(!seeded){seedNodes();seeded=true;}
     else if(oldW>0&&oldH>0){          /* rescale rather than re-seed, so a
                                          resize does not scramble the layout */
       var sx=W/oldW,sy=H/oldH;
@@ -368,16 +372,14 @@ var sb=window.__omegaSb||(window.__omegaSb=createClient('https://ydqhzvvoyufiiqv
     });
     ctx.restore();
     frameN++;
-    if(frameN<200||(frameN%3===0))tick();
+    if(!still&&(frameN<200||(frameN%3===0)))tick();
     requestAnimationFrame(draw);
   }
 
   setTimeout(function(){document.getElementById('nexus-loading').style.display='none';},600);
   draw();
 
-  window.addEventListener('resize',function(){
-    W=wrap.offsetWidth;H=wrap.offsetHeight;OmegaCanvas.fit(cv,W,H);
-  });
+  window.addEventListener('resize',size);
 
   async function loadActivityFeed(){
     var feed=document.getElementById('nx-feed');

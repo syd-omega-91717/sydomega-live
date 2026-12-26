@@ -138,6 +138,7 @@ function drawGuide() {
   const box = $('.sky-first'), next = guided && !firstOver() ? firstStep(today, stars, days, new Date()) : null;
   const moved = next !== step, was = step; step = next; clear(box); box.hidden = !next;
   root.classList.toggle('first', !!next && next !== 'done');
+  root.dataset.step = next || '';
   if (!next) return;
   if (next === 'done') {
     if (moved && was) $('.sky-add').hidden = true;
@@ -151,7 +152,7 @@ function drawGuide() {
     box.appendChild(el('p', '', (today.mood <= 2 ? tr('sky_first_heavy', 'A heavy day counts too. If it keeps up, talk to someone you trust.') + ' ' : '') +
       tr('sky_first_next', 'One next step: name one thing that would help. Patterns come after a few more days.')));
     const row = el('div', 'sky-row');
-    row.appendChild(btn('btn btn-fill', tr('sky_first_need', 'Name what would help'), () => { endFirst(); ask('need'); }));
+    row.appendChild(btn('btn btn-fill', tr('sky_first_need', 'Name what would help'), () => { endFirst(); ask('need'); const f = $('.sky-add'); if (f.scrollIntoView) f.scrollIntoView({ block: 'center' }); }));
     row.appendChild(btn('btn', tr('sky_first_show', 'Show my sky'), endFirst));
     box.appendChild(row);
     if (moved && was) box.scrollIntoView({ block: 'center' });
@@ -163,6 +164,8 @@ function drawGuide() {
   box.appendChild(btn('sky-skip', tr('sky_first_skip', 'Skip'), endFirst));
   if (next === 'mood') $('.sky-add').hidden = true;
   else if (moved) ask(next, !was);
+  /* A new step after a member's own tap is brought into view; on arrival the page is left where it is. */
+  if (moved && was && box.scrollIntoView) box.scrollIntoView({ block: 'start' });
 }
 
 /* ---- the sky ---- */

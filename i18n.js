@@ -1312,6 +1312,7 @@ var T_EN={
 "sky_tell_person_saved":"Saved to People in my life.",
 "sky_undo":"Undo",
 "sky_undone":"Removed. Your words are back in the box.",
+"sky_week":"Your week in review →",
 "sky_rel_partner":"Partner",
 "sky_rel_parent":"Parent",
 "sky_rel_child":"Child",

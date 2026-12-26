@@ -32,7 +32,7 @@ const SHELL = '<div class="sky-head"><h2 id="sky-h">Your Sky</h2><small>Private 
   '<div class="sky-planets" role="group" aria-label="Add to your sky"></div>' +
   '<form class="sky-add" autocomplete="off" hidden><input type="text" maxlength="140" required><button class="btn btn-fill" type="submit" data-omega-task-id="mylife.sky.add">Add</button></form>' +
   '<p class="sky-msg" role="status" aria-live="polite"></p>' +
-  '<div class="sky-read" hidden><h3>What your days say</h3><div class="sky-trail" role="img"></div><ul class="sky-notes"></ul></div>' +
+  '<div class="sky-read" hidden><h3>What your days say</h3><div class="sky-trail" role="img"></div><ul class="sky-notes"></ul><a class="sky-open sky-week" href="/weekly.html#lwk-panel" data-i18n="sky_week">Your week in review &rarr;</a></div>' +
   '<div class="sky-quest"><b>Today:</b><span class="sky-light" data-t="Log mood">Log mood</span><span class="sky-light" data-t="Add a star">Add a star</span><span class="sky-light" data-t="Open a star">Open a star</span>' +
   '<button class="btn btn-fill sky-film" type="button" data-omega-task-id="mylife.sky.film" hidden>Watch today&rsquo;s film</button></div>' +
   '<div class="sky-screen" hidden></div>';
@@ -507,6 +507,7 @@ function relabel() {
   const text = (sel, v) => { $(sel).textContent = v; };
   const aria = (sel, v) => { $(sel).setAttribute('aria-label', v); };
   text('#sky-h', tr('sky_title', 'Your Sky'));
+  text('.sky-week', tr('sky_week', 'Your week in review \u2192'));
   privacyLine();
   const q = root.querySelectorAll('.sky-q > span');
   q[0].textContent = tr('sky_how', 'How is today?'); q[1].textContent = tr('sky_energy', 'Energy');

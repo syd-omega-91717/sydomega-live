@@ -24,6 +24,7 @@ async function run(){
    add(a,'small',null,new Date(row.created_at).toLocaleString());
  });
 }
-if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
+/* intel.html loads this before bg.js, which creates OmegaSB: without the client yet, wait for every deferred script. */
+if(window.OmegaSB||document.readyState==='complete')run();else document.addEventListener('DOMContentLoaded',run,{once:true});
 window.OmegaIntelNative=Object.freeze({refresh:run});
 })();

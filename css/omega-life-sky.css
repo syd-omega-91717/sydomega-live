@@ -111,6 +111,8 @@ body #main-content:has(>.ml-wrap)>.topbar{display:none!important}
 .sky .sky-peek{max-height:92%;overflow-y:auto}
 .sky-peek .sky-ai p{max-height:none;overflow:visible;color:var(--ink,#eee);opacity:.8}
 /* Tell me (Home): one box, then what it is. The other kinds wait behind "More kinds"; My Life keeps its planets. */
+.sky-told{margin:0;display:flex;align-items:center;justify-content:space-between;gap:10px;color:var(--green,#3fb68b);font-size:15px}.sky-told.bad{color:var(--crim,#e5484d)}.sky-told[hidden]{display:none}
+.sky .sky-undo{min-height:44px;min-width:64px}
 .sky-tell{margin:12px 0;display:flex;flex-direction:column;gap:8px}
 .sky-tell label{font-size:18px;font-weight:700;color:var(--ink,#eee)}
 .sky .sky-tell-in{width:100%;min-width:0;font:17px var(--R);padding:13px 16px;border-radius:999px;border:1px solid var(--gold,#C9A84C);background:rgba(10,10,16,.85);color:var(--ink,#eee)}

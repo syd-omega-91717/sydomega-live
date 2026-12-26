@@ -26,7 +26,7 @@ const SHELL = '<div class="sky-head"><h2 id="sky-h">Your Sky</h2><small>Private 
   '<div class="sky-first" hidden></div>' +
   '<div class="sky-tap" hidden><div class="sky-q"><span aria-hidden="true">How is today?</span><div class="sky-moods" role="group" aria-label="How is today"></div></div>' +
   '<div class="sky-q"><span aria-hidden="true">Energy</span><div class="sky-energy" role="group" aria-label="Energy today"></div></div></div>' +
-  '<form class="sky-tell" autocomplete="off" hidden><label for="sky-tell-in">Tell me anything</label><input id="sky-tell-in" class="sky-tell-in" type="text" maxlength="140">' +
+  '<form class="sky-tell" autocomplete="off" hidden><label for="sky-tell-in">Tell me anything</label><input id="sky-tell-in" class="sky-tell-in" type="text" maxlength="140"><p class="sky-told" role="status" aria-live="polite" hidden></p>' +
   '<div class="sky-row sky-kinds" role="group" aria-label="Save as"></div>' +
   '<div class="sky-who" hidden><small>First name only. Nothing else about them is kept.</small><select></select><button class="btn btn-fill" type="submit" data-omega-task-id="mylife.sky.person">Save person</button></div></form>' +
   '<div class="sky-planets" role="group" aria-label="Add to your sky"></div>' +
@@ -291,13 +291,18 @@ async function setStatus(s, status) {
 
 async function remove(s) {
   if (!confirm(tr('sky_delete_confirm', 'Delete "{title}" and any copy of it in Personal Context? This cannot be undone.', { title: s.title }))) return;
+  if (await drop(s)) say(tr('sky_deleted', 'Deleted.'));
+}
+/* The delete itself, shared by Delete and Undo. True only when the row is really gone. */
+async function drop(s) {
   const c = await client(); if (!c) return say(tr('sky_err_account', 'Could not reach your account.'), true);
   /* The AI-readable copy goes first; if that cannot be done, the entry stays. */
   const copy = window.OmegaLife ? await window.OmegaLife.removeCopies(s.table, s.id) : { ok: false };
   if (!copy.ok) return say(tr('sky_err_copy', 'Could not remove its copy in Personal Context, so nothing was deleted.'), true);
   const res = await c.from(s.table).delete().eq('id', s.id).select('id');
   if (res.error || !res.data || !res.data.length) return say(copy.count ? tr('sky_err_delete_copied', 'Its copy in Personal Context was removed, but the entry is still saved.') : tr('sky_err_delete', 'Could not delete it. It is still saved.'), true);
-  stars = stars.filter((x) => x.id !== s.id); $('.sky-peek').hidden = true; closeAgree(); stale(); draw(); say(tr('sky_deleted', 'Deleted.'));
+  stars = stars.filter((x) => x.id !== s.id); $('.sky-peek').hidden = true; closeAgree(); stale(); draw(); near('');
+  return true;
 }
 
 function burst(s) {
@@ -413,34 +418,50 @@ async function put(kind, input) {
 
 /* ---- Tell me ---- */
 let telling = false;
+/* Tell me reports under its own box: the Sky's message line sits below the fold, behind the phone's bottom bar. */
+function near(text, bad, last) {
+  const line = $('.sky-told'); if (!line) return;
+  clear(line); line.hidden = !text; line.classList.toggle('bad', !!bad);
+  if (text) line.appendChild(el('span', '', text));
+  if (last) line.appendChild(btn('sky-skip sky-undo', tr('sky_undo', 'Undo'), () => undo(last)));
+  if (text) say('');
+}
+async function undo(s) {
+  const b = $('.sky-undo'); if (b) b.disabled = true;
+  if (!(await drop(s))) return near($('.sky-msg').textContent, true);
+  const input = $('#sky-tell-in'); if (!input.value) input.value = s.title;
+  say(''); near(tr('sky_undone', 'Removed. Your words are back in the box.'));
+}
 async function tell(kind) {
   const box = $('.sky-tell'), input = box.querySelector('input'), who = box.querySelector('.sky-who');
   box.querySelectorAll('[data-t]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.t === kind && kind === 'person')));
   who.hidden = kind !== 'person';
   input.maxLength = kind === 'person' ? 60 : 140;
-  if (!input.value.trim()) { input.focus(); return say(tr('sky_tell_empty', 'Type it first, then pick what it is.'), true); }
-  if (kind === 'person') { say(''); return who.querySelector('select').focus(); }
+  if (!input.value.trim()) { input.focus(); return near(tr('sky_tell_empty', 'Type it first, then pick what it is.'), true); }
+  if (kind === 'person') { near(''); return who.querySelector('select').focus(); }
   if (telling) return;
   telling = true;
-  await put(kind, input);
+  near('');
+  const saved = await put(kind, input);
+  near($('.sky-msg').textContent, !saved, saved ? stars[stars.length - 1] : null);
   telling = false;
 }
 async function tellPerson(e) {
   e.preventDefault();
   const box = $('.sky-tell'), input = box.querySelector('input'), who = box.querySelector('.sky-who');
   /* Enter in the box before a type is picked saves nothing: the member says what it is. */
-  if (who.hidden) return say(tr('sky_tell_empty', 'Type it first, then pick what it is.'), true);
+  if (who.hidden) return near(tr('sky_tell_empty', 'Type it first, then pick what it is.'), true);
   const name = input.value.trim().slice(0, 60), rel = who.querySelector('select').value;
-  if (!name) return say(tr('sky_tell_empty', 'Type it first, then pick what it is.'), true);
-  if (!RELS[rel]) return say(tr('sky_tell_pick', 'Pick how you know them.'), true);
-  const c = await client(); if (!c) return say(tr('sky_err_account', 'Could not reach your account.'), true);
+  if (!name) return near(tr('sky_tell_empty', 'Type it first, then pick what it is.'), true);
+  if (!RELS[rel]) return near(tr('sky_tell_pick', 'Pick how you know them.'), true);
+  const c = await client(); if (!c) return near(tr('sky_err_account', 'Could not reach your account.'), true);
   const send = who.querySelector('button'); send.disabled = true;
   const res = await c.from('member_people').insert({ first_name: name, relationship: rel }).select('id');
   send.disabled = false;
-  if (res.error || !res.data || !res.data.length) return say(tr('sky_err_add', 'Could not save it. Your words are still here.'), true);
+  if (res.error || !res.data || !res.data.length) return near(tr('sky_err_add', 'Could not save it. Your words are still here.'), true);
   input.value = ''; input.maxLength = 140; who.hidden = true; who.querySelector('select').value = '';
   box.querySelectorAll('[data-t]').forEach((b) => b.setAttribute('aria-pressed', 'false'));
-  stale(); say(tr('sky_tell_person_saved', 'Saved to People in my life.'));
+  stale(); near(tr('sky_tell_person_saved', 'Saved to People in my life.'));
 }
 function tellLabels() {
   const box = $('.sky-tell');

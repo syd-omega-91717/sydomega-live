@@ -1243,6 +1243,8 @@
   "sky_tell_how": "你和对方是什么关系？",
   "sky_tell_save": "保存人物",
   "sky_tell_person_saved": "已保存到“我生命中的人”。",
+  "sky_undo":"撤销",
+  "sky_undone":"已删除。你写的内容已回到输入框。",
   "sky_rel_partner": "伴侣",
   "sky_rel_parent": "父母",
   "sky_rel_child": "子女",

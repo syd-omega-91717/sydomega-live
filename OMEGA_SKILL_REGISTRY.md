@@ -112,13 +112,13 @@ fails `--check`. `scripts/i18n-contract.py` enforces the rest (every
 
 | Source | Keys |
 |---|---|
-| `T_EN` (English, inlined in `i18n.js`) | 1370 |
-| `i18n/ar.json` | 1370 |
-| `i18n/es.json` | 1370 |
-| `i18n/fr.json` | 1370 |
-| `i18n/hi.json` | 1370 |
-| `i18n/nl.json` | 1370 |
-| `i18n/zh.json` | 1370 |
+| `T_EN` (English, inlined in `i18n.js`) | 1371 |
+| `i18n/ar.json` | 1371 |
+| `i18n/es.json` | 1371 |
+| `i18n/fr.json` | 1371 |
+| `i18n/hi.json` | 1371 |
+| `i18n/nl.json` | 1371 |
+| `i18n/zh.json` | 1371 |
 
 Migration replay and production migration-history evidence are maintained in
 [`supabase/migrations/README.md`](supabase/migrations/README.md). This generated

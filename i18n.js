@@ -78,6 +78,7 @@ var T_EN={
 "nav_settings":"Settings",
 "nav_logout":"Sign Out",
 "nav_sec_command":"Command",
+"diag_summary":"Records & sources",
 "nav_sec_identity":"Identity",
 "nav_sec_ascend":"Ascend",
 "nav_sec_cosmos":"Cosmos",

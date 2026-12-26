@@ -368,9 +368,11 @@
       if ((node.getAttribute('type') || '').toLowerCase() === 'module') modules.push(node.textContent || '');
       else classic.push(node.textContent || '');
     });
-    chain = chain.then(function () { runClassic(classic, markup, panel); });
+    /* A tab switched while an external script was still loading tears this panel down. Its inline code must not
+       run afterwards: the elements it looks up are gone (sleep.html threw on #inDate inside life.html). */
+    chain = chain.then(function () { if (!panel.dead) runClassic(classic, markup, panel); });
     modules.forEach(function (code) {
-      chain = chain.then(function () { return code.trim() ? runModule(code, panel) : undefined; });
+      chain = chain.then(function () { return !panel.dead && code.trim() ? runModule(code, panel) : undefined; });
     });
     return chain;
   }

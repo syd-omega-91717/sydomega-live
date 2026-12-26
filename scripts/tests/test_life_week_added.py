@@ -27,12 +27,12 @@ def row(day, **extra):
 class LifeWeekAdded(unittest.TestCase):
     def test_counts_this_weeks_rows_by_kind(self):
         got = lines([row(26), row(21)], [row(25, section="concern"), row(24, section="need"), row(23, section="need")])
-        self.assertIn("You added 2 goals, 1 worry and 2 needs in the last 7 days.", got)
+        self.assertIn("Added in the last 7 days: goals 2, worries 1, needs 2", got)
 
     def test_older_and_dropped_rows_are_not_counted(self):
         dropped = row(26)
         dropped["status"] = "dropped"
-        self.assertFalse([t for t in lines([row(1), dropped]) if t.startswith("You added")])
+        self.assertFalse([t for t in lines([row(1), dropped]) if t.startswith("Added in")])
 
     def test_home_links_to_the_block(self):
         self.assertIn('href="/weekly.html#lwk-panel"', (ROOT / "omega-life-sky.js").read_text(encoding="utf-8"))

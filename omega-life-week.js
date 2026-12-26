@@ -10,7 +10,11 @@
 const DAY = 86400000, WEEK = 7;
 function dn(v) { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(v || '')); return m ? Math.floor(Date.UTC(+m[1], +m[2] - 1, +m[3]) / DAY) : null; }
 function localDay(now) { return Math.floor(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / DAY); }
-function n(c, one, many) { return c + ' ' + (c === 1 ? one : many); }
+/* Every line is "label: number", so no language needs a plural rule this file would have to carry. */
+function tr(key, en, vars) {
+  const i = typeof window !== 'undefined' && window.OmegaI18n, v = i && i.t(key), s = v && v !== key ? v : en;
+  return vars ? s.replace(/\{(\w+)\}/g, (m, k) => (k in vars ? vars[k] : m)) : s;
+}
 
 /* build(goals, items, daily, people, now) -> { total, lines:[{text,href}] } ; pure, no DOM. */
 function build(goals, items, daily, people, now) {
@@ -23,27 +27,23 @@ function build(goals, items, daily, people, now) {
 
   /* What the member told the platform this week. created_at is a timestamp, so it is read as the member's own day. */
   const fresh = (r) => r.status !== 'dropped' && r.created_at && inWeek(localDay(new Date(r.created_at)));
-  const kinds = [[goals.filter(fresh).length, 'goal', 'goals'],
-    [items.filter((i) => fresh(i) && i.section === 'concern').length, 'worry', 'worries'],
-    [items.filter((i) => fresh(i) && i.section === 'need').length, 'need', 'needs'],
-    [items.filter((i) => fresh(i) && i.section !== 'concern' && i.section !== 'need').length, 'other entry', 'other entries']]
-    .filter((k) => k[0]).map((k) => n(k[0], k[1], k[2]));
-  if (kinds.length) add('You added ' + (kinds.length > 1 ? kinds.slice(0, -1).join(', ') + ' and ' + kinds[kinds.length - 1] : kinds[0]) + ' in the last ' + WEEK + ' days.', '/mylife.html');
+  const kinds = [[goals.filter(fresh).length, 'lwk_goals', 'goals'],
+    [items.filter((i) => fresh(i) && i.section === 'concern').length, 'lwk_worries', 'worries'],
+    [items.filter((i) => fresh(i) && i.section === 'need').length, 'lwk_needs', 'needs'],
+    [items.filter((i) => fresh(i) && i.section !== 'concern' && i.section !== 'need').length, 'lwk_other', 'other']]
+    .filter((k) => k[0]).map((k) => tr(k[1], k[2]) + ' ' + k[0]);
+  if (kinds.length) add(tr('lwk_added', 'Added in the last 7 days: {list}', { list: kinds.join(tr('lwk_sep', ', ')) }), '/mylife.html');
 
   if (daily.length) {
     const days = new Set(daily.map((d) => dn(d.entry_date)).filter(inWeek));
-    add('You checked in on ' + days.size + ' of the last ' + WEEK + ' days.', '/mylife.html#dy-section');
+    add(tr('lwk_checkin', 'Days you checked in, of the last 7: {n}', { n: days.size }), '/mylife.html#dy-section');
   }
-  const done = goals.filter((g) => g.status === 'done' && inWeek(dn(g.updated_at))).length;
-  if (done) add(n(done, 'goal is', 'goals are') + ' marked done and changed in the last ' + WEEK + ' days.', '/dreams.html');
-  const due = goals.filter((g) => g.status === 'active' && dn(g.target_date) != null && dn(g.target_date) <= today + WEEK).length;
-  if (due) add(n(due, 'active goal has', 'active goals have') + ' a target date within the next ' + WEEK + ' days, or already past.', '/dreams.html');
-  const look = items.filter((i) => i.status === 'active' && dn(i.review_on) != null && dn(i.review_on) <= today).length;
-  if (look) add(n(look, 'entry is', 'entries are') + ' waiting for you to look at again.', '/mylife.html');
-  const met = people.filter((p) => inWeek(dn(p.last_contact_on))).length;
-  if (met) add('You logged contact with ' + n(met, 'person', 'people') + ' in the last ' + WEEK + ' days.', '/mylife.html#pp-section');
-  const late = people.filter((p) => p.keep_in_touch_days && (dn(p.last_contact_on) == null || dn(p.last_contact_on) + p.keep_in_touch_days <= today)).length;
-  if (late) add(n(late, 'person is', 'people are') + ' past the check-in rhythm you set.', '/mylife.html#pp-section');
+  const count = (c, key, en, href) => { if (c) add(tr(key, en, { n: c }), href); };
+  count(goals.filter((g) => g.status === 'done' && inWeek(dn(g.updated_at))).length, 'lwk_done', 'Goals marked done and changed in the last 7 days: {n}', '/dreams.html');
+  count(goals.filter((g) => g.status === 'active' && dn(g.target_date) != null && dn(g.target_date) <= today + WEEK).length, 'lwk_due', 'Active goals with a target date in the next 7 days or already past: {n}', '/dreams.html');
+  count(items.filter((i) => i.status === 'active' && dn(i.review_on) != null && dn(i.review_on) <= today).length, 'lwk_look', 'Entries waiting for you to look at again: {n}', '/mylife.html');
+  count(people.filter((p) => inWeek(dn(p.last_contact_on))).length, 'lwk_met', 'People you logged contact with in the last 7 days: {n}', '/mylife.html#pp-section');
+  count(people.filter((p) => p.keep_in_touch_days && (dn(p.last_contact_on) == null || dn(p.last_contact_on) + p.keep_in_touch_days <= today)).length, 'lwk_late', 'People past the check-in rhythm you set: {n}', '/mylife.html#pp-section');
   return out;
 }
 
@@ -52,6 +52,18 @@ if (root) root.OmegaLifeWeek = { build: build };
 if (!root || typeof document === 'undefined') return;
 
 function el(tag, cls, text) { const x = document.createElement(tag); if (cls) x.className = cls; if (text != null) x.textContent = text; return x; }
+function draw(box, rows) {
+  const r = build(rows[0], rows[1], rows[2], rows[3], new Date());
+  if (!r.total) return false;
+  while (box.firstChild) box.removeChild(box.firstChild);
+  if (!r.lines.length) box.appendChild(el('p', 'lwk-empty', tr('lwk_empty', 'Nothing to report from your life file this week.')));
+  else {
+    const ul = el('ul', 'lwk-list');
+    r.lines.forEach((l) => { const li = el('li', 'lwk-line'); const a = el('a', '', l.text); a.href = l.href; li.appendChild(a); ul.appendChild(li); });
+    box.appendChild(ul);
+  }
+  return true;
+}
 async function run() {
   const box = document.getElementById('lwk-body'), panel = document.getElementById('lwk-panel');
   if (!box || !panel || !window.OmegaSB || typeof window.OmegaSB.get !== 'function') return;
@@ -67,15 +79,9 @@ async function run() {
   ]);
   // a failed read hides that source only; if every read failed the block stays hidden rather than claiming "nothing this week"
   if (g.error && i.error && d.error && p.error) return;
-  const r = build(g.error ? [] : g.data, i.error ? [] : i.data, d.error ? [] : d.data, p.error ? [] : p.data, new Date());
-  if (!r.total) return;
-  while (box.firstChild) box.removeChild(box.firstChild);
-  if (!r.lines.length) box.appendChild(el('p', 'lwk-empty', 'Nothing to report from your life file this week.'));
-  else {
-    const ul = el('ul', 'lwk-list');
-    r.lines.forEach((l) => { const li = el('li', 'lwk-line'); const a = el('a', '', l.text); a.href = l.href; li.appendChild(a); ul.appendChild(li); });
-    box.appendChild(ul);
-  }
+  const rows = [g.error ? [] : g.data, i.error ? [] : i.data, d.error ? [] : d.data, p.error ? [] : p.data];
+  if (!draw(box, rows)) return;
+  document.addEventListener('omega:lang', () => draw(box, rows));
   panel.hidden = false;
   /* Arriving from Home's link: the block only exists once the rows are read, after the browser has given up on the anchor. */
   if (location.hash === '#lwk-panel') panel.scrollIntoView({ block: 'start' });

@@ -21,6 +21,15 @@ function build(goals, items, daily, people, now) {
   const add = (text, href) => out.lines.push({ text: text, href: href });
   const inWeek = (d) => d != null && d >= from && d <= today;
 
+  /* What the member told the platform this week. created_at is a timestamp, so it is read as the member's own day. */
+  const fresh = (r) => r.status !== 'dropped' && r.created_at && inWeek(localDay(new Date(r.created_at)));
+  const kinds = [[goals.filter(fresh).length, 'goal', 'goals'],
+    [items.filter((i) => fresh(i) && i.section === 'concern').length, 'worry', 'worries'],
+    [items.filter((i) => fresh(i) && i.section === 'need').length, 'need', 'needs'],
+    [items.filter((i) => fresh(i) && i.section !== 'concern' && i.section !== 'need').length, 'other entry', 'other entries']]
+    .filter((k) => k[0]).map((k) => n(k[0], k[1], k[2]));
+  if (kinds.length) add('You added ' + (kinds.length > 1 ? kinds.slice(0, -1).join(', ') + ' and ' + kinds[kinds.length - 1] : kinds[0]) + ' in the last ' + WEEK + ' days.', '/mylife.html');
+
   if (daily.length) {
     const days = new Set(daily.map((d) => dn(d.entry_date)).filter(inWeek));
     add('You checked in on ' + days.size + ' of the last ' + WEEK + ' days.', '/mylife.html#dy-section');
@@ -51,8 +60,8 @@ async function run() {
   const { data: sess } = await c.auth.getSession();
   if (!sess || !sess.session) return;
   const [g, i, d, p] = await Promise.all([
-    c.from('member_goals').select('status,target_date,updated_at'),
-    c.from('member_profile_items').select('status,review_on'),
+    c.from('member_goals').select('status,target_date,updated_at,created_at'),
+    c.from('member_profile_items').select('status,review_on,section,created_at'),
     c.from('member_daily_entries').select('entry_date'),
     c.from('member_people').select('last_contact_on,keep_in_touch_days')
   ]);
@@ -68,6 +77,11 @@ async function run() {
     box.appendChild(ul);
   }
   panel.hidden = false;
+  /* Arriving from Home's link: the block only exists once the rows are read, after the browser has given up on the anchor. */
+  if (location.hash === '#lwk-panel') panel.scrollIntoView({ block: 'start' });
 }
-run();
+/* weekly.html loads this before bg.js, which is what creates OmegaSB. Deferred scripts all run before DOMContentLoaded,
+   so without the client yet, wait for that instead of giving up (which left this block hidden on every visit). */
+if (window.OmegaSB) run();
+else document.addEventListener('DOMContentLoaded', run, { once: true });
 })();

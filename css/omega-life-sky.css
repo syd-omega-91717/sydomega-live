@@ -73,6 +73,7 @@ body #main-content:has(>.ml-wrap)>.topbar{display:none!important}
 .sky.compact .sky-stage{height:clamp(240px,32vh,300px)}
 .sky.compact .sky-sun{width:64px;height:64px}.sky.compact .sky-sun span{font-size:11px}.sky.compact .sky-star{width:38px;height:38px;margin:-19px 0 0 -19px}
 .sky.compact .sky-face{width:28px;height:28px}
+.sky-week{display:inline-block;margin-top:12px;padding:8px 0}
 .sky-open{color:var(--gold,#C9A84C);font-family:var(--M);font-size:12px;letter-spacing:.12em;text-transform:uppercase}
 .sky.compact ~ #dtn-card[data-kind="start"],.sky.compact ~ #dtn-card[data-kind="checkin"],.sky.compact ~ #dtn-card[data-kind="clear"]{display:none!important}
 .sky.compact .sky-head h2{font-size:22px}

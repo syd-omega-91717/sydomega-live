@@ -351,6 +351,10 @@ body:has(> aside#omega-side:not([style*="display:none"]):not([hidden])){display:
   flex-shrink:0;margin-top:auto
 }
 .lf span{font-family:var(--M);font-size:12px;letter-spacing:1.5px;color:var(--muted)}
+/* One footer. The page's own label/formula spans are decoration and stay in the source but are not shown; spans with
+   an id carry live data (queue time, world and studio status) and stay. omega-legal.js adds the single copyright line. */
+.lf>span:not([id]){display:none}
+.lf .omega-legal-footer{border-top:0;margin:0 auto;padding:0}
 
 /* ── TYPOGRAPHY UTILITIES ───────────────────────────────────────────────── */
 .f-d{font-family:var(--D)}

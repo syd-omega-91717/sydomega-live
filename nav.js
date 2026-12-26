@@ -550,7 +550,6 @@
   /* The hamburger: first control in the rail (the design puts it top-left). In flow, so it cannot
      collide with Home the way the floating #om-open did; opens the full launcher. */
   h+='<button type="button" class="on-menu" id="on-menu" aria-label="Open the full menu" aria-haspopup="dialog" title="Menu"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>';
-  h+='<a class="on-btn" href="/dashboard.html" title="Home">&#x2302;</a>';
   h+='<div class="on-btn" id="on-back" title="Back">&#x2190;</div>';
   h+='</div>';
   /* A real <a>, not a div with onclick. This mark sits on EVERY page, so as a

@@ -10,6 +10,7 @@
 <link rel="manifest" href="/manifest.json">
 <script src="/bg.js" defer></script>
 <script src="/omega-services-core.js" defer></script>
+<script src="/omega-services-catalog.js" defer></script>
 </head>
 <body>
 <a href="#main-content" class="skip-link">SKIP TO CONTENT</a>
@@ -18,7 +19,7 @@
   <main class="main" role="main" id="main-content">
 <h1 class="omega-domain-page-title">SERVICES</h1>
     <div class="topbar">
-      <div class="t">PLATFORM SERVICES<small>21 SOVEREIGN MICROSERVICES &middot; 21&times;21&times;9&times;9&times;9 = 321,489 NODES</small></div>
+      <div class="t">PLATFORM SERVICES<small>21 SOVEREIGN MICROSERVICES</small></div>
       <canvas data-omega-ring data-ring-size="44" data-ring-color="gold" data-ring-value="0" data-ring-live style="flex-shrink:0;margin-left:auto" aria-label="Authority ring"></canvas>
       <div style="font-family:var(--M);font-size:12px;letter-spacing:1.5px;color:var(--gold)">AUTH <span id="hdr-auth" style="font-family:var(--D);font-size:14px">--</span></div>
     </div>
@@ -29,40 +30,18 @@
          data-sculpt-label="The Omega signet, tinted to the Services realm"></div>
 
     <section data-omega-services-core aria-label="Request a service"></section>
-    <div class="tab-bar" role="tablist">
-      <button class="tab-btn active" data-tab="services" role="tab">SERVICES</button>
-      <button class="tab-btn" data-tab="status" role="tab">STATUS BOARD</button>
-      <button class="tab-btn" data-tab="architecture" role="tab">ARCHITECTURE</button>
-      <button class="tab-btn" data-tab="science" role="tab">SCIENCE</button>
+    <div class="pad svc-wrap">
+      <div id="svc-filters" class="svc-filters" role="group" aria-label="Show services by status"></div>
+      <div id="svc-grid" class="svc-grid"></div>
     </div>
 
-<section class="services-native" aria-labelledby="services-native-title"><div id="services-native-state" data-services-native-state><div style="font-family:var(--M);font-size:12px;letter-spacing:2px;color:var(--muted)">LOADING CANONICAL CAPABILITY STATE…</div></div></section>
-
-    <!-- SERVICES TAB -->
-    <div class="tab-panel active pad" id="tab-services">
-      <div class="kpi-row" data-stagger data-stagger-gap="70">
-        <div class="kpi" data-reveal="fade-up"><div class="kpi-n" id="k-live">--</div><div class="kpi-l">LIVE</div></div>
-        <div class="kpi" data-reveal="fade-up" style="--kc:var(--solar)"><div class="kpi-n" id="k-pending">--</div><div class="kpi-l">PENDING</div></div>
-        <div class="kpi" data-reveal="fade-up" style="--kc:var(--muted)"><div class="kpi-n" id="k-planned">--</div><div class="kpi-l">PLANNED</div></div>
-        <div class="kpi" data-reveal="fade-up" style="--kc:var(--cyan)"><div class="kpi-n">321,489</div><div class="kpi-l">LATTICE NODES</div></div>
-      </div>
-      <div class="sechead">THE 21 SOVEREIGN MICROSERVICES</div>
-      <div id="svc-grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px" data-omega-orbital="services"></div>
-    </div>
-
-    <!-- STATUS BOARD TAB -->
-    <div class="tab-panel pad" id="tab-status" style="display:none">
-      <div class="sechead">LIVE SERVICE STATUS BOARD</div>
-      <div id="status-board" style="display:grid;gap:6px"></div>
-    </div>
-
-    <!-- ARCHITECTURE TAB -->
-    <div class="tab-panel pad" id="tab-architecture" style="display:none">
+    <div class="pad svc-more">
+      <details><summary>ARCHITECTURE</summary>
       <div class="sechead">PLATFORM ARCHITECTURE &middot; LATTICE TOPOLOGY</div>
       <div class="glass" style="margin-bottom:14px">
         <div style="font-family:var(--D);font-size:14px;color:var(--gold);margin-bottom:10px">SOVEREIGN STACK</div>
         <div style="display:grid;gap:8px;font-size:12px;line-height:1.8;color:var(--muted)">
-          <div><span style="color:var(--cyan);font-family:var(--M);font-size:12px">LAYER 0 — EDGE</span><br>Vercel CDN · Global distribution · TLS 1.3 · HSTS</div>
+          <div><span style="color:var(--cyan);font-family:var(--M);font-size:12px">LAYER 0 — EDGE</span><br>Cloudflare Pages CDN · Global distribution · TLS 1.3 · HSTS</div>
           <div><span style="color:var(--gold);font-family:var(--M);font-size:12px">LAYER 1 — GATEWAY</span><br>API Gateway · Auth middleware · Rate limiting · JWT validation</div>
           <div><span style="color:var(--purple);font-family:var(--M);font-size:12px">LAYER 2 — SERVICES</span><br>21 microservices · Each isolated · Row Level Security · Supabase PostgreSQL</div>
           <div><span style="color:var(--green);font-family:var(--M);font-size:12px">LAYER 3 — DATA</span><br>Supabase · PostgreSQL 15 · Realtime subscriptions · Encrypted at rest</div>
@@ -84,10 +63,8 @@
           <div style="font-family:var(--M);font-size:12px;color:var(--muted);margin-top:4px">FULL LATTICE = 321,489</div>
         </div>
       </div>
-    </div>
-
-    <!-- SCIENCE TAB -->
-    <div class="tab-panel pad" id="tab-science" style="display:none">
+      </details>
+      <details><summary>SCIENCE</summary>
       <div class="sechead">PLATFORM SERVICES &middot; THE SCIENCE</div>
       <div class="card-grid">
         <div class="card" style="--card-accent:var(--gold)">
@@ -107,6 +84,10 @@
           <div style="font-size:12px;line-height:1.8;color:var(--muted)">The Copilot service powers 12 distinct AI agent personas built on Claude's intelligence. Each sovereign page has AI assistance embedded at the lattice level — no third-party integrations required.</div>
         </div>
       </div>
+      </details>
+      <details><summary>LIVE REGISTRY CHECK</summary>
+<section class="services-native" aria-labelledby="services-native-title"><div id="services-native-state" data-services-native-state><div style="font-family:var(--M);font-size:12px;letter-spacing:2px;color:var(--muted)">LOADING CANONICAL CAPABILITY STATE…</div></div></section>
+      </details>
     </div>
 
     <div data-page-emblem="services" style="margin:20px auto 0"></div>
@@ -114,80 +95,37 @@
   </main>
 </div>
 <style>.pad{padding:var(--pad)}
-.tab-btn{font-family:var(--M);font-size:12px;letter-spacing:1.5px;padding:10px 18px;cursor:pointer;border-bottom:3px solid transparent;color:var(--muted);background:none;border-top:none;border-left:none;border-right:none;white-space:nowrap;transition:.18s;flex-shrink:0}
-.tab-btn:hover{color:var(--gold);background:rgba(201,168,76,.04)}
-.tab-btn.active{border-bottom-color:var(--gold);color:var(--gold);background:rgba(201,168,76,.06)}
-.svc-card{border:1px solid var(--line);background:rgba(10,10,15,.55);padding:16px;border-radius:2px;border-top:2px solid var(--sc,var(--muted));transition:.18s;position:relative}
-.svc-card:hover{border-color:rgba(201,168,76,.3);transform:translateY(-2px)}
-.svc-num{font-family:var(--M);font-size:12px;letter-spacing:3px;color:var(--muted);margin-bottom:6px}
-.svc-name{font-family:var(--D);font-size:12px;color:var(--ink);margin-bottom:5px}
-.svc-desc{font-size:12px;color:var(--muted);line-height:1.6;margin-bottom:8px}
-.svc-badge{font-family:var(--M);font-size:12px;letter-spacing:1.5px;padding:2px 8px;border:1px solid;border-radius:2px;display:inline-block}
+.svc-wrap{padding-bottom:0}
+.svc-filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.svc-chip{min-height:40px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--sc,var(--gold));font:12px var(--M);letter-spacing:1.5px;cursor:pointer}
+.svc-chip[aria-pressed="true"]{border-color:currentColor;background:color-mix(in srgb,currentColor 16%,transparent)}
+.svc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));grid-auto-flow:row dense;gap:10px}
+.svc-tile{display:flex;flex-direction:column;align-items:center;gap:8px;min-width:0;padding:14px 4px 10px;border:1px solid var(--line);border-radius:14px;background:rgba(10,10,15,.55);color:var(--ink);cursor:pointer;transition:border-color .18s,transform .18s;animation:svc-in .4s ease both;animation-delay:calc(var(--i) * 25ms)}
+.svc-tile[hidden]{display:none}
+.svc-tile:hover,.svc-tile[aria-expanded="true"]{border-color:var(--sc);transform:translateY(-2px)}
+.svc-orb{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;border:2px solid var(--sc);color:var(--sc);background:radial-gradient(circle at 35% 30%,color-mix(in srgb,var(--sc) 30%,transparent),transparent 70%);box-shadow:0 0 14px color-mix(in srgb,var(--sc) 28%,transparent)}
+.svc-tile[data-status="pending"] .svc-orb{border-style:dashed}
+.svc-tile[data-status="planned"] .svc-orb{border-style:dotted;box-shadow:none}
+.svc-orb svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.svc-name{font:12px var(--M);letter-spacing:.5px;max-width:100%;overflow-wrap:anywhere;text-align:center}
+.svc-detail{grid-column:1/-1;padding:14px 16px;border:1px solid var(--sc);border-radius:14px;background:rgba(10,10,15,.8)}
+.svc-detail-head{display:flex;justify-content:space-between;gap:10px;font:12px var(--M);letter-spacing:1.5px}
+.svc-status{color:var(--sc)}
+.svc-detail p{margin:8px 0 0;font:15px/1.5 var(--R);color:var(--ink)}
+.svc-open{display:inline-flex;align-items:center;min-height:42px;margin-top:10px;padding:8px 18px;border:1px solid var(--gold);border-radius:10px;color:var(--ink);font:12px var(--M);letter-spacing:1.5px;text-decoration:none}
+.svc-more{display:grid;gap:8px}
+.svc-more details{border:1px solid var(--line);border-radius:12px;padding:0 14px}
+.svc-more summary{min-height:44px;display:flex;align-items:center;justify-content:space-between;cursor:pointer;font:12px var(--M);letter-spacing:2px;color:var(--gold)}
+.svc-more summary::after{content:"+";font-size:18px}
+.svc-more details[open] summary::after{content:"\2212"}
+.svc-more details[open]{padding-bottom:14px}
+.svc-more .services-native{margin:0}
+@media(max-width:560px){.svc-wrap,.svc-more{padding-left:6px;padding-right:6px}.svc-grid{grid-template-columns:repeat(auto-fill,minmax(94px,1fr));gap:8px}.svc-name{letter-spacing:0}}
+@keyframes svc-in{from{opacity:0;transform:translateY(8px)}}
+@media(prefers-reduced-motion:reduce){.svc-tile{animation:none;transition:none}}
 
 .services-native{margin:0 var(--pad,24px) 18px;padding:18px;border:1px solid rgba(0,229,255,.16);background:rgba(10,10,15,.62)}.services-native-head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;border-bottom:1px solid rgba(0,229,255,.1);padding-bottom:12px;margin-bottom:12px}.services-native-kicker{font:12px var(--M);letter-spacing:3px;color:var(--cyan)}.services-native h2{font:20px var(--D);color:var(--gold);margin:5px 0 0}.services-native-mode{font:12px var(--M);letter-spacing:1.5px;color:var(--green)}.services-native-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px}.services-native-state{border:1px solid var(--line);padding:11px;background:rgba(2,2,6,.35)}.services-native-state b{display:block;font:12px var(--M);letter-spacing:1.5px;color:currentColor}.services-native-state span{display:block;margin-top:4px;font-size:12px;line-height:1.5;color:var(--muted)}.services-native-live{color:var(--green)}.services-native-calculated{color:var(--cyan)}.services-native-empty{color:var(--muted)}.services-native-unavailable{color:var(--crim)}.services-native-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:6px;margin-top:10px}.services-native-list div{display:flex;justify-content:space-between;gap:10px;border:1px solid var(--line);padding:8px 10px;font:12px var(--M)}.services-native-list strong{color:var(--ink)}.services-native-list span{color:var(--muted);text-align:right}.services-native-boundary{margin-top:10px;padding:12px;border-left:2px solid var(--gold);background:rgba(201,168,76,.035);font:12px/1.7 var(--M);color:var(--muted)}.services-native-boundary strong{color:var(--gold);letter-spacing:1.5px}@media(max-width:650px){.services-native-head{display:block}.services-native-mode{display:block;margin-top:7px}}
 </style>
-<script>
-var SVCS=[
-  {n:'GATEWAY',      d:'Unified API gateway — all service traffic routes through here',  s:'live'},
-  {n:'AUTH',         d:'Authentication & session management. JWT, OAuth, 2FA',           s:'live'},
-  {n:'USER',         d:'Profile, identity, cosmology, preferences',                      s:'live'},
-  {n:'MATRIX',       d:'9×9×9 lattice engine — progression, nodes, axes',               s:'live'},
-  {n:'PAYMENT',      d:'Stripe/fiat subscription processing — built, gated pending legal review (see subscriptions.html)', s:'pending'},
-  {n:'NOTIFICATION', d:'Push, email, and in-app alert dispatch',                        s:'live'},
-  {n:'CHAT',         d:'AI concierge via Anthropic — 12 sovereign agent personas',      s:'live'},
-  {n:'MEDIA',        d:'Cinematic content delivery — films, series, trailers',           s:'pending'},
-  {n:'GAMING',       d:'12-game engine — stages, rewards, NFT minting',                 s:'pending'},
-  {n:'NFT',          d:'On-chain asset minting, marketplace, wallet bridge',             s:'planned'},
-  {n:'SEARCH',       d:'Omni-search across all platform content and members',            s:'live'},
-  {n:'HERITAGE',     d:'Genealogy, bloodline, cultural archive',                        s:'live'},
-  {n:'INVESTMENT',   d:'Portfolio tracking, crypto view, allocation engine',            s:'planned'},
-  {n:'HOROSCOPE',    d:'Zodiac engine — signs, elements, planets, matching',            s:'live'},
-  {n:'NEWS',         d:'Intelligence feed aggregation, AI summaries',                   s:'live'},
-  {n:'CONSULTANCY',  d:'Expert booking, multi-domain paid consultation',                s:'live'},
-  {n:'PUBLISHING',   d:'Dispatch, codex, sovereign publishing layer',                   s:'live'},
-  {n:'BLOCKCHAIN',   d:'Chain identity, ledger integrity, token infrastructure',        s:'planned'},
-  {n:'KYC',          d:'Identity verification, AML compliance, credentials',            s:'pending'},
-  {n:'ANALYTICS',    d:'Intelligence layer — AI logs, dimension viewer, reasoning',      s:'planned'},
-  {n:'ACADEMY',      d:'Sovereign education — 12 disciplines × 12 phases × 9×9×9',      s:'live'},
-];
-var COL={live:'var(--green)',pending:'var(--solar)',planned:'var(--muted)'};
-var ROM=['I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII','XIII','XIV','XV','XVI','XVII','XVIII','XIX','XX','XXI'];
-function build(){
-  var grid=document.getElementById('svc-grid');
-  var board=document.getElementById('status-board');
-  if(grid){
-    grid.innerHTML=SVCS.map(function(s,i){
-      return '<div class="svc-card card" style="--sc:'+COL[s.s]+'">'
-        +'<div class="svc-num">SERVICE '+ROM[i]+' &middot; 21&#215;21&#215;9&#215;9&#215;9</div>'
-        +'<div class="svc-name">'+s.n+'</div>'
-        +'<div class="svc-desc">'+s.d+'</div>'
-        +'<div class="svc-badge" style="color:'+COL[s.s]+';border-color:color-mix(in srgb,'+COL[s.s]+' 40%,transparent)">'+s.s.toUpperCase()+'</div>'
-        +'</div>';
-    }).join('');
-  }
-  if(board){
-    board.innerHTML=SVCS.map(function(s,i){
-      return '<div style="display:flex;align-items:center;justify-content:space-between;padding:8px 12px;border:1px solid var(--line);border-radius:2px;border-left:3px solid '+COL[s.s]+'">'
-        +'<span style="font-family:var(--M);font-size:12px;letter-spacing:1.5px;color:var(--ink)">'+ROM[i]+'. '+s.n+'</span>'
-        +'<span style="font-family:var(--M);font-size:12px;color:'+COL[s.s]+'">'+s.s.toUpperCase()+'</span>'
-        +'</div>';
-    }).join('');
-  }
-  var live=SVCS.filter(function(x){return x.s==='live';}).length;
-  var pend=SVCS.filter(function(x){return x.s==='pending';}).length;
-  var plan=SVCS.filter(function(x){return x.s==='planned';}).length;
-  function sid(id,v){var el=document.getElementById(id);if(el)el.textContent=String(v);}
-  sid('k-live',live+'/21 LIVE');sid('k-pending',pend+' PENDING');sid('k-planned',plan+' PLANNED');
-}
-build();
-function setTab(name){
-  document.querySelectorAll('.tab-btn').forEach(function(b){b.classList.remove('active');});
-  document.querySelectorAll('.tab-panel').forEach(function(p){p.style.display='none';});
-  var btn=document.querySelector('[data-tab="'+name+'"]');if(btn)btn.classList.add('active');
-  var panel=document.getElementById('tab-'+name);if(panel)panel.style.display='block';
-}
-document.querySelectorAll('.tab-btn').forEach(function(b){b.addEventListener('click',function(){setTab(b.dataset.tab);});});
-</script>
 <script type="module">
 import{createClient}from'/vendor/supabase-js.js';
 var sb=window.__omegaSb||(window.__omegaSb=createClient('https://ydqhzvvoyufiiqvzcjns.supabase.co','sb_publishable_9KlhhnvRs4OKgw6nxXHmYw_GxszJ46q'));

@@ -14298,6 +14298,7 @@
           "/bg.js",
           "/omega-analytics-init.js",
           "/omega-morph.js",
+          "/omega-services-catalog.js",
           "/omega-services-core.js",
           "/omega-services-native.js",
           "/omega-speed-insights-init.js"
@@ -14309,7 +14310,7 @@
         "capability_candidates": [],
         "domain_candidates": [],
         "interactive_counts": {
-          "buttons": 4,
+          "buttons": 0,
           "forms": 0,
           "inputs": 0,
           "links": 1

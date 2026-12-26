@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <!-- omega-morph:start --><style id="omega-vt">:where(html){background-color:#0A0A0F;color-scheme:dark}@view-transition{navigation:auto}::view-transition-group(omega-morph){animation-duration:.5s;animation-timing-function:cubic-bezier(.2,.8,.2,1)}::view-transition-old(omega-morph),::view-transition-new(omega-morph){height:100%;object-fit:contain}@media(prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}</style><script id="omega-vt-morph" src="/omega-morph.js"></script><!-- omega-morph:end -->
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="SYD OMEGA 91717 — 21 Sovereign Microservices · Platform Architecture">
+<meta name="description" content="SYD OMEGA 91717 — 21 Services · Platform Architecture">
 <title>&#937; SYD OMEGA 91717 &mdash; PLATFORM SERVICES</title>
 
 <link rel="manifest" href="/manifest.json">
@@ -19,15 +19,10 @@
   <main class="main" role="main" id="main-content">
 <h1 class="omega-domain-page-title">SERVICES</h1>
     <div class="topbar">
-      <div class="t">PLATFORM SERVICES<small>21 SOVEREIGN MICROSERVICES</small></div>
+      <div class="t">PLATFORM SERVICES<small>21 SERVICES</small></div>
       <canvas data-omega-ring data-ring-size="44" data-ring-color="gold" data-ring-value="0" data-ring-live style="flex-shrink:0;margin-left:auto" aria-label="Authority ring"></canvas>
       <div style="font-family:var(--M);font-size:12px;letter-spacing:1.5px;color:var(--gold)">AUTH <span id="hdr-auth" style="font-family:var(--D);font-size:14px">--</span></div>
     </div>
-
-    <!-- REALM BACKDROP — tinted to this realm's own accent (nav.js SECTIONS "SERVICES") -->
-    <div class="osc-stage" data-omega-sculpture="signet" data-sculpt-height="min(26vh,220px)"
-         data-sculpt-accent="#3fb27f" data-sculpt-bloom="off"
-         data-sculpt-label="The Omega signet, tinted to the Services realm"></div>
 
     <section data-omega-services-core aria-label="Request a service"></section>
     <div class="pad svc-wrap">
@@ -42,9 +37,9 @@
         <div style="font-family:var(--D);font-size:14px;color:var(--gold);margin-bottom:10px">SOVEREIGN STACK</div>
         <div style="display:grid;gap:8px;font-size:12px;line-height:1.8;color:var(--muted)">
           <div><span style="color:var(--cyan);font-family:var(--M);font-size:12px">LAYER 0 — EDGE</span><br>Cloudflare Pages CDN · Global distribution · TLS 1.3 · HSTS</div>
-          <div><span style="color:var(--gold);font-family:var(--M);font-size:12px">LAYER 1 — GATEWAY</span><br>API Gateway · Auth middleware · Rate limiting · JWT validation</div>
-          <div><span style="color:var(--purple);font-family:var(--M);font-size:12px">LAYER 2 — SERVICES</span><br>21 microservices · Each isolated · Row Level Security · Supabase PostgreSQL</div>
-          <div><span style="color:var(--green);font-family:var(--M);font-size:12px">LAYER 3 — DATA</span><br>Supabase · PostgreSQL 15 · Realtime subscriptions · Encrypted at rest</div>
+          <div><span style="color:var(--gold);font-family:var(--M);font-size:12px">LAYER 1 — GATEWAY</span><br>Supabase API gateway · JWT validation</div>
+          <div><span style="color:var(--purple);font-family:var(--M);font-size:12px">LAYER 2 — SERVICES</span><br>21 services · Row Level Security · Supabase PostgreSQL</div>
+          <div><span style="color:var(--green);font-family:var(--M);font-size:12px">LAYER 3 — DATA</span><br>Supabase · PostgreSQL 17 · Realtime subscriptions · Encrypted at rest</div>
           <div><span style="color:var(--solar);font-family:var(--M);font-size:12px">LAYER 4 — AI</span><br>Anthropic Claude · 12 agent personas · Copilot on every page · Sovereign Intelligence</div>
         </div>
       </div>
@@ -67,21 +62,17 @@
       <details><summary>SCIENCE</summary>
       <div class="sechead">PLATFORM SERVICES &middot; THE SCIENCE</div>
       <div class="card-grid">
-        <div class="card" style="--card-accent:var(--gold)">
-          <div style="font-family:var(--D);font-size:var(--fs-2,14px);color:var(--gold);margin-bottom:8px">MICROSERVICE TOPOLOGY</div>
-          <div style="font-size:12px;line-height:1.8;color:var(--muted)">Each of the 21 sovereign services operates as a fully isolated domain. Failure in one does not cascade. Services communicate via the sovereign API gateway with cryptographic request signing.</div>
-        </div>
         <div class="card" style="--card-accent:var(--cyan)">
           <div style="font-family:var(--D);font-size:var(--fs-2,14px);color:var(--cyan);margin-bottom:8px">LATTICE NUMBER: 21</div>
-          <div style="font-size:12px;line-height:1.8;color:var(--muted)">21 = 3 × 7. In sacred mathematics, 21 represents the synthesis of divine trinity (3) and spiritual perfection (7). The 21-service lattice mirrors this cosmic architecture.</div>
+          <div style="font-size:12px;line-height:1.8;color:var(--muted)">21 = 3 × 7. In sacred mathematics, 21 represents the synthesis of divine trinity (3) and spiritual perfection (7). The 21 services mirror this cosmic architecture.</div>
         </div>
         <div class="card" style="--card-accent:var(--purple)">
-          <div style="font-family:var(--D);font-size:var(--fs-2,14px);color:var(--purple);margin-bottom:8px">ZERO-TRUST SECURITY</div>
-          <div style="font-size:12px;line-height:1.8;color:var(--muted)">Every request is authenticated and authorized independently. No implicit trust between services. Row Level Security enforces data isolation. Supabase handles Auth, DB, Realtime under one sovereign umbrella.</div>
+          <div style="font-family:var(--D);font-size:var(--fs-2,14px);color:var(--purple);margin-bottom:8px">ACCESS CONTROL</div>
+          <div style="font-size:12px;line-height:1.8;color:var(--muted)">Row Level Security decides what each signed-in account can read and write. Supabase provides sign-in, database and realtime.</div>
         </div>
         <div class="card" style="--card-accent:var(--green)">
           <div style="font-family:var(--D);font-size:var(--fs-2,14px);color:var(--green);margin-bottom:8px">AI-NATIVE PLATFORM</div>
-          <div style="font-size:12px;line-height:1.8;color:var(--muted)">The Copilot service powers 12 distinct AI agent personas built on Claude's intelligence. Each sovereign page has AI assistance embedded at the lattice level — no third-party integrations required.</div>
+          <div style="font-size:12px;line-height:1.8;color:var(--muted)">The Copilot offers 12 agent personas, built on Anthropic's Claude.</div>
         </div>
       </div>
       </details>
@@ -91,7 +82,7 @@
     </div>
 
     <div data-page-emblem="services" style="margin:20px auto 0"></div>
-    <div class="lf"><span>&#937; PLATFORM SERVICES &middot; 21 MICROSERVICES &middot; 321,489 LATTICE NODES</span><span>AUTH=sqrt(A&#179;+B&#179;+C&#179;)&times;&phi;/e &middot; APEX=27.8367</span></div>
+    <div class="lf"><span>&#937; PLATFORM SERVICES &middot; 21 SERVICES &middot; 321,489 LATTICE NODES</span><span>AUTH=sqrt(A&#179;+B&#179;+C&#179;)&times;&phi;/e &middot; APEX=27.8367</span></div>
   </main>
 </div>
 <style>.pad{padding:var(--pad)}

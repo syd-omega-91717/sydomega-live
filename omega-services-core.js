@@ -38,18 +38,21 @@
     var s = document.createElement('style');
     s.id = 'osv-style';
     s.textContent = [
-      '.osv{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:16px clamp(14px,3vw,36px) 20px}',
-      '.osv-card{display:grid;gap:8px;align-content:start;padding:16px;border-radius:14px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.03)}',
-      '.osv-h{display:flex;gap:8px;align-items:center;font-family:var(--M,monospace);font-size:var(--fs-1,12px);letter-spacing:.18em;color:var(--muted,#9aa)}',
-      '.osv-h span:first-child{font-size:var(--fs-3,16px);color:var(--gold,#d4af37);letter-spacing:0}',
-      '.osv-big{display:flex;align-items:baseline;gap:8px}',
-      '.osv-big b{font-family:var(--R,sans-serif);font-size:var(--fs-5,28px);line-height:1;color:var(--ink,#eee)}',
-      '.osv-big span{font-family:var(--M,monospace);font-size:var(--fs-1,12px);letter-spacing:.12em;color:var(--muted,#9aa)}',
-      '.osv-li{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-top:1px solid rgba(255,255,255,.06);font-family:var(--R,sans-serif);font-size:var(--fs-2,14px);color:var(--ink,#eee)}',
-      '.osv-li small{font-family:var(--M,monospace);font-size:var(--fs-1,12px);letter-spacing:.08em;color:var(--gold,#d4af37);text-transform:uppercase}',
-      '.osv-empty{font-family:var(--M,monospace);font-size:var(--fs-1,12px);letter-spacing:.1em;color:var(--muted,#9aa)}',
-      '.osv .osv-act{display:inline-flex!important;justify-self:start;align-items:center;min-height:42px;padding:9px 16px;border-radius:10px;border:1px solid var(--gold,#d4af37);background:rgba(212,175,55,.12);color:var(--ink,#eee);font-family:var(--M,monospace);font-size:var(--fs-1,12px);letter-spacing:.14em;text-decoration:none}',
-      '@media(max-width:560px){.osv{gap:8px;margin-top:8px}.osv-card{grid-template-columns:1fr auto;align-items:center;padding:12px 14px;gap:4px 10px}.osv-h{grid-column:1}.osv-big,.osv-empty{grid-column:1}.osv-big b{font-size:var(--fs-3,16px)}.osv-li{grid-column:1/-1}.osv .osv-act{grid-column:2;grid-row:1/span 2;justify-self:end}}'
+      '.osv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px clamp(14px,3vw,36px)}',
+      '.osv-card{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;min-width:0;padding:12px 6px;border-radius:14px;border:1px solid rgba(212,175,55,.3);background:rgba(255,255,255,.03);transition:border-color .18s,transform .18s}',
+      '.osv-card:hover,.osv-card:focus-within{border-color:var(--gold,#d4af37);transform:translateY(-2px)}',
+      '.osv-h{display:flex;flex-direction:column;align-items:center;gap:6px;max-width:100%;font-family:var(--M,monospace);font-size:var(--fs-1,12px);color:var(--muted,#9aa)}',
+      '.osv-h span:first-child{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:1px solid var(--gold,#d4af37);font-size:20px;color:var(--gold,#d4af37)}',
+      '.osv-big{display:flex;align-items:baseline;gap:6px}',
+      '.osv-big b{font-family:var(--R,sans-serif);font-size:20px;line-height:1;color:var(--ink,#eee)}',
+      '.osv-big span,.osv-empty{font-family:var(--M,monospace);font-size:var(--fs-1,12px);color:var(--muted,#9aa)}',
+      '.osv-li{display:flex;justify-content:space-between;gap:6px;align-self:stretch;padding-top:4px;border-top:1px solid rgba(255,255,255,.06);font-family:var(--R,sans-serif);font-size:var(--fs-2,14px);color:var(--ink,#eee)}',
+      '.osv-li span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}',
+      '.osv-li small{font-family:var(--M,monospace);font-size:var(--fs-1,12px);color:var(--gold,#d4af37);text-transform:uppercase}',
+      '.osv .osv-act{position:static!important;margin-top:auto;font-family:var(--M,monospace);font-size:var(--fs-1,12px);color:var(--gold,#d4af37);text-decoration:none}',
+      /* The whole tile is the link. */
+      '.osv .osv-act::after{content:"";position:absolute;inset:0;width:auto!important;height:auto!important;transform:none!important;background:none!important;border-radius:14px}',
+      '@media(max-width:560px){.osv{margin:10px 6px}.osv-li{display:none}}'
     ].join('');
     document.head.appendChild(s);
   }
@@ -77,7 +80,27 @@
     a.href = k.href;
   }
 
+  /* The shared "Start here" module strip (omega-calm-hubs.js) mounts under the title, between the member and the services.
+     On this page it sits after the service tiles as "More modules"; every link in it stays. */
+  function moveStrip() {
+    var after = document.querySelector('.svc-wrap');
+    if (!after) return;
+    function move() {
+      var strip = document.getElementById('calm-hub');
+      if (!strip) return false;
+      var h = document.getElementById('calm-hub-h');
+      if (h) h.textContent = 'More modules';
+      after.parentNode.insertBefore(strip, after.nextSibling);
+      return true;
+    }
+    if (move()) return;
+    var mo = new MutationObserver(function () { if (move()) mo.disconnect(); });
+    mo.observe(document.documentElement, { childList: true, subtree: true });
+    setTimeout(function () { mo.disconnect(); }, 12000);
+  }
+
   async function boot() {
+    moveStrip();
     var root = document.querySelector('[data-omega-services-core]');
     if (!root) return;
     var sb = null;

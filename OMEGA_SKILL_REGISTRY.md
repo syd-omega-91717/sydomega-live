@@ -96,7 +96,7 @@ Counted at generation time. These are the numbers that kept going stale in prose
 |---|---|
 | `.html` pages | 241 |
 | pages loading `bg.js` | 241 of 241 |
-| `omega-*.js` modules | 328 (3415 KB) |
+| `omega-*.js` modules | 328 (3416 KB) |
 | root `.js` files | 347 |
 | `supabase/*.sql` (flat bag) | 127 |
 | `supabase/migrations/*.sql` | 448 (107 numbered `NNNN_`, 341 timestamped) |
@@ -112,13 +112,13 @@ fails `--check`. `scripts/i18n-contract.py` enforces the rest (every
 
 | Source | Keys |
 |---|---|
-| `T_EN` (English, inlined in `i18n.js`) | 1334 |
-| `i18n/ar.json` | 1334 |
-| `i18n/es.json` | 1334 |
-| `i18n/fr.json` | 1334 |
-| `i18n/hi.json` | 1334 |
-| `i18n/nl.json` | 1334 |
-| `i18n/zh.json` | 1334 |
+| `T_EN` (English, inlined in `i18n.js`) | 1348 |
+| `i18n/ar.json` | 1348 |
+| `i18n/es.json` | 1348 |
+| `i18n/fr.json` | 1348 |
+| `i18n/hi.json` | 1348 |
+| `i18n/nl.json` | 1348 |
+| `i18n/zh.json` | 1348 |
 
 Migration replay and production migration-history evidence are maintained in
 [`supabase/migrations/README.md`](supabase/migrations/README.md). This generated

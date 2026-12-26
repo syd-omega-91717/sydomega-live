@@ -10,7 +10,7 @@
 
   /* name, description, status, page (null = no page does this), icon path */
   var SVCS = [
-    ['GATEWAY', 'Unified API gateway — all service traffic routes through here', 'live', null, 'M4 20V9a8 8 0 0116 0v11M9 20v-7a3 3 0 016 0v7'],
+    ['GATEWAY', 'The API entry point the platform pages call', 'live', null, 'M4 20V9a8 8 0 0116 0v11M9 20v-7a3 3 0 016 0v7'],
     ['AUTH', 'Authentication & session management. JWT, OAuth, 2FA', 'live', 'security', 'M6 11h12v9H6zM8 11V8a4 4 0 018 0v3M12 14v3'],
     ['USER', 'Profile, identity, cosmology, preferences', 'live', 'profile', 'M12 12a4 4 0 100-8 4 4 0 000 8zM4 21c1-5 4-6 8-6s7 1 8 6'],
     ['MATRIX', '9×9×9 lattice engine — progression, nodes, axes', 'live', 'matrix', 'M5 5h4v4H5zM15 5h4v4h-4zM5 15h4v4H5zM15 15h4v4h-4zM9 7h6M9 17h6M7 9v6M17 9v6'],

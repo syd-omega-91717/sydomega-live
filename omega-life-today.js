@@ -9,7 +9,11 @@
 const DAY = 86400000, SOON = 7, MAX = 3;
 function dn(v) { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(v || '')); return m ? Math.floor(Date.UTC(+m[1], +m[2] - 1, +m[3]) / DAY) : null; }
 function localDay(now) { return Math.floor(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / DAY); }
-function ago(n, one, many) { return n + ' ' + (n === 1 ? one : many); }
+/* Counts are worded "label: number", so no language needs a plural rule this file would have to carry. */
+function tr(key, en, vars) {
+  const i = typeof window !== 'undefined' && window.OmegaI18n, v = i && i.t(key), s = v && v !== key ? v : en;
+  return vars ? s.replace(/\{(\w+)\}/g, (m, k) => (k in vars ? vars[k] : m)) : s;
+}
 
 /* build(goals, items, daily, people, now) -> { total, lines:[{tone,text,href}] } ; pure, no DOM. */
 function build(goals, items, daily, people, now) {
@@ -20,23 +24,24 @@ function build(goals, items, daily, people, now) {
   const add = (tone, text, href, rank) => out.lines.push({ tone: tone, text: text, href: href, rank: rank });
 
   // check-in: only for members who use check-ins at all, so nobody is nagged for a feature they never opened
-  if (daily.length && !daily.some((d) => dn(d.entry_date) === today)) add('tip', 'You have not checked in today.', '/mylife.html#dy-section', 4);
+  if (daily.length && !daily.some((d) => dn(d.entry_date) === today)) add('tip', tr('ltd_checkin', 'You have not checked in today.'), '/mylife.html#dy-section', 4);
 
   goals.filter((g) => g.status === 'active' && g.target_date && dn(g.target_date) != null && dn(g.target_date) <= today + SOON)
     .sort((a, b) => dn(a.target_date) - dn(b.target_date)).slice(0, MAX).forEach((g) => {
       const d = dn(g.target_date) - today;
-      add(d < 0 ? 'warn' : 'info', (g.title || 'A goal') + (d < 0 ? ': target date passed ' + ago(-d, 'day', 'days') + ' ago.' : d === 0 ? ': target date is today.' : ': target date in ' + ago(d, 'day', 'days') + '.'), '/dreams.html', d < 0 ? 0 : 1);
+      const v = { title: g.title || tr('ltd_a_goal', 'A goal'), n: Math.abs(d) };
+      add(d < 0 ? 'warn' : 'info', d < 0 ? tr('ltd_goal_late', '{title}: target date passed (days ago: {n}).', v) : d === 0 ? tr('ltd_goal_today', '{title}: target date is today.', v) : tr('ltd_goal_soon', '{title}: days to target date: {n}.', v), '/dreams.html', d < 0 ? 0 : 1);
     });
 
   items.filter((i) => i.status === 'active' && i.review_on && dn(i.review_on) != null && dn(i.review_on) <= today)
     .sort((a, b) => dn(a.review_on) - dn(b.review_on)).slice(0, MAX).forEach((i) => {
-      add('info', 'Look again: ' + (i.title || 'an entry') + '.', '/mylife.html', 2);
+      add('info', tr('ltd_look', 'Look again: {title}.', { title: i.title || tr('ltd_an_entry', 'an entry') }), '/mylife.html', 2);
     });
 
   people.filter((p) => p.keep_in_touch_days && (dn(p.last_contact_on) == null || dn(p.last_contact_on) + p.keep_in_touch_days <= today))
     .slice(0, MAX).forEach((p) => {
       const last = dn(p.last_contact_on);
-      add('info', last == null ? 'No contact logged yet with ' + p.first_name + '.' : 'Time to get in touch with ' + p.first_name + ' (' + ago(today - last, 'day', 'days') + ' since you last did).', '/mylife.html#pp-section', 3);
+      add('info', last == null ? tr('ltd_never', 'No contact logged yet with {name}.', { name: p.first_name }) : tr('ltd_touch', 'Time to get in touch with {name} (days since last contact: {n}).', { name: p.first_name, n: today - last }), '/mylife.html#pp-section', 3);
     });
   return out;
 }
@@ -62,10 +67,22 @@ function card(line, hasRows) {
   if (!t || !a || !k) return;
   /* The kind lets the dashboard hide the filler cards when the Sky already offers the same tap (css/omega-life-sky.css). */
   c.dataset.kind = line ? (line.rank === 4 ? 'checkin' : 'entry') : hasRows ? 'clear' : 'start';
-  if (line) { k.textContent = 'Do this now'; t.textContent = line.text; a.textContent = line.rank === 4 ? 'Check in' : line.rank === 3 ? 'Open people' : line.rank === 2 ? 'Look again' : 'Open goal'; a.href = line.href; }
-  else if (hasRows) { k.textContent = 'You are clear'; t.textContent = 'Nothing in your life file needs you today.'; a.textContent = 'Open my life'; a.href = '/mylife.html'; }
-  else { k.textContent = 'Start here'; t.textContent = 'How are you feeling? One tap is enough to begin.'; a.textContent = 'Log my mood'; a.href = '/mood.html'; }
+  let go;
+  if (line) {
+    k.textContent = tr('ltd_do', 'Do this now'); t.textContent = line.text; a.href = line.href;
+    go = line.rank === 4 ? tr('ltd_go_checkin', 'Check in') : line.rank === 3 ? tr('ltd_go_people', 'Open people') : line.rank === 2 ? tr('ltd_go_look', 'Look again') : tr('ltd_go_goal', 'Open goal');
+  } else if (hasRows) { k.textContent = tr('ltd_clear_k', 'You are clear'); t.textContent = tr('ltd_clear', 'Nothing in your life file needs you today.'); go = tr('ltd_go_life', 'Open my life'); a.href = '/mylife.html'; }
+  else { k.textContent = tr('ltd_start_k', 'Start here'); t.textContent = tr('ltd_start', 'How are you feeling? One tap is enough to begin.'); go = tr('ltd_go_mood', 'Log my mood'); a.href = '/mood.html'; }
+  a.textContent = go;
   c.hidden = false;
+  raise(c, Boolean(line) && line.rank < 4);
+}
+/* Something of the member's own is due: a one-line strip above the Sky, not a card a screen and a half down.
+   omega-calm-home.js mounts the Sky after an urgent card when it runs second; this moves the card when it runs first. */
+function raise(c, urgent) {
+  c.classList.toggle('dtn-urgent', urgent);
+  const sky = urgent && c.parentNode && c.parentNode.querySelector(':scope > .sky');
+  if (sky && (sky.compareDocumentPosition(c) & Node.DOCUMENT_POSITION_FOLLOWING)) sky.before(c);
 }
 async function run() {
   const box = document.getElementById('ltd-body'), panel = document.getElementById('ltd-panel');
@@ -83,7 +100,12 @@ async function run() {
   ]);
   // a failed read hides that source only; if every read failed the panel stays hidden rather than claiming "nothing to do"
   if (g.error && i.error && d.error && p.error) return;
-  const r = build(g.error ? [] : g.data, i.error ? [] : i.data, d.error ? [] : d.data, p.error ? [] : p.data, new Date());
+  const rows = [g.error ? [] : g.data, i.error ? [] : i.data, d.error ? [] : d.data, p.error ? [] : p.data];
+  draw(box, panel, rows);
+  document.addEventListener('omega:lang', () => draw(box, panel, rows));
+}
+function draw(box, panel, rows) {
+  const r = build(rows[0], rows[1], rows[2], rows[3], new Date());
   const top = pick(r.lines);
   card(top, r.total > 0);
   if (!r.total) return;
@@ -96,6 +118,7 @@ async function run() {
     box.appendChild(ul);
   }
   panel.hidden = false;
+
 }
 run();
 })();

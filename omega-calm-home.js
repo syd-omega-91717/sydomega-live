@@ -137,7 +137,8 @@
     if (window.OmegaSky) {
       var sky = el('section', 'compact');
       var first = document.getElementById('dtn-card');
-      (first && first.parentNode === oeh.parentNode ? first : oeh).insertAdjacentElement('beforebegin', sky);
+      var here = first && first.parentNode === oeh.parentNode;
+      (here ? first : oeh).insertAdjacentElement(here && first.classList.contains('dtn-urgent') ? 'afterend' : 'beforebegin', sky);
       window.OmegaSky.mount(sky);
       var label = window.OmegaI18n && window.OmegaI18n.t('sky_open_life');
       var open = el('a', 'sky-open', label && label !== 'sky_open_life' ? label : 'Open my life \u2192'); open.href = '/mylife.html';

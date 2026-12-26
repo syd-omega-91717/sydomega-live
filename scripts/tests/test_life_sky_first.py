@@ -38,5 +38,18 @@ class LifeSkyFirstMinute(unittest.TestCase):
         self.assertIsNone(step(None, [], [{"entry_date": "2026-12-01", "mood": 4}]))
 
 
+class TheFirstMinuteFitsAPhone(unittest.TestCase):
+    """At 360x640 the faces the member was told to tap sat under the bottom bar, and step 2's Add button was cut off."""
+
+    def test_question_and_answer_stay_together(self):
+        root = Path(__file__).resolve().parents[2]
+        css = (root / "css/omega-life-sky.css").read_text(encoding="utf-8")
+        js = (root / "omega-life-sky.js").read_text(encoding="utf-8")
+        self.assertIn('.sky.first[data-step="goal"] .sky-tap,.sky.first[data-step="concern"] .sky-tap{display:none}', css)
+        self.assertIn("root.dataset.step = next || ''", js)
+        self.assertIn("box.scrollIntoView({ block: 'start' })", js)
+        self.assertIn("ask('need'); const f = $('.sky-add'); if (f.scrollIntoView)", js)
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -114,7 +114,8 @@
   }
 
   function eligible(el) {
-    if (el.hasAttribute('data-alive')) return false;
+    /* A node outside the HTML/SVG namespaces has no .style (seen live on cosmos, Safari, 2026-12-27). */
+    if (!el.style || el.hasAttribute('data-alive')) return false;
     if (el.closest(NEVER)) { el.setAttribute('data-alive', 'skip'); return false; }
     return true;
   }
@@ -173,7 +174,7 @@
     return r.width >= 90 && r.height >= 90 && r.width && r.height ? r : null;
   }
   function glow(el, i) {
-    if (el.hasAttribute('data-alive')) return;
+    if (!el.style || el.hasAttribute('data-alive')) return;
     var f = getComputedStyle(el).filter;
     if (busy(el) || /drop-shadow/.test(f || '')) { el.setAttribute('data-alive', 'skip'); return; }
     el.style.setProperty('--alive-base', f && f !== 'none' ? f : ' ');

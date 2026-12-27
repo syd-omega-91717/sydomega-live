@@ -39,7 +39,7 @@ html:not([data-omega-calm]) .calm-hub{display:none!important}
 .calm-hub-name{font-family:var(--R);font-size:14px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#F3EEDD;line-height:1.2;overflow-wrap:anywhere}
 @keyframes calm-hub-float{50%{translate:0 -7px}}
 @keyframes calm-hub-turn{to{rotate:360deg}}
-@media (max-width:640px){.calm-hub-orb{width:62px;height:62px}.calm-hub-orb svg{width:28px;height:28px}.calm-hub-name{font-size:12px;letter-spacing:0;text-transform:none;overflow-wrap:normal}.calm-hub-head h2{white-space:nowrap}.calm-hub-art{width:90px;height:90px}.calm-hub-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:640px){.calm-hub-orb{width:62px;height:62px}.calm-hub-orb svg{width:28px;height:28px}.calm-hub-name{font-size:12px;letter-spacing:0;text-transform:none}.calm-hub-head h2{white-space:nowrap}.calm-hub-art{width:90px;height:90px}.calm-hub-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (prefers-reduced-motion:reduce){.calm-hub::before,.calm-hub-art,.calm-hub-tile{animation:none}.calm-hub-orb,.calm-hub-all,.calm-hub-all::after{transition:none}}
 
 /* Lean: the page's own cards already name these modules; keep only the "All modules" control. */
@@ -58,7 +58,9 @@ html:not([data-omega-calm]) .calm-hub{display:none!important}
 .calm-hub-orb{width:56px;height:56px}
 .calm-hub-orb svg{width:26px;height:26px}
 .calm-hub-name{font-size:13px;letter-spacing:0;text-transform:none}
-@media (max-width:640px){.calm-hub-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.calm-hub-orb{width:48px;height:48px}.calm-hub-orb svg{width:22px;height:22px}.calm-hub-name{letter-spacing:0;text-transform:none;font-size:12px}}
+/* Four columns left ~66px per tile on a phone, so "Publications" or "Subscriptions" spilled into the next one. Columns now
+   follow the room there is, and a longer word wraps inside its own tile. */
+@media (max-width:640px){.calm-hub-grid{grid-template-columns:repeat(auto-fit,minmax(100px,1fr))}.calm-hub-tile{min-width:0;padding-left:0;padding-right:0}.calm-hub-name{max-width:100%;overflow-wrap:anywhere}.calm-hub-orb{width:48px;height:48px}.calm-hub-orb svg{width:22px;height:22px}.calm-hub-name{letter-spacing:0;text-transform:none;font-size:12px}}
 
 /* A hub's title bar keeps its title and Home/Back. Internal codes, the authority score and the header widgets are for
    Calm off. The 3-D signet stays, at a height that lets the content show on the first screen. */

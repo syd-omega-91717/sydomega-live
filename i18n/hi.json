@@ -1369,5 +1369,13 @@
   "sky_note_seen": "आपने पिछले 7 में से {n} दिन दर्ज किए।",
   "sky_note_start": "शुरू करने के लिए ऊपर कोई चेहरा चुनें। पर्याप्त दिन होने पर रुझान दिखते हैं।",
   "life_fold_identity": "पहचान और प्रगति",
-  "life_fold_context": "निजी संदर्भ: नोट, आयात, निर्यात"
+  "life_fold_context": "निजी संदर्भ: नोट, आयात, निर्यात",
+  "sky_area_health": "सेहत",
+  "sky_area_work": "काम",
+  "sky_area_money": "पैसा",
+  "sky_area_family": "परिवार",
+  "sky_area_learning": "सीखना",
+  "sky_area_calm": "सुकून",
+  "sky_area_creating": "रचना",
+  "sky_area_myself": "खुद"
 }

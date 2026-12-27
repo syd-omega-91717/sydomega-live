@@ -1369,5 +1369,13 @@
   "sky_note_seen": "Je checkte {n} van de laatste 7 dagen in.",
   "sky_note_start": "Tik hierboven op een gezicht om te beginnen. Patronen verschijnen zodra er genoeg dagen zijn.",
   "life_fold_identity": "IDENTITEIT EN VOORTGANG",
-  "life_fold_context": "PRIVÉCONTEXT: NOTITIES, IMPORT, EXPORT"
+  "life_fold_context": "PRIVÉCONTEXT: NOTITIES, IMPORT, EXPORT",
+  "sky_area_health": "Gezondheid",
+  "sky_area_work": "Werk",
+  "sky_area_money": "Geld",
+  "sky_area_family": "Familie",
+  "sky_area_learning": "Leren",
+  "sky_area_calm": "Rust",
+  "sky_area_creating": "Creëren",
+  "sky_area_myself": "Mezelf"
 }

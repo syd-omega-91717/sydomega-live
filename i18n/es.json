@@ -1369,5 +1369,13 @@
   "sky_note_seen": "Registraste {n} de los últimos 7 días.",
   "sky_note_start": "Toca una cara arriba para empezar. Los patrones aparecen cuando hay días suficientes.",
   "life_fold_identity": "IDENTIDAD Y PROGRESO",
-  "life_fold_context": "CONTEXTO PRIVADO: NOTAS, IMPORTAR, EXPORTAR"
+  "life_fold_context": "CONTEXTO PRIVADO: NOTAS, IMPORTAR, EXPORTAR",
+  "sky_area_health": "Salud",
+  "sky_area_work": "Trabajo",
+  "sky_area_money": "Dinero",
+  "sky_area_family": "Familia",
+  "sky_area_learning": "Aprender",
+  "sky_area_calm": "Calma",
+  "sky_area_creating": "Crear",
+  "sky_area_myself": "Yo"
 }

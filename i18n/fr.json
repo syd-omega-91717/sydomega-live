@@ -1369,5 +1369,13 @@
   "sky_note_seen": "Vous avez fait le point {n} jours sur les 7 derniers.",
   "sky_note_start": "Touchez un visage ci-dessus pour commencer. Les tendances apparaissent quand il y a assez de jours.",
   "life_fold_identity": "IDENTITÉ ET PROGRÈS",
-  "life_fold_context": "CONTEXTE PRIVÉ : NOTES, IMPORT, EXPORT"
+  "life_fold_context": "CONTEXTE PRIVÉ : NOTES, IMPORT, EXPORT",
+  "sky_area_health": "Santé",
+  "sky_area_work": "Travail",
+  "sky_area_money": "Argent",
+  "sky_area_family": "Famille",
+  "sky_area_learning": "Apprendre",
+  "sky_area_calm": "Calme",
+  "sky_area_creating": "Créer",
+  "sky_area_myself": "Moi"
 }

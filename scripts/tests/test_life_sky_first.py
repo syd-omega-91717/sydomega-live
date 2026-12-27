@@ -50,6 +50,14 @@ class TheFirstMinuteFitsAPhone(unittest.TestCase):
         self.assertIn("box.scrollIntoView({ block: 'start' })", js)
         self.assertIn("ask('need'); const f = $('.sky-add'); if (f.scrollIntoView)", js)
 
+    def test_picture_cards_answer_the_goal_and_concern_steps(self):
+        root = Path(__file__).resolve().parents[2]
+        js = (root / "omega-life-sky.js").read_text(encoding="utf-8")
+        self.assertIn("drawCards(next === 'goal' || next === 'concern' ? next : null)", js)
+        self.assertIn("if (picking) return;", js)
+        for art in ("life", "services", "vault", "order", "ascend", "cosmos", "media", "identity"):
+            self.assertTrue((root / "assets/nav" / (art + ".webp")).is_file(), art)
+
     def test_nothing_opens_over_the_first_minute(self):
         root = Path(__file__).resolve().parents[2]
         demo = (root / "omega-demo-video.js").read_text(encoding="utf-8")

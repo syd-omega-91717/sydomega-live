@@ -1369,5 +1369,13 @@
   "sky_note_seen": "سجّلت حضورك في {n} من آخر 7 أيام.",
   "sky_note_start": "اضغط على وجه في الأعلى للبدء. تظهر الأنماط عندما تكفي الأيام.",
   "life_fold_identity": "الهوية والتقدّم",
-  "life_fold_context": "السياق الخاص: ملاحظات واستيراد وتصدير"
+  "life_fold_context": "السياق الخاص: ملاحظات واستيراد وتصدير",
+  "sky_area_health": "الصحة",
+  "sky_area_work": "العمل",
+  "sky_area_money": "المال",
+  "sky_area_family": "العائلة",
+  "sky_area_learning": "التعلّم",
+  "sky_area_calm": "الهدوء",
+  "sky_area_creating": "الإبداع",
+  "sky_area_myself": "نفسي"
 }

@@ -1,10 +1,10 @@
-"""The People, Intel and Govern hubs are picture doors: artwork plus one name per destination."""
+"""The People, Intel, Govern, Grow, Achieve and Archive hubs are picture doors: artwork plus one name per destination."""
 import pathlib
 import re
 import unittest
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
-DOORS = {"order": 10, "intel": 19, "govern": 16}
+DOORS = {"order": 10, "intel": 19, "govern": 16, "ascend": 19, "achieve": 17, "archive": 10}
 
 
 class PictureDoors(unittest.TestCase):

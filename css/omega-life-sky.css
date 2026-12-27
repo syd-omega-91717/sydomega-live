@@ -109,6 +109,14 @@ body #main-content:has(>.ml-wrap)>.topbar{display:none!important}
 .sky.first[data-step="goal"] .sky-tap,.sky.first[data-step="concern"] .sky-tap{display:none}
 .sky.first .sky-orb,.sky.compact.first .sky-orb{width:52px;height:52px}
 .sky.first .sky-orb svg,.sky.compact.first .sky-orb svg{width:36px;height:36px;stroke-width:1.5}
+/* Picture answers for the goal and concern steps. */
+.sky-cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:0 0 10px}.sky-cards[hidden]{display:none}
+.sky .sky-card{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0;padding:0 0 6px;overflow:hidden;cursor:pointer;border-radius:14px;border:1px solid rgba(201,168,76,.35);background:rgba(10,10,16,.85);color:var(--ink,#eee);font:700 14px var(--R);transition:translate .2s,border-color .2s}
+.sky-card img{width:100%;height:auto;aspect-ratio:1;object-fit:cover;display:block}
+.sky-card span{max-width:100%;padding:0 2px;overflow-wrap:anywhere}
+.sky .sky-card:hover,.sky .sky-card:focus-visible{translate:0 -3px;border-color:var(--gold,#C9A84C)}
+@media (min-width:900px){.sky-cards{grid-template-columns:repeat(8,minmax(0,1fr))}}
+@media (max-width:380px){.sky-cards{gap:5px}.sky .sky-card{font-size:12px;letter-spacing:0}.sky-card span{padding:0}}
 /* On the narrowest phones the fifth face would sit under the floating assistant button. */
 @media (max-width:380px){.sky.first .sky-moods{gap:6px}.sky.first .sky-orb,.sky.compact.first .sky-orb{width:46px;height:46px}.sky.first .sky-orb svg,.sky.compact.first .sky-orb svg{width:32px;height:32px}}
 .sky.first .sky-planets,.sky.first .sky-q+.sky-q,.sky.first .sky-quest,.sky.first .sky-read,.sky.first .sky-empty{display:none}

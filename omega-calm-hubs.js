@@ -87,7 +87,7 @@
     [/element|forge|energy|power/, 'M12 3c1 4 6 6 6 11a6 6 0 11-12 0c0-3 2-4 3-6 1 2 2 3 3 3 1-2 0-5 0-8z'],
     [/agent|oracle|copilot|\bai\b|neural/, 'M12 4v3M6 9h12v9H6zM9.500 13v1M14.500 13v1M3 12v3M21 12v3'],
     [/pantheon|temple|govern|council|law|charter/, 'M3 9l9-5 9 5zM6 10v8M10 10v8M14 10v8M18 10v8M3 20h18'],
-    [/chronicle|journal|log|note|archive|library|book|learn|academy/, 'M4 5c3-1 6-1 8 1 2-2 5-2 8-1v13c-3-1-6-1-8 1-2-2-5-2-8-1zM12 6v13'],
+    [/chronicle|journal|\blog\b|note|archive|library|book|learn|academy/, 'M4 5c3-1 6-1 8 1 2-2 5-2 8-1v13c-3-1-6-1-8 1-2-2-5-2-8-1zM12 6v13'],
     [/subscri/, 'M5 9a7 7 0 0112-3l2 2M19 4v4h-4M19 15a7 7 0 01-12 3l-2-2M5 20v-4h4'],
     [/market|shop|store/, 'M4 9l2-5h12l2 5zM5 9v11h14V9M10 20v-6h4v6'],
     [/ledger|statement|expense/, 'M6 3h12v18H6zM9 8h6M9 12h6M9 16h4'],
@@ -97,7 +97,9 @@
     [/habit|goal|mission|achiev|honor|award|trophy|challenge/, 'M8 4h8v5a4 4 0 01-8 0zM8 6H4c0 3 2 4 4 4M16 6h4c0 3-2 4-4 4M12 13v4M8 20h8'],
     [/life|health|body|sleep|mood|breath|wellness/, 'M12 20s-7-4.4-7-10a4 4 0 017-2.400A4 4 0 0119 10c0 5.600-7 10-7 10z'],
     [/family|social|community|circle|member|people|order|guild/, 'M9 11a3 3 0 100-6 3 3 0 000 6zM17 12a2.500 2.500 0 100-5M3 19c1-4 3-5 6-5s5 1 6 5M16 14c3 0 4 2 5 4'],
-    [/media|film|movie|trailer|video|cinema|series/, 'M4 5h16v14H4zM10 9l5 3-5 3z'],
+    [/series|episode/, 'M7 8h14v11H7zM3 16V5h14M12 11l4 2.500-4 2.500z'],
+    [/trailer|clip/, 'M4 10h16v10H4zM4 10l1-5 16 2M9 5.500l3 4M15 6.500l3 4'],
+    [/media|film|movie|video|cinema/, 'M4 5h16v14H4zM10 9l5 3-5 3z'],
     [/game|arcade|play/, 'M7 8h10a5 5 0 010 10l-3-3h-4l-3 3A5 5 0 017 8zM8 11v3M6.500 12.500h3M16 12v1']
   ];
   function iconFor(name) {
@@ -141,6 +143,12 @@
 
   var wrap = null, grid = null, allBtn = null, hubRoot = null, total = 0, sig = '', closedLabel = '';
 
+  /* The names arrive in two cases ("SUBSCRIPTIONS", "Wallet"). Capitals are about a quarter wider, which is what broke
+     long names mid-word on a phone, so an all-capitals word is shown as a capitalised one. DNA, AI, KYC stay. */
+  function readable(name) {
+    return name.replace(/[A-Z]{4,}/g, function (w) { return w.charAt(0) + w.slice(1).toLowerCase(); }).replace(/\bMY\b/g, 'My');
+  }
+
   function fill(links) {
     var shown = Math.min(links.length, MAX_TILES);
     var con = document.querySelector('.omega-domain-hub-console');
@@ -157,7 +165,7 @@
       else a.href = l.href;
       a.style.setProperty('--i', i);
       var orb = el('span', 'calm-hub-orb'); orb.setAttribute('aria-hidden', 'true'); orb.appendChild(iconFor(l.name));
-      a.appendChild(orb); a.appendChild(el('span', 'calm-hub-name', l.name));
+      a.appendChild(orb); a.appendChild(el('span', 'calm-hub-name', readable(l.name)));
       grid.appendChild(a);
     });
   }

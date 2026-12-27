@@ -24,6 +24,7 @@ const SHELL = '<div class="sky-head"><h2 id="sky-h">Your Sky</h2><small>Private 
   '<div class="sky-sun"></div><div class="sky-field"></div>' +
   '<p class="sky-empty" hidden>Your sky is empty.</p><div class="sky-peek" hidden></div></div>' +
   '<div class="sky-first" hidden></div>' +
+  '<div class="sky-cards" role="group" hidden></div>' +
   '<div class="sky-tap" hidden><div class="sky-q"><span aria-hidden="true">How is today?</span><div class="sky-moods" role="group" aria-label="How is today"></div></div>' +
   '<div class="sky-q"><span aria-hidden="true">Energy</span><div class="sky-energy" role="group" aria-label="Energy today"></div></div></div>' +
   '<form class="sky-tell" autocomplete="off" hidden><label for="sky-tell-in">Tell me anything</label><input id="sky-tell-in" class="sky-tell-in" type="text" maxlength="140"><p class="sky-told" role="status" aria-live="polite" hidden></p>' +
@@ -134,11 +135,33 @@ function firstStep(entry, items, entries, now) {
 /* Skipping or closing it is remembered per account, so a second member on the same browser still gets it. */
 function firstOver(set) { const k = 'omega_sky_first_' + uid; try { if (set) localStorage.setItem(k, '1'); return localStorage.getItem(k) === '1'; } catch (e) { return !!set; } }
 function endFirst() { firstOver(true); guided = false; drawGuide(); }
+/* The goal and concern steps can be answered with one tap on a picture. The card saves the area's name through the same
+   write as typing it; the box below stays for anything else. The art is the menu's own (assets/nav). */
+const AREAS = [['health', 'Health', 'life'], ['work', 'Work', 'services'], ['money', 'Money', 'vault'], ['family', 'Family', 'order'],
+  ['learning', 'Learning', 'ascend'], ['calm', 'Calm', 'cosmos'], ['creating', 'Creating', 'media'], ['myself', 'Myself', 'identity']];
+let picking = false;
+function drawCards(kind) {
+  const grid = $('.sky-cards'); clear(grid); grid.hidden = !kind;
+  if (!kind) return;
+  grid.setAttribute('aria-label', kindAsk(kind));
+  AREAS.forEach(([key, en, art]) => {
+    const name = tr('sky_area_' + key, en);
+    const b = btn('sky-card', null, async () => {
+      if (picking) return;                                   /* two quick taps must not save two stars */
+      picking = true;
+      try { await put(kind, { value: name }); } finally { picking = false; }
+    });
+    b.setAttribute('data-omega-task-id', 'mylife.sky.card.' + key);
+    const img = el('img'); img.src = '/assets/nav/' + art + '.webp'; img.alt = ''; img.width = 192; img.height = 192;
+    b.appendChild(img); b.appendChild(el('span', '', name)); grid.appendChild(b);
+  });
+}
 function drawGuide() {
   const box = $('.sky-first'), next = guided && !firstOver() ? firstStep(today, stars, days, new Date()) : null;
   const moved = next !== step, was = step; step = next; clear(box); box.hidden = !next;
   root.classList.toggle('first', !!next && next !== 'done');
   root.dataset.step = next || '';
+  drawCards(next === 'goal' || next === 'concern' ? next : null);
   if (!next) return;
   if (next === 'done') {
     if (moved && was) $('.sky-add').hidden = true;
@@ -163,7 +186,7 @@ function drawGuide() {
   box.appendChild(el('strong', '', tr('sky_first_' + next, { mood: 'Tap the face that fits today.', goal: 'Name one thing you want to reach.', concern: 'Name one thing weighing on you.' }[next])));
   box.appendChild(btn('sky-skip', tr('sky_first_skip', 'Skip'), endFirst));
   if (next === 'mood') $('.sky-add').hidden = true;
-  else if (moved) ask(next, !was);
+  else if (moved) ask(next, true);
   /* A new step after a member's own tap is brought into view; on arrival the page is left where it is. */
   if (moved && was && box.scrollIntoView) box.scrollIntoView({ block: 'start' });
 }

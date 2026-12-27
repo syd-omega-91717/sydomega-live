@@ -87,6 +87,14 @@
       '#omega-consent .lc-essential:hover{background:rgba(138,134,118,.06)}',
       '#omega-consent .lc-policy{color:#00E5FF;border-color:rgba(0,229,255,.2)}',
       '#omega-consent .lc-policy:hover{background:rgba(0,229,255,.06)}',
+      /* On a phone the buttons did not wrap (ACCEPT ALL ran off the screen) and the banner stood 231px tall over the
+         page. The two buttons share one row, and the POLICY button goes: the Privacy Policy link says the same. */
+      '@media(max-width:600px){#omega-consent{gap:8px;padding:10px 12px}',
+      '#omega-consent .lc-text{letter-spacing:.5px;line-height:1.5}',
+      '#omega-consent .lc-text a{display:inline-block;min-height:24px;min-width:0;line-height:24px}',
+      '#omega-consent .lc-btns{width:100%;flex-wrap:nowrap}',
+      '#omega-consent .lc-btn{flex:1;letter-spacing:1px;padding:8px 6px;min-height:44px}',
+      '#omega-consent .lc-policy{display:none}}',
       '.omega-legal-footer{font-family:"Courier Prime",monospace;font-size:12px;',
       'letter-spacing:1.5px;color:rgba(138,134,118,.5);display:flex;flex-wrap:wrap;',
       'gap:10px;align-items:center;justify-content:center;padding:8px 0;',

@@ -247,6 +247,18 @@
     }
   }
 
+  /* The Sky's first minute owns a new member's screen, so the demo does not open over it (the page tour follows the
+     same rule, omega-tour.js). It stays unwatched and opens on a later visit. A Sky still loading cannot say yet. */
+  function whenSkyAllows(open, waits) {
+    var has = window.OmegaSky || document.querySelector('script[src*="omega-life-sky"]');
+    var sky = document.querySelector('.sky');
+    if (has && !(sky && sky.dataset.ready) && waits < 20) {
+      return void setTimeout(function () { whenSkyAllows(open, waits + 1); }, 500);
+    }
+    if (document.querySelector('.sky.first')) { note("first minute on screen: demo waits for a later visit"); return; }
+    open();
+  }
+
   /* -------------------------------------------------------------------- boot */
   function boot() {
     getClient().then(function (sb) {
@@ -267,8 +279,10 @@
                                      : (!!d.demo_watched_at || locallyWatched());
           if (watched) { note("already watched — use OmegaDemo.reset() to see it again"); return; }
 
-          note("eligible and unwatched — opening");
-          return ensureCinematicAudio().then(function(){openModal(function () { markWatched(sb, session.user.id); });});
+          whenSkyAllows(function () {
+            note("eligible and unwatched — opening");
+            ensureCinematicAudio().then(function(){openModal(function () { markWatched(sb, session.user.id); });});
+          }, 0);
         });
       });
     }).catch(function (err) {

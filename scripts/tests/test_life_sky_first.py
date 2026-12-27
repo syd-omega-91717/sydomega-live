@@ -50,6 +50,14 @@ class TheFirstMinuteFitsAPhone(unittest.TestCase):
         self.assertIn("box.scrollIntoView({ block: 'start' })", js)
         self.assertIn("ask('need'); const f = $('.sky-add'); if (f.scrollIntoView)", js)
 
+    def test_nothing_opens_over_the_first_minute(self):
+        root = Path(__file__).resolve().parents[2]
+        demo = (root / "omega-demo-video.js").read_text(encoding="utf-8")
+        legal = (root / "omega-legal.js").read_text(encoding="utf-8")
+        self.assertIn("document.querySelector('.sky.first')", demo)
+        self.assertIn("whenSkyAllows(function () {", demo)
+        self.assertIn("#omega-consent .lc-btns{width:100%;flex-wrap:nowrap}", legal)
+
 
 if __name__ == "__main__":
     unittest.main()

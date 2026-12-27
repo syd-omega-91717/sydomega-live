@@ -197,6 +197,18 @@
       '.on-item:hover .on-icon,.on-icon.on-active{background:rgba(201,168,76,0.07);border-color:rgba(201,168,76,0.25)}',
       '.on-icon.on-active{box-shadow:0 0 10px rgba(201,168,76,0.15)}',
       '.on-glyph{font-size:16px;line-height:1;transition:transform .2s}',
+      /* Seven picture doors. A door is one tap to its page; the hover lists stay only on the system sections behind MORE. */
+      '#omega-side .on-door .on-tip{display:none}',
+      '#omega-side .on-door .on-icon{padding:3px 4px}',
+      '#omega-side .on-art{width:40px;height:40px;border-radius:12px;object-fit:cover;border:1px solid rgba(201,168,76,.28);transition:transform .2s,border-color .2s}',
+      '#omega-side .on-door:hover .on-art,#omega-side .on-door .on-active .on-art{transform:scale(1.08);border-color:var(--col,#C9A84C)}',
+      '@media (max-height:860px){#omega-side .on-art{width:30px;height:30px;border-radius:9px}#omega-side .on-door .on-icon{padding:2px 4px;gap:2px}#omega-side .on-brand{display:none!important}}',
+      '@media (max-height:680px){#omega-side .on-art{width:24px;height:24px;border-radius:7px}#omega-side .on-door .on-icon{padding:0 4px;gap:1px}#omega-side .on-sections{gap:0}#omega-side .on-hb{margin-bottom:2px;padding-bottom:3px}#omega-side .on-menu{height:36px;margin:0}}',
+      /* Sections grouped under a door, shown on that door's page. */
+      '.nd-also{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 14px;padding:0 12px;box-sizing:border-box}',
+      '.nd-also a.nd-door{display:flex;align-items:center;gap:10px;min-height:56px;padding:6px 16px 6px 6px;border-radius:14px;border:1px solid rgba(201,168,76,.28);background:#0A0A0F;color:#F6E7B0;text-decoration:none;font:600 var(--fs-3,16px) var(--D,"Cinzel Decorative",serif)}',
+      '.nd-also img{width:44px;height:44px;border-radius:10px;object-fit:cover}',
+      '.nd-also a.nd-door:hover,.nd-also a.nd-door:focus-visible{border-color:#E8C966}',
       '.on-item:hover .on-glyph,.on-icon.on-active .on-glyph{transform:scale(1.15)}',
       /* was #55534e -- 2.57:1 on --void, measured across 179 pages as the
          widest-reaching contrast failure in the repo. var(--muted) is 5.41:1
@@ -381,6 +393,26 @@
     main.insertBefore(rail,main.firstChild);
   }
 
+  /* The menu shows seven doors, so a door's page carries the sections grouped under it. */
+  function injectGroupedDoors(){
+    var main=document.querySelector('main');
+    if(!main||document.getElementById('nd-also'))return;
+    var head=SECTIONS.filter(function(x){return x.href===location.pathname&&groupOf(x.key)===x.key;})[0];
+    if(!head)return;
+    var merged=SECTIONS.filter(function(x){return x.key!==head.key&&groupOf(x.key)===head.key;});
+    if(!merged.length)return;
+    var row=document.createElement('nav');row.id='nd-also';row.className='nd-also';
+    row.setAttribute('aria-label','More in '+doorOf(head.key).label);
+    merged.forEach(function(x){
+      var a=document.createElement('a');a.className='nd-door';a.href=x.href;
+      var img=document.createElement('img');img.src='/assets/nav/'+x.key+'.webp';img.alt='';img.width=44;img.height=44;
+      var name=document.createElement('span');name.textContent=x.label.charAt(0)+x.label.slice(1).toLowerCase();
+      a.appendChild(img);a.appendChild(name);row.appendChild(a);
+    });
+    var rail=document.getElementById('omega-workspace');
+    main.insertBefore(row,rail&&rail.parentNode===main?rail.nextSibling:main.firstChild);
+  }
+
   /* BUILD SIDEBAR */
   /* User-facing navigation is intentionally flatter than the physical HTML estate.
      Specialized pages remain addressable/deep-linkable, but only the highest-value
@@ -563,9 +595,11 @@
   h+='<div class="on-sections">';
   GROUPS.forEach(function(sec){
     var isAct=sec.key===ACTIVE_GROUP;
-    h+='<div class="on-item'+(CORE_SECTIONS.indexOf(sec.key)<0&&!isAct?' on-more-item':'')+'">';
+    var isDoor=CORE_SECTIONS.indexOf(sec.key)>-1;
+    h+='<div class="on-item'+(isDoor?' on-door':'')+(CORE_SECTIONS.indexOf(sec.key)<0&&!isAct?' on-more-item':'')+'">';
     h+='<a class="on-icon'+(isAct?' on-active':'')+'" href="'+sec.href+'" style="--col:'+sec.col+'">';
-    h+='<span class="on-glyph" style="color:'+(isAct?sec.col:'var(--muted)')+'">'+sec.icon+'</span>';
+    h+=isDoor?''
+      :'<span class="on-glyph" style="color:'+(isAct?sec.col:'var(--muted)')+'">'+sec.icon+'</span>';
     h+='<span class="on-lbl" data-i18n="'+sec.lk+'">'+sec.label+'</span>';
     h+='</a>';
     /* Tooltip -- a SIBLING of the icon, never a child. It contains .tip-a
@@ -610,9 +644,16 @@
   h+='<div class="on-logout" id="on-logout">LOG OUT</div>';
 
   injectWorkspaceRail();
+  injectGroupedDoors();
 
   el.className='omega-side'+(NAV_ALL?' on-all':'');
   el.innerHTML=h;
+  /* The seven doors' pictures, in the order the doors were written. */
+  var doorIcons=el.querySelectorAll('.on-door > a.on-icon');
+  GROUPS.filter(function(x){return CORE_SECTIONS.indexOf(x.key)>-1;}).forEach(function(x,i){
+    var img=document.createElement('img');img.className='on-art';img.src='/assets/nav/'+x.key+'.webp';img.alt='';img.width=44;img.height=44;
+    if(doorIcons[i])doorIcons[i].insertBefore(img,doorIcons[i].firstChild);
+  });
   (function(){
     var b=document.getElementById('on-more'); if(!b) return;
     b.addEventListener('click',function(){
@@ -756,12 +797,19 @@
       '.mob-item.mob-menu-btn .mi{color:#85837b}',
       '.mob-item.mob-menu-btn.menu-open .mi{color:#C9A84C}',
       /* DRAWER */
-      '#omega-drawer{position:fixed;bottom:-100%;left:0;right:0;z-index:9989;background:rgba(8,8,15,.99);border-top:1px solid rgba(201,168,76,.25);backdrop-filter:blur(20px);transition:bottom .3s cubic-bezier(.25,.46,.45,.94);max-height:75vh;overflow-y:auto;padding-bottom:80px}',
+      '#omega-drawer{position:fixed;bottom:-100%;left:0;right:0;z-index:9989;background:rgba(8,8,15,.99);border-top:1px solid rgba(201,168,76,.25);backdrop-filter:blur(20px);transition:bottom .3s cubic-bezier(.25,.46,.45,.94);max-height:85vh;overflow-y:auto;padding-bottom:16px}',
       '#omega-drawer.drawer-open{bottom:66px}',
       '.drawer-header{display:flex;align-items:center;justify-content:space-between;padding:16px 18px;border-bottom:1px solid rgba(201,168,76,.1)}',
       '.dh-title{font-family:"Cinzel Decorative",serif;font-size:14px;color:#C9A84C;font-weight:700;letter-spacing:2px}',
       '.dh-close{font-family:"Courier Prime",monospace;font-size:12px;letter-spacing:2px;color:#85837b;cursor:pointer;padding:6px 12px;border:1px solid rgba(201,168,76,.2)}',
       '.drawer-sections{display:grid;grid-template-columns:1fr 1fr;gap:0}',
+      '#omega-drawer:not(.ds-all) .drawer-sections{display:none}',
+      '.nd-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:12px 14px 0}',
+      '#omega-drawer a.nd-tile{position:relative;display:block;height:104px;min-height:0;margin:0;padding:0;border-radius:14px;overflow:hidden;border:1px solid rgba(201,168,76,.28);text-decoration:none}',
+      '#omega-drawer a.nd-tile:first-child{grid-column:1/-1}',
+      '#omega-drawer a.nd-tile img{display:block;width:100%;height:100%;margin:0;object-fit:cover;object-position:center 20%}',
+      '#omega-drawer a.nd-tile span{position:absolute;left:0;right:0;bottom:0;padding:22px 10px 7px;font:700 var(--fs-3,16px) var(--D,"Cinzel Decorative",serif);letter-spacing:1px;color:#F6E7B0;background:linear-gradient(transparent,rgba(2,2,6,.94))}',
+      '#omega-drawer a.nd-tile.nd-on{border-color:#E8C966}',
       '.ds-section{border-right:1px solid rgba(201,168,76,.08);border-bottom:1px solid rgba(201,168,76,.08);padding:14px 16px}',
       '.ds-section:nth-child(2n){border-right:none}',
       '#omega-drawer:not(.ds-all) .ds-section.ds-more{display:none}#omega-drawer:not(.ds-all) .ds-link.ds-extra{display:none}',
@@ -895,6 +943,17 @@
     dAll.style.cssText='display:block;width:calc(100% - 28px);min-height:44px;margin:10px 14px 0;padding:0 4px;border:1px solid rgba(201,168,76,.22);border-radius:7px;background:rgba(201,168,76,.05);color:#E8C97A;font:12px "Courier Prime",monospace;letter-spacing:2px;cursor:pointer;-webkit-text-fill-color:currentColor';
     dAll.addEventListener('click',function(){closeDrawer();if(window.OmegaMenu)window.OmegaMenu.open();});
     drawer.appendChild(dAll);
+    var doors=document.createElement('nav');doors.className='nd-grid';doors.setAttribute('aria-label','Main doors');
+    DOOR_ORDER.forEach(function(key){
+      var sec=GROUPS.filter(function(x){return x.key===key;})[0];if(!sec)return;
+      var a=document.createElement('a');a.className='nd-tile'+(key===ACTIVE_GROUP?' nd-on':'');a.href=sec.href;
+      var img=document.createElement('img');img.src='/assets/nav/'+key+'.webp';img.alt='';img.width=192;img.height=192;img.loading='lazy';
+      var name=document.createElement('span');name.textContent=sec.label;name.setAttribute('data-i18n',sec.lk);
+      a.appendChild(img);a.appendChild(name);
+      a.addEventListener('click',function(){setTimeout(closeDrawer,100);});
+      doors.appendChild(a);
+    });
+    drawer.insertBefore(doors,dq);
     var dsgrid=document.createElement('div');dsgrid.className='drawer-sections';
     DRAWER_SECTIONS.forEach(function(sec){
       var ds=document.createElement('div');ds.className='ds-section'+(CORE_SECTIONS.indexOf(sec.key)<0&&sec.key!==ACTIVE_GROUP?' ds-more':'');

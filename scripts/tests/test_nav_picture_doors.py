@@ -1,0 +1,31 @@
+"""The menu is seven picture doors. Sections grouped under a door are reached from that door's page."""
+import pathlib
+import re
+import unittest
+
+ROOT = pathlib.Path(__file__).resolve().parents[2]
+NAV = (ROOT / "nav.js").read_text(encoding="utf-8")
+
+
+class MenuDoors(unittest.TestCase):
+    def keys(self, name):
+        return re.findall(r"'([a-z]+)'", re.search(r"var %s=\[(.*?)\];" % name, NAV).group(1))
+
+    def test_every_door_and_grouped_section_has_its_picture(self):
+        grouped = re.findall(r"([a-z]+):'([a-z]+)'", re.search(r"var GROUP_OF=\{(.*?)\};", NAV, re.S).group(1))
+        merged = [src for src, dst in grouped if src != dst]
+        self.assertEqual(len(self.keys("CORE_SECTIONS")), 7)
+        for key in self.keys("CORE_SECTIONS") + merged:
+            self.assertTrue((ROOT / "assets" / "nav" / (key + ".webp")).is_file(), key)
+
+    def test_a_door_has_no_hover_list_and_the_phone_list_waits_behind_more(self):
+        self.assertIn("#omega-side .on-door .on-tip{display:none}", NAV)
+        self.assertIn("#omega-drawer:not(.ds-all) .drawer-sections{display:none}", NAV)
+
+    def test_grouped_sections_stay_reachable_from_the_door_page(self):
+        self.assertIn("function injectGroupedDoors(){", NAV)
+        self.assertIn("injectGroupedDoors();\n", NAV)
+
+
+if __name__ == "__main__":
+    unittest.main()

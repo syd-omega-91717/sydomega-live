@@ -9,6 +9,7 @@
 <script src="/bg.js" defer></script>
 <script src="/nav.js" defer></script>
 <style>
+.shell>.main{flex:1;min-width:0}
 .ach-wrap{max-width:1500px;margin:0 auto;padding:clamp(20px,4vw,48px)}
 .ach-hero{border:1px solid var(--line);background:linear-gradient(135deg,rgba(201,168,76,.06),rgba(232,106,58,.035));padding:clamp(22px,4vw,46px);margin-bottom:18px;position:relative;overflow:hidden}
 .ach-hero:after{content:"★";position:absolute;right:5%;top:-8%;font-family:var(--D);font-size:clamp(100px,18vw,240px);color:rgba(201,168,76,.035);pointer-events:none}
@@ -32,57 +33,31 @@ h1{font-family:var(--D);font-size:clamp(28px,5vw,54px);letter-spacing:3px;color:
 <aside class="side" id="omega-side" data-page="achieve" aria-label="Navigation"></aside>
 <main class="main">
 <div class="ach-wrap">
-<section class="ach-hero">
-<div class="eyebrow">Ω WORKSPACE · RECOGNITION & RECORD</div>
-<h1>ACHIEVE</h1>
-<p class="hero-copy">A single orientation surface for recognition state: achievements, honors, trophies, awards, rankings, mastery records and seasonal progression. Specialist pages remain the authoritative interaction surfaces.</p>
-<div class="truth">REALITY CONTRACT · NO FABRICATED AWARDS OR RANKINGS</div>
-</section>
+<header class="ohead"><img src="/assets/agents/ensemble-640.webp" alt="" width="640" height="360"><h1>ACHIEVE</h1></header>
 
 <details class="omega-diag"><summary data-i18n="diag_summary">Records &amp; sources</summary>
 <section class="section"><div class="section-head"><h2>CANONICAL EVIDENCE STATE</h2><span>AUTHENTICATED · READ-ONLY</span></div><div id="achieve-native-state"><span class="truth">LOADING · AUTHENTICATED READ-ONLY</span></div></section>
 </details>
 
 <section class="section">
-<div class="section-head"><h2>RECORD</h2><span>MEMBER RECOGNITION</span></div>
-<div class="grid">
-<a class="cardx" href="/honors.html#record"><div class="k">ACHIEVEMENTS</div><h3>MY ACHIEVEMENTS</h3><p>Existing achievement record and member-state surface.</p><span class="go">OPEN ACHIEVEMENTS →</span></a>
-<a class="cardx" href="/ladder.html#honors"><div class="k">HONORS</div><h3>HALL OF HONORS</h3><p>Honor presentation, ascension map and record views already implemented in the specialist page.</p><span class="go">OPEN HONORS →</span></a>
-<a class="cardx" href="/honors.html#vault"><div class="k">TROPHIES</div><h3>TROPHY VAULT</h3><p>Trophy collection and statistics with existing member-state behavior.</p><span class="go">OPEN TROPHIES →</span></a>
-<a class="cardx" href="/honors.html#awards"><div class="k">AWARDS</div><h3>AWARDS</h3><p>The award programme, honours and milestones, inside the Hall of Honors.</p><span class="go">OPEN AWARDS →</span></a>
-</div>
+<div class="section-head"><h2>RECORD</h2></div>
+<nav class="odoors" aria-label="Record"><a class="odoor" href="/honors.html#record" title="Existing achievement record and member-state surface."><img src="/assets/agents/sovereign-leo-640.webp" alt="" width="640" height="360" loading="lazy" decoding="async"><span>Achievements</span></a><a class="odoor" href="/ladder.html#honors" title="Honor presentation, ascension map and record views already implemented in the specialist page."><img src="/assets/agents/historian-pisces-640.webp" alt="" width="640" height="360" loading="lazy" decoding="async"><span>Honors</span></a><a class="odoor" href="/honors.html#vault" title="Trophy collection and statistics with existing member-state behavior."><img src="/assets/legacy/sign-leo.webp" alt="" width="480" height="480" loading="lazy" decoding="async"><span>Trophies</span></a><a class="odoor" href="/honors.html#awards" title="The award programme, honours and milestones, inside the Hall of Honors."><img src="/assets/agents/beacon-sagittarius-640.webp" alt="" width="640" height="360" loading="lazy" decoding="async"><span>Awards</span></a></nav>
 </section>
 
 <section class="section">
-<div class="section-head"><h2>STANDING</h2><span>RANKED / CALCULATED STATE</span></div>
-<div class="grid">
-<a class="cardx" href="/ladder.html#leaderboard"><div class="k">LEADERBOARD</div><h3>LEADERBOARD</h3><p>Ranking surface. Values must come from the governed member/ranking path; empty or unavailable states are valid.</p><span class="go">OPEN LEADERBOARD →</span></a>
-<a class="cardx" href="/ladder.html#grades"><div class="k">GRADES</div><h3>GRADES</h3><p>Existing grade surface for progression state.</p><span class="go">OPEN GRADES →</span></a>
-<a class="cardx" href="/ladder.html#levels"><div class="k">LEVELS</div><h3>LEVELS</h3><p>Existing level progression surface.</p><span class="go">OPEN LEVELS →</span></a>
-<a class="cardx" href="/ladder.html#domain-mastery"><div class="k">MASTERY</div><h3>DOMAIN MASTERY</h3><p>Domain-specific mastery records retained as a direct capability.</p><span class="go">OPEN MASTERY →</span></a>
-</div>
+<div class="section-head"><h2>STANDING</h2></div>
+<nav class="odoors" aria-label="Standing"><a class="odoor" href="/ladder.html#leaderboard" title="Ranking surface. Values must come from the governed member/ranking path; empty or unavailable states are valid."><img src="/assets/agents/sentinel-aries-640.webp" alt="" width="640" height="360" loading="lazy" decoding="async"><span>Leaderboard</span></a><a class="odoor" href="/ladder.html#grades" title="Existing grade surface for progression state."><img src="/assets/agents/auditor-virgo-640.webp" alt="" width="640" height="360" loading="lazy" decoding="async"><span>Grades</span></a><a class="odoor" href="/ladder.html#levels" title="Existing level progression surface."><img src="/assets/agents/analyst-capricorn-640.webp" alt="" width="640" height="360" loading="lazy" decoding="async"><span>Levels</span></a><a class="odoor" href="/ladder.html#domain-mastery" title="Domain-specific mastery records retained as a direct capability."><img src="/assets/agents/tutor-aquarius-640.webp" alt="" width="640" height="360" loading="lazy" decoding="async"><span>Mastery</span></a></nav>
 </section>
 
 <section class="section">
-<div class="section-head"><h2>SEASONS & GATES</h2><span>PROGRESSION STRUCTURES</span></div>
-<div class="grid">
-<a class="cardx" href="/ladder.html#phases"><div class="k">PHASES</div><h3>PHASES</h3><p>Phase progression surface retained without claiming unearned state.</p><span class="go">OPEN PHASES →</span></a>
-<a class="cardx" href="/ladder.html#seasonal-events"><div class="k">SEASONAL</div><h3>SEASONAL EVENTS</h3><p>Event-specific progression and participation surface.</p><span class="go">OPEN EVENTS →</span></a>
-<a class="cardx" href="/ladder.html#covenant"><div class="k">COVENANT</div><h3>MONTHLY COVENANT</h3><p>Existing covenant surface, preserved as a specialist route.</p><span class="go">OPEN COVENANT →</span></a>
-<a class="cardx" href="/levels.html#gates"><div class="k">GATES</div><h3>AUTHORITY GATES</h3><p>Gate presentation is kept separate from the award record itself.</p><span class="go">OPEN GATES →</span></a>
-</div>
+<div class="section-head"><h2>SEASONS & GATES</h2></div>
+<nav class="odoors" aria-label="Seasons"><a class="odoor" href="/ladder.html#phases" title="Phase progression surface retained without claiming unearned state."><img src="/assets/agents/merchant-taurus-640.webp" alt="" width="640" height="360" loading="lazy" decoding="async"><span>Phases</span></a><a class="odoor" href="/ladder.html#seasonal-events" title="Event-specific progression and participation surface."><img src="/assets/legacy/sign-aquarius.webp" alt="" width="480" height="480" loading="lazy" decoding="async"><span>Seasons</span></a><a class="odoor" href="/ladder.html#covenant" title="Existing covenant surface, preserved as a specialist route."><img src="/assets/legacy/sign-libra.webp" alt="" width="480" height="480" loading="lazy" decoding="async"><span>Covenant</span></a><a class="odoor" href="/levels.html#gates" title="Gate presentation is kept separate from the award record itself."><img src="/assets/agents/warden-cancer-640.webp" alt="" width="640" height="360" loading="lazy" decoding="async"><span>Gates</span></a></nav>
 </section>
 
 <section class="section">
-<div class="section-head"><h2>LATTICE</h2><span>STRUCTURAL / PRESENTATIONAL</span></div>
-<div class="grid">
-<a class="cardx" href="/ladder.html#ascension"><div class="k">ASCENSION</div><h3>ASCENSION</h3><p>Ascension route for the progression model; authoritative state remains governed.</p><span class="go">OPEN ASCENSION →</span></a>
-<a class="cardx" href="/ladder.html#kings"><div class="k">KINGS</div><h3>KINGS LATTICE</h3><p>Existing lattice presentation, retained as a direct route.</p><span class="go">OPEN KINGS →</span></a>
-<a class="cardx" href="/ladder.html#triads"><div class="k">TRIADS</div><h3>TRIADS</h3><p>Existing triad view of the progression model.</p><span class="go">OPEN TRIADS →</span></a>
-<a class="cardx" href="/levels.html#grid"><div class="k">GRID</div><h3>LATTICE GRID</h3><p>Existing grid presentation, not a second source of truth.</p><span class="go">OPEN GRID →</span></a>
-<a class="cardx" href="/ladder.html#hercules"><div class="k">LABORS</div><h3>HERCULES LABORS</h3><p>Existing challenge/recognition surface retained as specialist capability.</p><span class="go">OPEN LABORS →</span></a>
-</div>
-<div class="note"><strong>Boundary:</strong> ACHIEVE is navigation and orientation. It does not mint awards, alter scores, manufacture leaderboard entries, or infer completed milestones. Those actions remain in the governed underlying systems.</div>
+<div class="section-head"><h2>LATTICE</h2></div>
+<nav class="odoors" aria-label="Lattice"><a class="odoor" href="/ladder.html#ascension" title="Ascension route for the progression model; authoritative state remains governed."><img src="/assets/agents/oracle-scorpio-640.webp" alt="" width="640" height="360" loading="lazy" decoding="async"><span>Ascension</span></a><a class="odoor" href="/ladder.html#kings" title="Existing lattice presentation, retained as a direct route."><img src="/assets/legacy/sign-capricorn.webp" alt="" width="480" height="480" loading="lazy" decoding="async"><span>Kings</span></a><a class="odoor" href="/ladder.html#triads" title="Existing triad view of the progression model."><img src="/assets/legacy/sign-gemini.webp" alt="" width="480" height="480" loading="lazy" decoding="async"><span>Triads</span></a><a class="odoor" href="/levels.html#grid" title="Existing grid presentation, not a second source of truth."><img src="/assets/legacy/sign-virgo.webp" alt="" width="480" height="480" loading="lazy" decoding="async"><span>Grid</span></a><a class="odoor" href="/ladder.html#hercules" title="Existing challenge/recognition surface retained as specialist capability."><img src="/assets/legacy/sign-aries.webp" alt="" width="480" height="480" loading="lazy" decoding="async"><span>Labors</span></a></nav>
+
 </section>
 </div>
 </main>

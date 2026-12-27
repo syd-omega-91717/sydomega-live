@@ -16,3 +16,9 @@ overflow. Race: with external scripts delayed and the panel closed mid-load, the
 **Not done / not verified.** The production-build step fails in this container because three videos are unfetched Git LFS pointers.
 Cosmos and Ascend keep their panels open (they show the member's sign and authority) but still use internal wording.
 Not checked on the live site.
+
+**Follow-up (review finding, 2026-12-27).** The `panel.dead` check ran before an inline module was appended, but a module with
+imports is evaluated only after they load. `runModule` now gates the module body at evaluation time, and a torn-down panel also
+starts no further external script. Reproduced on a blank host page with a delayed import: the previous file threw
+"Cannot set properties of null" after close (1.0 s and 3.5 s imports); the new one threw nothing and an open panel still ran.
+An external `type=module` file already loading when the tab closes is not covered.

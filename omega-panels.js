@@ -226,13 +226,18 @@
         if (done) return;
         done = true;
         try { delete window[tag]; } catch (e) { window[tag] = undefined; }
-        cur = null;
+        if (cur === panel) cur = null;
         res();
       }
       window[tag] = finish;
+      /* A module with imports is evaluated only after they load, and the tab may be closed by then. Imports are
+         hoisted, so this first statement runs at evaluation time; a torn-down panel's module stops there. The
+         gate is removed by the module itself because it can run after the 2.5 s fallback above. */
+      var gate = '__opg' + moduleSeq;
+      window[gate] = function () { delete window[gate]; return panel.dead; };
       setTimeout(finish, 2500);
       s.type = 'module';
-      s.textContent = code + '\n;window.' + tag + ' && window.' + tag + '();';
+      s.textContent = 'if (window.' + gate + ' && window.' + gate + '()) await new Promise(function () {});\n' + code + '\n;window.' + tag + ' && window.' + tag + '();';
       cur = panel;
       document.body.appendChild(s);
       s.parentNode.removeChild(s);
@@ -361,16 +366,18 @@
         var url = new URL(srcAttr, new URL(base, location.href)).pathname;
         if (SKIP_SCRIPT.test(url)) return;
         var isModule = (node.getAttribute('type') || '').toLowerCase() === 'module';
-        chain = chain.then(function () { return loadExternal(url, isModule, panel); });
+        chain = chain.then(function () { return panel.dead ? undefined : loadExternal(url, isModule, panel); });
         return;
       }
       if (node.id && /^omega-(vt|morph)/.test(node.id)) return;
       if ((node.getAttribute('type') || '').toLowerCase() === 'module') modules.push(node.textContent || '');
       else classic.push(node.textContent || '');
     });
-    chain = chain.then(function () { runClassic(classic, markup, panel); });
+    /* A tab switched while an external script was still loading tears this panel down. Its inline code must not
+       run afterwards: the elements it looks up are gone (sleep.html threw on #inDate inside life.html). */
+    chain = chain.then(function () { if (!panel.dead) runClassic(classic, markup, panel); });
     modules.forEach(function (code) {
-      chain = chain.then(function () { return code.trim() ? runModule(code, panel) : undefined; });
+      chain = chain.then(function () { return !panel.dead && code.trim() ? runModule(code, panel) : undefined; });
     });
     return chain;
   }

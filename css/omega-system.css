@@ -1335,3 +1335,11 @@ a[href]:hover:not(.on):not(.nav-home):not(.nav-back):not(.skip-link) {
   body[data-page^="game-"] .omega-context-rail { display: none; }
   body[data-page^="game-"] .topbar { padding-block: 10px; }
 }
+
+/* Record counts and source notes: diagnostics, closed until asked for. */
+.omega-diag{margin:14px 0;align-self:start}
+.omega-diag>summary{cursor:pointer;min-height:44px;display:flex;align-items:center;gap:8px;padding:0 14px;border:1px solid rgba(201,168,76,.22);border-radius:8px;color:var(--muted,#8a8676);font:12px "Courier Prime",monospace;letter-spacing:1px;text-transform:uppercase;list-style:none}
+.omega-diag>summary::-webkit-details-marker{display:none}
+.omega-diag>summary::before{content:"+";color:var(--gold,#C9A84C);font-size:16px}
+.omega-diag[open]>summary::before{content:"\2212"}
+.omega-diag>summary:focus-visible{outline:2px solid #5DAFB5;outline-offset:2px}

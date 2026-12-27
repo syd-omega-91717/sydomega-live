@@ -207,7 +207,8 @@
     if (tools && wrap.nextElementSibling !== tools) wrap.parentNode.insertBefore(tools, wrap.nextSibling);
     var own = ownCardNames(), shown = links.slice(0, MAX_TILES), hit = 0;
     shown.forEach(function (l) { if (own[norm(l.name)]) hit++; });
-    wrap.classList.toggle('calm-hub-lean', shown.length > 0 && hit >= 6 && hit * 10 >= shown.length * 7);
+    /* A page of picture doors (.odoors) already is the list, under shorter names than the console's. */
+    wrap.classList.toggle('calm-hub-lean', !!document.querySelector('.odoors') || (shown.length > 0 && hit >= 6 && hit * 10 >= shown.length * 7));
   }
 
   function start() {

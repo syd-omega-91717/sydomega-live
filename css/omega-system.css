@@ -1343,3 +1343,29 @@ a[href]:hover:not(.on):not(.nav-home):not(.nav-back):not(.skip-link) {
 .omega-diag>summary::before{content:"+";color:var(--gold,#C9A84C);font-size:16px}
 .omega-diag[open]>summary::before{content:"\2212"}
 .omega-diag>summary:focus-visible{outline:2px solid #5DAFB5;outline-offset:2px}
+
+/* Picture doors: a hub is its artwork and one name per destination. The sentence that
+   used to sit on each card is the link's title. */
+.ohead{position:relative;height:clamp(120px,22vh,220px);border-radius:18px;overflow:hidden;border:1px solid rgba(201,168,76,.3);margin-bottom:16px}
+.ohead img{width:100%;height:100%;object-fit:cover;opacity:.75}
+.ohead h1{position:absolute;left:0;right:0;bottom:0;margin:0;padding:28px 20px 12px;font:700 clamp(28px,4vw,48px)/1.1 var(--D,"Cinzel Decorative",serif);color:#F1D98B;background:linear-gradient(transparent,rgba(2,2,6,.92))}
+.odoors{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:12px;margin-bottom:18px}
+.odoor{position:relative;display:block;aspect-ratio:4/3;padding:0!important;margin:0;border-radius:14px;overflow:hidden;border:1px solid rgba(201,168,76,.28);background:#0A0A0F;text-decoration:none;transition:transform .18s,border-color .18s,box-shadow .18s}
+.odoor img{display:block;width:100%;height:100%;margin:0;padding:0!important;border:0;border-radius:0;object-fit:cover;transition:transform .5s}
+.odoor span{position:absolute;left:0;right:0;bottom:0;padding:30px 12px 10px;font:600 var(--fs-3,16px) var(--D,"Cinzel Decorative",serif);color:#F6E7B0;background:linear-gradient(transparent,rgba(2,2,6,.94));overflow-wrap:anywhere}
+.odoor em{position:absolute;top:8px;right:8px;padding:3px 8px;border-radius:999px;background:rgba(2,2,6,.82);color:#8FE3D4;font:12px var(--M,monospace);font-style:normal;letter-spacing:.06em}
+.odoor:hover,.odoor:focus-visible{transform:translateY(-3px);border-color:#E8C966;box-shadow:0 10px 28px rgba(201,168,76,.22)}
+.odoor:hover img,.odoor:focus-visible img{transform:scale(1.07)}
+.odoor:focus-visible{outline:2px solid #5DAFB5;outline-offset:2px}
+@media (max-width:560px){.odoors{grid-template-columns:1fr 1fr;gap:8px}.odoor{aspect-ratio:1}}
+@media (prefers-reduced-motion:reduce){.odoor,.odoor img{transition:none}.odoor:hover,.odoor:hover img,.odoor:focus-visible,.odoor:focus-visible img{transform:none}}
+
+/* Hubs whose <main> follows the rail directly in <body> have no .shell. The column rule above then stacked a
+   full-height rail on top of them, so on a phone the page began a whole screen down (9 pages). Block plus float,
+   not a flex row: banners and the legal footer are body children too and would become columns. */
+@media (max-width: 700px) {
+  html body:has(> aside#omega-side:not([style*="display:none"]):not([hidden]) + main) { display: block; }
+  body > aside#omega-side:has(+ main) { float: left; }
+  /* width:auto — a BFC told to be 100% wide cannot sit beside the float and drops below it. */
+  body > aside#omega-side + main { display: flow-root; width: auto !important; }
+}

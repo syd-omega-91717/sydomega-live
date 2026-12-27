@@ -36,6 +36,11 @@ class DoorPagePictures(unittest.TestCase):
             self.assertTrue((ROOT / "assets" / "agents" / (name + "-640.webp")).is_file(), name)
         self.assertIn("injectDoorPicture();\n", NAV)
 
+    def test_module_pages_get_the_strip_and_home_does_not(self):
+        self.assertIn("var NO_PIC={'':1,index:1,dashboard:1", NAV)
+        self.assertIn(".nd-pic.nd-sm{", NAV)
+        self.assertIn("if(side&&el.contains(side))continue;", NAV)
+
 
 if __name__ == "__main__":
     unittest.main()

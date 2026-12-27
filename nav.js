@@ -205,6 +205,7 @@
       '@media (max-height:860px){#omega-side .on-art{width:30px;height:30px;border-radius:9px}#omega-side .on-door .on-icon{padding:2px 4px;gap:2px}#omega-side .on-brand{display:none!important}}',
       '@media (max-height:680px){#omega-side .on-art{width:24px;height:24px;border-radius:7px}#omega-side .on-door .on-icon{padding:0 4px;gap:1px}#omega-side .on-sections{gap:0}#omega-side .on-hb{margin-bottom:2px;padding-bottom:3px}#omega-side .on-menu{height:36px;margin:0}}',
       '.nd-pic{display:block;width:calc(100% - 24px);height:clamp(140px,24vw,240px);margin:12px 12px 14px;object-fit:cover;object-position:center 22%;border-radius:16px;border:1px solid rgba(201,168,76,.28);flex:none;box-sizing:border-box}',
+      '.nd-pic.nd-sm{height:clamp(88px,12vw,128px);grid-column:1/-1}',
       /* Sections grouped under a door, shown on that door's page. */
       '.nd-also{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 14px;padding:0 12px;box-sizing:border-box}',
       '.nd-also a.nd-door{display:flex;align-items:center;gap:10px;min-height:56px;padding:6px 16px 6px 6px;border-radius:14px;border:1px solid rgba(201,168,76,.28);background:#0A0A0F;color:#F6E7B0;text-decoration:none;font:600 var(--fs-3,16px) var(--D,"Cinzel Decorative",serif)}',
@@ -419,13 +420,29 @@
   var DOOR_ART={identity:'sovereign-leo',life:'warden-cancer',ascend:'tutor-aquarius',vault:'merchant-taurus',order:'scout-gemini',
     cosmos:'oracle-scorpio',achieve:'historian-pisces',arena:'sentinel-aries',invest:'analyst-capricorn',services:'proxy-libra',
     media:'beacon-sagittarius',archive:'auditor-virgo'};
+  /* Module pages behind a door carry the same art as a slimmer strip, so every page says which door it is in.
+     HOME, the signed-out pages and pages that already open on a picture are left alone. */
+  var NO_PIC={'':1,index:1,dashboard:1,account:1,enter:1,reset:1,terms:1,pending:1};
+  function pictureHost(){
+    var side=document.getElementById('omega-side');
+    var list=document.querySelectorAll('main,.shell>.main,[role="main"],.page-shell,.page,.shell>.content,.shell>.wrap,#app,.wrap,.container');
+    for(var i=0;i<list.length;i++){
+      var el=list[i],cs=getComputedStyle(el);
+      if(side&&el.contains(side))continue;
+      if(cs.display.indexOf('flex')>-1&&cs.flexDirection.indexOf('row')===0)continue;
+      return el;
+    }
+    return null;
+  }
   function injectDoorPicture(){
-    var main=document.querySelector('main,.shell>.main,[role="main"],.page-shell');
-    if(!main||document.getElementById('nd-pic')||document.querySelector('.ohead'))return;
-    var sec=SECTIONS.filter(function(x){return x.href===location.pathname&&DOOR_ART[x.key];})[0];
-    if(!sec)return;
-    var img=document.createElement('img');img.id='nd-pic';img.className='nd-pic';img.alt='';img.width=640;img.height=360;
-    img.src='/assets/agents/'+DOOR_ART[sec.key]+'-640.webp';
+    if(document.getElementById('nd-pic')||document.querySelector('.ohead'))return;
+    var door=SECTIONS.filter(function(x){return x.href===location.pathname&&DOOR_ART[x.key];})[0];
+    if(!door&&NO_PIC[location.pathname.replace(/^\//,'').replace(/\.html$/,'')])return;
+    var main=pictureHost();
+    if(!main)return;
+    var key=door?door.key:activeSection;
+    var img=document.createElement('img');img.id='nd-pic';img.className=door?'nd-pic':'nd-pic nd-sm';img.alt='';img.width=640;img.height=360;
+    img.src='/assets/agents/'+(DOOR_ART[key]||DOOR_ART[groupOf(key)]||'ensemble')+'-640.webp';
     var row=document.getElementById('nd-also'),rail=document.getElementById('omega-workspace');
     main.insertBefore(img,row&&row.parentNode===main?row:rail&&rail.parentNode===main?rail.nextSibling:main.firstChild);
   }

@@ -62,7 +62,19 @@
        dashboard.html/intelligence.html's own quick-link grids, folded into the
        persistent sidebar by theme (REPOSITORY_AUDIT.md §9). */
     affirmations:'life',body:'life',breath:'life',fasting:'life',gratitude:'life',habits:'life',journal:'life',mylife:'life',dreams:'life',mood:'life',nutrition:'life',oath:'life',physiology:'life',rituals:'life',sleep:'life',stoic:'life',targets:'life',water:'life',weekly:'life',workout:'life',expenses:'invest',wealth:'invest',contacts:'command',decisions:'command',missions:'command',network:'command',notes:'command',projects:'command',quotes:'command',time:'command',vision:'command',chronicle:'cosmos',dna:'cosmos',graph:'cosmos','graph-admin':'intel',map:'cosmos',mirror:'cosmos',oracle:'cosmos',realm:'cosmos',rune:'cosmos',tribe:'cosmos',atlas:'intel',cipher:'intel',codex:'intel',mindmap:'intel',nexus:'intel',pulse:'intel',sigma:'intel',signal:'intel',architect:'ascend',clarity:'ascend',flashcard:'ascend',focus:'ascend',forge:'ascend',library:'ascend',mentors:'ascend',principles:'ascend',reading:'ascend',skills:'ascend',vocabulary:'ascend','standing-dashboard':'ascend',maintenance:'govern',ops:'govern',queue:'arena',publications:'media','omega-platform-navigator':'govern',
-    'sovereign-core':'command'
+    'sovereign-core':'command',
+    '404':'command',account:'identity',enter:'identity',
+    'graph-anomalies':'insight','graph-centrality':'insight','graph-evidence':'insight','graph-explorer':'insight','graph-timeline':'insight',graphify:'insight',
+    healthz:'command',index:'command','monitoring-dashboard':'govern','nine-gates-film':'media',
+    offline:'command',pending:'identity',reset:'identity',terms:'govern',
+    'verify-deployment':'govern','verify-modules':'govern',
+    cinema:'media',characters:'archive',character:'archive',heritage:'archive',bloodline:'archive',
+    'celestial-covenants':'media',contacts:'command',network:'command',
+    'game-last-galactic-empire':'media','game-omega-civilization':'media','game-origins-bridge':'media','game-origins':'media',
+    'game-twelve-coins':'media','game-zodiac-wars':'media',gaming:'ascend',matrix:'ascend','game-nine-gates':'ascend',
+    kyc:'identity',approvals:'intel',news:'services',publishing:'services',studio:'services',
+    'creation-studio':'services','project-studio':'services',creator:'services',
+    universe:'media',worlds:'media',world:'command','world-atlas':'command','sovereign-core':'command'
   };
 
   var SECTIONS=[

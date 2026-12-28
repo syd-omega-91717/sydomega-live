@@ -15,7 +15,7 @@
      open(id)      -> fullscreen player (focus trapped; Esc / close button;
                       auto-pause on blur and visibilitychange for timed games)
      close()
-     thumbs(el)    -> grid of six tiles, each with a live attract-mode preview
+     thumbs(el)    -> grid of seven tiles, each with a live attract-mode preview
                       (paused off-screen via IntersectionObserver; one still
                       frame under prefers-reduced-motion)
      status()      -> loop state, for verification

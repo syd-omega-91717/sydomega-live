@@ -46,3 +46,17 @@
 .pc-summary p{font:14px/1.6 "Rajdhani",sans-serif;color:#b9b6aa;margin:0 0 10px}
 @media(max-width:760px){.pc-grid,.pc-list,.pc-consents,.pc-form{grid-template-columns:1fr}.pc-field.full{grid-column:auto}.pc-head{align-items:stretch}.pc-truth{align-self:flex-start}.pc-button{min-height:44px}}
 @media(prefers-reduced-motion:reduce){#omega-personal-context *{scroll-behavior:auto!important;transition:none!important}}
+
+
+/* Private context constellation — browser-rendered from the signed-in member's own metadata and explicit links. */
+.pc-constellation{position:relative;margin:14px 0 18px;min-height:120px;overflow:hidden;border:1px solid rgba(0,229,255,.16);border-radius:14px;background:radial-gradient(ellipse at 50% 45%,rgba(0,229,255,.07),transparent 58%),linear-gradient(145deg,rgba(4,8,16,.94),rgba(10,10,15,.9))}
+.pc-constellation svg{display:block;width:100%;height:auto;min-height:160px;max-height:420px}
+.pc-constellation .pc-orbit{fill:none;stroke:rgba(201,168,76,.12);stroke-width:1;stroke-dasharray:3 8}
+.pc-constellation .pc-edge{stroke:rgba(0,229,255,.46);stroke-width:1.5;stroke-linecap:round}
+.pc-constellation .pc-node{stroke:rgba(232,201,122,.75);stroke-width:1.2;filter:drop-shadow(0 0 7px rgba(0,229,255,.34))}
+.pc-constellation .pc-node-label{fill:#E8E6DE;font:11px "Courier Prime",monospace;text-anchor:middle;pointer-events:none}
+.pc-constellation .pc-node-core{fill:#020206;opacity:.8}
+.pc-constellation-empty{display:grid;place-items:center;min-height:150px;padding:22px;text-align:center;color:rgba(232,201,122,.78);font:12px "Courier Prime",monospace;letter-spacing:.12em}
+.pc-constellation-meta{padding:0 14px 12px;color:rgba(232,232,238,.58);font:11px "Courier Prime",monospace;letter-spacing:.08em}
+@media(max-width:600px){.pc-constellation svg{min-height:140px}.pc-constellation .pc-node-label{font-size:10px}}
+@media(prefers-reduced-motion:reduce){.pc-constellation *{animation:none!important;transition:none!important}}

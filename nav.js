@@ -156,12 +156,12 @@
           ['ascension','ASCENSION','/ascension.html','folded'],['kings','KINGS LATTICE','/kings.html','folded'],['triads','TRIADS','/triads.html','folded'],
           ['awards-alias-1','AWARDS','/honors.html#awards','folded'],['hercules','HERCULES LABORS','/hercules.html']]},
     {key:'archive',icon:'\u2735', label:'ARCHIVE', href:'/archive.html',     col:'#3fb27f',
-     sub:[['archive','ARCHIVE WORKSPACE','/archive.html'],['heritage','HERITAGE','/heritage.html'],['bloodline','BLOODLINE','/bloodline.html'],['character','CHARACTER','/character.html','folded'],
+     sub:[['archive','ARCHIVE WORKSPACE','/archive.html'],['heritage','HERITAGE','/heritage.html'],['bloodline','BLOODLINE','/bloodline.html'],['character','CHARACTER','/profile.html#character'],['character-record','CHARACTER RECORD','/character.html','folded'],
           ['identity','IDENTITY','/identity.html','folded'],['passport','PASSPORT','/passport.html'],['kyc','KYC','/kyc.html','folded'],
           ['credentials','CREDENTIALS','/credentials.html','folded'],['charter','CHARTER','/charter.html'],['sigil','SIGIL','/sigil.html'],
           ['membership','MEMBERSHIP','/membership.html']]},
     {key:'media',  icon:'\u25B6', label:'MEDIA',   href:'/media.html',       col:'#AB82F2',
-     sub:[['media','CREATIVE UNIVERSE','/media.html'],['movies','WATCH','/movies.html'],['characters','CHARACTERS','/characters.html'],['saga','THE TWELVE GATES','/saga.html'],['manga','MANGA: EPISODE 1','/manga.html'],
+     sub:[['cinema','CINEMA & SAGA','/media.html'],['media','CREATIVE UNIVERSE','/media.html'],['movies','WATCH','/movies.html'],['characters','CHARACTERS','/characters.html'],['saga','THE TWELVE GATES','/saga.html'],['manga','MANGA: EPISODE 1','/manga.html'],
           ['series','SERIES','/series.html','folded'],['trailers','TRAILERS','/trailers.html','folded'],['universe','UNIVERSE','/universe.html','folded'],
           ['feed','ACTIVITY FEED','/feed.html'],['publications','PUBLICATIONS','/publications.html'],['visual-atlas','VISUAL ATLAS','/visual-atlas.html'],['celestial-covenants','CELESTIAL COVENANTS','/celestial-covenants.html'],['game-origins','ORIGINS SLICE 0','/game-origins.html'],['game-origins-bridge','TWO-HAND BRIDGE','/game-origins-bridge.html'],['game-zodiac-wars','ZODIAC WARS: ASCENSION','/game-zodiac-wars.html'],['game-twelve-coins','TWELVE COINS','/game-twelve-coins.html'],['game-omega-civilization','CIVILIZATION 91717','/game-omega-civilization.html'],['game-last-galactic-empire','LAST GALACTIC EMPIRE','/game-last-galactic-empire.html'],['worlds','WORLDS','/worlds.html'],['studio-library','STUDIO LIBRARY','/studio-library.html'],['nine-gates-film','THE GATEKEEPER: FIRST SIGNAL','/nine-gates-film.html','folded']]},
     
@@ -209,7 +209,7 @@
       '.on-item:hover .on-icon,.on-icon.on-active{background:rgba(201,168,76,0.07);border-color:rgba(201,168,76,0.25)}',
       '.on-icon.on-active{box-shadow:0 0 10px rgba(201,168,76,0.15)}',
       '.on-glyph{font-size:16px;line-height:1;transition:transform .2s}',
-      /* Seven picture doors. A door is one tap to its page; the hover lists stay only on the system sections behind MORE. */
+      /* Eight picture doors. A door is one tap to its page; the hover lists stay only on the system sections behind MORE. */
       '#omega-side .on-door .on-tip{display:none}',
       '#omega-side .on-door .on-icon{padding:3px 4px}',
       '#omega-side .on-art{width:40px;height:40px;border-radius:12px;object-fit:cover;border:1px solid rgba(201,168,76,.28);transition:transform .2s,border-color .2s}',
@@ -407,7 +407,7 @@
     main.insertBefore(rail,main.firstChild);
   }
 
-  /* The menu shows seven doors, so a door's page carries the sections grouped under it. */
+  /* The menu shows eight doors, so a door's page carries the sections grouped under it. */
   function injectGroupedDoors(){
     var main=document.querySelector('main');
     if(!main||document.getElementById('nd-also'))return;
@@ -429,7 +429,7 @@
 
   /* A door's page, and each section page grouped under a door, opens on its picture. Pages that already
      open on a picture (.ohead) are left alone; HOME keeps its own sky. */
-  var DOOR_ART={identity:'sovereign-leo',life:'warden-cancer',ascend:'tutor-aquarius',vault:'merchant-taurus',order:'scout-gemini',
+  var DOOR_ART={identity:'sovereign-leo',life:'warden-cancer',intel:'tutor-aquarius',ascend:'tutor-aquarius',vault:'merchant-taurus',order:'scout-gemini',
     cosmos:'oracle-scorpio',achieve:'historian-pisces',arena:'sentinel-aries',invest:'analyst-capricorn',services:'proxy-libra',
     media:'beacon-sagittarius',archive:'auditor-virgo'};
   /* Module pages behind a door carry the same art as a slimmer strip, so every page says which door it is in.
@@ -574,26 +574,22 @@
      sections, so every page keeps its accent, hero and URL. A door keeps its head section's key, label and
      translation. Each merged door lists at most eight entries (GROUP_COMPACT) so merging does not lengthen the
      tooltips. To undo: render from SECTIONS instead of GROUPS. */
-  var GROUP_OF={identity:'identity',archive:'identity',
-                ascend:'ascend',achieve:'ascend',arena:'ascend',
+  var GROUP_OF={identity:'identity',govern:'identity',insight:'intel',
+                ascend:'intel',achieve:'intel',arena:'intel',
                 cosmos:'cosmos',media:'media',
-                vault:'vault',invest:'vault',services:'vault'};
+                vault:'vault',invest:'vault',services:'order'};
   function groupOf(k){return GROUP_OF[k]||k;}
   var GROUP_COMPACT={
     identity:['profile','settings','security','membership'],
     life:['life','mylife','dreams','habits','journal'],
-    ascend:['ascend','academy','courses','focus','achievements-alias-1'],
-    cosmos:['cosmos','horoscope'],
-    media:['media','movies','series','trailers','publications','visual-atlas','studio-library'],
-    vault:['vault','wallet','expenses','portfolio','subscriptions']
+    intel:['intel','ascend','academy','courses','focus','contributions','evolution','ladder'],
+    cosmos:['cosmos','horoscope','elements','pantheons','houses','oracle'],
+    vault:['vault','wallet','expenses','portfolio','subscriptions'],
+    order:['order','family','services','consultancy','social','events'],
+    media:['media','movies','series','trailers','publications','visual-atlas']
   };
-  /* PLAIN WORDS ON THE DOORS (draft, 2026-11-14; seven doors, see DOOR_LABEL). Two independent reviewers said the menu was hard to read:
-     COMMAND, ASCEND, VAULT and ORDER are brand names, so a newcomer has to click each one to learn what it holds.
-     The dock, its tooltip heading and the phone drawer now say what the door is FOR. Only these labels change:
-     SECTIONS, PS, OmegaAxis, every page's own hero and every URL keep the section names. To undo: delete
-     DOOR_LABEL (the doors fall back to their section label and nav_sec_ key). */
-  var DOOR_LABEL={command:'HOME',identity:'SOVEREIGN',life:'LIFE',ascend:'GROW',vault:'WEALTH',order:'NETWORK',cosmos:'UNIVERSE',media:'STUDIOS'};
-  var DOOR_I18N={command:'nav_door_command',identity:'nav_door_identity',life:'nav_door_life',ascend:'nav_door_ascend',vault:'nav_door_vault',order:'nav_door_order',cosmos:'nav_sec_universe',media:'nav_door_studios'};
+  var DOOR_LABEL={command:'HOME',identity:'SOVEREIGN',life:'LIFE',intel:'INTELLIGENCE',cosmos:'UNIVERSE',vault:'WEALTH',order:'NETWORK',media:'STUDIOS'};
+  var DOOR_I18N={command:'nav_door_command',identity:'nav_door_identity',life:'nav_door_life',intel:'nav_door_intelligence',cosmos:'nav_sec_universe',vault:'nav_door_vault',order:'nav_door_order',media:'nav_door_studios'};
   function doorOf(secKey){
     var g=groupOf(secKey),head=SECTIONS.filter(function(x){return x.key===g;})[0]||SECTIONS[0];
     return {key:g,label:DOOR_LABEL[g]||head.label,href:head.href,merged:g!==secKey};
@@ -613,7 +609,7 @@
   });
   /* One order for the doors everywhere: the dock now reads HOME, ME, LIFE, GROW, MONEY, PEOPLE, UNIVERSE, the same order as the
      six cards on the dashboard (omega-calm-home.js). Doors not listed keep their SECTIONS order after these. */
-  var DOOR_ORDER=['command','identity','life','ascend','vault','order','cosmos','media'];
+  var DOOR_ORDER=['command','identity','life','intel','cosmos','vault','order','media'];
   GROUPS.sort(function(a,b){var ia=DOOR_ORDER.indexOf(a.key),ib=DOOR_ORDER.indexOf(b.key);return (ia<0?99:ia)-(ib<0?99:ib);});
   var ACTIVE_GROUP=groupOf(activeSection);
   /* PROGRESSIVE DISCLOSURE. 15 sections and ~107 links on every page is more doors than a member can hold in
@@ -622,7 +618,7 @@
      Nothing is removed: the folded sections stay in search, the full menu, the phone drawer and the owner deck, and
      the section you are IN is always shown, so you never lose where you are. A member who wants everything taps
      MORE once; the choice is remembered (omega_nav_all). */
-  var CORE_SECTIONS=['command','identity','life','ascend','vault','order','cosmos','media'];
+  var CORE_SECTIONS=['command','identity','life','intel','cosmos','vault','order','media'];
   var NAV_ALL=false; try{NAV_ALL=localStorage.getItem('omega_nav_all')==='1';}catch(e){}
   var h='';
   h+='<div class="on-hb">';

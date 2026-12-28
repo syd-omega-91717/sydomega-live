@@ -107,6 +107,11 @@ class OneHomeTest(unittest.TestCase):
         self.assertNotIn('innerhtml', js.lower())
         self.assertIn('prefers-reduced-motion:reduce', css)
 
+    def test_life_import_input_has_a_valid_accept_attribute(self):
+        html = read('life.html')
+        self.assertIn('id="pc-file" type="file" accept=".txt,.md,.csv,.json,text/plain,text/markdown,text/csv,application/json"', html)
+        self.assertNotIn('data-omega-task-id="personal-context.import"> accept=', html)
+
     def test_hubs_do_not_frame_pages_the_headers_forbid(self):
         if '"DENY"' not in read('vercel.json'):
             self.skipTest('framing is allowed')

@@ -59,7 +59,8 @@ class OneHomeTest(unittest.TestCase):
         for asset in assets:
             self.assertTrue((ROOT / asset.lstrip('/')).is_file(), asset)
         self.assertIn("var art = el('img', 'calm-door-art')", home)
-        self.assertIn("a.appendChild(art); a.appendChild(span('calm-door-t', d.t)); a.appendChild(go);", home)
+        self.assertIn("a.appendChild(art); a.appendChild(title); a.appendChild(go);", home)
+        self.assertIn("title.setAttribute('data-i18n',d.lk)", home)
         self.assertNotIn("calm-door-d', d.d", home)
         self.assertIn(".calm-door-art{", css)
         self.assertIn("object-fit:cover", css)

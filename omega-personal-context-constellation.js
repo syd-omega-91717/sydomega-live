@@ -3,7 +3,7 @@
   var host=document.getElementById('pc-constellation');
   if(!host||window.__omegaContextConstellationLoaded)return;
   window.__omegaContextConstellationLoaded=true;
-  var NS='http://www.w3.org/2000/svg',LIMIT=24;
+  var NS='http://www.w3.org/2000/svg',LIMIT=48;
   var COLORS={goal:'#E8C97A',reflection:'#00E5FF',personality_self_description:'#AB82F2',value:'#D9B86A',skill:'#3FB27F',knowledge:'#78A8FF',relationship:'#E86A3A',family_context:'#D9B86A',friend_context:'#00E5FF',work_context:'#C9A84C',learning:'#78A8FF',preference:'#AB82F2',idea:'#E8C97A',health_context:'#3FB27F',financial_context:'#C9A84C',environment:'#78A8FF'};
   function svg(tag,attrs,text){
     var el=document.createElementNS(NS,tag);
@@ -11,41 +11,114 @@
     if(text!==undefined)el.textContent=String(text);
     return el;
   }
-  function textNode(tag,cls,text){var el=document.createElement(tag);if(cls)el.className=cls;el.textContent=text;return el;}
+  function textNode(tag,cls,text){
+    var el=document.createElement(tag);
+    if(cls)el.className=cls;
+    el.textContent=text;
+    return el;
+  }
+  function t(key,fallback){
+    var api=window.OmegaI18n;
+    if(api&&typeof api.t==='function'){
+      var value=api.t(key);
+      if(value&&value!==key)return value;
+    }
+    return fallback;
+  }
+  function localizedNode(tag,cls,key,fallback){
+    var el=textNode(tag,cls,t(key,fallback));
+    el.setAttribute('data-i18n',key);
+    return el;
+  }
+  function translate(){
+    var api=window.OmegaI18n;
+    if(api&&typeof api.translate==='function')api.translate(api.getLang());
+  }
+  function openContextForm(event){
+    if(event)event.preventDefault();
+    var fold=document.getElementById('life-context-fold');
+    if(fold)fold.open=true;
+    var title=document.getElementById('pc-title');
+    if(title){
+      title.scrollIntoView({block:'center',behavior:'auto'});
+      title.focus({preventScroll:true});
+    }
+  }
+  var editLink=document.querySelector('[data-open-context]');
+  if(editLink)editLink.addEventListener('click',openContextForm);
   function render(){
     var api=window.OmegaPersonalContext;
     if(!api||typeof api.status!=='function')return;
-    var state=api.status();host.replaceChildren();
-    if(!state.authenticated){host.appendChild(textNode('div','pc-constellation-empty','SIGN IN TO VIEW YOUR PRIVATE MAP'));return;}
-    if(!state.dataAvailable){host.appendChild(textNode('div','pc-constellation-empty','PRIVATE CONTEXT UNAVAILABLE'));return;}
-    var all=api.listMetadata(),allLinks=api.listLinkMetadata();
+    var state=api.status();
+    host.replaceChildren();
+    if(!state.authenticated){
+      host.appendChild(localizedNode('div','pc-constellation-empty','pc_constellation_sign_in','SIGN IN TO VIEW YOUR PRIVATE MAP'));
+      translate();
+      return;
+    }
+    if(!state.dataAvailable){
+      host.appendChild(localizedNode('div','pc-constellation-empty','pc_constellation_unavailable','PRIVATE CONTEXT UNAVAILABLE'));
+      translate();
+      return;
+    }
+    /* Only explicitly confirmed records and links enter the visual projection. */
+    var all=api.listMetadata().filter(function(item){return item.user_confirmed===true;});
+    var allLinks=api.listLinkMetadata().filter(function(link){return link.user_confirmed===true;});
     if(!all.length){
-      var empty=textNode('div','pc-constellation-empty','ADD YOUR FIRST CONTEXT RECORD TO BEGIN');
-      var add=document.createElement('a');add.className='pc-button';add.href='#pc-form';add.textContent='ADD CONTEXT';host.append(empty,add);return;
+      host.appendChild(localizedNode('div','pc-constellation-empty','pc_constellation_empty','ADD YOUR FIRST CONTEXT RECORD TO BEGIN'));
+      var add=document.createElement('button');
+      add.type='button';
+      add.className='pc-button';
+      add.textContent=t('pc_constellation_add','ADD CONTEXT');
+      add.setAttribute('data-i18n','pc_constellation_add');
+      add.addEventListener('click',openContextForm);
+      host.appendChild(add);
+      translate();
+      return;
     }
     var items=all.slice(0,LIMIT),visible={};
     items.forEach(function(item,i){visible[item.id]=i;});
     var width=840,height=420,cx=420,cy=205,rx=315,ry=145,positions=[];
-    items.forEach(function(item,i){var angle=-Math.PI/2+(Math.PI*2*i/items.length),ring=i%2===0?.68:1;positions.push({x:cx+Math.cos(angle)*rx*ring,y:cy+Math.sin(angle)*ry*ring});});
-    var root=svg('svg',{viewBox:'0 0 '+width+' '+height,role:'img','aria-label':'Private context map with '+items.length+' visible records'});
+    items.forEach(function(item,i){
+      var angle=-Math.PI/2+(Math.PI*2*i/items.length),ring=i%4===0?.78:1;
+      positions.push({x:cx+Math.cos(angle)*rx*ring,y:cy+Math.sin(angle)*ry*ring});
+    });
+    var root=svg('svg',{viewBox:'0 0 '+width+' '+height,role:'img','aria-label':t('pc_constellation_aria','Visual map of your private context'),'data-i18n-aria-label':'pc_constellation_aria'});
     root.appendChild(svg('ellipse',{cx:cx,cy:cy,rx:rx,ry:ry,class:'pc-orbit'}));
     root.appendChild(svg('ellipse',{cx:cx,cy:cy,rx:rx*.64,ry:ry*.64,class:'pc-orbit'}));
     root.appendChild(svg('circle',{cx:cx,cy:cy,r:42,fill:'rgba(201,168,76,.06)',stroke:'rgba(201,168,76,.48)','stroke-width':1.2}));
     root.appendChild(svg('text',{x:cx,y:cy+12,'text-anchor':'middle',fill:'#E8C97A','font-family':'Cinzel Decorative,serif','font-size':34},'Ω'));
     var visibleLinks=allLinks.filter(function(link){return visible[link.from_item_id]!==undefined&&visible[link.to_item_id]!==undefined;});
-    visibleLinks.forEach(function(link){var from=positions[visible[link.from_item_id]],to=positions[visible[link.to_item_id]];root.appendChild(svg('line',{x1:from.x,y1:from.y,x2:to.x,y2:to.y,class:'pc-edge'}));});
+    visibleLinks.forEach(function(link){
+      var from=positions[visible[link.from_item_id]],to=positions[visible[link.to_item_id]];
+      root.appendChild(svg('line',{x1:from.x,y1:from.y,x2:to.x,y2:to.y,class:'pc-edge'}));
+    });
     items.forEach(function(item,i){
-      var p=positions[i],color=COLORS[item.context_kind]||'#8B93A1',group=svg('g',{role:'img','aria-label':item.title||item.context_kind});
-      group.appendChild(svg('title',{},(item.title||'Untitled')+' · '+(item.context_kind||'context')));
+      var p=positions[i],kind=String(item.context_kind||'context'),color=COLORS[kind]||'#8B93A1';
+      var masked=item.sensitivity==='highly_sensitive'||['family_context','friend_context','health_context','financial_context'].indexOf(kind)>=0;
+      var safeLabel=masked?t('pc_kind_'+kind,kind.replace(/_/g,' ').toUpperCase()):String(item.title||kind);
+      var group=svg('g',{role:'img','aria-label':safeLabel});
+      group.appendChild(svg('title',{},safeLabel+' · '+kind.replace(/_/g,' ')));
       group.appendChild(svg('circle',{cx:p.x,cy:p.y,r:16,fill:color,class:'pc-node'}));
       group.appendChild(svg('circle',{cx:p.x,cy:p.y,r:5,fill:'#020206',class:'pc-node-core'}));
-      var label=String(item.title||item.context_kind||'Context');if(label.length>13)label=label.slice(0,12)+'…';
-      group.appendChild(svg('text',{x:p.x,y:p.y+31,class:'pc-node-label'},label));root.appendChild(group);
+      var label=safeLabel;
+      if(label.length>18)label=label.slice(0,17)+'…';
+      group.appendChild(svg('text',{x:p.x,y:p.y+31,class:'pc-node-label'},label));
+      root.appendChild(group);
     });
     host.appendChild(root);
-    var note='PRIVATE VIEW · '+all.length+' RECORDS · '+visibleLinks.length+' VISIBLE CONNECTIONS';
-    if(all.length>LIMIT)note+=' · SHOWING '+LIMIT;
-    host.appendChild(textNode('div','pc-constellation-meta',note));
+    var meta=textNode('div','pc-constellation-meta','');
+    meta.appendChild(localizedNode('span','','pc_constellation_private_view','PRIVATE VIEW'));
+    meta.appendChild(textNode('strong','',String(all.length)));
+    meta.appendChild(localizedNode('span','','pc_constellation_records','RECORDS'));
+    meta.appendChild(textNode('strong','',String(visibleLinks.length)));
+    meta.appendChild(localizedNode('span','','pc_constellation_connections','VISIBLE CONNECTIONS'));
+    if(all.length>LIMIT){
+      meta.appendChild(localizedNode('span','','pc_constellation_showing','SHOWING'));
+      meta.appendChild(textNode('strong','',String(LIMIT)));
+    }
+    host.appendChild(meta);
+    translate();
   }
   window.addEventListener('omega:personal-context:changed',render);
   render();

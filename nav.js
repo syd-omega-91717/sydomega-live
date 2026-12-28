@@ -486,7 +486,7 @@
   function nativePanelTarget(rawHref){
     try{
       var url=new URL(rawHref,window.location.href);
-      if(url.origin!==window.location.origin) return null;
+      if(url.origin!==window.location.origin || url.search || url.hash) return null;
       var file=url.pathname.split('/').pop()||'';
       if(!file.toLowerCase().endsWith('.html')) return null;
       var stem=file.replace(/\.html$/i,'').toLowerCase();
@@ -494,7 +494,6 @@
       var section=NATIVE_PANEL_ROUTE[stem],hub=section&&HUB_ROUTE_BY_SECTION[section];
       if(!hub) return null;
       var target=new URL(hub,window.location.origin);
-      target.search=url.search;
       target.hash=stem;
       return {stem:stem,pathname:target.pathname,href:target.pathname+target.search+target.hash};
     }catch(error){return null;}

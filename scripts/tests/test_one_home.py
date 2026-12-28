@@ -82,8 +82,12 @@ class OneHomeTest(unittest.TestCase):
         art = dict(re.findall(r"([a-zA-Z0-9_-]+):'([^']+)'", art_block.group(1)))
         self.assertIn("var artName=DOOR_ART[x.key]", nav)
         for key in keys:
-            path = 'assets/agents/' + art[key] + '-640.webp' if key in art else 'assets/nav/' + key + '.webp'
+            if key == 'intel':
+                path = 'assets/nav/intel.svg'
+            else:
+                path = 'assets/agents/' + art[key] + '-640.webp' if key in art else 'assets/nav/' + key + '.webp'
             self.assertTrue((ROOT / path).is_file(), path)
+        self.assertIn("x.key==='intel'?'/assets/nav/intel.svg'", nav)
 
     def test_hubs_do_not_frame_pages_the_headers_forbid(self):
         if '"DENY"' not in read('vercel.json'):

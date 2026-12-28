@@ -7,7 +7,7 @@
        <section data-omega-one-shell></section>
 
    THREE VIEWS, ONE HASH ROUTE (no framework, no history API; the browser's back button just works)
-       #/            the MAP: the 8 primary workspaces around the Omega, each a link to its workspace
+       #/            the MAP: the 15 workspaces around the Omega, each a link to its workspace
        #/hub/<hub>   a WORKSPACE: its pages; a page the registry allows opens in place, any other is an ordinary link
        #/p/<page>    a PAGE shown in place, through OmegaPanels.open(url, host) (omega-panels.js)
    A fragment that is not one of these (an anchor on the host page) is left alone.

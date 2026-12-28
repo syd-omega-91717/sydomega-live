@@ -62,8 +62,8 @@
        dashboard.html/intelligence.html's own quick-link grids, folded into the
        persistent sidebar by theme (REPOSITORY_AUDIT.md §9). */
     affirmations:'life',body:'life',breath:'life',fasting:'life',gratitude:'life',habits:'life',journal:'life',mylife:'life',dreams:'life',mood:'life',nutrition:'life',oath:'life',physiology:'life',rituals:'life',sleep:'life',stoic:'life',targets:'life',water:'life',weekly:'life',workout:'life',expenses:'invest',wealth:'invest',contacts:'order',decisions:'command',missions:'command',network:'order',notes:'command',projects:'command',quotes:'command',time:'command',vision:'command',chronicle:'cosmos',dna:'cosmos',graph:'cosmos','graph-admin':'intel',map:'cosmos',mirror:'cosmos',oracle:'cosmos',realm:'cosmos',rune:'cosmos',tribe:'cosmos',atlas:'intel',cipher:'intel',codex:'intel',mindmap:'intel',nexus:'intel',pulse:'intel',sigma:'intel',signal:'intel',architect:'ascend',clarity:'ascend',flashcard:'ascend',focus:'ascend',forge:'ascend',library:'ascend',mentors:'ascend',principles:'ascend',reading:'ascend',skills:'ascend',vocabulary:'ascend','standing-dashboard':'ascend',maintenance:'govern',ops:'govern',queue:'arena',publications:'media','omega-platform-navigator':'govern',
-    'sovereign-core':'identity'
-      '404':'command',account:'identity',enter:'identity',
+    'sovereign-core':'identity',
+    '404':'command',account:'identity',enter:'identity',
     'graph-anomalies':'intel','graph-centrality':'intel','graph-evidence':'intel','graph-explorer':'intel','graph-timeline':'intel',graphify:'intel',
     healthz:'command',index:'command','monitoring-dashboard':'govern','nine-gates-film':'media',
     offline:'command',pending:'identity',reset:'identity',terms:'identity',

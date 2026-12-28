@@ -45,7 +45,13 @@
     '/omega-ladder.js': 'OmegaLadder',
     '/omega-achieve-native.js': 'OmegaAchieveNative',
     '/omega-achieve-boot.js': '',
-    '/omega-ascend-native.js': ''
+    '/omega-ascend-native.js': '',
+    '/omega-mylife.js': '',
+    '/omega-mylife-overview.js': 'OmegaMyLifeOverview',
+    '/omega-mylife-daily.js': '',
+    '/omega-mylife-people.js': '',
+    '/omega-life-sky.js': 'OmegaSky',
+    '/omega-dreams.js': ''
   };
   var docCache = {};
   var extLoaded = {};

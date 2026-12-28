@@ -1797,9 +1797,9 @@
         var b = el('button', 'oxa-btn', label); b.type = 'button'; b.setAttribute('aria-label', aria);
         h.on(b, 'click', fn); row.appendChild(b);
       }
-      control('TURN ◀', 'Turn left', function () { s.angle = orbitWrap(s.angle - .42); });
+      control('TURN ◀', 'Turn left', function () { if (!s.over && !h.hasMsg()) s.angle = orbitWrap(s.angle - .42); });
       control('SHIFT', 'Switch orbit lane', shift);
-      control('TURN ▶', 'Turn right', function () { s.angle = orbitWrap(s.angle + .42); });
+      control('TURN ▶', 'Turn right', function () { if (!s.over && !h.hasMsg()) s.angle = orbitWrap(s.angle + .42); });
       control('PULSE', 'Activate shield pulse', pulse);
       h.controls.appendChild(row);
       restart();

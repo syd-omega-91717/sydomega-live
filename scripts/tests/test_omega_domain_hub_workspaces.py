@@ -173,35 +173,35 @@ class OmegaDomainHubWorkspaces(unittest.TestCase):
             self.bootstrap.index("omega-domain-hub.css?v=20261228-panels-v3"),
         )
 
-    def test_embedded_routes_keep_same_origin_session_and_permission_runtime(self):
-        self.assertIn("searchParams.set('omega_embed','1')", self.runtime)
-        self.assertIn("body.omega-embedded", self.styles)
-        self.assertIn("event.origin!==window.location.origin", self.runtime)
-        self.assertIn("event.source!==frame.contentWindow", self.runtime)
-        self.assertIn("classList.add('omega-embedded')", self.bootstrap)
-        self.assertIn("window.parent.location.origin===window.location.origin", self.bootstrap)
-        self.assertIn("hubPaths.indexOf(parentPath)!==-1", self.bootstrap)
-        self.assertIn("function isEmbeddedView()", self.nav)
-        self.assertIn("hubParentPaths.indexOf(window.parent.location.pathname)!==-1", self.nav)
-        self.assertIn("window.parent.location.origin===window.location.origin", self.runtime)
-        self.assertIn("HUB_PATHS.indexOf(parentPath)!==-1", self.runtime)
-        self.assertIn("omega-domain-hubs.js?v=20261217-hubs-v2", self.bootstrap)
+    def test_in_place_panels_preserve_same_origin_session_and_permissions(self):
+        self.assertIn("ensureOmegaPanels()", self.runtime)
+        self.assertIn("api.open(openLink.href,panelHost", self.runtime)
+        self.assertIn("window.OmegaPanels.close(panelHost)", self.runtime)
+        self.assertIn("credentials:'same-origin'", self.runtime)
+        self.assertIn("new URL('/'+row.path,window.location.origin)", self.runtime)
+        self.assertIn("window.location.assign(openLink.href)", self.runtime)
+        self.assertIn("window.location.replace(openLink.href)", self.runtime)
+        self.assertNotIn("document.createElement('iframe')", self.runtime)
+        self.assertNotIn("event.source!==frame.contentWindow", self.runtime)
+        self.assertNotIn("searchParams.set('omega_embed','1')", self.runtime)
 
-    def test_embedded_navigation_keeps_same_origin_routes_inside_the_frame(self):
-        self.assertIn("preserveEmbeddedNavigation", self.runtime)
-        self.assertIn("url.origin!==window.location.origin", self.runtime)
-        self.assertIn("url.searchParams.set('omega_embed','1')", self.runtime)
-        self.assertIn("target.toLowerCase()!=='_self'", self.runtime)
-        self.assertIn("window.addEventListener('click'", self.runtime)
-        self.assertIn("window.addEventListener('submit'", self.runtime)
-        self.assertIn("link.hasAttribute('onclick')", self.runtime)
-        self.assertIn("form.hasAttribute('onsubmit')", self.runtime)
+    def test_in_place_panel_navigation_keeps_query_hash_and_full_page_fallbacks(self):
+        self.assertIn("function moduleUrl(row,moduleQuery,moduleHash)", self.runtime)
+        self.assertIn("url.origin", self.runtime)
+        self.assertIn("url.searchParams.append(key,value)", self.runtime)
+        self.assertIn("url.hash=moduleHash||''", self.runtime)
+        self.assertIn("window.OmegaPanels.close(panelHost)", self.runtime)
+        self.assertIn("window.location.assign(openLink.href)", self.runtime)
+        self.assertIn("window.location.replace(openLink.href)", self.runtime)
+        self.assertNotIn("preserveEmbeddedNavigation", self.runtime)
+        self.assertNotIn("document.createElement('iframe')", self.runtime)
 
-    def test_embedded_layout_preserves_existing_auth_visibility_gates(self):
+    def test_in_place_panel_layout_preserves_host_page_and_auth_visibility(self):
         self.assertNotIn("body.omega-embedded .shell{display:", self.styles)
-        self.assertNotIn("body.omega-embedded .side,", self.styles)
-        self.assertNotIn("body.omega-embedded .topbar,", self.styles)
-        self.assertNotIn("body.omega-embedded .main,\nbody.omega-embedded main,\nbody.omega-embedded .page,\nbody.omega-embedded #main-content{display:", self.styles)
+        self.assertNotIn("body.omega-hub-view-active .side{display:", self.styles)
+        self.assertNotIn("body.omega-hub-view-active .topbar{display:", self.styles)
+        self.assertIn(".omega-domain-hub-panel-host", self.styles)
+        self.assertIn("body.omega-hub-view-active", self.styles)
 
     def test_navigation_hub_routes_match_the_canonical_registry(self):
         expected = {hub["section"]: "/" + hub["path"] for hub in self.matrix["hubs"]}
@@ -225,14 +225,14 @@ class OmegaDomainHubWorkspaces(unittest.TestCase):
         self.assertIn("url.pathname===window.location.pathname", self.nav)
         self.assertIn("event.defaultPrevented", self.nav)
 
-    def test_embedded_module_deep_links_preserve_query_and_hash(self):
-        self.assertIn("function updateAddress(path,moduleQuery,moduleHash)", self.runtime)
-        self.assertIn("frameUrl.searchParams.append(key,value)", self.runtime)
-        self.assertIn("frameUrl.hash=moduleHash||''", self.runtime)
-        self.assertIn("standaloneUrl.searchParams.append(key,value)", self.runtime)
-        self.assertNotIn("standaloneUrl.search=frameUrl.search", self.runtime)
+    def test_in_place_module_deep_links_preserve_query_and_hash(self):
+        self.assertIn("function updateAddress(path,moduleQuery,moduleHash,routeHash)", self.runtime)
+        self.assertIn("url.searchParams.set('omega_module_hash',moduleHash)", self.runtime)
+        self.assertIn("url.hash=routeHash!==undefined?routeHash:(moduleHash||'')", self.runtime)
+        self.assertIn("function moduleUrl(row,moduleQuery,moduleHash)", self.runtime)
+        self.assertIn("url.searchParams.append(key,value)", self.runtime)
+        self.assertIn("url.hash=moduleHash||''", self.runtime)
         self.assertIn("params.get('omega_module_query')||''", self.runtime)
-        self.assertIn("preserveEmbeddedNavigation", self.runtime)
 
     def test_dynamic_labels_use_text_content_not_html_injection(self):
         self.assertIn("node.textContent=textValue", self.runtime)
@@ -258,9 +258,8 @@ class OmegaDomainHubWorkspaces(unittest.TestCase):
         self.assertIn("@media(prefers-reduced-motion:reduce)", self.styles)
         self.assertIn(".omega-domain-hub-protected-link{transition:none}", self.styles)
         self.assertIn(":focus-visible", self.styles)
-        self.assertIn("loading='lazy'", self.runtime)
         self.assertIn("aria-live", self.runtime)
-
+        self.assertIn("aria-expanded", self.runtime)
 
     def test_skill_registry_census_matches_root_javascript_files(self):
         registry = (ROOT / "OMEGA_SKILL_REGISTRY.md").read_text(encoding="utf-8")

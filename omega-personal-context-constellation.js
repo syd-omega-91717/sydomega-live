@@ -100,8 +100,12 @@
       var masked=item.sensitivity!=='standard'||['family_context','friend_context','health_context','financial_context'].indexOf(kind)>=0;
       var color=masked?'#8B93A1':(COLORS[kind]||'#8B93A1');
       var safeLabel=masked?t('pc_constellation_private_view','PRIVATE CONTEXT'):String(item.title||kind);
-      var group=svg('g',{role:'img','aria-label':safeLabel});
-      group.appendChild(svg('title',{},masked?safeLabel:safeLabel+' · '+kind.replace(/_/g,' ')));
+      var group=svg('g',{role:'button',tabindex:0,class:'pc-node-hit','aria-label':t('pc_constellation_edit','EDIT CONTEXT')});
+      group.appendChild(svg('title',{},safeLabel+' · '+t('pc_constellation_edit','EDIT CONTEXT')));
+      group.addEventListener('click',function(){window.dispatchEvent(new CustomEvent('omega:personal-context:focus-item',{detail:{id:item.id}}));});
+      group.addEventListener('keydown',function(event){
+        if(event.key==='Enter'||event.key===' '){event.preventDefault();window.dispatchEvent(new CustomEvent('omega:personal-context:focus-item',{detail:{id:item.id}}));}
+      });
       group.appendChild(svg('circle',{cx:p.x,cy:p.y,r:16,fill:color,class:'pc-node'}));
       group.appendChild(svg('circle',{cx:p.x,cy:p.y,r:5,fill:'#020206',class:'pc-node-core'}));
       var label=safeLabel;

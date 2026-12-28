@@ -80,7 +80,7 @@
     items.forEach(function(item,i){visible[item.id]=i;});
     var width=840,height=420,cx=420,cy=205,rx=315,ry=145,positions=[];
     items.forEach(function(item,i){
-      var angle=-Math.PI/2+(Math.PI*2*i/items.length),ring=i%4===0?.78:1;
+      var angle=-Math.PI/2+(Math.PI*2*i/items.length),ring=i%2===0?.68:1;
       positions.push({x:cx+Math.cos(angle)*rx*ring,y:cy+Math.sin(angle)*ry*ring});
     });
     var root=svg('svg',{viewBox:'0 0 '+width+' '+height,role:'img','aria-label':t('pc_constellation_aria','Visual map of your private context'),'data-i18n-aria-label':'pc_constellation_aria'});

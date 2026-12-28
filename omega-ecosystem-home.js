@@ -302,7 +302,7 @@
     });
   }
 
-  function renderAscension(root, p, gates, stage) {
+  function renderAscension(root, p, gates, stage, next) {
     var tree = document.querySelector('[data-omega-sculpture="chronos"][data-oeh-tree]');
     if (tree && p.sign) tree.setAttribute('data-sculpt-sign', p.sign);
     var cap = root;
@@ -314,6 +314,12 @@
       badge.setAttribute('data-oeh-stage', String(stage.n));
     }
     el('div', 'oeh-cap', gates ? gates.passed + ' OF ' + gates.total + ' GATES PASSED' : 'GATES UNKNOWN: AUTHORITY NEEDS ALL THREE AXES', cap);
+    /* The distance to the next gate is a subtraction of two recorded numbers (nextGate), shown only when authority is recorded. */
+    if (next) {
+      var gap = next.gap < 0.01 ? 'LESS THAN 0.01' : next.gap.toFixed(2);
+      var nb = el('div', 'oeh-cap', 'NEXT GATE ' + next.n + ' OF ' + next.of + ' AT ' + next.at.toFixed(2) + ' · ' + gap + ' TO GO' + (next.stage ? ' · BEGINS STAGE ' + next.stage.n + ' ' + next.stage.name : ''), cap);
+      nb.setAttribute('data-oeh-next-gate', String(next.n));
+    }
     el('div', 'oeh-cap', stage ? 'Your stage is read from the gates you have passed. The tree does not mark it.' : 'No stage is shown until all three axes are recorded.', cap);
   }
 
@@ -374,18 +380,19 @@
 
     await wait(function () { return window.OmegaCanon && window.OmegaCanon.ready; }, 25);
     await wait(function () { return window.OmegaCharacterCard && window.OmegaCharacterCard.gatesPassed; }, 25);
-    var auth = null, gates = null, stage = null, C = window.OmegaCharacterCard, canon = window.OmegaCanon;
+    var auth = null, gates = null, stage = null, next = null, C = window.OmegaCharacterCard, canon = window.OmegaCanon;
     try {
       if (C && canon && canon.ready) {
         auth = C.authorityOf(p, canon);
         gates = auth === null || auth === undefined ? null : C.gatesPassed(auth, canon);
         stage = gates && C.stageOf ? C.stageOf(gates, canon) : null;
+        next = gates && C.nextGate ? C.nextGate(auth, canon) : null;
       }
-    } catch (e) { auth = null; gates = null; stage = null; }
+    } catch (e) { auth = null; gates = null; stage = null; next = null; }
     renderProfile(q('profile'), p, auth, gates);
     renderAxes(q('axes'), p);
     renderHonors(root, p);
-    renderAscension(q('ascension'), p, gates, stage);
+    renderAscension(q('ascension'), p, gates, stage, next);
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);

@@ -62,8 +62,14 @@ class EcosystemHome(unittest.TestCase):
     def test_no_figure_is_invented(self):
         self.assertNotIn("Math.random", JS)
         self.assertNotRegex(JS + HTML[HTML.index("data-omega-ecosystem-home"):HTML.index("data-omega-daily")], r"9,171,717|9\.171\.717")
-        # The one formatted number is the member's own authority, computed by the canon (OmegaCharacterCard.authorityOf) from their stored axes, the same figure the character page shows.
-        self.assertEqual(re.findall(r"[^\n]*toFixed\([^\n]*", JS), ["    if (auth !== null && auth !== undefined) bits.push('AUTH ' + Number(auth).toFixed(2));"])
+        # The formatted numbers are the member's own authority, computed by the canon (OmegaCharacterCard.authorityOf) from their stored axes, the same figure the character page shows,
+        # and the distance to the next canon gate (OmegaCharacterCard.nextGate: that gate minus the same authority), each a reading of recorded numbers and nothing else.
+        fixed = [x.strip() for x in re.findall(r"[^\n]*toFixed\([^\n]*", JS)]
+        self.assertEqual(len(fixed), 3, fixed)
+        self.assertIn("Number(auth).toFixed(2)", fixed[0])
+        self.assertIn("next.gap.toFixed(2)", fixed[1])
+        self.assertIn("next.at.toFixed(2)", fixed[2])
+        self.assertIn("C.nextGate(auth, canon)", JS)
         self.assertIn("C.authorityOf(p, canon)", JS)
         self.assertNotRegex(JS, r"Math\.floor\(Math")
 

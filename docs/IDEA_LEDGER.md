@@ -6,7 +6,7 @@ source (`docs/idea-status.json` for a FEATURE_IDEAS entry, `ledger_status` +
 `evidence` on a blueprint point). `SHIPPED` means merged to `main`, not that
 production serves it.
 
-**541 ideas** — 999 blueprint 414, FEATURE_IDEAS.md 41, GAP_ANALYSIS.md S 65, IDEA_INTAKE.md 21.
+**542 ideas** — 999 blueprint 414, FEATURE_IDEAS.md 41, GAP_ANALYSIS.md S 65, IDEA_INTAKE.md 22.
 
 | status | count |
 |---|---|
@@ -15,7 +15,7 @@ production serves it.
 | PARTIAL | 62 |
 | OPEN_GAP | 38 |
 | DORMANT | 1 |
-| SHIPPED | 46 |
+| SHIPPED | 47 |
 | DECIDED | 42 |
 | CLOSED | 27 |
 | SUPERSEDED | 1 |
@@ -66,7 +66,7 @@ works this list top-down: it builds one LOW-RISK `PROPOSED` item per run and re-
 | B745 | 999 blueprint [R&D_OR_LORE] | Non-Linear Data Archiving: The Mars Ledger begins archiving data in "Temporal Folders." This allows the 128-c… | same simulator: compare the member's plan against 1929 / 2008 / 2020 side by side |
 | B769 | 999 blueprint [ECONOMIC_R&D] | The Ω-Confessional (Audit): The Auditor Agent (Agent 10) provides a "Self-Correction" interface. Users can su… | private reflection journal: the member writes what went wrong, the copilot suggests lessons |
 | I18 | IDEA_INTAKE.md | Review scheduling that predicts recall (FSRS) instead of a fixed ease factor | one scheduler decides every flashcard and word review: omega-srs.js:45-68 sets the next interval as interval × a per-item ease (starting 2.… |
-| I21 | IDEA_INTAKE.md | Distance to the next gate on the home | the home's ascension panel (omega-ecosystem-home.js renderAscension) now shows STAGE n OF 9 and GATES PASSED, but not how far the next gate… |
+| I22 | IDEA_INTAKE.md | Member switch to hide progress and distance lines | the home now shows stage, gates passed and the distance to the next gate (omega-ecosystem-home.js renderAscension); each is a plain reading… |
 
 ### PARTIAL (62)
 
@@ -184,7 +184,7 @@ works this list top-down: it builds one LOW-RISK `PROPOSED` item per run and re-
 |---|---|---|---|
 | F37 | FEATURE_IDEAS.md | LMS courses — the first real slice of the dormant academy_* scaffold, shipped dormant | FEATURE_IDEAS.md title |
 
-### SHIPPED (46)
+### SHIPPED (47)
 
 | id | source | idea | evidence |
 |---|---|---|---|
@@ -234,6 +234,7 @@ works this list top-down: it builds one LOW-RISK `PROPOSED` item per run and re-
 | I15 | IDEA_INTAKE.md | Honour prefers-reduced-transparency on the glass layers | built 2026-11-02: css/omega-system.css:1284 removes every backdrop-filter and gives the shared glass surfaces an opaque base colour when th… |
 | I16 | IDEA_INTAKE.md | Replace max-height expand/collapse hacks with interpolate-size | built 2026-11-09: media.html:214 and publishing.html:22 animate height:0→auto under @supports (interpolate-size:allow-keywords), keeping th… |
 | I20 | IDEA_INTAKE.md | One member-controlled pause for every in-app nudge | built 2026-12-07: omega-nudge-pause.js (:29 state, :37 paused, :62 render) holds one `omega_nudge_pause_until` value the member sets with a… |
+| I21 | IDEA_INTAKE.md | Distance to the next gate on the home | the home's ascension panel (omega-ecosystem-home.js renderAscension) now shows STAGE n OF 9 and GATES PASSED, but not how far the next gate… |
 
 ### DECIDED (42)
 

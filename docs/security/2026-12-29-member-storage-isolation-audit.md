@@ -95,7 +95,8 @@ The Storage RLS definitions were inspected, and the zero-object state was confir
 
 - Malware scanning/quarantine is not evidenced as active. Do not treat file-signature validation as malware scanning; untrusted files must not be publicly delivered or sent to AI providers until a scan/quarantine workflow exists.
 - `kyc_intake_enabled` remains false.
-- KYC identity documents remain in the private uploads bucket and require the dedicated server-side signature, retention, and deletion workflow.
+- The live `content-ingest` Edge Function is ACTIVE at version 18 with JWT verification enabled. Its deployed entrypoint matches the repository byte-for-byte, and its deployed `_shared/content-validation.mjs` dependency also matches `main` byte-for-byte. The live function includes the dedicated KYC byte-signature validation path.
+- `kyc_intake_enabled` remains false, so KYC intake is not active. Keep it disabled until the end-to-end retention, deletion, MFA and provider prerequisites are verified.
 - No KYC or public media feature was activated by this change.
 
 ## Repository changes

@@ -6,6 +6,9 @@
   margin-bottom:22px;
 }
 #cmd-grid .cmd-card{
+  color:var(--ink);
+  text-decoration:none;
+  cursor:pointer;
   min-height:142px;
   display:flex;
   flex-direction:column;

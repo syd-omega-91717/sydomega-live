@@ -49,6 +49,28 @@ class OneHomeTest(unittest.TestCase):
     def test_full_page_link_in_a_tab_is_not_redirected(self):
         self.assertIn("full.search = '?full=1'", read('omega-panels.js'))
 
+    def test_home_doors_use_verified_art_and_minimal_labels(self):
+        home = read('omega-calm-home.js')
+        css = read('css/omega-calm.css')
+        nav = read('nav.js')
+        assets = re.findall(r"img:'([^']+)'", home)
+        self.assertEqual(len(assets), 7)
+        self.assertEqual(len(assets), len(set(assets)))
+        for asset in assets:
+            self.assertTrue((ROOT / asset.lstrip('/')).is_file(), asset)
+        self.assertIn("var art = el('img', 'calm-door-art')", home)
+        self.assertIn("a.appendChild(art); a.appendChild(span('calm-door-t', d.t)); a.appendChild(go);", home)
+        self.assertNotIn("calm-door-d', d.d", home)
+        self.assertIn(".calm-door-art{", css)
+        self.assertIn("object-fit:cover", css)
+        self.assertNotIn(".calm-doors-head,.calm-doors{display:none}", css)
+        self.assertIn("@media(prefers-reduced-motion:reduce)", css)
+        order = re.search(r"var DOOR_ORDER=\[([^]]+)\]", nav)
+        self.assertIsNotNone(order)
+        self.assertEqual(len(re.findall(r"'([^']+)'", order.group(1))), 8)
+        self.assertIn("media:'nav_door_studios'", nav)
+        self.assertIn("media:'/media.html'", nav)
+
     def test_hubs_do_not_frame_pages_the_headers_forbid(self):
         if '"DENY"' not in read('vercel.json'):
             self.skipTest('framing is allowed')

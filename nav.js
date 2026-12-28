@@ -691,7 +691,7 @@
   /* The eight primary doors' pictures, in the same order as the visual navigation. */
   var doorIcons=el.querySelectorAll('.on-door > a.on-icon');
   GROUPS.filter(function(x){return CORE_SECTIONS.indexOf(x.key)>-1;}).forEach(function(x,i){
-    var img=document.createElement('img');img.className='on-art';img.src='/assets/nav/'+x.key+'.webp';img.alt='';img.width=44;img.height=44;
+    var img=document.createElement('img');img.className='on-art';var artName=DOOR_ART[x.key];img.src=artName?'/assets/agents/'+artName+'-640.webp':'/assets/nav/'+x.key+'.webp';img.alt='';img.width=44;img.height=44;
     if(doorIcons[i])doorIcons[i].insertBefore(img,doorIcons[i].firstChild);
   });
   (function(){

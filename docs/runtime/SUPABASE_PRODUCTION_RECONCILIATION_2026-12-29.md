@@ -102,6 +102,22 @@ Three other private-schema tables have RLS enabled with no policies. They remain
 6. **Feature releases:** satisfy each held function's privacy/legal/consent/quota condition before registering and deploying it. `event-ingest` stays local until a real caller exists.
 7. **Runtime proof:** invoke each configured endpoint with its correct auth boundary and test its actual database/provider side effects. Do not infer runtime health from an ACTIVE deployment or source match.
 
+## Runtime request evidence — last 24 hours
+
+The Supabase unified log stream showed:
+- `market-price`: 490 function requests returned HTTP 200 (average execution approximately 159 ms).
+- `intel-feed`: 37 function requests returned HTTP 200 (average execution approximately 562 ms).
+- No other configured Edge Function appeared in the sampled function-edge request rows. ACTIVE deployment and source parity therefore do not prove the other functions are exercised.
+- The in-app notification cron job is active every minute and calls `omega_private.deliver_in_app_notifications(100)`.
+- The Realtime publication currently includes `public.notifications` and `public.sovereign_events`.
+
+The log sweep also found avoidable anonymous RPC denials:
+- `get_platform_flag`: 144 anonymous POSTs returned 401; 98 authenticated POSTs returned 200. The public wrapper is intentionally authenticated-only because it can read arbitrary platform-setting keys.
+- `report_client_error`: 175 anonymous POSTs returned 401. The RPC security policy classifies it as member-authenticated, despite an older migration comment describing anonymous use.
+- `profiles`: anonymous HEAD/GET requests were denied; authenticated reads returned 200. The table contains private fields and its RLS policy limits authenticated reads to the member's own row or the platform owner. The 401s are the expected deny boundary, not a data leak.
+
+**Code correction in this PR:** `omega-flags.js` now checks for an authenticated session before calling `get_platform_flag`; `bg.js` now skips `report_client_error` when signed out. This removes the avoidable anonymous RPC failures without broadening database grants or exposing private flags. A blocking test protects both guards.
+
 ## What was not changed
 
 This reconciliation did not apply database DDL, alter RLS, change Storage bucket settings, flip feature flags, add secrets, enable payments, enable KYC, or deploy the five held functions. Those operations can affect member data, access control, money movement, external processing or file handling and require the specific preconditions above.

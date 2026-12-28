@@ -121,7 +121,7 @@ class OneHomeTest(unittest.TestCase):
         self.assertIn("filter(function(link){return link.user_confirmed===true;})", js)
         self.assertIn("item.sensitivity!=='standard'", js)
         self.assertIn("masked?t('pc_constellation_private_view','PRIVATE CONTEXT')", js)
-        self.assertIn("masked?safeLabel:safeLabel+' · '+kind.replace", js)
+        self.assertIn("group.appendChild(svg('title',{},safeLabel+' · '+t('pc_constellation_edit'", js)
         self.assertIn("'family_context','friend_context','health_context','financial_context'", js)
         migration = read('supabase/migrations/20261022120000_omega_personal_context_graph_20261022.sql')
         for sensitivity in ("'standard'", "'sensitive'", "'highly_sensitive'"):

@@ -107,6 +107,16 @@ class OneHomeTest(unittest.TestCase):
         self.assertNotIn('fetch(', js.lower())
         self.assertNotIn('innerhtml', js.lower())
         self.assertIn('prefers-reduced-motion:reduce', css)
+        self.assertLess(html.index('id="pc-constellation"'), html.index('id="life-context-fold"'))
+        self.assertIn('data-open-context', html)
+        self.assertIn('accept=".txt,.md,.csv,.json,text/plain,text/markdown,text/csv,application/json" data-omega-task-id="personal-context.import"', html)
+        self.assertIn("filter(function(item){return item.user_confirmed===true;})", js)
+        self.assertIn("filter(function(link){return link.user_confirmed===true;})", js)
+        self.assertIn("item.sensitivity==='highly_sensitive'", js)
+        self.assertIn("'family_context','friend_context','health_context','financial_context'", js)
+        self.assertIn("data-i18n-aria-label", js)
+        self.assertIn("window.OmegaI18n.translate(api.getLang())", js)
+
 
     def test_life_import_input_has_a_valid_accept_attribute(self):
         html = read('life.html')

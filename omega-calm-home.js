@@ -14,13 +14,13 @@
 
   /* Doors mirror nav.js's doors minus HOME (the page you are on): href/colour from the same sources (SECTIONS in nav.js). Plain words, one line. */
   var DOORS = [
-    { t:'Sovereign', c:'#F0D98F', h:'/profile.html', img:'/assets/agents/sovereign-leo-640.webp' },
-    { t:'Life', c:'#3fb27f', h:'/life.html', img:'/assets/agents/warden-cancer-640.webp' },
-    { t:'Intelligence', c:'#00E5FF', h:'/intel.html', img:'/assets/agents/tutor-aquarius-640.webp' },
-    { t:'Universe', c:'#AB82F2', h:'/cosmos.html', img:'/assets/agents/oracle-scorpio-640.webp' },
-    { t:'Wealth', c:'#C9A84C', h:'/vault.html', img:'/assets/agents/merchant-taurus-640.webp' },
-    { t:'Network', c:'#D9B86A', h:'/order.html', img:'/assets/agents/scout-gemini-640.webp' },
-    { t:'Studios', c:'#E86A3A', h:'/media.html', img:'/assets/agents/beacon-sagittarius-640.webp' }
+    { t:'Sovereign', lk:'nav_door_identity', c:'#F0D98F', h:'/profile.html', img:'/assets/agents/sovereign-leo-640.webp' },
+    { t:'Life', lk:'nav_door_life', c:'#3fb27f', h:'/life.html', img:'/assets/agents/warden-cancer-640.webp' },
+    { t:'Intelligence', lk:'nav_door_intelligence', c:'#00E5FF', h:'/intel.html', img:'/assets/agents/tutor-aquarius-640.webp' },
+    { t:'Universe', lk:'nav_sec_universe', c:'#AB82F2', h:'/cosmos.html', img:'/assets/agents/oracle-scorpio-640.webp' },
+    { t:'Wealth', lk:'nav_door_vault', c:'#C9A84C', h:'/vault.html', img:'/assets/agents/merchant-taurus-640.webp' },
+    { t:'Network', lk:'nav_door_order', c:'#D9B86A', h:'/order.html', img:'/assets/agents/scout-gemini-640.webp' },
+    { t:'Studios', lk:'nav_door_studios', c:'#E86A3A', h:'/media.html', img:'/assets/agents/beacon-sagittarius-640.webp' }
   ];
 
   function el(tag, cls, label) {
@@ -112,7 +112,7 @@
       var a = el('a', 'calm-door'); a.href = d.h; a.style.setProperty('--c', d.c);
       var art = el('img', 'calm-door-art'); art.src = d.img; art.alt = ''; art.loading = 'lazy'; art.decoding = 'async'; art.setAttribute('aria-hidden', 'true');
       var go = span('calm-door-go', '\u2192'); go.setAttribute('aria-hidden', 'true');
-      a.setAttribute('aria-label', d.t); a.appendChild(art); a.appendChild(span('calm-door-t', d.t)); a.appendChild(go);
+      a.setAttribute('aria-label', d.t); var title=span('calm-door-t', d.t); if(d.lk)title.setAttribute('data-i18n',d.lk); a.appendChild(art); a.appendChild(title); a.appendChild(go);
       navEl.appendChild(a);
     });
     /* One visible way in to the Ctrl+K box (omega-search.js opens it from any [data-search-trigger]). It was reachable only by

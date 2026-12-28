@@ -112,6 +112,13 @@ class OneHomeTest(unittest.TestCase):
         self.assertIn('id="pc-file" type="file" accept=".txt,.md,.csv,.json,text/plain,text/markdown,text/csv,application/json"', html)
         self.assertNotIn('data-omega-task-id="personal-context.import"> accept=', html)
 
+    def test_studios_hero_is_cinematic_and_keeps_rights_truth_visible(self):
+        media = read('media.html')
+        self.assertIn("background:url('/assets/agents/beacon-sagittarius-640.webp')", media)
+        self.assertIn('MEDIA RIGHTS: UNREVIEWED', media)
+        self.assertIn('not released films or completed games', media)
+        self.assertIn('@media(prefers-reduced-motion:reduce)', media)
+
     def test_hubs_do_not_frame_pages_the_headers_forbid(self):
         if '"DENY"' not in read('vercel.json'):
             self.skipTest('framing is allowed')

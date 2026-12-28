@@ -1053,6 +1053,22 @@
       "licence": "owner-generated",
       "evidence": "vidIQ job job_f4b56143-955e-4a87-9962-b139447f971a and the Git history of this file. The vidIQ terms page or receipt is not attached here and must be retained by the owner. Whether purely AI-generated imagery is protected by copyright varies by jurisdiction and is not asserted here. No check was made that the image does not resemble a third-party work; the owner's counsel should confirm before any commercial use.",
       "added": "2026-12-27"
+    },
+    {
+      "path": "assets/images/omega-nine-gates-portal.svg",
+      "source": "OpenAI ChatGPT in this project conversation; original hand-authored SVG markup generated for the Nine Gates concept, with no third-party image asset embedded.",
+      "creator": "AI-assisted original SVG source; generated in the user's ChatGPT session.",
+      "licence": "owner-generated",
+      "evidence": "Generated directly as original source code in this project session; no external asset or stock material used.",
+      "added": "2026-12-28"
+    },
+    {
+      "path": "assets/images/the-gatekeeper-first-signal-poster.svg",
+      "source": "OpenAI ChatGPT in this project conversation; original hand-authored SVG poster markup for a proposed fictional film concept.",
+      "creator": "AI-assisted original SVG source; generated in the user's ChatGPT session.",
+      "licence": "owner-generated",
+      "evidence": "Generated directly as original source code in this project session; no external asset or stock material used.",
+      "added": "2026-12-28"
     }
   ]
 }

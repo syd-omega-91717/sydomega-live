@@ -25,6 +25,12 @@ class OmegaOrbitArcadeTests(unittest.TestCase):
             with self.subTest(token=token):
                 self.assertIn(token, ORBIT)
 
+    def test_touch_controls_are_inert_after_game_over(self):
+        self.assertIn("if (!s.over && !h.hasMsg()) s.angle = orbitWrap(s.angle - .42)", ORBIT)
+        self.assertIn("if (!s.over && !h.hasMsg()) s.angle = orbitWrap(s.angle + .42)", ORBIT)
+        self.assertIn("function shift() { if (!s.over && !h.hasMsg())", ORBIT)
+        self.assertIn("if (s.over || h.hasMsg()) return;", ORBIT)
+
     def test_mastery_is_only_recorded_after_nine_signals(self):
         self.assertIn("if (s.signals >= 9) { finish(true); return; }", ORBIT)
         self.assertIn("if (won) achieve(ORBIT);", ORBIT)

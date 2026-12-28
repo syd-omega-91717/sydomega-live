@@ -61,6 +61,8 @@ class OneHomeTest(unittest.TestCase):
         self.assertIn("var art = el('img', 'calm-door-art')", home)
         self.assertIn("a.appendChild(art); a.appendChild(title); a.appendChild(go);", home)
         self.assertIn("title.setAttribute('data-i18n',d.lk)", home)
+        self.assertIn("a.setAttribute('data-i18n-aria-label',d.lk)", home)
+        self.assertIn("window.OmegaI18n.translate(window.OmegaI18n.getLang())", home)
         self.assertNotIn("calm-door-d', d.d", home)
         self.assertIn(".calm-door-art{", css)
         self.assertIn("object-fit:cover", css)

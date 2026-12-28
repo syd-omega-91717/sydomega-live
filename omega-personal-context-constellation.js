@@ -94,11 +94,14 @@
       root.appendChild(svg('line',{x1:from.x,y1:from.y,x2:to.x,y2:to.y,class:'pc-edge'}));
     });
     items.forEach(function(item,i){
-      var p=positions[i],kind=String(item.context_kind||'context'),color=COLORS[kind]||'#8B93A1';
-      var masked=item.sensitivity==='highly_sensitive'||['family_context','friend_context','health_context','financial_context'].indexOf(kind)>=0;
-      var safeLabel=masked?t('pc_kind_'+kind,kind.replace(/_/g,' ').toUpperCase()):String(item.title||kind);
+      var p=positions[i],kind=String(item.context_kind||'context');
+      /* The database sensitivity enum is standard | sensitive | highly_sensitive.
+         Never expose a title or category for non-standard or intrinsically private records. */
+      var masked=item.sensitivity!=='standard'||['family_context','friend_context','health_context','financial_context'].indexOf(kind)>=0;
+      var color=masked?'#8B93A1':(COLORS[kind]||'#8B93A1');
+      var safeLabel=masked?t('pc_constellation_private_view','PRIVATE CONTEXT'):String(item.title||kind);
       var group=svg('g',{role:'img','aria-label':safeLabel});
-      group.appendChild(svg('title',{},safeLabel+' · '+kind.replace(/_/g,' ')));
+      group.appendChild(svg('title',{},masked?safeLabel:safeLabel+' · '+kind.replace(/_/g,' ')));
       group.appendChild(svg('circle',{cx:p.x,cy:p.y,r:16,fill:color,class:'pc-node'}));
       group.appendChild(svg('circle',{cx:p.x,cy:p.y,r:5,fill:'#020206',class:'pc-node-core'}));
       var label=safeLabel;

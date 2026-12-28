@@ -1,0 +1,103 @@
+# Supabase production reconciliation — 2026-12-29
+
+**Project:** `ydqhzvvoyufiiqvzcjns`  
+**Repository snapshot:** `273c96d5dbaffa57d989afa33c792f8bf60aec92` (main)  
+**Live capture:** `2026-12-28T22:59:07.889Z`
+
+## Executive result
+
+The deployed Supabase database and configured Edge Functions are not missing wholesale deployments. The live/source reconciliation found:
+
+| Area | Live result |
+|---|---|
+| Database migrations | **448 applied / 448 in repository; exact version parity** |
+| Configured Edge Functions | **22 / 22 ACTIVE** |
+| Deployed entrypoint source | **22 / 22 exact byte-for-byte matches** against repository main |
+| Local-only Edge Functions | **5 intentionally held**, not accidental omissions |
+| Edge Function auth configuration | 22 / 22 match `supabase/config.toml` and the auth registry |
+| Supabase health advisor | No health lints returned |
+
+`content-ingest` is no longer pending redeploy: its live version is **18**, and its deployed entrypoint matches the repository. The old version-15 warning in the previous capture is superseded.
+
+**Verification boundary:** this capture compared each deployed `index.ts` entrypoint. It did not re-compare every bundled dependency file, invoke all endpoints, prove secret availability, test provider quotas, or complete end-to-end user workflows. Exact source parity is not the same as runtime readiness.
+
+## Edge Functions: what is live and what is held
+
+The 22 ACTIVE functions are listed in `docs/runtime/supabase-edge-functions-live.json`, including their live version, `verify_jwt`, provider bundle SHA-256 and current repository blob SHA.
+
+Five function folders exist in the repository but are deliberately absent from the live provider inventory and `supabase/config.toml`:
+
+| Local-only function | Why it remains held | Release condition |
+|---|---|---|
+| `graphify-ai-ingest` | Sends member content to Anthropic; the current privacy notice does not disclose that processor and there is no per-member daily cost limit. | Privacy notice/transfer basis and a server-enforced daily quota are implemented and reviewed. |
+| `graphify-ai-query` | Same external processing and uncapped-cost boundary. | Same controls as ingest, plus an end-to-end consent test. |
+| `checkout` | Moves money; subscription, refund, tax and consumer terms are not approved. | Counsel-approved terms, complete payment/refund flow, webhook reconciliation and explicit owner enablement. |
+| `weekly-digest` | Sends member email; unsubscribe and marketing-consent control are not proven end to end. | Consent-gated sending, functioning unsubscribe, Resend processor disclosure and delivery tests. |
+| `event-ingest` | No current client or scheduled job calls it. | Deploy only if a real caller/job is introduced and authenticated. |
+
+These are not deployment failures. Deploying them simply because source folders exist would bypass their recorded legal, privacy, cost and product gates.
+
+## Live feature flags
+
+Read-only query of `public.platform_settings`:
+
+| Capability | Live flag |
+|---|---|
+| Payments | OFF |
+| Stripe integration | OFF |
+| Weekly digest | OFF |
+| KYC intake | OFF |
+| Graphify AI processing | OFF |
+| Life profile base | ON |
+| Life profile items | ON |
+| Life daily entries | ON |
+| Life people / contacts | OFF |
+
+The Life profile data model is therefore partly active, but contacts/people and AI processing are not. Do not enable external AI analysis or contact/family processing without the required consent, privacy and retention controls.
+
+## Provider integrations
+
+The live `omega_provider_registry` contains **13 providers; 0 configured and 13 UNCONFIGURED**:
+
+`Adobe`, `Base44`, `Canva`, `Embedding HTTP`, `Explain Video Generator`, `Figma`, `HeyGen`, `Higgsfield`, `Invideo`, `Lovable`, `Magnific`, `Replit`, and `Runway`.
+
+Their registry rows have not verified provider authentication. Installing or connecting an app inside ChatGPT does not automatically create a server credential for the SYD OMEGA Supabase project. The project-side API keys/OAuth secrets must be configured in Supabase project secrets and then verified through the provider worker. Do not paste secret values into source files, commits or chat.
+
+## Storage configuration
+
+Two buckets were found:
+
+| Bucket | Public | Maximum size | MIME allowlist |
+|---|---:|---:|---|
+| `avatars` | Yes | Not set | Not set |
+| `uploads` | No | 50 MiB | Not set |
+
+The private uploads bucket has a size limit but no bucket-level MIME allowlist. Avatar storage is public and has neither a size limit nor MIME restriction. File validation in an application handler is useful but does not replace upload-time bucket constraints. Define allowlists from the actual supported upload types before changing these settings; do not guess a MIME list that could break existing workflows.
+
+## Security and performance findings
+
+| Finding | Live result | Required treatment |
+|---|---|---|
+| Leaked-password protection | Disabled | Enable in Supabase Auth password-security settings. This is a Dashboard Auth setting, not a database migration. |
+| RLS auth initialization-plan warnings | 16 across `member_goals`, `member_profile_items`, `member_daily_entries` and `member_people` | In a reviewed migration, replace row-by-row `auth.uid()` evaluation with `(select auth.uid())` in the affected policies. |
+| `omega_private.stripe_refund_state` RLS | Disabled | The live grant audit found only the `postgres` role with table privileges; no `anon` or `authenticated` grants. Keep it server-only and review/enforce RLS as defense in depth through a tracked migration. |
+| Unused-index advisories | 325 informational findings | Do not drop indexes solely from this advisory; evaluate workload, retention and query plans first. |
+| Health advisor | 0 findings | No health lint was returned in this capture. |
+
+Three other private-schema tables have RLS enabled with no policies. They remain deny-by-default; do not add broad policies merely to silence an informational advisory.
+
+## Ordered completion plan
+
+1. **Auth hardening:** enable leaked-password protection in the Supabase Dashboard and verify the security advisor clears.
+2. **Provider credentials:** configure the required provider secrets in Supabase, starting with the embedding and media providers actually used by enabled features. Verify each through the server-side provider worker; leave unconfigured providers visibly unavailable.
+3. **Storage hardening:** define upload MIME allowlists and an avatar size limit from supported file types, then apply the settings through the supported Storage configuration path.
+4. **RLS performance:** create a tracked Supabase CLI migration for the 16 `auth.uid()` policy optimizations; test it against a branch/database before production.
+5. **Private financial table:** review `omega_private.stripe_refund_state` and add defense-in-depth RLS in a tracked migration without granting client access.
+6. **Feature releases:** satisfy each held function's privacy/legal/consent/quota condition before registering and deploying it. `event-ingest` stays local until a real caller exists.
+7. **Runtime proof:** invoke each configured endpoint with its correct auth boundary and test its actual database/provider side effects. Do not infer runtime health from an ACTIVE deployment or source match.
+
+## What was not changed
+
+This reconciliation did not apply database DDL, alter RLS, change Storage bucket settings, flip feature flags, add secrets, enable payments, enable KYC, or deploy the five held functions. Those operations can affect member data, access control, money movement, external processing or file handling and require the specific preconditions above.
+
+The machine-readable live inventory is `docs/runtime/supabase-edge-functions-live.json`; the go-live gate register is `docs/legal/FUNCTION_GO_LIVE.md`.

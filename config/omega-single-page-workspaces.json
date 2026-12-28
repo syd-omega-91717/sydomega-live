@@ -1,6 +1,6 @@
 {
-  "version": "1.1.0",
-  "principle": "Eight member-facing workspaces organize the platform. Specialist routes and their code remain intact; capabilities are grouped without deleting source pages. In-page viewing is allowed only after the route remains authoritative and its authorization/data contract is preserved.",
+  "version": "1.0.0",
+  "principle": "Physical specialist files may remain for compatibility, but user-facing navigation should expose coherent workspaces. A capability is eligible for in-page viewing only after its route remains authoritative and its authorization/data contract is preserved.",
   "workspaces": {
     "command": {
       "canonical": "/dashboard.html",
@@ -10,10 +10,13 @@
         "notifications",
         "chatbot",
         "missions",
+        "world",
         "replay",
         "evidence",
         "recovery",
+        "contacts",
         "decisions",
+        "network",
         "notes",
         "projects",
         "quotes",
@@ -21,47 +24,17 @@
         "vision"
       ]
     },
-    "sovereign": {
+    "identity": {
       "canonical": "/profile.html",
       "capabilities": [
         "identity",
         "passport",
         "character",
         "credentials",
-        "membership",
-        "kyc",
-        "charter",
-        "sigil",
-        "govern",
-        "archive",
-        "governance",
-        "observatory",
-        "enterprise",
-        "privacy",
-        "roadmap",
-        "ecosystem",
-        "knowledge",
-        "knowledge-loom",
-        "maintenance",
-        "control-center",
-        "platform-kernel",
-        "agent-operations",
-        "ops",
-        "architecture",
-        "autonomous-insights",
-        "lab",
-        "design-system",
-        "design-showcase",
-        "design-lab"
+        "membership"
       ],
       "separate": [
-        "security",
-        "settings",
-        "account"
-      ],
-      "owner": [
-        "control-plane",
-        "approvals"
+        "security"
       ]
     },
     "life": {
@@ -84,13 +57,11 @@
         "gratitude",
         "oath",
         "stoic",
-        "water",
-        "dreams",
-        "mylife"
+        "water"
       ]
     },
-    "intelligence": {
-      "canonical": "/intel.html",
+    "ascend": {
+      "canonical": "/ascend.html",
       "capabilities": [
         "academy",
         "courses",
@@ -110,45 +81,10 @@
         "skills",
         "vocabulary",
         "architect",
-        "forge",
-        "insight",
-        "research",
-        "prediction",
-        "intelligence",
-        "automation",
-        "graph-admin",
-        "atlas",
-        "cipher",
-        "codex",
-        "mindmap",
-        "nexus",
-        "pulse",
-        "sigma",
-        "signal",
-        "news",
-        "sovereign-ai",
-        "agent-network",
-        "agents",
-        "analytics",
-        "queue",
-        "my-quests",
-        "quest-progress",
-        "leaderboard",
-        "seasonal-events",
-        "grades",
-        "kings",
-        "triads",
-        "hercules",
-        "ascend",
-        "arena",
-        "achieve",
-        "matrix",
-        "exam",
-        "honors",
-        "ladder"
+        "forge"
       ]
     },
-    "universe": {
+    "cosmos": {
       "canonical": "/cosmos.html",
       "capabilities": [
         "horoscope",
@@ -166,21 +102,10 @@
         "tribe",
         "realms",
         "sculpture",
-        "cosmic-ledger",
-        "world",
-        "gaming",
-        "game-nine-gates",
-        "game-origins",
-        "game-origins-bridge",
-        "game-zodiac-wars",
-        "game-twelve-coins",
-        "game-omega-civilization",
-        "game-last-galactic-empire",
-        "characters",
-        "universe"
+        "cosmic-ledger"
       ]
     },
-    "wealth": {
+    "vault": {
       "canonical": "/vault.html",
       "capabilities": [
         "wallet",
@@ -189,21 +114,13 @@
         "blockchain",
         "advertising",
         "ad-network",
-        "sovereign-covenant",
-        "investment",
-        "portfolio",
-        "treasury",
-        "revenue",
-        "income",
-        "expenses",
-        "wealth",
-        "invest"
+        "sovereign-covenant"
       ],
       "separate": [
         "marketplace"
       ]
     },
-    "network": {
+    "order": {
       "canonical": "/order.html",
       "capabilities": [
         "family",
@@ -214,31 +131,20 @@
         "factions",
         "city",
         "approvals",
-        "interface-omni",
+        "interface-omni"
+      ]
+    },
+    "services": {
+      "canonical": "/services.html",
+      "capabilities": [
         "consultancy",
         "contracts",
+        "publishing",
         "marketing",
         "events",
         "travel",
         "health",
         "social",
-        "contacts",
-        "network",
-        "services"
-      ]
-    },
-    "studios": {
-      "canonical": "/media.html",
-      "capabilities": [
-        "movies",
-        "series",
-        "trailers",
-        "feed",
-        "publications",
-        "visual-atlas",
-        "manga",
-        "studio-library",
-        "publishing",
         "studio",
         "creation-studio",
         "project-studio",
@@ -247,6 +153,115 @@
       "separate": [
         "creation-studio"
       ]
+    },
+    "intel": {
+      "canonical": "/intel.html",
+      "capabilities": [
+        "insight",
+        "research",
+        "prediction",
+        "intelligence",
+        "automation",
+        "graph-admin",
+        "atlas",
+        "cipher",
+        "codex",
+        "mindmap",
+        "nexus",
+        "pulse",
+        "sigma",
+        "signal",
+        "news"
+      ]
+    },
+    "arena": {
+      "canonical": "/arena.html",
+      "capabilities": [
+        "sovereign-ai",
+        "agent-network",
+        "agents",
+        "analytics",
+        "queue",
+        "gaming"
+      ]
+    },
+    "govern": {
+      "canonical": "/govern.html",
+      "capabilities": [
+        "governance",
+        "observatory",
+        "enterprise",
+        "privacy",
+        "roadmap",
+        "ecosystem",
+        "knowledge",
+        "knowledge-loom",
+        "maintenance",
+        "control-center",
+        "platform-kernel",
+        "agent-operations",
+        "ops",
+        "architecture",
+        "autonomous-insights",
+        "lab",
+        "design-system",
+        "design-showcase",
+        "design-lab"
+      ],
+      "owner": [
+        "control-plane",
+        "approvals"
+      ]
+    },
+    "invest": {
+      "canonical": "/invest.html",
+      "capabilities": [
+        "investment",
+        "portfolio",
+        "treasury",
+        "revenue",
+        "income",
+        "expenses",
+        "wealth"
+      ]
+    },
+    "achieve": {
+      "canonical": "/achieve.html",
+      "capabilities": [
+        "my-quests",
+        "quest-progress",
+        "leaderboard",
+        "domain-mastery",
+        "seasonal-events",
+        "grades",
+        "levels",
+        "phases",
+        "ascension",
+        "kings",
+        "triads",
+        "hercules"
+      ]
+    },
+    "archive": {
+      "canonical": "/archive.html",
+      "capabilities": [
+        "kyc",
+        "charter",
+        "sigil"
+      ]
+    },
+    "media": {
+      "canonical": "/media.html",
+      "capabilities": [
+        "movies",
+        "series",
+        "trailers",
+        "universe",
+        "feed",
+        "publications",
+        "visual-atlas",
+        "characters"
+      ]
     }
   },
   "rules": [
@@ -254,7 +269,6 @@
     "Do not fabricate a capability inside a hub; preserve the specialist route as the authority until its code/data contract is absorbed.",
     "When an in-page view is used, expose its source route and truth state.",
     "Sensitive owner/admin capabilities must never become public merely because they are grouped.",
-    "Deep links remain stable.",
-    "Payment, KYC, privacy, authentication and operational recovery flows may remain standalone when separation is required by their security contract."
+    "Deep links remain stable."
   ]
 }

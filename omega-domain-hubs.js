@@ -1,6 +1,7 @@
 /* Ω SYD OMEGA 91717 — DOMAIN HUB WORKSPACES
    Consolidates mapped specialist routes into persistent domain workspaces.
-   Legacy URLs remain intact and render inside a same-origin, session-preserving frame.
+   Curated specialist routes open inside their canonical workspace through OmegaPanels.
+   Unmeasured, protected and ambiguous routes remain standalone. Original URLs stay valid.
    This is a presentation/navigation layer only; authorization and data authority stay
    in each original page, its server-side APIs, Supabase RLS and Edge Functions.
 */
@@ -128,7 +129,39 @@
     }catch(error){}
   }
 
-  function mount(matrix){
+  var panelsLoader=null;
+  function ensureOmegaPanels(){
+    if(window.OmegaPanels&&typeof window.OmegaPanels.open==='function') return Promise.resolve(window.OmegaPanels);
+    if(panelsLoader) return panelsLoader;
+    panelsLoader=new Promise(function(resolve,reject){
+      var existing=Array.prototype.slice.call(document.querySelectorAll('script[src]')).filter(function(script){
+        try{return new URL(script.src,window.location.href).pathname.endsWith('/omega-panels.js');}catch(error){return false;}
+      })[0];
+      var settled=false;
+      function done(){
+        if(settled)return;
+        if(window.OmegaPanels&&typeof window.OmegaPanels.open==='function'){settled=true;resolve(window.OmegaPanels);}
+        else{settled=true;reject(new Error('OmegaPanels did not initialize'));}
+      }
+      function fail(){if(!settled){settled=true;reject(new Error('OmegaPanels failed to load'));}}
+      if(existing){
+        existing.addEventListener('load',done,{once:true});
+        existing.addEventListener('error',fail,{once:true});
+        if(window.OmegaPanels&&typeof window.OmegaPanels.open==='function')done();
+        window.setTimeout(function(){if(!settled)done();},0);
+        return;
+      }
+      var script=document.createElement('script');
+      script.src='/omega-panels.js';
+      script.async=true;
+      script.onload=done;
+      script.onerror=fail;
+      document.head.appendChild(script);
+    });
+    return panelsLoader;
+  }
+
+  function mount(matrix,panelConfig){
     var hub=(matrix.hubs||[]).filter(function(item){return item.path===currentPath;})[0];
     if(!hub) return;
     var rows=(matrix.pages||[]).filter(function(row){
@@ -138,42 +171,45 @@
     var protectedRows=(matrix.pages||[]).filter(function(row){
       return row.classification==='KEEP_SEPARATE' && row.protected_hub===hub.path;
     }).sort(function(a,b){return String(a.page_id).localeCompare(String(b.page_id));});
+    var configured=panelConfig&&panelConfig.schema_version===1&&panelConfig.panels&&Array.isArray(panelConfig.panels[hub.section])
+      ? panelConfig.panels[hub.section] : [];
+    var panelSet=new Set(configured);
+    rows.forEach(function(row){row.panelable=panelSet.has(row.page_id);});
+    var panelCount=rows.filter(function(row){return row.panelable;}).length;
+    var fullCount=rows.length-panelCount;
     var root=document.querySelector('main.main,main,.main,.page-shell,.page');
     if(!root || (!rows.length && !protectedRows.length) || root.querySelector('.omega-domain-hub-console')) return;
 
     root.classList.add('omega-domain-hub-root');
     var shell=make('section','omega-domain-hub-console');
-    /* CALM BY DEFAULT: the panel opens as a title, a search box and one Browse button. The module tiles open on
-       demand (Browse, or typing in the search), so a member's first screen is the page, not a 25-item index.
-       A deep link to a module (?omega_module=) opens it expanded. To undo: delete the is-collapsed lines. */
     var startOpen=!!(params&&params.get('omega_module'));
     if(!startOpen) shell.classList.add('is-collapsed');
     shell.setAttribute('aria-label',humanize(hub.section)+' domain workspace');
     var head=make('div','omega-domain-hub-head');
     var heading=make('div','');
-    heading.appendChild(make('div','omega-domain-hub-kicker','Ω DOMAIN WORKSPACE · '+String(hub.section).toUpperCase()));
-    heading.appendChild(make('h2','omega-domain-hub-title',humanize(hub.section)+' — Unified Workspace'));
-    heading.appendChild(make('p','omega-domain-hub-copy','Access specialist modules without leaving this domain page. Existing module routes, authentication and server-side permissions remain in force.'));
+    heading.appendChild(make('div','omega-domain-hub-kicker','Ω WORKSPACE · '+String(hub.section).toUpperCase()));
+    heading.appendChild(make('h2','omega-domain-hub-title',humanize(hub.section)+' Workspace'));
+    heading.appendChild(make('p','omega-domain-hub-copy','One workspace. Eligible tools open here; protected and unmeasured routes stay separate.'));
     var count=make('div','omega-domain-hub-count');
     count.appendChild(make('strong','',String(rows.length)));
-    count.appendChild(make('span','','SPECIALIST MODULES'));
+    count.appendChild(make('span','','SPECIALIST TOOLS'));
     head.appendChild(heading);head.appendChild(count);shell.appendChild(head);
 
     var controls=make('div','omega-domain-hub-controls');
     var search=make('input','omega-domain-hub-search');
-    search.type='search';search.placeholder='Search this workspace…';search.setAttribute('aria-label','Search domain modules');
+    search.type='search';search.placeholder='Search tools…';search.setAttribute('aria-label','Search workspace tools');
     var overview=make('button','omega-domain-hub-action','OVERVIEW');
     overview.type='button';overview.hidden=true;
     var showAll=make('button','omega-domain-hub-action omega-domain-hub-showall','SHOW ALL');
     showAll.type='button';
-    var browse=make('button','omega-domain-hub-action omega-domain-hub-browse','BROWSE '+rows.length+' MODULES');
+    var browse=make('button','omega-domain-hub-action omega-domain-hub-browse','BROWSE '+rows.length+' TOOLS');
     browse.type='button';browse.setAttribute('aria-expanded',startOpen?'true':'false');
     function setCollapsed(on){
       shell.classList.toggle('is-collapsed',on);
       browse.setAttribute('aria-expanded',on?'false':'true');
-      browse.textContent=on?('BROWSE '+rows.length+' MODULES'):'HIDE MODULES';
+      browse.textContent=on?('BROWSE '+rows.length+' TOOLS'):'HIDE TOOLS';
     }
-    if(startOpen) browse.textContent='HIDE MODULES';
+    if(startOpen) browse.textContent='HIDE TOOLS';
     browse.addEventListener('click',function(){setCollapsed(!shell.classList.contains('is-collapsed'));});
     controls.appendChild(search);controls.appendChild(overview);controls.appendChild(browse);controls.appendChild(showAll);
     controls.hidden=!rows.length;
@@ -183,7 +219,7 @@
     results.setAttribute('aria-live','polite');
     results.hidden=!rows.length;
     shell.appendChild(results);
-    var note=make('p','omega-domain-hub-results-note',rows.length+' mapped modules · use search to locate a specific capability');
+    var note=make('p','omega-domain-hub-results-note',panelCount+' IN WORKSPACE · '+fullCount+' FULL PAGE');
     note.hidden=!rows.length;
     shell.appendChild(note);
 
@@ -195,10 +231,7 @@
         var link=make('a','omega-domain-hub-protected-link');
         link.href='/'+row.path;link.target='_blank';link.rel='noopener noreferrer';
         link.setAttribute('aria-label','Open '+humanize(row.page_id)+' separately');
-        var label=make('span','');
-        label.appendChild(make('span','omega-domain-hub-module-name',humanize(row.page_id)));
-        label.appendChild(make('span','omega-domain-hub-module-path','/'+row.path));
-        link.appendChild(label);
+        link.appendChild(make('span','omega-domain-hub-module-name',humanize(row.page_id)));
         link.appendChild(make('span','omega-domain-hub-protected-tag','SEPARATE ↗'));
         protectedGrid.appendChild(link);
       });
@@ -212,104 +245,172 @@
     var viewTitle=make('div','omega-domain-hub-view-title','MODULE VIEW');
     var viewLinks=make('div','omega-domain-hub-view-links');
     var openLink=make('a','omega-domain-hub-open-link','OPEN FULL PAGE ↗');
-    openLink.target='_blank';openLink.rel='noopener noreferrer';
+    openLink.target='_blank';openLink.rel='noopener noreferrer';openLink.hidden=true;
     viewLinks.appendChild(openLink);viewHead.appendChild(viewTitle);viewHead.appendChild(viewLinks);
-    var frame=document.createElement('iframe');
-    frame.className='omega-domain-hub-frame';
-    frame.title=humanize(hub.section)+' module view';
-    frame.loading='lazy';frame.referrerPolicy='same-origin';
-    frame.setAttribute('allow','clipboard-read; clipboard-write');
-    view.appendChild(viewHead);view.appendChild(frame);shell.appendChild(view);
+    var panelHost=make('div','omega-domain-hub-panel-host');
+    panelHost.id='omega-domain-hub-panel-host';
+    panelHost.setAttribute('role','region');
+    panelHost.setAttribute('aria-live','polite');
+    panelHost.setAttribute('aria-label',humanize(hub.section)+' specialist tool');
+    view.appendChild(viewHead);view.appendChild(panelHost);shell.appendChild(view);
     root.insertBefore(shell,root.firstChild);
 
-    var showAllState=false,activePath='';
-    var HUB_FRAMING=false;   /* see nav.js: the frame is refused by this site's own headers */
-    function openModule(row,moduleQuery,moduleHash,fromAddress){
-      setCollapsed(false);
-      if(!row) return;
-      activePath=row.path;
-      viewTitle.textContent=humanize(row.page_id);
-      var standaloneUrl=new URL('/'+row.path,window.location.origin);
-      var frameUrl=new URL('/'+row.path,window.location.origin);
-      frameUrl.searchParams.set('omega_embed','1');
-      frameUrl.searchParams.set('omega_hub',hub.section);
+    var showAllState=false,activePath='',activeLifeTab=false;
+    function updateButtons(){
+      var buttons=results.querySelectorAll('button[data-module-path]');
+      buttons.forEach(function(button){
+        button.setAttribute('aria-pressed',button.getAttribute('data-module-path')===activePath?'true':'false');
+      });
+    }
+    function clearPanelHost(){
+      if(window.OmegaPanels&&typeof window.OmegaPanels.close==='function')window.OmegaPanels.close(panelHost);
+      clear(panelHost);
+    }
+    function scrollPanelHash(hash){
+      var id=String(hash||'').replace(/^#/,'');
+      if(!id)return;
+      try{id=decodeURIComponent(id);}catch(error){}
+      var nodes=panelHost.querySelectorAll('[id]');
+      for(var i=0;i<nodes.length;i++){
+        if(nodes[i].id===id){
+          nodes[i].scrollIntoView({block:'start',behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+          break;
+        }
+      }
+    }
+    function moduleUrl(row,moduleQuery,moduleHash){
+      var url=new URL('/'+row.path,window.location.origin);
       if(moduleQuery){
         var forwarded=new URLSearchParams(moduleQuery);
         forwarded.forEach(function(value,key){
-          if(key!=='omega_embed' && key!=='omega_hub' && key!=='omega_module' && key!=='omega_module_query'){
-            frameUrl.searchParams.append(key,value);
-            standaloneUrl.searchParams.append(key,value);
+          if(key!=='omega_embed'&&key!=='omega_hub'&&key!=='omega_module'&&key!=='omega_module_query'){
+            url.searchParams.append(key,value);
           }
         });
       }
-      frameUrl.hash=moduleHash||'';
-      standaloneUrl.hash=moduleHash||'';
-      openLink.href=standaloneUrl.pathname+standaloneUrl.search+standaloneUrl.hash;
-      if(!HUB_FRAMING){ window.location[fromAddress?'replace':'assign'](openLink.href); return; }
-      frame.title=humanize(row.page_id)+' module';
-      frame.src=frameUrl.pathname+frameUrl.search+frameUrl.hash;
+      url.hash=moduleHash||'';
+      return url;
+    }
+    function openLifeTab(row,moduleQuery){
+      var lifeTools=document.getElementById('life-tools');
+      if(hub.section!=='life'||!lifeTools||!lifeTools.__omegaPanels||!lifeTools.__omegaPanels.has(row.page_id))return false;
+      clearPanelHost();
+      activeLifeTab=true;
+      view.classList.remove('is-open');
+      overview.hidden=false;
+      openLink.hidden=true;
+      root.classList.remove('omega-domain-hub-view-active');
+      document.body.classList.remove('omega-hub-view-active');
+      updateAddress(row.path,moduleQuery,row.page_id);
+      lifeTools.__omegaPanels.open(row.page_id);
+      lifeTools.scrollIntoView({block:'start',behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+      return true;
+    }
+    function openModule(row,moduleQuery,moduleHash,fromAddress){
+      setCollapsed(false);
+      if(!row)return;
+      activePath=row.path;
+      viewTitle.textContent=humanize(row.page_id);
+      var url=moduleUrl(row,moduleQuery,moduleHash);
+      openLink.href=url.pathname+url.search+url.hash;
+      updateButtons();
+      if(row.panelable&&openLifeTab(row,moduleQuery))return;
+
+      activeLifeTab=false;
+      view.hidden=false;
       view.classList.add('is-open');
       overview.hidden=false;
       root.classList.add('omega-domain-hub-view-active');
       document.body.classList.add('omega-hub-view-active');
+      panelHost.replaceChildren();
+      if(!row.panelable){
+        openLink.hidden=false;
+        panelHost.appendChild(make('p','omega-domain-hub-standalone-note','This tool remains a full-page destination.'));
+        updateAddress(row.path,moduleQuery,moduleHash);
+        if(fromAddress){window.location.replace(openLink.href);return;}
+        view.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
+        return;
+      }
+      openLink.hidden=true;
       updateAddress(row.path,moduleQuery,moduleHash);
-      var buttons=results.querySelectorAll('button[data-module-path]');
-      buttons.forEach(function(button){button.setAttribute('aria-pressed',button.getAttribute('data-module-path')===row.path?'true':'false');});
+      ensureOmegaPanels().then(function(api){
+        return api.open(openLink.href,panelHost,{key:row.page_id,label:humanize(row.page_id),scroll:false});
+      }).then(function(){scrollPanelHash(moduleHash);})
+        .catch(function(){
+          openLink.hidden=false;
+          clear(panelHost);
+          panelHost.appendChild(make('p','omega-domain-hub-standalone-note','This tool could not load in the workspace. Use OPEN FULL PAGE.'));
+        });
       view.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
     }
     function closeModule(){
+      if(activeLifeTab){
+        var lifeTools=document.getElementById('life-tools');
+        if(lifeTools&&lifeTools.__omegaPanels)lifeTools.__omegaPanels.close();
+      }
+      clearPanelHost();
+      activeLifeTab=false;
       activePath='';
       view.classList.remove('is-open');
       overview.hidden=true;
+      openLink.hidden=true;
       root.classList.remove('omega-domain-hub-view-active');
       document.body.classList.remove('omega-hub-view-active');
-      frame.src='about:blank';
       updateAddress('','','');
+      updateButtons();
       search.focus();
     }
     function renderResults(){
       clear(results);
       var query=search.value.trim().toLowerCase();
       var matches=rows.filter(function(row){
-        return !query || (String(row.page_id)+' '+String(row.path)).toLowerCase().includes(query);
+        return !query||(String(row.page_id)+' '+String(row.path)).toLowerCase().includes(query);
       });
       var visible=query||showAllState?matches:matches.slice(0,8);
       visible.forEach(function(row){
         var button=make('button','omega-domain-hub-module');
         button.type='button';button.setAttribute('data-module-path',row.path);button.title='/'+row.path;
+        button.setAttribute('aria-label',humanize(row.page_id)+' — '+(row.panelable?'Open in workspace':'Open full page'));
         button.setAttribute('aria-pressed',row.path===activePath?'true':'false');
-        var text=make('span','');
+        var text=make('span','omega-domain-hub-module-content');
         text.appendChild(make('span','omega-domain-hub-module-name',humanize(row.page_id)));
-        text.appendChild(make('span','omega-domain-hub-module-path','/'+row.path));
-        button.appendChild(text);button.appendChild(make('span','omega-domain-hub-module-arrow','↗'));
+        button.appendChild(text);
+        button.appendChild(make('span','omega-domain-hub-module-status',row.panelable?'IN WORKSPACE':'FULL PAGE'));
+        button.appendChild(make('span','omega-domain-hub-module-arrow',row.panelable?'↳':'↗'));
         button.addEventListener('click',function(){openModule(row);});
         results.appendChild(button);
       });
-      note.textContent=query
-        ? matches.length+' matching modules'
-        : (showAllState?rows.length+' mapped modules shown':Math.min(8,rows.length)+' of '+rows.length+' mapped modules shown');
-      showAll.hidden=!!query || rows.length<=8;
+      var panelMatches=matches.filter(function(row){return row.panelable;}).length;
+      var fullMatches=matches.length-panelMatches;
+      note.textContent=(query?matches.length+' MATCHES · ':'')+panelMatches+' IN WORKSPACE · '+fullMatches+' FULL PAGE';
+      showAll.hidden=!!query||rows.length<=8;
       showAll.textContent=showAllState?'SHOW LESS':'SHOW ALL';
     }
     search.addEventListener('input',function(){if(search.value.trim()&&shell.classList.contains('is-collapsed'))setCollapsed(false);showAllState=false;renderResults();});
     showAll.addEventListener('click',function(){showAllState=!showAllState;renderResults();});
     overview.addEventListener('click',closeModule);
-    window.addEventListener('message',function(event){
-      if(event.origin!==window.location.origin || event.source!==frame.contentWindow) return;
-      var data=event.data||{};
-      if(data.type!=='omega-domain-hub:height') return;
-      var height=Math.max(520,Math.min(1800,Number(data.height)||680));
-      frame.style.height=height+'px';
-    });
-
     renderResults();
     var requested=params.get('omega_module');
     if(requested){
       var initial=rows.filter(function(row){return row.path===requested;})[0];
-      if(initial) openModule(initial,params.get('omega_module_query')||'',window.location.hash,true);
+      if(initial)openModule(initial,params.get('omega_module_query')||'',window.location.hash,true);
     }
   }
 
+  Promise.all([
+    fetch('/config/omega-page-hub-ownership.json',{credentials:'same-origin',cache:'no-cache'}).then(function(response){
+      if(!response.ok)throw new Error('Domain workspace registry unavailable');
+      return response.json();
+    }),
+    fetch('/config/omega-domain-hub-panels.json',{credentials:'same-origin',cache:'no-cache'}).then(function(response){
+      if(!response.ok)throw new Error('Curated panel registry unavailable');
+      return response.json();
+    }).catch(function(){return null;})
+  ]).then(function(result){mount(result[0],result[1]);})
+    .catch(function(){
+      /* Fail open: the existing hub page and its original navigation remain usable. */
+    });
+})();
   fetch('/config/omega-page-hub-ownership.json',{credentials:'same-origin',cache:'no-cache'})
     .then(function(response){
       if(!response.ok) throw new Error('Domain workspace registry unavailable');

@@ -25,7 +25,7 @@ class SupabaseLiveReconciliation(unittest.TestCase):
         self.assertEqual(MANIFEST["inventory_summary"]["provider_active_count"], 22)
         self.assertEqual(MANIFEST["inventory_summary"]["local_only_count"], 5)
         self.assertEqual(set(deployed), set(AUTH["functions"]))
-        config_names = set(re.findall(r"^\\[functions\\.([^\\]]+)\\]", CONFIG, re.M))
+        config_names = {line[len("[functions."): -1] for line in CONFIG.splitlines() if line.startswith("[functions.") and line.endswith("]")}
         self.assertEqual(config_names, set(deployed))
         for name, item in deployed.items():
             self.assertEqual(item["provider_status"], "ACTIVE", name)

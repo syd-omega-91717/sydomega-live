@@ -8,14 +8,21 @@
      copy of the platform (bg.js + ~160 modules) inside the first. A link has
      neither problem, keeps every URL, and works with middle-click and no JS. */
   var WORKSPACES={
-    '/dashboard.html':['beacon','search','notifications','chatbot','missions','replay','evidence','recovery','decisions','notes','projects','quotes','time','vision'],
-    '/profile.html':['identity','passport','character','credentials','membership','kyc','charter','sigil','govern','archive','governance','observatory','enterprise','privacy','roadmap','ecosystem','knowledge','knowledge-loom','maintenance','control-center','platform-kernel','agent-operations','ops','architecture','autonomous-insights','lab','design-system','design-showcase','design-lab'],
-    '/life.html':['body','physiology','workout','nutrition','sleep','mood','breath','habits','journal','rituals','fasting','targets','weekly','affirmations','gratitude','oath','stoic','water','dreams','mylife'],
-    '/intel.html':['academy','courses','focus','contributions','evolution','levels','phases','ascension','domain-mastery','clarity','flashcard','library','mentors','principles','reading','skills','vocabulary','architect','forge','insight','research','prediction','intelligence','automation','graph-admin','atlas','cipher','codex','mindmap','nexus','pulse','sigma','signal','news','sovereign-ai','agent-network','agents','analytics','queue','my-quests','quest-progress','leaderboard','seasonal-events','grades','kings','triads','hercules','ascend','arena','achieve','matrix','exam','honors','ladder'],
-    '/cosmos.html':['horoscope','elements','pantheons','houses','chronicle','dna','graph','map','mirror','oracle','realm','rune','tribe','realms','sculpture','cosmic-ledger','world','gaming','game-nine-gates','game-origins','game-origins-bridge','game-zodiac-wars','game-twelve-coins','game-omega-civilization','game-last-galactic-empire','characters','universe'],
-    '/vault.html':['wallet','subscriptions','ledger','blockchain','advertising','ad-network','sovereign-covenant','investment','portfolio','treasury','revenue','income','expenses','wealth','invest'],
-    '/order.html':['family','heritage','bloodline','hall','sovereigns','factions','city','approvals','interface-omni','consultancy','contracts','marketing','events','travel','health','social','contacts','network','services'],
-    '/media.html':['movies','series','trailers','feed','publications','visual-atlas','manga','studio-library','publishing','studio','creation-studio','project-studio','creator']
+    '/dashboard.html':['beacon','search','notifications','chatbot','missions','world','replay','evidence','recovery','contacts','decisions','network','notes','projects','quotes','time','vision'],
+    '/profile.html':['identity','passport','character','credentials','membership'],
+    '/life.html':['body','physiology','workout','nutrition','sleep','mood','breath','habits','journal','rituals','fasting','targets','weekly','affirmations','gratitude','oath','stoic','water'],
+    '/ascend.html':['academy','courses','focus','contributions','evolution','levels','phases','ascension','domain-mastery','clarity','flashcard','library','mentors','principles','reading','skills','vocabulary','architect','forge'],
+    '/cosmos.html':['horoscope','elements','pantheons','houses','chronicle','dna','graph','map','mirror','oracle','realm','rune','tribe','realms','sculpture','cosmic-ledger'],
+    '/vault.html':['wallet','subscriptions','ledger','blockchain','advertising','ad-network','sovereign-covenant'],
+    '/order.html':['family','heritage','bloodline','hall','sovereigns','factions','city','approvals','interface-omni'],
+    '/services.html':['consultancy','contracts','publishing','marketing','events','travel','health','social','studio','creation-studio','project-studio','creator'],
+    '/intel.html':['insight','research','prediction','intelligence','automation','graph-admin','atlas','cipher','codex','mindmap','nexus','pulse','sigma','signal','news'],
+    '/arena.html':['sovereign-ai','agent-network','agents','analytics','queue','gaming'],
+    '/govern.html':['governance','observatory','enterprise','privacy','roadmap','ecosystem','knowledge','knowledge-loom','maintenance','control-center','platform-kernel','agent-operations','ops','architecture','autonomous-insights','lab','design-system','design-showcase','design-lab'],
+    '/invest.html':['investment','portfolio','treasury','revenue','income','expenses','wealth'],
+    '/achieve.html':['my-quests','quest-progress','leaderboard','domain-mastery','seasonal-events','grades','levels','phases','ascension','kings','triads','hercules'],
+    '/archive.html':['kyc','charter','sigil'],
+    '/media.html':['movies','series','trailers','universe','feed','publications','visual-atlas','characters']
   };
   /* PANELS: pages shown as TABS that open in place (omega-panels.js) instead of chips that leave the hub.
      Space-separated strings, not arrays, so the hub-list parser in test_hub_picker_links.py does not read this
@@ -24,11 +31,16 @@
      stays a chip. Payments, KYC, consent and privacy pages and the ARENA agent tools are deliberately left
      out of this first batch. */
   var PANELS={
-    '/profile.html':'governance roadmap ecosystem knowledge knowledge-loom maintenance control-center platform-kernel agent-operations ops architecture autonomous-insights lab design-system design-showcase design-lab charter sigil',
-    '/intel.html':'academy focus contributions evolution levels phases ascension domain-mastery clarity flashcard library mentors principles reading skills vocabulary architect forge courses intelligence automation atlas cipher codex mindmap nexus pulse sigma signal news insight research prediction sovereign-ai agent-network agents analytics queue leaderboard grades kings triads hercules my-quests quest-progress seasonal-events',
-    '/cosmos.html':'horoscope elements dna graph mirror oracle realm rune tribe realms sculpture cosmic-ledger houses chronicle characters universe',
-    '/order.html':'family heritage bloodline hall sovereigns factions city interface-omni consultancy marketing events social travel',
-    '/media.html':'movies series trailers feed publications visual-atlas publishing studio creation-studio'
+    '/ascend.html':'academy focus contributions evolution levels phases ascension domain-mastery clarity flashcard library mentors principles reading skills vocabulary architect forge courses',
+    '/cosmos.html':'horoscope elements dna graph mirror oracle realm rune tribe realms sculpture cosmic-ledger houses chronicle',
+    '/order.html':'family heritage bloodline hall sovereigns factions city interface-omni',
+    '/services.html':'consultancy publishing marketing events social studio creation-studio travel',
+    '/intel.html':'intelligence automation atlas cipher codex mindmap nexus pulse sigma signal news insight research prediction',
+    '/govern.html':'governance roadmap ecosystem knowledge knowledge-loom maintenance control-center platform-kernel agent-operations ops architecture autonomous-insights lab design-system design-showcase design-lab',
+    '/achieve.html':'leaderboard domain-mastery grades levels phases ascension kings triads hercules my-quests quest-progress seasonal-events',
+    '/arena.html':'sovereign-ai agent-network agents analytics queue',
+    '/archive.html':'charter sigil',
+    '/media.html':'movies series trailers universe feed publications visual-atlas characters'
   };
   /* Published for the one-shell router (omega-one-shell.js): the hub -> pages map and the pages already enabled as tabs, read
      from here so the shell never keeps a second copy of them. Copies, so a caller cannot edit the tables this file uses. */

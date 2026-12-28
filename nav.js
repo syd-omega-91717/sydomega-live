@@ -8,21 +8,21 @@
 
   /* Map every page to a section. Sovereign Command Core is a single COMMAND destination. */
   var PS={
-    dashboard:'command',beacon:'command',notifications:'command',search:'command','data-observatory':'command',world:'command','world-atlas':'command',eternity:'command',replay:'command',evidence:'command',recovery:'command',
+    dashboard:'command',beacon:'command',notifications:'command',search:'command','data-observatory':'command',world:'cosmos','world-atlas':'cosmos',eternity:'command',replay:'command',evidence:'command',recovery:'command',
     command:'command','command-center':'command',gateway:'command',guide:'command',
     profile:'identity',settings:'identity',security:'identity',
-    ascend:'ascend',ascension:'ascend',matrix:'ascend',sculpture:'cosmos',realms:'cosmos',academy:'ascend',courses:'ascend',gaming:'ascend','game-nine-gates':'ascend',
+    ascend:'ascend',ascension:'ascend',matrix:'intel',sculpture:'cosmos',realms:'cosmos',academy:'ascend',courses:'ascend',gaming:'cosmos','game-nine-gates':'cosmos',
     honors:'achieve',exam:'ascend',contributions:'ascend',
     agents:'cosmos','agent-operations':'govern',pantheons:'cosmos',elements:'cosmos',orrery:'cosmos',
-    media:'media','celestial-covenants':'media','visual-atlas':'media','game-origins':'media','game-origins-bridge':'media','game-zodiac-wars':'media','game-twelve-coins':'media','game-omega-civilization':'media','game-last-galactic-empire':'media',worlds:'media','studio-library':'media',
+    media:'media','celestial-covenants':'cosmos','visual-atlas':'media','game-origins':'cosmos','game-origins-bridge':'cosmos','game-zodiac-wars':'cosmos','game-twelve-coins':'cosmos','game-omega-civilization':'cosmos','game-last-galactic-empire':'cosmos',worlds:'cosmos','studio-library':'media',
     blockchain:'vault',marketplace:'vault',income:'vault',
     family:'order',hall:'order',
     sovereigns:'order',factions:'order',city:'order',
-    services:'services',consultancy:'services',contracts:'services',publishing:'services',
-    studio:'services',marketing:'services',health:'services',events:'services',travel:'services',
-    news:'services',social:'services',
+    services:'services',consultancy:'services',contracts:'services',publishing:'media',
+    studio:'media',marketing:'services',health:'services',events:'services',travel:'services',
+    news:'intel',social:'services',
     research:'intel',insight:'intel',prediction:'intel',intelligence:'intel','personal-intelligence':'intel',
-    automation:'intel',compliance:'intel',approvals:'intel',
+    automation:'intel',compliance:'intel',approvals:'order',
     vault:'vault',sigil:'vault',cosmos:'cosmos','cosmic-ledger':'cosmos',
     /* Below: each key's final/effective value — earlier duplicate keys with a
        different value that this silently overrode have been removed (JS object
@@ -36,7 +36,7 @@
     'sovereign-covenant':'vault',
     billing:'vault', 'vault-settings':'vault',
 
-    creator:'services','project-studio':'services','creation-studio':'services',
+    creator:'media','project-studio':'media','creation-studio':'media',
     architecture:'govern','control-plane':'govern','control-center':'govern','platform-kernel':'govern','world-shell':'govern',
     'autonomous-insights':'govern',    'knowledge-loom':'govern',
     life:'life',govern:'govern',arena:'arena',order:'order',intel:'intel','simulation-arena':'arena',chatbot:'command',
@@ -44,59 +44,54 @@
     analytics:'intel',achieve:'achieve','achieve-home':'achieve',leaderboard:'achieve',
     'quest-progress':'achieve','domain-mastery':'achieve','covenant':'achieve','seasonal-events':'achieve',
     cosmetics:'achieve','my-quests':'achieve',
-    archive:'archive',bloodline:'archive',character:'archive',charter:'archive',
-    characters:'archive',movies:'media',saga:'media',manga:'media',credentials:'archive',design_system:'govern',
+    archive:'archive',bloodline:'order',character:'identity',charter:'identity',
+    characters:'cosmos',movies:'media',saga:'media',manga:'media',credentials:'identity',design_system:'govern',
     ecosystem:'govern',enterprise:'govern',feed:'media',
     governance:'govern',grades:'achieve',
-    heritage:'archive',horoscope:'cosmos',
-    identity:'archive',investment:'invest',invest:'invest',kings:'achieve',
+    heritage:'order',horoscope:'cosmos',
+    identity:'identity',investment:'invest',invest:'invest',kings:'achieve',
     knowledge:'intel',kyc:'archive',lab:'govern',
-    levels:'achieve',membership:'archive',observatory:'govern',
-    passport:'archive',phases:'achieve',
+    levels:'achieve',membership:'identity',observatory:'govern',
+    passport:'identity',phases:'achieve',
     portfolio:'invest',privacy:'govern',revenue:'invest',
     roadmap:'govern',series:'media',sovereign_ai:'arena',
     treasury:'invest',trailers:'media',triads:'achieve',
-    universe:'media',wallet:'invest',council:'govern',hercules:'achieve',
+    universe:'cosmos',wallet:'invest',council:'govern',hercules:'achieve',
     'sovereign-ai':'arena','design-system':'govern','agent-network':'arena','design-showcase':'govern','design-lab':'govern',
     /* Navigation/IA-audit remediation: the 64 pages found reachable only via
        dashboard.html/intelligence.html's own quick-link grids, folded into the
        persistent sidebar by theme (REPOSITORY_AUDIT.md §9). */
-    affirmations:'life',body:'life',breath:'life',fasting:'life',gratitude:'life',habits:'life',journal:'life',mylife:'life',dreams:'life',mood:'life',nutrition:'life',oath:'life',physiology:'life',rituals:'life',sleep:'life',stoic:'life',targets:'life',water:'life',weekly:'life',workout:'life',expenses:'invest',wealth:'invest',contacts:'command',decisions:'command',missions:'command',network:'command',notes:'command',projects:'command',quotes:'command',time:'command',vision:'command',chronicle:'cosmos',dna:'cosmos',graph:'cosmos','graph-admin':'intel',map:'cosmos',mirror:'cosmos',oracle:'cosmos',realm:'cosmos',rune:'cosmos',tribe:'cosmos',atlas:'intel',cipher:'intel',codex:'intel',mindmap:'intel',nexus:'intel',pulse:'intel',sigma:'intel',signal:'intel',architect:'ascend',clarity:'ascend',flashcard:'ascend',focus:'ascend',forge:'ascend',library:'ascend',mentors:'ascend',principles:'ascend',reading:'ascend',skills:'ascend',vocabulary:'ascend','standing-dashboard':'ascend',maintenance:'govern',ops:'govern',queue:'arena',publications:'media','omega-platform-navigator':'govern',
-    'sovereign-core':'command'
+    affirmations:'life',body:'life',breath:'life',fasting:'life',gratitude:'life',habits:'life',journal:'life',mylife:'life',dreams:'life',mood:'life',nutrition:'life',oath:'life',physiology:'life',rituals:'life',sleep:'life',stoic:'life',targets:'life',water:'life',weekly:'life',workout:'life',expenses:'invest',wealth:'invest',contacts:'order',decisions:'command',missions:'command',network:'order',notes:'command',projects:'command',quotes:'command',time:'command',vision:'command',chronicle:'cosmos',dna:'cosmos',graph:'cosmos','graph-admin':'intel',map:'cosmos',mirror:'cosmos',oracle:'cosmos',realm:'cosmos',rune:'cosmos',tribe:'cosmos',atlas:'intel',cipher:'intel',codex:'intel',mindmap:'intel',nexus:'intel',pulse:'intel',sigma:'intel',signal:'intel',architect:'ascend',clarity:'ascend',flashcard:'ascend',focus:'ascend',forge:'ascend',library:'ascend',mentors:'ascend',principles:'ascend',reading:'ascend',skills:'ascend',vocabulary:'ascend','standing-dashboard':'ascend',maintenance:'govern',ops:'govern',queue:'arena',publications:'media','omega-platform-navigator':'govern',
+    'sovereign-core':'identity'
   };
 
   var SECTIONS=[
-    {key:'command', icon:'\u2316', label:'COMMAND', href:'/dashboard.html',  col:'#C9A84C',
+    {key:'command', icon:'\u2316', label:'COMMAND', href:'/dashboard.html', col:'#C9A84C',
      sub:[['gateway','GATEWAY','/gateway.html'],['dashboard','HOME','/dashboard.html'],['command-center','COMMAND CENTER','/command-center.html','folded'],['beacon','BEACON','/beacon.html','folded'],
           ['search','SEARCH','/search.html','folded'],['data-observatory','DATA OBSERVATORY','/data-observatory.html','folded'],['notifications','NOTIFICATIONS','/notifications.html','folded'],['chatbot','CONCIERGE','/chatbot.html','folded'],
-          ['guide','GUIDE','/guide.html'],['world','OMEGA WORLD','/world.html'],['world-atlas','CIVILIZATION ATLAS','/world-atlas.html','folded'],['eternity','CONTINUITY','/eternity.html','folded'],['replay','REPLAY','/replay.html','folded'],['evidence','EVIDENCE GRAPH','/evidence.html'],['points','SOVEREIGN POINTS','/points.html','folded'],['command','COMMAND BRIEF','/command.html','folded'],
-          ['contacts','CONTACTS','/contacts.html','folded'],['decisions','DECISIONS','/decisions.html','folded'],['missions','MISSIONS','/missions.html'],['recovery','RECOVERY','/recovery.html','folded'],
-          ['network','NETWORK','/network.html','folded'],['notes','NOTES','/notes.html','folded'],['projects','PROJECTS','/projects.html'],
-          ['quotes','WISDOM','/quotes.html','folded'],['time','TIME TRACKER','/time.html','folded'],['vision','VISION BOARD','/vision.html','folded'],['sovereign-core','SOVEREIGN COMMAND CORE','/sovereign-core.html']]},
+          ['guide','GUIDE','/guide.html'],['eternity','CONTINUITY','/eternity.html','folded'],['replay','REPLAY','/replay.html','folded'],['evidence','EVIDENCE GRAPH','/evidence.html'],['points','SOVEREIGN POINTS','/points.html','folded'],['command','COMMAND BRIEF','/command.html','folded'],
+          ['decisions','DECISIONS','/decisions.html','folded'],['missions','MISSIONS','/missions.html'],['recovery','RECOVERY','/recovery.html','folded'],['notes','NOTES','/notes.html','folded'],['projects','PROJECTS','/projects.html'],
+          ['quotes','WISDOM','/quotes.html','folded'],['time','TIME TRACKER','/time.html','folded'],['vision','VISION BOARD','/vision.html','folded']]},
     {key:'identity',icon:'\u25C8', label:'IDENTITY', href:'/profile.html', col:'#00E5FF',
-     sub:[['identity-alias-1','IDENTITY HUB','/profile.html#identity','folded'],['profile','PROFILE','/profile.html'],['life','Ω LIFE','/life.html','folded'],['personal-context','PERSONAL CONTEXT','/life.html#personal-context','folded'],['passport-alias-1','PASSPORT','/profile.html#passport','folded'],
-          ['kyc-alias-1','KYC VERIFY','/profile.html#kyc','folded'],['character-alias-1','CHARACTER','/profile.html#character','folded'],['portfolio-alias-1','PORTFOLIO','/profile.html#portfolio','folded'],['settings','SETTINGS','/profile.html#settings','folded'],['security','SECURITY','/security.html','folded']]},
+     sub:[['identity-alias-1','IDENTITY HUB','/profile.html#identity','folded'],['profile','PROFILE','/profile.html'],['personal-context','PERSONAL CONTEXT','/life.html#personal-context','folded'],['passport-alias-1','PASSPORT','/profile.html#passport','folded'],
+          ['kyc-alias-1','KYC VERIFY','/profile.html#kyc','folded'],['character-alias-1','CHARACTER','/profile.html#character','folded'],['settings','SETTINGS','/profile.html#settings','folded'],['security','SECURITY','/security.html','folded'],
+          ['credentials','CREDENTIALS','/credentials.html','folded'],['membership','MEMBERSHIP','/membership.html','folded'],['charter','CHARTER','/charter.html','folded'],['sigil','SIGIL','/sigil.html','folded'],['sovereign-core','SOVEREIGN COMMAND CORE','/sovereign-core.html','owner']]},
     {key:'ascend',  icon:'▲', label:'ASCEND',   href:'/ascend.html',col:'#E86A3A',
      sub:[['ascend','GROW HOME','/ascend.html'],['ascension-alias-1','ASCENSION MAP','/honors.html#ascension','folded'],['matrix','THE MATRIX','/matrix.html','folded'],['triads-alias-1','12 TRIADS','/matrix.html#triads','folded'],['grid-alias-1','THE GRID','/matrix.html#grid','folded'],['charter-alias-1','CHARTER','/matrix.html#charter','folded'],['achievements-alias-1','MY RECORD','/honors.html#record','folded'],
-          ['standing-dashboard','STANDING DASHBOARD','/standing-dashboard.html','folded'],
-          ['academy','ACADEMY','/academy.html'],['courses','COURSES','/courses.html'],['exam','EXAMINATION','/exam.html','folded'],['gaming','GAMES & MASTERY','/gaming.html'],['game-nine-gates','NINE GATES','/game-nine-gates.html','folded'],
-          ['contributions','CONTRIBUTIONS','/contributions.html','folded'],['evolution','EVOLUTION','/evolution.html'],
-          ['architect','ARCHITECT','/architect.html','folded'],['clarity','CLARITY','/clarity.html','folded'],['flashcard','FLASHCARDS','/flashcard.html','folded'],
-          ['focus','DEEP WORK','/focus.html'],['forge','FORGE','/forge.html'],['library','LIBRARY','/library.html','folded'],
-          ['mentors','MENTORS','/mentors.html','folded'],['principles','PRINCIPLES','/principles.html','folded'],['reading','READING LIST','/reading.html','folded'],
+          ['standing-dashboard','STANDING DASHBOARD','/standing-dashboard.html','folded'],['academy','ACADEMY','/academy.html'],['courses','COURSES','/courses.html'],['exam','EXAMINATION','/exam.html','folded'],
+          ['contributions','CONTRIBUTIONS','/contributions.html','folded'],['evolution','EVOLUTION','/evolution.html'],['architect','ARCHITECT','/architect.html','folded'],['clarity','CLARITY','/clarity.html','folded'],['flashcard','FLASHCARDS','/flashcard.html','folded'],
+          ['focus','DEEP WORK','/focus.html'],['forge','FORGE','/forge.html'],['library','LIBRARY','/library.html','folded'],['mentors','MENTORS','/mentors.html','folded'],['principles','PRINCIPLES','/principles.html','folded'],['reading','READING LIST','/reading.html','folded'],
           ['skills','SKILLS','/skills.html'],['vocabulary','VOCABULARY','/vocabulary.html','folded']]},
     {key:'cosmos',  icon:'\u2609', label:'COSMOS',   href:'/cosmos.html',   col:'#AB82F2',
-     /* ORRERY folds signs, gods, elements, agents, gates and houses into one
-        wheel. A 4th field 'folded' keeps an entry in search (Ctrl/Cmd K), the
-        owner deck and the reachability gate, but out of the sidebar and the
-        mobile drawer: the wheel is the door, its facets deep-link here. */
+     /* Universe owns the worlds, characters, games and celestial knowledge. */
      sub:[['orrery','ORRERY','/orrery.html'],['cosmos','UNIVERSE HOME','/cosmos.html'],['cosmic-ledger','SOLAR SYSTEM LEDGER','/cosmic-ledger.html','folded'],['sculpture','SCULPTURE HALL','/sculpture.html','folded'],['realms','18 REALMS','/realms.html','folded'],
-          ['horoscope','HOROSCOPE','/horoscope.html'],['agents','AGENTS','/agents.html'],['elements','THE NINE ELEMENTS','/elements.html'],
-          ['pantheons','PANTHEONS','/pantheons.html'],['gates-alias-1','12 GATES','/elements.html#gates','folded'],['houses','ASTRAL HOUSES','/houses.html'],
-          ['kings-alias-1','28 KINGS','/elements.html#kings','folded'],['chronicle','CHRONICLE','/chronicle.html','folded'],['dna','SOVEREIGN DNA','/dna.html','folded'],
-          ['graph','CONSTELLATION GRAPH','/graph.html','folded'],['map','STAR MAP','/map.html','folded'],['mirror','SOVEREIGN MIRROR','/mirror.html','folded'],
-          ['oracle','ORACLE','/oracle.html'],['realm','REALM','/realm.html','folded'],['rune','RUNES','/rune.html','folded'],
-          ['tribe','TRIBE','/tribe.html','folded']]},
+          ['horoscope','HOROSCOPE','/horoscope.html'],['agents','AGENTS','/agents.html'],['elements','THE NINE ELEMENTS','/elements.html'],['pantheons','PANTHEONS','/pantheons.html'],['gates-alias-1','12 GATES','/elements.html#gates','folded'],
+          ['houses','ASTRAL HOUSES','/houses.html'],['kings-alias-1','28 KINGS','/elements.html#kings','folded'],['chronicle','CHRONICLE','/chronicle.html','folded'],['dna','SOVEREIGN DNA','/dna.html','folded'],['graph','CONSTELLATION GRAPH','/graph.html','folded'],
+          ['map','STAR MAP','/map.html','folded'],['mirror','SOVEREIGN MIRROR','/mirror.html','folded'],['oracle','ORACLE','/oracle.html'],['realm','REALM','/realm.html','folded'],['rune','RUNES','/rune.html','folded'],['tribe','TRIBE','/tribe.html','folded'],
+          ['world','OMEGA WORLD','/world.html'],['world-atlas','CIVILIZATION ATLAS','/world-atlas.html','folded'],['worlds','WORLDS','/worlds.html'],['universe','UNIVERSE','/universe.html','folded'],['characters','CHARACTERS','/characters.html'],
+          ['celestial-covenants','CELESTIAL COVENANTS','/celestial-covenants.html','folded'],['gaming','GAMES','/gaming.html'],['game-nine-gates','NINE GATES','/game-nine-gates.html','folded'],
+          ['game-origins','ORIGINS SLICE 0','/game-origins.html'],['game-origins-bridge','TWO-HAND BRIDGE','/game-origins-bridge.html'],['game-zodiac-wars','ZODIAC WARS: ASCENSION','/game-zodiac-wars.html'],
+          ['game-twelve-coins','TWELVE COINS','/game-twelve-coins.html'],['game-omega-civilization','CIVILIZATION 91717','/game-omega-civilization.html'],['game-last-galactic-empire','LAST GALACTIC EMPIRE','/game-last-galactic-empire.html']]},
     {key:'vault',   icon:'\u03A9', label:'VAULT',    href:'/vault.html',    col:'#C9A84C',
      sub:[['vault','MONEY HOME','/vault.html'],['treasury-alias-1','RESERVE','/vault.html#reserve','folded'],['wallet-alias-1','WALLET','/vault.html#wallet','folded'],
           ['blockchain','BLOCKCHAIN','/blockchain.html','folded'],['billing','BILLING','/subscriptions.html#payments','folded'],['subscriptions','SUBSCRIPTIONS','/subscriptions.html'],
@@ -105,25 +100,19 @@
           ['advertising','ADVERTISING','/advertising.html'],['ad-network','AD NETWORK','/ad-network.html','folded'],['sovereign-covenant','COVENANT','/sovereign-covenant.html','owner']]},
     {key:'order',   icon:'\u22D4', label:'ORDER',    href:'/order.html',   col:'#D9B86A',
      sub:[['order','PEOPLE HOME','/order.html'],['family','FAMILY','/family.html'],['bloodline-alias-1','BLOODLINE','/family.html#bloodline','folded'],['heritage-alias-1','HERITAGE','/family.html#heritage','folded'],
-          ['hall','HALL OF THE ORDER','/hall.html'],['sovereigns','SOVEREIGNS','/sovereigns.html'],['factions','FACTIONS','/factions.html'],
-          ['city','CITY','/city.html'],['approvals','APPROVALS','/approvals.html','owner'],['interface-omni','CONTROL DECK','/interface-omni.html','folded']]},
+          ['hall','HALL OF THE ORDER','/hall.html'],['sovereigns','SOVEREIGNS','/sovereigns.html'],['factions','FACTIONS','/factions.html'],['city','CITY','/city.html'],
+          ['contacts','CONTACTS','/contacts.html','folded'],['network','NETWORK','/network.html','folded'],['heritage','HERITAGE','/heritage.html','folded'],['bloodline','BLOODLINE','/bloodline.html','folded'],
+          ['approvals','APPROVALS','/approvals.html','owner'],['interface-omni','CONTROL DECK','/interface-omni.html','folded']]},
     {key:'life', icon:'\u2665', label:'LIFE', href:'/life.html', col:'#00E5FF',
      sub:[['life','LIFE HOME','/life.html'],['body','BODY','/body.html','folded'],['physiology','PHYSIOLOGY','/physiology.html'],['workout','WORKOUT','/workout.html','folded'],['nutrition','NUTRITION','/nutrition.html'],['sleep','SLEEP','/sleep.html','folded'],['mood','MOOD','/mood.html','folded'],['breath','BREATHWORK','/breath.html','folded'],['habits','HABITS','/habits.html','folded'],['journal','JOURNAL','/journal.html'],['dreams','GOALS & DREAMS','/dreams.html'],['mylife','MY LIFE','/mylife.html'],['rituals','RITUALS','/rituals.html'],['fasting','FASTING','/fasting.html','folded'],['targets','GOALS & TARGETS','/targets.html'],['weekly','WEEKLY REVIEW','/weekly.html'],['affirmations','AFFIRMATIONS','/affirmations.html','folded'],['gratitude','GRATITUDE','/gratitude.html','folded'],['oath','OATH','/oath.html'],['stoic','STOIC PRACTICE','/stoic.html','folded'],['water','HYDRATION','/water.html','folded']]},
     {key:'services',icon:'\u2726', label:'SERVICES', href:'/services.html',col:'#3fb27f',
      sub:[['services','ALL SERVICES','/services.html'],['consultancy','CONSULTANCY','/consultancy.html'],['contracts','COMMISSIONS','/contracts.html'],
-          ['publishing','PUBLISHING','/publishing.html'],['studio','PRODUCTION STUDIO','/studio.html'],['creation-studio','CREATION STUDIO','/creation-studio.html','folded'],
-          ['project-studio','PROJECT STUDIO','/project-studio.html','folded'],['creator','IDEA FORGE','/creator.html','folded'],['marketing','MARKETING','/marketing.html'],
-          ['news','NEWS INTELLIGENCE','/news.html','folded'],['social','SOCIAL HUB','/social.html'],['events','EVENTS','/events.html'],['travel','TRAVEL','/travel.html','folded'],
-          ['health','HEALTH SERVICE','/health.html','folded']]},
-    {key:'intel',   icon:'\u25CF', label:'INTEL',    href:'/intel.html',col:'#AB82F2',
+          ['marketing','MARKETING','/marketing.html'],['social','SOCIAL HUB','/social.html'],['events','EVENTS','/events.html'],['travel','TRAVEL','/travel.html','folded'],['health','HEALTH SERVICE','/health.html','folded']]},
+    {key:'intel',   icon:'\u25CF', label:'INTELLIGENCE',    href:'/intel.html',col:'#00E5FF',
      sub:[['insight','INSIGHT','/insight.html'],['research','RESEARCH','/research.html'],['prediction','ORACLE PREDICTION','/prediction.html'],['intelligence','INTELLIGENCE','/intelligence.html'],['personal-intelligence','PERSONAL INTELLIGENCE','/personal-intelligence.html'],
-          ['automation','AUTOMATION','/automation.html'],['compliance','COMPLIANCE','/compliance.html'],
-          ['graph-admin','GRAPH ADMIN','/graph-admin.html','folded'],
-          
-          ['horoscope-page','HOROSCOPE','/horoscope.html','folded'],['atlas','ATLAS','/atlas.html','folded'],['cipher','CIPHER','/cipher.html','folded'],
-          ['codex','CODEX','/codex.html','folded'],['mindmap','MIND MAP','/mindmap.html','folded'],['nexus','NEXUS','/nexus.html','folded'],
-          ['pulse','PULSE','/pulse.html','folded'],['sigma','SIGMA PROTOCOL','/sigma.html','folded'],['signal','SIGNAL INTEL','/signal.html','folded'],['intel','INTEL WORKSPACE','/intel.html']]},
-    /* ── EXTENDED SECTIONS — deployed-page coverage ─────────────── */
+          ['automation','AUTOMATION','/automation.html'],['compliance','COMPLIANCE','/compliance.html'],['graph-admin','GRAPH ADMIN','/graph-admin.html','folded'],['news','NEWS INTELLIGENCE','/news.html','folded'],
+          ['atlas','ATLAS','/atlas.html','folded'],['cipher','CIPHER','/cipher.html','folded'],['codex','CODEX','/codex.html','folded'],['mindmap','MIND MAP','/mindmap.html','folded'],['nexus','NEXUS','/nexus.html','folded'],
+          ['pulse','PULSE','/pulse.html','folded'],['sigma','SIGMA PROTOCOL','/sigma.html','folded'],['signal','SIGNAL INTEL','/signal.html','folded'],['intel','INTELLIGENCE WORKSPACE','/intel.html']]},
     {key:'arena',  icon:'\u25CF', label:'ARENA',   href:'/sovereign-ai.html',col:'#AB82F2',
      sub:[['sovereign-ai','AI COMMAND','/sovereign-ai.html'],['agent-network','AGENT NETWORK','/agent-network.html'],['analytics','ANALYTICS','/analytics.html'],
           ['queue','SOVEREIGN QUEUE','/queue.html'],['simulation-arena','SIMULATION ARENA','/arena.html']]},
@@ -148,10 +137,11 @@
           ['identity','IDENTITY','/identity.html','folded'],['passport','PASSPORT','/passport.html'],['kyc','KYC','/kyc.html','folded'],
           ['credentials','CREDENTIALS','/credentials.html','folded'],['charter','CHARTER','/charter.html'],['sigil','SIGIL','/sigil.html'],
           ['membership','MEMBERSHIP','/membership.html']]},
-    {key:'media',  icon:'\u25B6', label:'MEDIA',   href:'/media.html',       col:'#AB82F2',
-     sub:[['media','CREATIVE UNIVERSE','/media.html'],['movies','WATCH','/movies.html'],['characters','CHARACTERS','/characters.html'],['saga','THE TWELVE GATES','/saga.html'],['manga','MANGA: EPISODE 1','/manga.html'],
-          ['series','SERIES','/series.html','folded'],['trailers','TRAILERS','/trailers.html','folded'],['universe','UNIVERSE','/universe.html','folded'],
-          ['feed','ACTIVITY FEED','/feed.html'],['publications','PUBLICATIONS','/publications.html'],['visual-atlas','VISUAL ATLAS','/visual-atlas.html'],['celestial-covenants','CELESTIAL COVENANTS','/celestial-covenants.html'],['game-origins','ORIGINS SLICE 0','/game-origins.html'],['game-origins-bridge','TWO-HAND BRIDGE','/game-origins-bridge.html'],['game-zodiac-wars','ZODIAC WARS: ASCENSION','/game-zodiac-wars.html'],['game-twelve-coins','TWELVE COINS','/game-twelve-coins.html'],['game-omega-civilization','CIVILIZATION 91717','/game-omega-civilization.html'],['game-last-galactic-empire','LAST GALACTIC EMPIRE','/game-last-galactic-empire.html'],['worlds','WORLDS','/worlds.html'],['studio-library','STUDIO LIBRARY','/studio-library.html'],['nine-gates-film','THE GATEKEEPER: FIRST SIGNAL','/nine-gates-film.html','folded']]},
+    {key:'media',  icon:'\u25B6', label:'STUDIOS',   href:'/media.html',       col:'#E86A3A',
+     sub:[['media','STUDIO HOME','/media.html'],['movies','WATCH','/movies.html'],['saga','THE TWELVE GATES','/saga.html'],['manga','MANGA: EPISODE 1','/manga.html'],
+          ['series','SERIES','/series.html','folded'],['trailers','TRAILERS','/trailers.html','folded'],['feed','ACTIVITY FEED','/feed.html'],['publications','PUBLICATIONS','/publications.html'],
+          ['visual-atlas','VISUAL ATLAS','/visual-atlas.html'],['studio-library','STUDIO LIBRARY','/studio-library.html'],['nine-gates-film','THE GATEKEEPER: FIRST SIGNAL','/nine-gates-film.html','folded'],
+          ['publishing','PUBLISHING','/publishing.html'],['studio','PRODUCTION STUDIO','/studio.html'],['creation-studio','CREATION STUDIO','/creation-studio.html','folded'],['project-studio','PROJECT STUDIO','/project-studio.html','folded'],['creator','IDEA FORGE','/creator.html','folded']]},
     
   ];
 
@@ -197,7 +187,7 @@
       '.on-item:hover .on-icon,.on-icon.on-active{background:rgba(201,168,76,0.07);border-color:rgba(201,168,76,0.25)}',
       '.on-icon.on-active{box-shadow:0 0 10px rgba(201,168,76,0.15)}',
       '.on-glyph{font-size:16px;line-height:1;transition:transform .2s}',
-      /* Seven picture doors. A door is one tap to its page; the hover lists stay only on the system sections behind MORE. */
+      /* Eight picture doors. A door is one tap to its workspace; specialist links stay inside the relevant door. */
       '#omega-side .on-door .on-tip{display:none}',
       '#omega-side .on-door .on-icon{padding:3px 4px}',
       '#omega-side .on-art{width:40px;height:40px;border-radius:12px;object-fit:cover;border:1px solid rgba(201,168,76,.28);transition:transform .2s,border-color .2s}',
@@ -417,7 +407,7 @@
 
   /* A door's page, and each section page grouped under a door, opens on its picture. Pages that already
      open on a picture (.ohead) are left alone; HOME keeps its own sky. */
-  var DOOR_ART={identity:'sovereign-leo',life:'warden-cancer',ascend:'tutor-aquarius',vault:'merchant-taurus',order:'scout-gemini',
+  var DOOR_ART={identity:'sovereign-leo',life:'warden-cancer',intel:'tutor-aquarius',ascend:'tutor-aquarius',vault:'merchant-taurus',order:'scout-gemini',
     cosmos:'oracle-scorpio',achieve:'historian-pisces',arena:'sentinel-aries',invest:'analyst-capricorn',services:'proxy-libra',
     media:'beacon-sagittarius',archive:'auditor-virgo'};
   /* Module pages behind a door carry the same art as a slimmer strip, so every page says which door it is in.
@@ -455,10 +445,8 @@
   /* Route specialist navigation through its owning domain workspace.
      The original route remains available inside the workspace and by direct URL. */
   var HUB_ROUTE_BY_SECTION={
-    command:'/dashboard.html',identity:'/profile.html',ascend:'/ascend.html',
-    cosmos:'/cosmos.html',vault:'/vault.html',order:'/order.html',life:'/life.html',
-    services:'/services.html',intel:'/intel.html',arena:'/sovereign-ai.html',
-    govern:'/govern.html',invest:'/invest.html',achieve:'/achieve.html',media:'/media.html'
+    command:'/dashboard.html',identity:'/profile.html',life:'/life.html',intel:'/intel.html',
+    cosmos:'/cosmos.html',vault:'/vault.html',order:'/order.html',media:'/media.html'
   };
   var HUB_SEPARATE_ROUTE_STEMS={
     '404':1,'500':1,offline:1,maintenance:1,login:1,signup:1,
@@ -562,25 +550,26 @@
      sections, so every page keeps its accent, hero and URL. A door keeps its head section's key, label and
      translation. Each merged door lists at most eight entries (GROUP_COMPACT) so merging does not lengthen the
      tooltips. To undo: render from SECTIONS instead of GROUPS. */
-  var GROUP_OF={identity:'identity',archive:'identity',
-                ascend:'ascend',achieve:'ascend',arena:'ascend',
-                cosmos:'cosmos',media:'cosmos',
-                vault:'vault',invest:'vault',services:'vault'};
+  var GROUP_OF={identity:'identity',govern:'identity',
+                ascend:'intel',achieve:'intel',arena:'intel',
+                vault:'vault',invest:'vault',services:'order'};
   function groupOf(k){return GROUP_OF[k]||k;}
   var GROUP_COMPACT={
-    identity:['profile','settings','security','membership'],
+    identity:['profile','settings','security','sovereign-core','credentials','membership'],
     life:['life','mylife','dreams','habits','journal'],
-    ascend:['ascend','academy','courses','focus','achievements-alias-1'],
-    cosmos:['cosmos','horoscope','media','movies'],
-    vault:['vault','wallet','expenses','portfolio','subscriptions']
+    intel:['intel','ascend','academy','courses','focus','contributions','evolution','ladder'],
+    cosmos:['cosmos','orrery','world-atlas','gaming','elements','horoscope','characters'],
+    vault:['vault','wallet','expenses','portfolio','subscriptions','marketplace'],
+    order:['order','family','contacts','network','consultancy','social','travel'],
+    media:['media','movies','series','trailers','publications','visual-atlas','studio-library']
   };
   /* PLAIN WORDS ON THE DOORS (draft, 2026-11-14; seven doors, see DOOR_LABEL). Two independent reviewers said the menu was hard to read:
      COMMAND, ASCEND, VAULT and ORDER are brand names, so a newcomer has to click each one to learn what it holds.
      The dock, its tooltip heading and the phone drawer now say what the door is FOR. Only these labels change:
      SECTIONS, PS, OmegaAxis, every page's own hero and every URL keep the section names. To undo: delete
      DOOR_LABEL (the doors fall back to their section label and nav_sec_ key). */
-  var DOOR_LABEL={command:'HOME',identity:'ME',life:'LIFE',ascend:'GROW',vault:'MONEY',order:'PEOPLE',cosmos:'UNIVERSE'};
-  var DOOR_I18N={command:'nav_door_command',identity:'nav_door_identity',life:'nav_door_life',ascend:'nav_door_ascend',vault:'nav_door_vault',order:'nav_door_order',cosmos:'nav_sec_universe'};
+  var DOOR_LABEL={command:'HOME',identity:'SOVEREIGN',life:'LIFE',intel:'INTELLIGENCE',cosmos:'UNIVERSE',vault:'WEALTH',order:'NETWORK',media:'STUDIOS'};
+  var DOOR_I18N={command:'nav_door_command',identity:'nav_door_sovereign',life:'nav_door_life',intel:'nav_door_intelligence',cosmos:'nav_sec_universe',vault:'nav_door_wealth',order:'nav_door_network',media:'nav_door_studios'};
   function doorOf(secKey){
     var g=groupOf(secKey),head=SECTIONS.filter(function(x){return x.key===g;})[0]||SECTIONS[0];
     return {key:g,label:DOOR_LABEL[g]||head.label,href:head.href,merged:g!==secKey};
@@ -598,18 +587,16 @@
     });});
     GROUPS.push({key:head.key,icon:head.icon,label:DOOR_LABEL[head.key]||head.label,lk:DOOR_I18N[head.key]||('nav_sec_'+head.key),col:head.col,href:head.href,sub:sub,compact:GROUP_COMPACT[g]});
   });
-  /* One order for the doors everywhere: the dock now reads HOME, ME, LIFE, GROW, MONEY, PEOPLE, UNIVERSE, the same order as the
-     six cards on the dashboard (omega-calm-home.js). Doors not listed keep their SECTIONS order after these. */
-  var DOOR_ORDER=['command','identity','life','ascend','vault','order','cosmos'];
+  /* One order for the doors everywhere: the dock now reads HOME, SOVEREIGN, LIFE, INTELLIGENCE, UNIVERSE, WEALTH, NETWORK, STUDIOS — the same eight destinations as the workspace map. Doors not listed keep their SECTIONS order after these. */
+  var DOOR_ORDER=['command','identity','life','intel','cosmos','vault','order','media'];
   GROUPS.sort(function(a,b){var ia=DOOR_ORDER.indexOf(a.key),ib=DOOR_ORDER.indexOf(b.key);return (ia<0?99:ia)-(ib<0?99:ib);});
   var ACTIVE_GROUP=groupOf(activeSection);
-  /* PROGRESSIVE DISCLOSURE. 15 sections and ~107 links on every page is more doors than a member can hold in
-     their head (measured 2026-11-02). The dock leads with the seven that carry the platform's purpose -- home,
-     growth, body, money, people, the cosmic identity, the profile -- and folds the other eight behind MORE.
+  /* PROGRESSIVE DISCLOSURE. Specialist sections are grouped into eight member-facing doors.
+     The dock leads with the eight primary destinations and keeps the Archive/system route behind MORE.
      Nothing is removed: the folded sections stay in search, the full menu, the phone drawer and the owner deck, and
      the section you are IN is always shown, so you never lose where you are. A member who wants everything taps
      MORE once; the choice is remembered (omega_nav_all). */
-  var CORE_SECTIONS=['command','identity','life','ascend','vault','order','cosmos'];
+  var CORE_SECTIONS=['command','identity','life','intel','cosmos','vault','order','media'];
   var NAV_ALL=false; try{NAV_ALL=localStorage.getItem('omega_nav_all')==='1';}catch(e){}
   var h='';
   h+='<div class="on-hb">';

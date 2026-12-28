@@ -45,7 +45,13 @@
     '/omega-ladder.js': 'OmegaLadder',
     '/omega-achieve-native.js': 'OmegaAchieveNative',
     '/omega-achieve-boot.js': '',
-    '/omega-ascend-native.js': ''
+    '/omega-ascend-native.js': '',
+    '/omega-mylife.js': '',
+    '/omega-mylife-overview.js': 'OmegaMyLifeOverview',
+    '/omega-mylife-daily.js': '',
+    '/omega-mylife-people.js': '',
+    '/omega-life-sky.js': 'OmegaSky',
+    '/omega-dreams.js': ''
   };
   var docCache = {};
   var extLoaded = {};
@@ -465,7 +471,7 @@
           stage.appendChild(holder);
         }
         function isNav(n) {
-          return n.nodeType === 1 && (n.tagName === 'SCRIPT' || n.tagName === 'ASIDE' || n.tagName === 'STYLE' || n.tagName === 'LINK' || n.tagName === 'NOSCRIPT' || /^omega-/.test(n.id || '') || /\bomega-/.test(typeof n.className === 'string' ? n.className : ''));
+          return n.nodeType === 1 && (n.hasAttribute('data-omega-panel-hide') || n.tagName === 'SCRIPT' || n.tagName === 'ASIDE' || n.tagName === 'STYLE' || n.tagName === 'LINK' || n.tagName === 'NOSCRIPT' || /^omega-/.test(n.id || '') || /\bomega-/.test(typeof n.className === 'string' ? n.className : ''));
         }
         Array.prototype.forEach.call(root.childNodes, function (n) {
           if (isNav(n)) return;

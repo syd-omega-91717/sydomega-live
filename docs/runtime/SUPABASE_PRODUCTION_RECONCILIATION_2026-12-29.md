@@ -115,7 +115,7 @@ The Supabase unified log stream showed:
 The log sweep also found avoidable anonymous RPC denials:
 - `get_platform_flag`: 144 anonymous POSTs returned 401; 98 authenticated POSTs returned 200. The public wrapper is intentionally authenticated-only because it can read arbitrary platform-setting keys.
 - `report_client_error`: 175 anonymous POSTs returned 401. The RPC security policy classifies it as member-authenticated, despite an older migration comment describing anonymous use.
-- `profiles`: anonymous HEAD/GET requests were denied; authenticated reads returned 200. The table contains private fields and its RLS policy limits authenticated reads to the member's own row or the platform owner. The 401s are the expected deny boundary, not a data leak.
+- `profiles`: anonymous HEAD/GET requests were denied; authenticated reads returned 200. The table contains private fields and its RLS policy limits authenticated reads to the member's own row or the platform owner. The global owner-deck waiting chip was issuing an unguarded `HEAD` count against `profiles`; it now checks for a session and confirms `is_owner` before issuing that count. Remaining unauthenticated probes are still denied by RLS; no public profile grant was added.
 
 **Code correction in this PR:** `omega-flags.js` now checks for an authenticated session before calling `get_platform_flag`; `bg.js` now skips `report_client_error` when signed out. This removes the avoidable anonymous RPC failures without broadening database grants or exposing private flags. A blocking test protects both guards.
 

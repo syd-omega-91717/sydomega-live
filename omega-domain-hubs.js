@@ -369,7 +369,7 @@
         var text=make('span','omega-domain-hub-module-content');
         text.appendChild(make('span','omega-domain-hub-module-name',humanize(row.page_id)));
         button.appendChild(text);
-        button.appendChild(make('span','omega-domain-hub-module-status',row.panelable?'IN WORKSPACE':'FULL PAGE'));
+        button.appendChild(make('span','omega-domain-hub-module-status '+(row.panelable?'is-in-workspace':'is-full-page'),row.panelable?'IN WORKSPACE':'FULL PAGE'));
         button.appendChild(make('span','omega-domain-hub-module-arrow',row.panelable?'↳':'↗'));
         button.addEventListener('click',function(){openModule(row);});
         results.appendChild(button);

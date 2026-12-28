@@ -391,9 +391,8 @@
     rail.id='omega-workspace';
     rail.className='omega-workspace';
     rail.setAttribute('aria-label',sec.label+' workspace navigation');
-    /* The trail starts at the DOOR the member clicked (HOME, ME, GROW...), not at the section's brand name:
-       the dock said GROW and this row said ASCEND. A section merged into a door (LIFE inside ME) keeps its
-       own step; a hub does not repeat itself as the current page. */
+    /* The trail starts at the visual door the member clicked (HOME, SOVEREIGN, INTELLIGENCE...), not the internal domain name.
+       A section merged into a door keeps its own step; a hub does not repeat itself as the current page. */
     var door=doorOf(sec.key),here=location.pathname,pathOf=function(u){return String(u).split('#')[0];};
     var home=document.createElement('a');
     home.className='ow-home';home.href=door.href;home.textContent='Ω '+door.label;
@@ -607,17 +606,14 @@
     });});
     GROUPS.push({key:head.key,icon:head.icon,label:DOOR_LABEL[head.key]||head.label,lk:DOOR_I18N[head.key]||('nav_sec_'+head.key),col:head.col,href:head.href,sub:sub,compact:GROUP_COMPACT[g]});
   });
-  /* One order for the doors everywhere: the dock now reads HOME, ME, LIFE, GROW, MONEY, PEOPLE, UNIVERSE, the same order as the
-     six cards on the dashboard (omega-calm-home.js). Doors not listed keep their SECTIONS order after these. */
+  /* One order everywhere: HOME, SOVEREIGN, LIFE, INTELLIGENCE, UNIVERSE, WEALTH, NETWORK, STUDIOS.
+     The dashboard shows the seven non-Home destinations on compact screens. */
   var DOOR_ORDER=['command','identity','life','intel','cosmos','vault','order','media'];
   GROUPS.sort(function(a,b){var ia=DOOR_ORDER.indexOf(a.key),ib=DOOR_ORDER.indexOf(b.key);return (ia<0?99:ia)-(ib<0?99:ib);});
   var ACTIVE_GROUP=groupOf(activeSection);
-  /* PROGRESSIVE DISCLOSURE. 15 sections and ~107 links on every page is more doors than a member can hold in
-     their head (measured 2026-11-02). The dock leads with the seven that carry the platform's purpose -- home,
-     growth, body, money, people, the cosmic identity, the profile -- and folds the other eight behind MORE.
-     Nothing is removed: the folded sections stay in search, the full menu, the phone drawer and the owner deck, and
-     the section you are IN is always shown, so you never lose where you are. A member who wants everything taps
-     MORE once; the choice is remembered (omega_nav_all). */
+  /* PROGRESSIVE DISCLOSURE. Fifteen domain sections are grouped into eight primary visual doors.
+     Archive remains secondary behind MORE. Nothing is deleted: specialist routes stay in search, the full menu,
+     the phone drawer and the owner deck; the active domain remains visible, and the choice is remembered. */
   var CORE_SECTIONS=['command','identity','life','intel','cosmos','vault','order','media'];
   var NAV_ALL=false; try{NAV_ALL=localStorage.getItem('omega_nav_all')==='1';}catch(e){}
   var h='';
@@ -692,7 +688,7 @@
 
   el.className='omega-side'+(NAV_ALL?' on-all':'');
   el.innerHTML=h;
-  /* The seven doors' pictures, in the order the doors were written. */
+  /* The eight primary doors' pictures, in the same order as the visual navigation. */
   var doorIcons=el.querySelectorAll('.on-door > a.on-icon');
   GROUPS.filter(function(x){return CORE_SECTIONS.indexOf(x.key)>-1;}).forEach(function(x,i){
     var img=document.createElement('img');img.className='on-art';img.src='/assets/nav/'+x.key+'.webp';img.alt='';img.width=44;img.height=44;
@@ -898,12 +894,12 @@
     ].join('');
     (document.head||document.documentElement).appendChild(mcs);
 
-    /* BOTTOM BAR - HOME, LIFE, GROW, MONEY + MENU. Same order as the dock and the dashboard cards; the other doors
-       (ME, PEOPLE, UNIVERSE, ...) are one tap away in MENU, which lists every door. Six items would not fit 360px. */
+    /* BOTTOM BAR - HOME, LIFE, INTELLIGENCE, WEALTH + MENU. The other visual doors
+       (SOVEREIGN, UNIVERSE, NETWORK, STUDIOS) remain one tap away in the drawer. */
     var MOB5=[
       {icon:'\u2302',label:DOOR_LABEL.command,lk:DOOR_I18N.command,href:'/dashboard.html',key:'command'},
       {icon:'\u2665\uFE0E',label:DOOR_LABEL.life,lk:DOOR_I18N.life,href:'/life.html',key:'life'},
-      {icon:'\u25B2',label:DOOR_LABEL.ascend,lk:DOOR_I18N.ascend,href:'/honors.html#ascension',key:'ascend'},
+      {icon:'\u25CE',label:DOOR_LABEL.intel,lk:DOOR_I18N.intel,href:'/intel.html',key:'intel'},
       {icon:'\u03A9',label:DOOR_LABEL.vault,lk:DOOR_I18N.vault,href:'/vault.html',key:'vault'},
       {icon:'\u2630',label:'MENU',key:'menu',isMenu:true},
     ];
@@ -913,7 +909,7 @@
     MOB5.forEach(function(m){
       var li=document.createElement('li');li.style.flex='1';
       var a=document.createElement('a');
-      a.className='mob-item'+(m.isMenu?' mob-menu-btn':m.key===activeSection?' m-on':'');
+      a.className='mob-item'+(m.isMenu?' mob-menu-btn':m.key===groupOf(activeSection)?' m-on':'');
       if(!m.isMenu){a.href=m.href;}else{a.href='#';}
       var mi=document.createElement('span');mi.className='mi';mi.textContent=m.icon;
       var ml=document.createElement('span');ml.className='ml';ml.textContent=m.label;if(m.lk)ml.setAttribute('data-i18n',m.lk);
@@ -1016,7 +1012,7 @@
       ds.appendChild(links);dsgrid.appendChild(ds);
     });
     drawer.appendChild(dsgrid);
-    /* Same rule as the desktop dock: the seven core sections first, the rest one tap away, the choice remembered. */
+    /* Same rule as the desktop dock: the eight primary doors first, Archive and specialist routes one tap away. */
     var dMore=document.createElement('button');dMore.type='button';dMore.id='drawer-more';dMore.className='drawer-more';
     dMore.innerHTML='<span class="dm-more" data-i18n="nav_more_sections">MORE SECTIONS</span><span class="dm-less" data-i18n="nav_fewer_sections">FEWER SECTIONS</span>';
     dMore.setAttribute('aria-expanded',NAV_ALL?'true':'false');

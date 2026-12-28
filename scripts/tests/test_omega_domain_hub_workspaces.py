@@ -170,7 +170,7 @@ class OmegaDomainHubWorkspaces(unittest.TestCase):
         self.assertIn(gate, self.bootstrap)
         self.assertLess(
             self.bootstrap.index(gate),
-            self.bootstrap.index("omega-domain-hub.css?v=20261217-hubs-v2"),
+            self.bootstrap.index("omega-domain-hub.css?v=20261228-panels-v3"),
         )
 
     def test_embedded_routes_keep_same_origin_session_and_permission_runtime(self):

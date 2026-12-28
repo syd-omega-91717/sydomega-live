@@ -1379,5 +1379,20 @@
   "sky_area_creating": "الإبداع",
   "sky_area_myself": "نفسي",
   "nav_door_intelligence": "الذكاء",
-  "nav_door_studios": "الاستوديوهات"
+  "nav_door_studios": "الاستوديوهات",
+  "pc_constellation_sign_in": "سجّل الدخول لعرض خريطتك الخاصة",
+  "pc_constellation_unavailable": "السياق الشخصي غير متاح",
+  "pc_constellation_empty": "أضف أول سجل إلى سياقك",
+  "pc_constellation_add": "إضافة سياق",
+  "pc_constellation_private_view": "السياق الخاص",
+  "pc_constellation_heading": "خريطة السياق الشخصي",
+  "pc_constellation_edit": "تعديل السياق",
+  "pc_constellation_aria": "خريطة مرئية لسياقك الخاص",
+  "pc_constellation_records": "سجلات",
+  "pc_constellation_connections": "روابط ظاهرة",
+  "pc_constellation_showing": "يعرض",
+  "pc_kind_family_context": "سياق العائلة",
+  "pc_kind_friend_context": "سياق الأصدقاء",
+  "pc_kind_health_context": "سياق صحي",
+  "pc_kind_financial_context": "سياق مالي"
 }

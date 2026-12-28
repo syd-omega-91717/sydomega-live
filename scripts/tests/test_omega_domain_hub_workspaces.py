@@ -317,16 +317,16 @@ class OmegaDomainHubWorkspaces(unittest.TestCase):
         start = workspace_source.index("var PANELS={")
         end = workspace_source.index("};", start)
         curated = set()
-        for values in re.findall(r"'/[^']+\\.html':'([^']*)'", workspace_source[start:end]):
+        for values in re.findall(r"'/[^']+\.html':'([^']*)'", workspace_source[start:end]):
             curated.update(values.split())
-        life_match = re.search(r"data-omega-panels='(\\[.*?\\])'", life)
+        life_match = re.search(r"data-omega-panels='(\[.*?\])'", life)
         self.assertIsNotNone(life_match, "Life's existing tab registry must remain the source for Life tools")
         curated.update(tab[0] for tab in json.loads(life_match.group(1)))
 
-        protected_match = re.search(r"var PROTECTED_ROUTE_STEMS=\\{(.*?)\\};", self.runtime, re.S)
+        protected_match = re.search(r"var PROTECTED_ROUTE_STEMS=\{(.*?)\};", self.runtime, re.S)
         self.assertIsNotNone(protected_match)
         protected = {a or b for a, b in re.findall(
-            r"(?:'([^']+)'|([a-zA-Z0-9_-]+))\\s*:\\s*1", protected_match.group(1)
+            r"(?:'([^']+)'|([a-zA-Z0-9_-]+))\s*:\s*1", protected_match.group(1)
         )}
         section_by_path = {hub["path"].lstrip("/"): hub["section"] for hub in self.matrix["hubs"]}
         hub_stems = {Path(hub["path"]).stem for hub in self.matrix["hubs"]}

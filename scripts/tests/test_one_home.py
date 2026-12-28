@@ -31,7 +31,7 @@ class OneHomeTest(unittest.TestCase):
     def test_primary_workspace_count_is_eight(self):
         src = read('omega-single-page-workspaces.js')
         block = src[src.index('var WORKSPACES={'):src.index('};', src.index('var WORKSPACES={'))]
-        hubs = re.findall(r"'(/[a-z-]+\\.html)':\\[", block)
+        hubs = re.findall(r"'(/[a-z-]+\.html)':\[", block)
         self.assertEqual(len(hubs), 8, 'the member-facing workspace map must have eight primary hubs')
 
     def test_workspace_modules_are_unique(self):

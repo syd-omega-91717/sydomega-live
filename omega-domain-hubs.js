@@ -137,18 +137,20 @@
       var existing=Array.prototype.slice.call(document.querySelectorAll('script[src]')).filter(function(script){
         try{return new URL(script.src,window.location.href).pathname.endsWith('/omega-panels.js');}catch(error){return false;}
       })[0];
-      var settled=false;
+      var settled=false,timer=window.setTimeout(fail,12000);
       function done(){
         if(settled)return;
-        if(window.OmegaPanels&&typeof window.OmegaPanels.open==='function'){settled=true;resolve(window.OmegaPanels);}
-        else{settled=true;reject(new Error('OmegaPanels did not initialize'));}
+        if(window.OmegaPanels&&typeof window.OmegaPanels.open==='function'){
+          settled=true;window.clearTimeout(timer);resolve(window.OmegaPanels);
+        }else fail();
       }
-      function fail(){if(!settled){settled=true;reject(new Error('OmegaPanels failed to load'));}}
+      function fail(){
+        if(!settled){settled=true;window.clearTimeout(timer);reject(new Error('OmegaPanels failed to initialize'));}
+      }
       if(existing){
         existing.addEventListener('load',done,{once:true});
         existing.addEventListener('error',fail,{once:true});
         if(window.OmegaPanels&&typeof window.OmegaPanels.open==='function')done();
-        window.setTimeout(function(){if(!settled)done();},0);
         return;
       }
       var script=document.createElement('script');
@@ -264,7 +266,7 @@
     }
     function clearPanelHost(){
       if(window.OmegaPanels&&typeof window.OmegaPanels.close==='function')window.OmegaPanels.close(panelHost);
-      clear(panelHost);
+      else clear(panelHost);
     }
     function scrollPanelHash(hash){
       var id=String(hash||'').replace(/^#/,'');
@@ -315,32 +317,24 @@
       openLink.href=url.pathname+url.search+url.hash;
       updateButtons();
       if(row.panelable&&openLifeTab(row,moduleQuery))return;
+      if(!row.panelable){
+        if(fromAddress)window.location.replace(openLink.href);
+        else window.location.assign(openLink.href);
+        return;
+      }
 
       activeLifeTab=false;
       view.hidden=false;
       view.classList.add('is-open');
       overview.hidden=false;
+      openLink.hidden=true;
       root.classList.add('omega-domain-hub-view-active');
       document.body.classList.add('omega-hub-view-active');
-      panelHost.replaceChildren();
-      if(!row.panelable){
-        openLink.hidden=false;
-        panelHost.appendChild(make('p','omega-domain-hub-standalone-note','This tool remains a full-page destination.'));
-        updateAddress(row.path,moduleQuery,moduleHash);
-        if(fromAddress){window.location.replace(openLink.href);return;}
-        view.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
-        return;
-      }
-      openLink.hidden=true;
       updateAddress(row.path,moduleQuery,moduleHash);
       ensureOmegaPanels().then(function(api){
         return api.open(openLink.href,panelHost,{key:row.page_id,label:humanize(row.page_id),scroll:false});
       }).then(function(){scrollPanelHash(moduleHash);})
-        .catch(function(){
-          openLink.hidden=false;
-          clear(panelHost);
-          panelHost.appendChild(make('p','omega-domain-hub-standalone-note','This tool could not load in the workspace. Use OPEN FULL PAGE.'));
-        });
+        .catch(function(){openLink.hidden=false;});
       view.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
     }
     function closeModule(){

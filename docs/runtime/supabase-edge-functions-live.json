@@ -194,9 +194,10 @@
       "provider_observed_at": "2026-12-28T22:59:07.889Z",
       "provider_updated_at": "2026-12-21T14:01:11.318Z",
       "repository_files_blob_sha": {
-        "index.ts": "9f7d76626e1a55f9d4bd625c75fbd7bd6248f60c"
+        "index.ts": "9f7d76626e1a55f9d4bd625c75fbd7bd6248f60c",
+        "../_shared/provider-egress.mjs": "c02a9c49b3e379c0b5ba91fadfde868fb6dfb790"
       },
-      "verification_scope": "ENTRYPOINT_ONLY"
+      "verification_scope": "ENTRYPOINT_AND_DECLARED_DEPENDENCIES"
     },
     "omega-knowledge-embedding-worker": {
       "state": "DEPLOYED",
@@ -209,9 +210,10 @@
       "provider_observed_at": "2026-12-28T22:59:07.889Z",
       "provider_updated_at": "2026-12-21T14:01:11.318Z",
       "repository_files_blob_sha": {
-        "index.ts": "8ac86be1260510b64f611eaa9a676c2b78eac173"
+        "index.ts": "8ac86be1260510b64f611eaa9a676c2b78eac173",
+        "../_shared/provider-egress.mjs": "c02a9c49b3e379c0b5ba91fadfde868fb6dfb790"
       },
-      "verification_scope": "ENTRYPOINT_ONLY"
+      "verification_scope": "ENTRYPOINT_AND_DECLARED_DEPENDENCIES"
     },
     "content-ingest": {
       "state": "DEPLOYED",
@@ -224,10 +226,11 @@
       "provider_observed_at": "2026-12-28T22:59:07.889Z",
       "provider_updated_at": "2026-12-21T14:01:11.318Z",
       "repository_files_blob_sha": {
-        "index.ts": "437720a2410f79677d767c3f59c01c6808c0396c"
+        "index.ts": "437720a2410f79677d767c3f59c01c6808c0396c",
+        "../_shared/content-validation.mjs": "6107b20a08bc09e12e2c2faac0a049646541131a"
       },
       "pending_note": "Source changed after the 2026-12-08T20:53Z provider capture (KYC byte validation, PR #1736). version and live_sha256 describe the build the provider ran at capture. Not re-verified against the provider; refresh after the main-merge deploy.",
-      "verification_scope": "ENTRYPOINT_ONLY"
+      "verification_scope": "ENTRYPOINT_AND_DECLARED_DEPENDENCIES"
     },
     "content-delivery": {
       "state": "DEPLOYED",
@@ -370,7 +373,7 @@
       "verification_scope": "ENTRYPOINT_ONLY"
     }
   },
-  "verification_note": "Read-only live reconciliation captured 2026-12-28T22:59:07.889Z. All 22 ACTIVE deployed Edge Function entrypoints were retrieved from Supabase and compared byte-for-byte with their current repository entrypoints at main commit 273c96d5dbaffa57d989afa33c792f8bf60aec92; all 22 matched. The live verify_jwt values match both supabase/config.toml and config/omega-edge-function-auth.json. This capture compares entrypoints only; additional dependency files were not re-verified in this pass. It does not prove runtime invocations, secret presence, provider quotas, or end-to-end delivery. Five local-only functions remain intentionally held with their reasons recorded per function.",
+  "verification_note": "Read-only live reconciliation captured 2026-12-28T22:59:07.889Z. All 22 ACTIVE deployed Edge Function entrypoints were retrieved from Supabase and compared byte-for-byte with their current repository entrypoints at main commit 273c96d5dbaffa57d989afa33c792f8bf60aec92; all 22 matched. The declared dependency files for content-ingest, omega-provider-worker and omega-knowledge-embedding-worker were also retrieved and compared byte-for-byte. Other functions' dependency bundles were not re-verified in this pass. This does not prove runtime request behavior, secret availability, provider quotas, or end-to-end delivery. Five local-only functions remain intentionally held with their reasons recorded per function.",
   "inventory_summary": {
     "local_function_count": 27,
     "provider_active_count": 22,
@@ -387,7 +390,7 @@
       "USER_SESSION": 1
     }
   },
-  "reconciliation_note": "22/22 deployed Edge Function entrypoints match the repository at 273c96d5dbaffa57d989afa33c792f8bf60aec92; 22/22 provider functions are ACTIVE; 5 local-only functions are intentionally held. The 448 local migration files exactly match the 448 provider-applied migration versions. No Supabase migrations or configured Edge Functions are pending deployment. Provider credentials, storage restrictions, Auth hardening and the documented legal/consent gates remain outstanding.",
+  "reconciliation_note": "22/22 deployed Edge Function entrypoints match repository main at 273c96d5dbaffa57d989afa33c792f8bf60aec92; the declared dependencies for content-ingest and the two outbound-egress workers also match. 22/22 provider functions are ACTIVE; 5 local-only functions are intentionally held. The 448 local migration files exactly match the 448 provider-applied migration versions. No Supabase migrations or configured Edge Functions are pending deployment. Provider credentials, storage restrictions, Auth hardening and the documented legal/consent gates remain outstanding.",
   "classification_updated_at": "2026-12-28T22:59:07.889Z",
   "provider_project_id": "ydqhzvvoyufiiqvzcjns",
   "provider_function_count": 22,

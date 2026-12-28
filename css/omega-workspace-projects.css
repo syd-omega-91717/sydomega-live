@@ -1,0 +1,209 @@
+/* Ω SYD OMEGA — WORK / PROJECTS workspace presentation.
+   Page-local visual layer: no data, task, auth, or route behavior is changed. */
+.main > div[style*="padding:20px"]{
+  width:100%;
+  max-width:1480px;
+  margin-inline:auto;
+  padding:clamp(14px,2.4vw,30px)!important;
+}
+.main > .topbar .t{
+  font-family:var(--D,"Cinzel Decorative",serif);
+  letter-spacing:.055em;
+}
+.main > .topbar .t small{
+  margin-top:5px;
+  color:var(--muted);
+  font:12px/1.4 var(--M,"Courier Prime",monospace);
+  letter-spacing:.12em;
+}
+.main .tab-row{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:8px;
+  margin:0 0 20px;
+  padding:0 0 12px;
+  border-bottom:1px solid rgba(201,168,76,.18);
+}
+.main .tab-row .tab-btn{
+  min-width:0;
+  min-height:46px;
+  padding:10px 12px;
+  border:1px solid rgba(201,168,76,.2);
+  border-radius:8px;
+  background:linear-gradient(145deg,rgba(20,20,27,.9),rgba(5,6,11,.96));
+  color:var(--muted);
+  font:600 12px/1.35 var(--M,"Courier Prime",monospace);
+  letter-spacing:.09em;
+  cursor:pointer;
+  transition:border-color .18s ease,color .18s ease,background .18s ease,transform .18s ease;
+}
+.main .tab-row .tab-btn:hover{border-color:rgba(201,168,76,.55);color:var(--ink)}
+.main .tab-row .tab-btn.act{
+  border-color:rgba(201,168,76,.72);
+  background:linear-gradient(135deg,rgba(201,168,76,.18),rgba(0,229,255,.045));
+  color:var(--gold);
+  box-shadow:inset 0 1px 0 rgba(232,201,122,.12);
+}
+.main .tab-row .tab-btn:focus-visible,
+.main .filter-tag:focus-visible,
+.main .action-btn:focus-visible,
+.main .btn-primary:focus-visible,
+.main .btn-secondary:focus-visible,
+.main .add-task-btn:focus-visible{
+  outline:2px solid var(--cyan,#00E5FF);
+  outline-offset:3px;
+}
+.main .tab-panel{min-width:0}
+.main .stats-row{
+  display:grid;
+  grid-template-columns:repeat(5,minmax(0,1fr));
+  gap:10px;
+  margin:0 0 18px;
+}
+.main .stat-box{
+  min-width:0;
+  min-height:92px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  gap:5px;
+  padding:14px;
+  border:1px solid rgba(201,168,76,.2);
+  border-radius:9px;
+  background:
+    radial-gradient(ellipse at 100% 0,rgba(0,229,255,.055),transparent 55%),
+    linear-gradient(145deg,rgba(18,18,25,.92),rgba(5,6,11,.98));
+  text-align:left;
+}
+.main .stat-num{
+  font:500 clamp(22px,2.2vw,30px)/1.1 var(--D,"Cinzel",serif);
+  color:var(--gold);
+  font-variant-numeric:tabular-nums;
+}
+.main .stat-lbl{
+  color:var(--muted);
+  font:11px/1.4 var(--M,"Courier Prime",monospace);
+  letter-spacing:.1em;
+}
+.main .filter-row{gap:7px;margin:0 0 16px}
+.main .filter-tag{
+  min-height:36px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  padding:7px 12px;
+  border:1px solid rgba(201,168,76,.18);
+  border-radius:999px;
+  background:rgba(10,10,15,.72);
+  color:var(--muted);
+  font:11px/1.3 var(--M,"Courier Prime",monospace);
+  letter-spacing:.08em;
+}
+.main .filter-tag.active{
+  border-color:rgba(201,168,76,.65);
+  background:rgba(201,168,76,.12);
+  color:var(--gold);
+}
+.main #projects-list{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:12px;
+  align-items:start;
+}
+.main #projects-list .proj-card{
+  min-width:0;
+  min-height:150px;
+  margin:0;
+  padding:18px;
+  border:1px solid rgba(201,168,76,.18);
+  border-radius:10px;
+  background:
+    radial-gradient(ellipse at 100% 0,rgba(0,229,255,.045),transparent 48%),
+    linear-gradient(145deg,rgba(18,18,25,.94),rgba(5,6,11,.98));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.025);
+}
+.main #projects-list .proj-card:hover{border-color:rgba(201,168,76,.58)}
+.main #projects-list .proj-card:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+.main #projects-list .proj-name{
+  padding-right:82px;
+  color:var(--ink);
+  font:600 15px/1.4 var(--R,"Rajdhani",sans-serif);
+  overflow-wrap:anywhere;
+}
+.main #projects-list .proj-desc{
+  max-width:72ch;
+  color:var(--muted);
+  font:14px/1.5 var(--R,"Rajdhani",sans-serif);
+}
+.main #projects-list .proj-meta{
+  gap:8px 14px;
+  font:11px/1.5 var(--M,"Courier Prime",monospace);
+}
+.main #projects-list .progress-bar{height:5px;border-radius:999px}
+.main #projects-list .status-badge{border-radius:999px;font-size:10px;letter-spacing:.06em}
+.main .section-label{
+  color:var(--gold);
+  letter-spacing:.12em;
+}
+.main .form-group input,
+.main .form-group textarea,
+.main .form-group select,
+.main .proj-select-row select,
+.main .add-task-row input{
+  min-height:44px;
+  border-radius:7px;
+  border-color:rgba(201,168,76,.22);
+  background:rgba(5,6,11,.92);
+  color:var(--ink);
+  font:14px/1.45 var(--R,"Rajdhani",sans-serif);
+}
+.main .form-group textarea{min-height:112px}
+.main .form-group input:focus-visible,
+.main .form-group textarea:focus-visible,
+.main .form-group select:focus-visible,
+.main .proj-select-row select:focus-visible,
+.main .add-task-row input:focus-visible{
+  outline:2px solid var(--cyan);
+  outline-offset:2px;
+}
+.main .btn-primary,.main .btn-secondary,.main .add-task-btn{
+  min-height:44px;
+  border-radius:7px;
+}
+.main .science-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.main .sci-card{
+  border:1px solid rgba(201,168,76,.2);
+  border-left:3px solid var(--gold);
+  border-radius:9px;
+  background:linear-gradient(145deg,rgba(18,18,25,.92),rgba(5,6,11,.98));
+}
+.main .task-item{gap:12px;padding:12px 10px;border-bottom-color:rgba(201,168,76,.12)}
+.main .task-cb{width:18px;height:18px}
+.main .task-text{font:14px/1.5 var(--R,"Rajdhani",sans-serif);overflow-wrap:anywhere}
+.main .empty-state{
+  border:1px dashed rgba(201,168,76,.2);
+  border-radius:9px;
+  background:rgba(10,10,15,.45);
+}
+@media(max-width:1000px){
+  .main .stats-row{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .main #projects-list{grid-template-columns:1fr}
+}
+@media(max-width:640px){
+  .main .tab-row{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+  .main .tab-row .tab-btn{min-height:44px;padding:9px 7px;font-size:11px}
+  .main .stats-row{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .main .stat-box{min-height:78px;padding:11px}
+  .main .filter-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+  .main .filter-tag{padding-inline:6px;font-size:10px}
+  .main .form-row{grid-template-columns:1fr;gap:0}
+  .main .science-grid{grid-template-columns:1fr}
+  .main #projects-list .proj-card{padding:15px}
+  .main #projects-list .proj-name{padding-right:0}
+  .main #projects-list .proj-actions{position:static;margin:0 0 10px}
+  .main .add-task-row{flex-wrap:wrap}
+  .main .add-task-row input{min-width:0;flex:1 1 100%}
+}
+@media(prefers-reduced-motion:reduce){
+  .main .tab-row .tab-btn{transition:none}
+}

@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Omega intelligence emblem">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="42%" r="65%">
+      <stop offset="0" stop-color="#17202a"/>
+      <stop offset="1" stop-color="#020206"/>
+    </radialGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f6df9b"/>
+      <stop offset=".48" stop-color="#c9a84c"/>
+      <stop offset="1" stop-color="#78551b"/>
+    </linearGradient>
+    <linearGradient id="cyan" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#a8f8ff"/>
+      <stop offset=".55" stop-color="#00e5ff"/>
+      <stop offset="1" stop-color="#087e9a"/>
+    </linearGradient>
+    <filter id="glow" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="3.1" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <circle cx="64" cy="64" r="58" fill="url(#bg)" stroke="url(#gold)" stroke-width="2.5"/>
+  <circle cx="64" cy="64" r="50" fill="none" stroke="#c9a84c" stroke-opacity=".26" stroke-width="1" stroke-dasharray="2 5"/>
+  <path d="M22 64a42 42 0 0 1 84 0" fill="none" stroke="url(#cyan)" stroke-opacity=".78" stroke-width="1.5"/>
+  <path d="M29 86a42 42 0 0 0 70 0" fill="none" stroke="url(#gold)" stroke-opacity=".75" stroke-width="1.5"/>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round" filter="url(#glow)">
+    <path d="M64 29v16M43 42l12 12M85 42 73 54M34 65h17M77 65h17M43 88l12-12M85 88 73 76M64 83v16" stroke="url(#gold)" stroke-width="2.6"/>
+    <path d="M51 64c0-10 6-17 13-17s13 7 13 17-6 17-13 17-13-7-13-17Z" stroke="url(#cyan)" stroke-width="2.8"/>
+    <path d="M58 64c2-4 4-6 6-6s4 2 6 6c-2 4-4 6-6 6s-4-2-6-6Z" stroke="url(#gold)" stroke-width="2"/>
+  </g>
+  <g filter="url(#glow)">
+    <circle cx="64" cy="29" r="3.2" fill="#c9a84c"/>
+    <circle cx="43" cy="42" r="3" fill="#00e5ff"/>
+    <circle cx="85" cy="42" r="3" fill="#00e5ff"/>
+    <circle cx="34" cy="65" r="3" fill="#c9a84c"/>
+    <circle cx="94" cy="65" r="3" fill="#c9a84c"/>
+    <circle cx="43" cy="88" r="3" fill="#00e5ff"/>
+    <circle cx="85" cy="88" r="3" fill="#00e5ff"/>
+    <circle cx="64" cy="99" r="3.2" fill="#c9a84c"/>
+  </g>
+  <path d="M64 12v5M116 64h-5M64 116v-5M12 64h5" stroke="#e8c97a" stroke-width="2" stroke-linecap="round" opacity=".8"/>
+</svg>

@@ -1379,5 +1379,20 @@
   "sky_area_creating": "रचना",
   "sky_area_myself": "खुद",
   "nav_door_intelligence": "बुद्धिमत्ता",
-  "nav_door_studios": "स्टूडियो"
+  "nav_door_studios": "स्टूडियो",
+  "pc_constellation_sign_in": "अपना निजी मानचित्र देखने के लिए साइन इन करें",
+  "pc_constellation_unavailable": "निजी संदर्भ उपलब्ध नहीं है",
+  "pc_constellation_empty": "अपना पहला संदर्भ रिकॉर्ड जोड़ें",
+  "pc_constellation_add": "संदर्भ जोड़ें",
+  "pc_constellation_private_view": "निजी संदर्भ",
+  "pc_constellation_heading": "व्यक्तिगत संदर्भ मानचित्र",
+  "pc_constellation_edit": "संदर्भ संपादित करें",
+  "pc_constellation_aria": "आपके निजी संदर्भ का दृश्य मानचित्र",
+  "pc_constellation_records": "रिकॉर्ड",
+  "pc_constellation_connections": "दिखने वाले संबंध",
+  "pc_constellation_showing": "दिखाए जा रहे हैं",
+  "pc_kind_family_context": "परिवार संदर्भ",
+  "pc_kind_friend_context": "मित्र संदर्भ",
+  "pc_kind_health_context": "स्वास्थ्य संदर्भ",
+  "pc_kind_financial_context": "वित्तीय संदर्भ"
 }

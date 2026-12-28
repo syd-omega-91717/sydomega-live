@@ -196,8 +196,7 @@
       '#omega-side .on-music{background:none;font-family:"Courier Prime",monospace;font-size:12px;letter-spacing:1px;color:var(--muted,#8a8676);cursor:pointer;width:68px;min-height:32px;border:1px solid rgba(201,168,76,.2);border-radius:6px}',
       '#omega-side .on-music[aria-pressed="true"]{color:var(--solar,#E2C86D);border-color:rgba(226,200,109,.6)}',
       '#omega-side .on-more-wrap{display:flex;justify-content:center;width:100%;flex-shrink:0;margin-top:2px}',
-      /* A short window (<=760px tall) cannot hold the header, seven sections, MORE and LOG OUT: the section list is 57px short at
-         700px and the seventh section sat behind a hidden scrollbar. The brand emblem duplicates Home just above it, so it goes here. */
+      /* A short window (<=760px tall) cannot hold the header, eight primary doors, MORE and LOG OUT: the last door sat behind a hidden scrollbar. The brand emblem duplicates Home just above it, so it goes here. */
       '@media (max-height:760px){#omega-side .on-brand{display:none!important}#omega-side .on-icon{padding:6px 4px 4px}}',
       '#omega-side .on-more:focus-visible{outline:2px solid #5DAFB5;outline-offset:2px}',
       '#omega-side .on-lbl-less,#omega-side.on-all .on-lbl-more{display:none}',

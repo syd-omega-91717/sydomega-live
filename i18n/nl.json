@@ -1379,5 +1379,20 @@
   "sky_area_creating": "Creëren",
   "sky_area_myself": "Mezelf",
   "nav_door_intelligence": "Intelligentie",
-  "nav_door_studios": "Studio's"
+  "nav_door_studios": "Studio's",
+  "pc_constellation_sign_in": "Log in om je privékaart te bekijken",
+  "pc_constellation_unavailable": "Privécontext niet beschikbaar",
+  "pc_constellation_empty": "Voeg je eerste contextrecord toe",
+  "pc_constellation_add": "Context toevoegen",
+  "pc_constellation_private_view": "Privécontext",
+  "pc_constellation_heading": "Persoonlijke contextkaart",
+  "pc_constellation_edit": "Context bewerken",
+  "pc_constellation_aria": "Visuele kaart van je privécontext",
+  "pc_constellation_records": "RECORDS",
+  "pc_constellation_connections": "ZICHTBARE VERBINDINGEN",
+  "pc_constellation_showing": "WEERGAVE",
+  "pc_kind_family_context": "Familiecontext",
+  "pc_kind_friend_context": "Vriendencontext",
+  "pc_kind_health_context": "Gezondheidscontext",
+  "pc_kind_financial_context": "Financiële context"
 }

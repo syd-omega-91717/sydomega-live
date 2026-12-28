@@ -3,7 +3,7 @@
   var host=document.getElementById('pc-constellation');
   if(!host||window.__omegaContextConstellationLoaded)return;
   window.__omegaContextConstellationLoaded=true;
-  var NS='http://www.w3.org/2000/svg',LIMIT=48;
+  var NS='http://www.w3.org/2000/svg',LIMIT=24;
   var COLORS={goal:'#E8C97A',reflection:'#00E5FF',personality_self_description:'#AB82F2',value:'#D9B86A',skill:'#3FB27F',knowledge:'#78A8FF',relationship:'#E86A3A',family_context:'#D9B86A',friend_context:'#00E5FF',work_context:'#C9A84C',learning:'#78A8FF',preference:'#AB82F2',idea:'#E8C97A',health_context:'#3FB27F',financial_context:'#C9A84C',environment:'#78A8FF'};
   function svg(tag,attrs,text){
     var el=document.createElementNS(NS,tag);
@@ -26,7 +26,7 @@
     var items=all.slice(0,LIMIT),visible={};
     items.forEach(function(item,i){visible[item.id]=i;});
     var width=840,height=420,cx=420,cy=205,rx=315,ry=145,positions=[];
-    items.forEach(function(item,i){var angle=-Math.PI/2+(Math.PI*2*i/items.length),ring=i%4===0?.78:1;positions.push({x:cx+Math.cos(angle)*rx*ring,y:cy+Math.sin(angle)*ry*ring});});
+    items.forEach(function(item,i){var angle=-Math.PI/2+(Math.PI*2*i/items.length),ring=i%2===0?.68:1;positions.push({x:cx+Math.cos(angle)*rx*ring,y:cy+Math.sin(angle)*ry*ring});});
     var root=svg('svg',{viewBox:'0 0 '+width+' '+height,role:'img','aria-label':'Private context map with '+items.length+' visible records'});
     root.appendChild(svg('ellipse',{cx:cx,cy:cy,rx:rx,ry:ry,class:'pc-orbit'}));
     root.appendChild(svg('ellipse',{cx:cx,cy:cy,rx:rx*.64,ry:ry*.64,class:'pc-orbit'}));
@@ -39,7 +39,7 @@
       group.appendChild(svg('title',{},(item.title||'Untitled')+' · '+(item.context_kind||'context')));
       group.appendChild(svg('circle',{cx:p.x,cy:p.y,r:16,fill:color,class:'pc-node'}));
       group.appendChild(svg('circle',{cx:p.x,cy:p.y,r:5,fill:'#020206',class:'pc-node-core'}));
-      var label=String(item.title||item.context_kind||'Context');if(label.length>18)label=label.slice(0,17)+'…';
+      var label=String(item.title||item.context_kind||'Context');if(label.length>13)label=label.slice(0,12)+'…';
       group.appendChild(svg('text',{x:p.x,y:p.y+31,class:'pc-node-label'},label));root.appendChild(group);
     });
     host.appendChild(root);

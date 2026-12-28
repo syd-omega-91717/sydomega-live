@@ -1,6 +1,6 @@
 /* ============================================================================
    SYD OMEGA 91717 -- ARCADE
-   Six real, playable canvas games for gaming.html ("Games & Exams"), which
+   Seven real, playable canvas games for gaming.html ("Games & Exams"), which
    until now only described games in text cards.
 
      ascend   ASCEND         merge tiles to 2048        (sliding-tile merge)
@@ -8,7 +8,7 @@
      oracle   ORACLE WORD    five letters, six tries    (word deduction)
      zodiac   ZODIAC MEMORY  twelve pairs of signs      (concentration)
      aegis    AEGIS BREAKER  shatter the wall           (brick breaker)
-     hades    HADES FIELD    clear the field            (mine sweeping)
+     hades    HADES FIELD    clear the field            (mine sweeping)\n     orbit    OMEGA ORBIT   recover nine signals        (two-lane orbital dodge)
 
    API (window.OmegaArcade):
      list()        -> [{id,name,tagline,best,bestLabel}]
@@ -1652,7 +1652,190 @@
     }
   };
 
-  var GAMES = [ASCEND, SERPENT, ORACLE, ZODIAC, AEGIS, HADES];
+
+  /* ============================================================ 7. OMEGA ORBIT
+     A two-lane signal-recovery game. The score is session-owned; the best score
+     is stored locally. Only a completed nine-signal run can emit a mastery event.
+  */
+  function orbitWrap(a) { a %= Math.PI * 2; return a < 0 ? a + Math.PI * 2 : a; }
+  function orbitDistance(a, b) {
+    var d = Math.abs(orbitWrap(a) - orbitWrap(b));
+    return Math.min(d, Math.PI * 2 - d);
+  }
+  function orbitTarget(n) {
+    return { angle: orbitWrap(1.15 + n * 2.399963229728653), lane: (n + 1) % 2 };
+  }
+  function orbitDraw(ctx, w, h, t, s) {
+    var size = Math.min(w, h) * 0.86, cx = w / 2, cy = h / 2;
+    var outer = size * 0.40, inner = size * 0.265;
+    function point(angle, lane) {
+      var r = lane === 0 ? outer : inner;
+      return { x: cx + Math.cos(angle) * r, y: cy + Math.sin(angle) * r };
+    }
+    ctx.save();
+    ctx.lineWidth = 1.2;
+    ctx.setLineDash([3, 8]);
+    ctx.strokeStyle = 'rgba(201,168,76,.34)';
+    ctx.beginPath(); ctx.arc(cx, cy, outer, 0, Math.PI * 2); ctx.stroke();
+    ctx.strokeStyle = 'rgba(0,229,255,.28)';
+    ctx.beginPath(); ctx.arc(cx, cy, inner, 0, Math.PI * 2); ctx.stroke();
+    ctx.setLineDash([]);
+    for (var i = 0; i < 36; i++) {
+      var a = i * Math.PI * 2 / 36, p1 = point(a, 0), p2 = { x: cx + Math.cos(a) * (outer + (i % 3 === 0 ? 9 : 4)), y: cy + Math.sin(a) * (outer + (i % 3 === 0 ? 9 : 4)) };
+      ctx.strokeStyle = i % 3 === 0 ? 'rgba(232,201,122,.48)' : 'rgba(232,201,122,.16)';
+      ctx.beginPath(); ctx.moveTo(p1.x, p1.y); ctx.lineTo(p2.x, p2.y); ctx.stroke();
+    }
+    var core = ctx.createRadialGradient(cx, cy, 2, cx, cy, size * .17);
+    core.addColorStop(0, 'rgba(0,229,255,.16)');
+    core.addColorStop(1, 'rgba(2,2,6,.96)');
+    ctx.fillStyle = core; ctx.beginPath(); ctx.arc(cx, cy, size * .17, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = 'rgba(201,168,76,.58)'; ctx.lineWidth = 1.4;
+    ctx.beginPath(); ctx.arc(cx, cy, size * .17, 0, Math.PI * 2); ctx.stroke();
+    ctx.fillStyle = '#E8C97A'; ctx.font = '36px Cinzel Decorative,serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('Ω', cx, cy + 1);
+    if (s.target) {
+      var target = point(s.target.angle, s.target.lane), pulse = 0.82 + Math.sin(t * 5) * .18;
+      ctx.save(); ctx.translate(target.x, target.y); ctx.rotate(Math.PI / 4 + t * .35);
+      ctx.shadowColor = CYAN; ctx.shadowBlur = 18;
+      ctx.fillStyle = CYAN; ctx.globalAlpha = pulse;
+      ctx.fillRect(-7, -7, 14, 14); ctx.restore();
+    }
+    (s.hazards || []).forEach(function (hazard) {
+      var p = point(hazard.angle, hazard.lane);
+      ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(t * 1.7);
+      ctx.shadowColor = CRIM; ctx.shadowBlur = 13;
+      ctx.fillStyle = CRIM; ctx.beginPath();
+      ctx.moveTo(0, -9); ctx.lineTo(8, 7); ctx.lineTo(-8, 7); ctx.closePath(); ctx.fill();
+      ctx.restore();
+    });
+    if (s.angle != null) {
+      var player = point(s.angle, s.lane);
+      ctx.save(); ctx.translate(player.x, player.y);
+      if (s.shield > 0) {
+        ctx.strokeStyle = 'rgba(0,229,255,.85)'; ctx.lineWidth = 2;
+        ctx.shadowColor = CYAN; ctx.shadowBlur = 18;
+        ctx.beginPath(); ctx.arc(0, 0, 17 + Math.sin(t * 12) * 2, 0, Math.PI * 2); ctx.stroke();
+      }
+      ctx.globalAlpha = s.invuln > 0 && Math.floor(t * 14) % 2 ? .35 : 1;
+      ctx.shadowColor = GOLD; ctx.shadowBlur = 18;
+      ctx.fillStyle = '#E8C97A'; ctx.beginPath(); ctx.arc(0, 0, 8, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(-2, -2, 2.5, 0, Math.PI * 2); ctx.fill();
+      ctx.restore();
+    }
+    for (var j = 0; j < 9; j++) {
+      ctx.beginPath(); ctx.arc(cx - 64 + j * 16, cy + size * .50, 3.4, 0, Math.PI * 2);
+      ctx.fillStyle = j < (s.signals || 0) ? GOLD : 'rgba(232,232,238,.16)'; ctx.fill();
+    }
+    ctx.restore();
+  }
+  var ORBIT = {
+    id: 'orbit', name: 'OMEGA ORBIT', tagline: 'Recover nine signals. Hold the orbit.',
+    color: CYAN, glow: 'rgba(0,229,255,.35)', timed: true,
+    help: 'A / D OR ← / → MOVE · W / S OR ↑ / ↓ SHIFT LANE · SPACE PULSE',
+    aspect: function () { return 1; },
+    bestLabel: function () { var b = getBest('orbit'); return b == null ? null : 'BEST ' + b; },
+    create: function (h) {
+      var s, keys = {}, lastHud = '';
+      function hud() {
+        var value = 'SIGNALS ' + s.signals + '/9 · LIVES ' + s.lives + ' · ' + Math.ceil(s.time) + 's';
+        if (value !== lastHud) { lastHud = value; h.hud(value); }
+      }
+      function restart() {
+        keys = {};
+        s = { angle: -Math.PI / 2, lane: 0, signals: 0, lives: 3, elapsed: 0, time: 60,
+          invuln: 0, shield: 0, cooldown: 0, over: false, score: 0, target: orbitTarget(0),
+          hazards: [{ angle: .65, lane: 0, speed: .76 }, { angle: 3.25, lane: 1, speed: -.61 }] };
+        lastHud = ''; h.clearMsg(); hud();
+      }
+      function shift() { if (!s.over && !h.hasMsg()) s.lane = 1 - s.lane; }
+      function pulse() {
+        if (s.over || h.hasMsg()) return;
+        if (s.cooldown > 0) { h.toast('PULSE RECHARGING'); return; }
+        s.shield = 1.15; s.cooldown = 5; h.toast('PULSE ACTIVE');
+      }
+      function finish(won) {
+        if (s.over) return;
+        s.over = true;
+        s.score = s.signals * 100 + (won ? Math.ceil(s.time) * 10 + 250 : 0);
+        offerBest('orbit', s.score, false);
+        if (won) achieve(ORBIT);
+        h.msg(won ? 'ORBIT STABILIZED' : 'SIGNAL LOST',
+          s.signals + '/9 signals recovered · score ' + s.score,
+          [{ label: 'PLAY AGAIN', primary: true, fn: restart }]);
+        h.announce(won ? 'Nine signals recovered' : 'Signal lost');
+      }
+      function step(dt) {
+        if (s.over || h.hasMsg()) return;
+        s.elapsed += dt; s.time = Math.max(0, 60 - s.elapsed);
+        s.invuln = Math.max(0, s.invuln - dt);
+        s.shield = Math.max(0, s.shield - dt);
+        s.cooldown = Math.max(0, s.cooldown - dt);
+        var turn = (keys.left ? -1 : 0) + (keys.right ? 1 : 0);
+        s.angle = orbitWrap(s.angle + turn * 2.65 * dt);
+        s.hazards.forEach(function (hazard) { hazard.angle = orbitWrap(hazard.angle + hazard.speed * dt); });
+        if (s.invuln <= 0) {
+          for (var i = 0; i < s.hazards.length; i++) {
+            var hazard = s.hazards[i];
+            if (hazard.lane !== s.lane || orbitDistance(hazard.angle, s.angle) >= .16) continue;
+            if (s.shield > 0) hazard.angle = orbitWrap(hazard.angle + Math.PI);
+            else {
+              s.lives--; s.invuln = 1.2; h.toast('ORBIT HIT');
+              if (s.lives <= 0) { finish(false); return; }
+            }
+            break;
+          }
+        }
+        if (s.target.lane === s.lane && orbitDistance(s.target.angle, s.angle) < .19) {
+          s.signals++; s.score = s.signals * 100; s.target = orbitTarget(s.signals);
+          h.toast('SIGNAL ' + s.signals + '/9');
+          if (s.signals >= 9) { finish(true); return; }
+        }
+        if (s.time <= 0) { finish(false); return; }
+        hud();
+      }
+      var row = el('div', 'oxa-row');
+      function control(label, aria, fn) {
+        var b = el('button', 'oxa-btn', label); b.type = 'button'; b.setAttribute('aria-label', aria);
+        h.on(b, 'click', fn); row.appendChild(b);
+      }
+      control('TURN ◀', 'Turn left', function () { s.angle = orbitWrap(s.angle - .42); });
+      control('SHIFT', 'Switch orbit lane', shift);
+      control('TURN ▶', 'Turn right', function () { s.angle = orbitWrap(s.angle + .42); });
+      control('PULSE', 'Activate shield pulse', pulse);
+      h.controls.appendChild(row);
+      restart();
+      return {
+        restart: restart,
+        step: step,
+        key: function (e) {
+          if (s.over || h.hasMsg()) return false;
+          var k = String(e.key || '').toLowerCase();
+          if (k === 'arrowleft' || k === 'a') keys.left = true;
+          else if (k === 'arrowright' || k === 'd') keys.right = true;
+          else if (k === 'arrowup' || k === 'arrowdown' || k === 'w' || k === 's') { if (!e.repeat) shift(); }
+          else if (k === ' ' || k === 'spacebar') { if (!e.repeat) pulse(); }
+          else return false;
+          return true;
+        },
+        keyup: function (e) {
+          var k = String(e.key || '').toLowerCase();
+          if (k === 'arrowleft' || k === 'a') keys.left = false;
+          if (k === 'arrowright' || k === 'd') keys.right = false;
+        },
+        draw: function (ctx, w, hh, t) { bg(ctx, w, hh, t / 1000); orbitDraw(ctx, w, hh, t / 1000, s); },
+        isActive: function () { return !s.over; },
+        _state: function () { return s; }
+      };
+    },
+    attract: function (st, ctx, w, h, t) {
+      var lane = Math.floor(t / 4) % 2, angle = t * .8;
+      var hazards = [{ angle: orbitWrap(t * .45), lane: 0 }, { angle: orbitWrap(3.1 - t * .35), lane: 1 }];
+      var preview = { angle: angle, lane: lane, signals: Math.floor(t * .5) % 9,
+        target: orbitTarget(Math.floor(t * .5) % 9), hazards: hazards, shield: Math.sin(t * 2) > .75 ? .4 : 0, invuln: 0 };
+      bg(ctx, w, h, t); orbitDraw(ctx, w, h, t, preview);
+    }
+  };
+
+  var GAMES = [ASCEND, SERPENT, ORACLE, ZODIAC, AEGIS, HADES, ORBIT];
   var BY_ID = {};
   GAMES.forEach(function (g) { BY_ID[g.id] = g; });
 

@@ -411,13 +411,3 @@
       /* Fail open: the existing hub page and its original navigation remain usable. */
     });
 })();
-  fetch('/config/omega-page-hub-ownership.json',{credentials:'same-origin',cache:'no-cache'})
-    .then(function(response){
-      if(!response.ok) throw new Error('Domain workspace registry unavailable');
-      return response.json();
-    })
-    .then(mount)
-    .catch(function(){
-      /* Fail open: the existing hub page and its original navigation remain usable. */
-    });
-})();

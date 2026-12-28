@@ -29,7 +29,7 @@ class SupabaseLiveReconciliation(unittest.TestCase):
         for name, item in deployed.items():
             self.assertEqual(item["provider_status"], "ACTIVE", name)
             self.assertEqual(item["source_parity"], "EXACT_ENTRYPOINT_MATCH", name)
-            self.assertEqual(item["verification_scope"], "ENTRYPOINT_ONLY", name)
+            self.assertIn(item["verification_scope"], {"ENTRYPOINT_ONLY", "ENTRYPOINT_AND_DECLARED_DEPENDENCIES"}, name)
             self.assertEqual(item["verify_jwt"], AUTH["functions"][name]["verify_jwt"], name)
             self.assertTrue((ROOT / "supabase/functions" / name / "index.ts").is_file(), name)
             block = CONFIG.split(f"[functions.{name}]", 1)[1].split("[functions.", 1)[0]

@@ -1,6 +1,5 @@
 """Static guard for the dated Supabase live/source reconciliation snapshot."""
 import json
-import re
 import unittest
 from pathlib import Path
 

@@ -9,7 +9,7 @@
     "source_content_audited": true,
     "production_complete_requires_authorization_and_evidence": true
   },
-  "page_count": 245,
+  "page_count": 243,
   "contracts": [
     {
       "page_id": "404",
@@ -16483,139 +16483,6 @@
         },
         "media_evidence": {
           "images": 0,
-          "video": 0,
-          "audio": 0,
-          "iframes": 0
-        }
-      }
-    },
-    {
-      "page_id": "game-nine-gates",
-      "path": "game-nine-gates.html",
-      "contract_state": "EVIDENCE_CONTRACT",
-      "authority": "REPOSITORY_SOURCE_EVIDENCE_ONLY",
-      "workspace": "UNVERIFIED",
-      "domain": "Gaming",
-      "primary_role": "Progression and competition",
-      "purpose": "Nine Gates local spatial logic game; browser-only session and local best record.",
-      "data_sources": {
-        "supabase_tables": [
-          "profiles",
-          "task_completions"
-        ],
-        "supabase_rpcs": []
-      },
-      "capabilities": [
-        "UNVERIFIED"
-      ],
-      "tasks": {
-        "state": "OPEN_TASK",
-        "ids": [
-          "PAGE::game-nine-gates::REVIEW"
-        ]
-      },
-      "authorization": "UNVERIFIED",
-      "truth_states": [
-        "UNVERIFIED"
-      ],
-      "asset_requirements": "UNVERIFIED",
-      "events": "UNVERIFIED",
-      "failure_paths": "UNVERIFIED",
-      "accessibility": "UNVERIFIED",
-      "responsive": "UNVERIFIED",
-      "traceability": {
-        "page_source": "game-nine-gates.html",
-        "source_content_audited": true,
-        "script_evidence": [
-          "/bg.js",
-          "/omega-nine-gates.js",
-          "/omega-morph.js"
-        ],
-        "data_evidence": "Browser localStorage best-move record only; no server writes.",
-        "capability_registry_matches": [],
-        "domain_candidates": [
-          {
-            "domain": "Gaming",
-            "primary_role": "Progression and competition"
-          }
-        ]
-      },
-      "evidence": {
-        "filesystem_present": true,
-        "source_content_audited": true,
-        "source_audited_at": "CI_RUNTIME",
-        "method": "direct HTML source inspection",
-        "interactive_evidence": {
-          "buttons": 6,
-          "forms": 0,
-          "inputs": 0,
-          "links": 3
-        },
-        "media_evidence": {
-          "images": 1,
-          "video": 0,
-          "audio": 0,
-          "iframes": 0
-        }
-      }
-    },
-    {
-      "page_id": "nine-gates-film",
-      "path": "nine-gates-film.html",
-      "contract_state": "EVIDENCE_CONTRACT",
-      "authority": "REPOSITORY_SOURCE_EVIDENCE_ONLY",
-      "workspace": "UNVERIFIED",
-      "domain": "Media",
-      "primary_role": "Streaming/content operations",
-      "purpose": "Original Nine Gates feature-film story development concept; not a released film.",
-      "data_sources": "UNVERIFIED",
-      "capabilities": [
-        "UNVERIFIED"
-      ],
-      "tasks": {
-        "state": "OPEN_TASK",
-        "ids": [
-          "PAGE::nine-gates-film::REVIEW"
-        ]
-      },
-      "authorization": "UNVERIFIED",
-      "truth_states": [
-        "UNVERIFIED"
-      ],
-      "asset_requirements": "UNVERIFIED",
-      "events": "UNVERIFIED",
-      "failure_paths": "UNVERIFIED",
-      "accessibility": "UNVERIFIED",
-      "responsive": "UNVERIFIED",
-      "traceability": {
-        "page_source": "nine-gates-film.html",
-        "source_content_audited": true,
-        "script_evidence": [
-          "/bg.js",
-          "/omega-morph.js"
-        ],
-        "data_evidence": "Static editorial concept page; no member data or server writes.",
-        "capability_registry_matches": [],
-        "domain_candidates": [
-          {
-            "domain": "Media",
-            "primary_role": "Streaming/content operations"
-          }
-        ]
-      },
-      "evidence": {
-        "filesystem_present": true,
-        "source_content_audited": true,
-        "source_audited_at": "CI_RUNTIME",
-        "method": "direct HTML source inspection",
-        "interactive_evidence": {
-          "buttons": 0,
-          "forms": 0,
-          "inputs": 0,
-          "links": 3
-        },
-        "media_evidence": {
-          "images": 1,
           "video": 0,
           "audio": 0,
           "iframes": 0

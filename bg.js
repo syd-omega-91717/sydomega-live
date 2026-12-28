@@ -63,17 +63,12 @@
    scripts/tests/test_one_home.py holds this table equal to the tabs. */
 (function(){
   var H={
+    profile:'governance roadmap ecosystem knowledge knowledge-loom maintenance control-center platform-kernel agent-operations ops architecture autonomous-insights lab design-system design-showcase design-lab charter sigil',
     life:'body workout sleep mood breath habits fasting gratitude water affirmations stoic rituals',
-    achieve:'leaderboard domain-mastery grades levels phases ascension kings triads hercules my-quests quest-progress seasonal-events',
-    ascend:'academy focus contributions evolution clarity flashcard library mentors principles reading skills vocabulary architect forge courses',
-    cosmos:'horoscope elements dna graph mirror oracle realm rune tribe realms sculpture cosmic-ledger houses chronicle',
-    order:'family heritage bloodline hall sovereigns factions city interface-omni',
-    services:'consultancy publishing marketing events social studio creation-studio travel',
-    intel:'intelligence automation atlas cipher codex mindmap nexus pulse sigma signal news insight research prediction',
-    govern:'governance roadmap ecosystem knowledge knowledge-loom maintenance control-center platform-kernel agent-operations ops architecture autonomous-insights lab design-system design-showcase design-lab',
-    arena:'sovereign-ai agent-network agents analytics queue',
-    archive:'charter sigil',
-    media:'movies series trailers universe feed publications visual-atlas characters'
+    intel:'academy focus contributions evolution levels phases ascension domain-mastery clarity flashcard library mentors principles reading skills vocabulary architect forge courses intelligence automation atlas cipher codex mindmap nexus pulse sigma signal news insight research prediction sovereign-ai agent-network agents analytics queue leaderboard grades kings triads hercules my-quests quest-progress seasonal-events',
+    cosmos:'horoscope elements dna graph mirror oracle realm rune tribe realms sculpture cosmic-ledger houses chronicle characters universe',
+    order:'family heritage bloodline hall sovereigns factions city interface-omni consultancy marketing events social travel',
+    media:'movies series trailers feed publications visual-atlas publishing studio creation-studio'
   };
   try{
     if(window.top!==window||location.search||location.hash) return;

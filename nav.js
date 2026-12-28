@@ -63,6 +63,11 @@
        persistent sidebar by theme (REPOSITORY_AUDIT.md §9). */
     affirmations:'life',body:'life',breath:'life',fasting:'life',gratitude:'life',habits:'life',journal:'life',mylife:'life',dreams:'life',mood:'life',nutrition:'life',oath:'life',physiology:'life',rituals:'life',sleep:'life',stoic:'life',targets:'life',water:'life',weekly:'life',workout:'life',expenses:'invest',wealth:'invest',contacts:'order',decisions:'command',missions:'command',network:'order',notes:'command',projects:'command',quotes:'command',time:'command',vision:'command',chronicle:'cosmos',dna:'cosmos',graph:'cosmos','graph-admin':'intel',map:'cosmos',mirror:'cosmos',oracle:'cosmos',realm:'cosmos',rune:'cosmos',tribe:'cosmos',atlas:'intel',cipher:'intel',codex:'intel',mindmap:'intel',nexus:'intel',pulse:'intel',sigma:'intel',signal:'intel',architect:'ascend',clarity:'ascend',flashcard:'ascend',focus:'ascend',forge:'ascend',library:'ascend',mentors:'ascend',principles:'ascend',reading:'ascend',skills:'ascend',vocabulary:'ascend','standing-dashboard':'ascend',maintenance:'govern',ops:'govern',queue:'arena',publications:'media','omega-platform-navigator':'govern',
     'sovereign-core':'identity'
+      '404':'command',account:'identity',enter:'identity',
+    'graph-anomalies':'intel','graph-centrality':'intel','graph-evidence':'intel','graph-explorer':'intel','graph-timeline':'intel',graphify:'intel',
+    healthz:'command',index:'command','monitoring-dashboard':'govern','nine-gates-film':'media',
+    offline:'command',pending:'identity',reset:'identity',terms:'identity',
+    'verify-deployment':'govern','verify-modules':'govern'
   };
 
   var SECTIONS=[
@@ -382,7 +387,7 @@
     main.insertBefore(rail,main.firstChild);
   }
 
-  /* The menu shows seven doors, so a door's page carries the sections grouped under it. */
+  /* The menu shows eight doors, so a door's page carries the sections grouped under it. */
   function injectGroupedDoors(){
     var main=document.querySelector('main');
     if(!main||document.getElementById('nd-also'))return;
@@ -560,7 +565,7 @@
     order:['order','family','contacts','network','consultancy','social','travel'],
     media:['media','movies','series','trailers','publications','visual-atlas','studio-library']
   };
-  /* PLAIN WORDS ON THE DOORS (draft, 2026-11-14; seven doors, see DOOR_LABEL). Two independent reviewers said the menu was hard to read:
+  /* PLAIN WORDS ON THE DOORS (draft, 2026-11-14; eight doors, see DOOR_LABEL). Two independent reviewers said the menu was hard to read:
      COMMAND, ASCEND, VAULT and ORDER are brand names, so a newcomer has to click each one to learn what it holds.
      The dock, its tooltip heading and the phone drawer now say what the door is FOR. Only these labels change:
      SECTIONS, PS, OmegaAxis, every page's own hero and every URL keep the section names. To undo: delete
@@ -667,7 +672,7 @@
 
   el.className='omega-side'+(NAV_ALL?' on-all':'');
   el.innerHTML=h;
-  /* The seven doors' pictures, in the order the doors were written. */
+  /* The eight doors' pictures, in the order the doors were written. */
   var doorIcons=el.querySelectorAll('.on-door > a.on-icon');
   GROUPS.filter(function(x){return CORE_SECTIONS.indexOf(x.key)>-1;}).forEach(function(x,i){
     var img=document.createElement('img');img.className='on-art';img.src='/assets/nav/'+x.key+'.webp';img.alt='';img.width=44;img.height=44;

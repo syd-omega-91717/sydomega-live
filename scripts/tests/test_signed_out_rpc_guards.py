@@ -16,6 +16,15 @@ class SignedOutRpcGuards(unittest.TestCase):
         self.assertIn("if (!session) return resolve(false);", source)
         self.assertLess(source.index("sb.auth.getSession()"), source.index("sb.rpc('get_platform_flag'"))
 
+    def test_owner_waiting_chip_checks_session_and_owner_before_profiles_count(self):
+        source = read("omega-owner-deck.js")
+        start = source.index("function waitingChip")
+        end = source.index("/* Security checklist", start)
+        chip = source[start:end]
+        self.assertIn("sb.auth.getSession()", chip)
+        self.assertIn("me.data.is_owner !== true", chip)
+        self.assertLess(chip.index("sb.auth.getSession()"), chip.index("select('id', { count: 'exact', head: true })"))
+
     def test_client_error_reporting_skips_signed_out_sessions(self):
         source = read("bg.js")
         start = source.index("CLIENT ERROR MONITORING")

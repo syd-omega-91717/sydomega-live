@@ -30,6 +30,8 @@ EXPECTED_LOCAL_ONLY = {
 
 
 class SupabaseEdgeRuntimeSnapshotTests(unittest.TestCase):
+    # The dated capture verifies all entrypoints plus the three declared shared dependencies recorded in the manifest.
+
     def test_provider_inventory_matches_config_and_auth_registry(self):
         # PENDING_DEPLOY = provider-ACTIVE but running an older build than the repo source.
         provider_active = {**DEPLOYED, **PENDING}

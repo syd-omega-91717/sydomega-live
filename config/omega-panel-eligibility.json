@@ -3,7 +3,7 @@
     "hostable": 215,
     "needs-fix": 0,
     "navigates-away": 10,
-    "standalone-by-policy": 7,
+    "standalone-by-policy": 9,
     "excluded-pending-review": 8,
     "unmeasured": 1
   },
@@ -1951,6 +1951,24 @@
       },
       "sha": "909f7bc098d3",
       "status": "hostable"
+    },
+    "game-nine-gates": {
+      "status": "standalone-by-policy",
+      "reason": "Interactive game owns keyboard focus and local session state; do not embed as a nested panel.",
+      "measured": {
+        "errors": null,
+        "text": null
+      },
+      "sha": "pending-remeasurement"
+    },
+    "nine-gates-film": {
+      "status": "standalone-by-policy",
+      "reason": "Feature-film development concept is a standalone editorial destination.",
+      "measured": {
+        "errors": null,
+        "text": null
+      },
+      "sha": "pending-remeasurement"
     }
   },
   "schema": 1

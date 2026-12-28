@@ -183,7 +183,9 @@ class OmegaDomainHubWorkspaces(unittest.TestCase):
         self.assertIn("window.location.replace(openLink.href)", self.runtime)
         self.assertNotIn("document.createElement('iframe')", self.runtime)
         self.assertNotIn("event.source!==frame.contentWindow", self.runtime)
-        self.assertNotIn("searchParams.set('omega_embed','1')", self.runtime)
+        module_url = self.runtime[self.runtime.index("function moduleUrl"):self.runtime.index("function openLifeTab")]
+        self.assertIn("key!=='omega_embed'", module_url)
+        self.assertNotIn("searchParams.set('omega_embed','1')", module_url)
 
     def test_in_place_panel_navigation_keeps_query_hash_and_full_page_fallbacks(self):
         self.assertIn("function moduleUrl(row,moduleQuery,moduleHash)", self.runtime)
@@ -193,7 +195,9 @@ class OmegaDomainHubWorkspaces(unittest.TestCase):
         self.assertIn("window.OmegaPanels.close(panelHost)", self.runtime)
         self.assertIn("window.location.assign(openLink.href)", self.runtime)
         self.assertIn("window.location.replace(openLink.href)", self.runtime)
-        self.assertNotIn("preserveEmbeddedNavigation", self.runtime)
+        self.assertIn("function preserveEmbeddedNavigation", self.runtime)
+        module_url = self.runtime[self.runtime.index("function moduleUrl"):self.runtime.index("function openLifeTab")]
+        self.assertNotIn("searchParams.set('omega_embed','1')", module_url)
         self.assertNotIn("document.createElement('iframe')", self.runtime)
 
     def test_in_place_panel_layout_preserves_host_page_and_auth_visibility(self):

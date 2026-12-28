@@ -1,0 +1,40 @@
+/* Ω INTELLIGENCE — presentation-only hierarchy and responsive layout. */
+.main>.topbar.omega-signal-sweep{position:relative;isolation:isolate;overflow:hidden;border-bottom:1px solid rgba(155,107,240,.24);background:linear-gradient(110deg,rgba(155,107,240,.12),rgba(2,2,6,.96) 48%,rgba(0,229,255,.035))}
+.main>.topbar.omega-signal-sweep:after{content:"";position:absolute;right:-7rem;top:-9rem;width:22rem;height:22rem;border:1px solid rgba(155,107,240,.13);border-radius:50%;box-shadow:0 0 0 28px rgba(155,107,240,.025),0 0 0 58px rgba(155,107,240,.018);pointer-events:none}
+.main>.topbar.omega-signal-sweep .t{position:relative;z-index:1;letter-spacing:.09em}
+.main>.topbar.omega-signal-sweep small{display:block;margin-top:5px;color:var(--muted);font:11px/1.45 var(--M,monospace);letter-spacing:.11em}
+.main>.pc-summary{margin:0 0 16px;padding:clamp(16px,2vw,22px);border:1px solid rgba(155,107,240,.25);background:linear-gradient(120deg,rgba(155,107,240,.09),rgba(10,10,15,.82) 62%,rgba(0,229,255,.025))}
+.main>.pc-summary h3{margin:0 0 7px;color:#B99AF5;font:700 13px/1.4 var(--M,monospace);letter-spacing:.14em}
+.main>.pc-summary p{max-width:760px;margin:0 0 12px;color:var(--muted);font-size:14px;line-height:1.6}
+.main>.pc-summary .pc-button{display:inline-flex;align-items:center;min-height:42px;padding:8px 14px;border:1px solid rgba(155,107,240,.4);color:#D4C2FF;text-decoration:none;font:700 11px/1.4 var(--M,monospace);letter-spacing:.09em}
+.main>.pc-summary .pc-button:hover,.main>.pc-summary .pc-button:focus-visible{border-color:#B99AF5;background:rgba(155,107,240,.08)}
+.main>.osc-stage{min-height:clamp(150px,22vh,230px);margin:0 0 16px;border:1px solid rgba(155,107,240,.12);background:radial-gradient(ellipse at center,rgba(155,107,240,.06),transparent 65%)}
+.main>.tab-row{position:sticky;top:0;z-index:30;display:flex;gap:5px;overflow-x:auto;scrollbar-width:thin;padding:8px;margin:0 0 16px;border:1px solid rgba(155,107,240,.16);background:rgba(2,2,6,.94);backdrop-filter:blur(14px)}
+.main>.tab-row .tab-btn{flex:0 0 auto;min-height:42px;padding:9px 14px;border:1px solid transparent;background:transparent;color:var(--muted);font:700 11px/1.3 var(--M,monospace);letter-spacing:.09em;white-space:nowrap}
+.main>.tab-row .tab-btn.act{border-color:rgba(155,107,240,.42);background:rgba(155,107,240,.1);color:#D4C2FF}
+.main>.tab-row .tab-btn:focus-visible{outline:2px solid #B99AF5;outline-offset:2px}
+.main .data-reality{margin:0 0 16px;padding:16px;border:1px solid rgba(0,229,255,.17);background:linear-gradient(130deg,rgba(0,229,255,.045),rgba(10,10,15,.75))}
+.main .data-reality-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px;color:var(--cyan);font:700 11px/1.4 var(--M,monospace);letter-spacing:.1em}
+.main .data-source-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.main .stats-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin:0 0 20px}
+.main .stat-box{min-width:0;padding:13px 10px;border:1px solid rgba(155,107,240,.18);background:linear-gradient(145deg,rgba(155,107,240,.055),rgba(10,10,15,.72));text-align:left}
+.main .stat-num{font:700 clamp(20px,2.6vw,28px)/1.1 var(--D,serif);font-variant-numeric:tabular-nums;color:#B99AF5}
+.main .stat-lbl{margin-top:6px;color:var(--muted);font:11px/1.4 var(--M,monospace);letter-spacing:.09em}
+.main .section-label{margin:20px 0 12px;padding-bottom:9px;border-bottom:1px solid rgba(155,107,240,.2);color:#B99AF5;font:700 12px/1.4 var(--M,monospace);letter-spacing:.15em}
+.main .intel-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 20px}
+.main .intel-card{position:relative;min-width:0;min-height:150px;padding:16px;border:1px solid rgba(155,107,240,.16);border-top:2px solid rgba(155,107,240,.58);background:linear-gradient(145deg,rgba(155,107,240,.055),rgba(10,10,15,.86) 58%);transition:transform .2s,border-color .2s,box-shadow .2s}
+.main .intel-card:hover{transform:translateY(-3px);border-color:rgba(185,154,245,.55);box-shadow:0 12px 28px rgba(0,0,0,.25)}
+.main .intel-card:focus-visible{outline:2px solid #B99AF5;outline-offset:3px}
+.main .intel-card-icon{display:grid;place-items:center;width:38px;height:38px;margin:0 0 12px;border:1px solid rgba(155,107,240,.24);background:rgba(155,107,240,.08);color:#D4C2FF;font-size:20px}
+.main .intel-card-title{margin:0 0 6px;color:#C8B1F7;font:700 12px/1.4 var(--M,monospace);letter-spacing:.09em}
+.main .intel-card-desc{color:var(--muted);font-size:13px;line-height:1.55}
+.main .intel-card-link{margin-top:12px;color:var(--cyan);font:11px/1.4 var(--M,monospace);letter-spacing:.05em}
+.main .form-group label{color:#B99AF5}
+.main .form-group input:focus,.main .form-group textarea:focus,.main .form-group select:focus{outline:2px solid rgba(185,154,245,.65);outline-offset:1px;border-color:#B99AF5}
+.main .btn-primary{background:#8D5BE0;color:#fff}
+.main .btn-primary:hover{background:#A77AEF}
+.main .btn-primary:focus-visible,.main .btn-secondary:focus-visible{outline:2px solid #B99AF5;outline-offset:3px}
+.main .log-card{border-color:rgba(155,107,240,.16);background:linear-gradient(120deg,rgba(155,107,240,.035),rgba(10,10,15,.8))}
+@media(max-width:900px){.main .intel-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.main .stats-row{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.main>.pc-summary{padding:14px}.main>.osc-stage{min-height:140px}.main>.tab-row{top:0;margin-inline:-2px;padding:6px}.main>.tab-row .tab-btn{min-height:44px;padding:9px 11px}.main .intel-grid{grid-template-columns:1fr}.main .intel-card{min-height:0;display:grid;grid-template-columns:42px minmax(0,1fr);column-gap:12px;align-items:start;padding:13px}.main .intel-card-icon{grid-column:1;grid-row:1/4;margin:0}.main .intel-card-title,.main .intel-card-desc,.main .intel-card-link{grid-column:2}.main .intel-card-title{margin:1px 0 4px}.main .intel-card-link{margin-top:7px}.main .stats-row{gap:7px}.main .stat-box{padding:11px 9px}}
+@media(prefers-reduced-motion:reduce){.main .intel-card{transition:none}.main .intel-card:hover{transform:none}}

@@ -112,8 +112,13 @@ class OneHomeTest(unittest.TestCase):
         self.assertIn('accept=".txt,.md,.csv,.json,text/plain,text/markdown,text/csv,application/json" data-omega-task-id="personal-context.import"', html)
         self.assertIn("filter(function(item){return item.user_confirmed===true;})", js)
         self.assertIn("filter(function(link){return link.user_confirmed===true;})", js)
-        self.assertIn("item.sensitivity==='highly_sensitive'", js)
+        self.assertIn("item.sensitivity!=='standard'", js)
+        self.assertIn("masked?t('pc_constellation_private_view','PRIVATE CONTEXT')", js)
+        self.assertIn("masked?safeLabel:safeLabel+' · '+kind.replace", js)
         self.assertIn("'family_context','friend_context','health_context','financial_context'", js)
+        migration = read('supabase/migrations/20261022120000_omega_personal_context_graph_20261022.sql')
+        for sensitivity in ("'standard'", "'sensitive'", "'highly_sensitive'"):
+            self.assertIn(sensitivity, migration)
         self.assertIn("data-i18n-aria-label", js)
         self.assertIn("window.OmegaI18n.translate(api.getLang())", js)
 

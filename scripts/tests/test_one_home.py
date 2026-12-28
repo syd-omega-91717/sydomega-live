@@ -71,6 +71,20 @@ class OneHomeTest(unittest.TestCase):
         self.assertIn("media:'nav_door_studios'", nav)
         self.assertIn("media:'/media.html'", nav)
 
+    def test_navigation_door_art_resolves_for_all_eight_destinations(self):
+        nav = read('nav.js')
+        order = re.search(r"var DOOR_ORDER=\[([^]]+)\]", nav)
+        self.assertIsNotNone(order)
+        keys = re.findall(r"'([^']+)'", order.group(1))
+        self.assertEqual(len(keys), 8)
+        art_block = re.search(r"var DOOR_ART=\{([^}]+)\}", nav)
+        self.assertIsNotNone(art_block)
+        art = dict(re.findall(r"([a-zA-Z0-9_-]+):'([^']+)'", art_block.group(1)))
+        self.assertIn("var artName=DOOR_ART[x.key]", nav)
+        for key in keys:
+            path = 'assets/agents/' + art[key] + '-640.webp' if key in art else 'assets/nav/' + key + '.webp'
+            self.assertTrue((ROOT / path).is_file(), path)
+
     def test_hubs_do_not_frame_pages_the_headers_forbid(self):
         if '"DENY"' not in read('vercel.json'):
             self.skipTest('framing is allowed')

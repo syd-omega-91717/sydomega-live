@@ -69,7 +69,7 @@ html[data-omega-calm] body[data-omega-page="dashboard"] .oeh-sub{font-family:var
 .calm-doors-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:26px 2px 12px}
 .calm-doors-head h2{margin:0;font-family:var(--D);font-size:clamp(15px,1.5vw,18px);letter-spacing:.12em;font-weight:600;color:#ECE8DC}
 .calm-doors-head span{font-family:var(--M);font-size:12px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase}
-.calm-doors{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px;margin:0 0 26px}
+.calm-doors{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:0 0 26px}
 .calm-ask{display:flex;align-items:center;gap:12px;width:100%;min-height:48px;padding:0 18px;margin:0 0 14px;border-radius:999px;cursor:pointer;text-align:left;font-family:var(--R);font-size:16px;color:var(--muted);background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.1);transition:border-color .25s,background .25s,color .25s}
 .calm-ask:hover,.calm-ask:focus-visible{color:#ECE8DC;background:rgba(201,168,76,.06);border-color:rgba(201,168,76,.5)}
 .calm-ask-ico{display:inline-flex;flex:none;width:20px;height:20px;color:var(--calm-gold,#C9A84C)}
@@ -77,14 +77,14 @@ html[data-omega-calm] body[data-omega-page="dashboard"] .oeh-sub{font-family:var
 .calm-ask-t{flex:1;min-width:0}
 .calm-ask-k{font-family:var(--M);font-size:12px;letter-spacing:.12em;padding:3px 8px;border-radius:6px;border:1px solid rgba(255,255,255,.14);color:var(--muted)}
 @media (hover:none){.calm-ask-k{display:none}}
-@media (max-width:1180px){.calm-doors{grid-template-columns:repeat(3,minmax(0,1fr))}}
-.calm-door{--c:#C9A84C;position:relative;display:flex;flex-direction:column;gap:14px;min-height:150px;padding:20px 20px 18px;border-radius:18px;text-decoration:none;color:inherit;overflow:hidden;
+@media (max-width:1180px){.calm-doors{grid-template-columns:repeat(2,minmax(0,1fr))}}
+ .calm-door{--c:#C9A84C;position:relative;display:flex;flex-direction:column;gap:11px;min-height:138px;padding:17px 18px 16px;border-radius:18px;text-decoration:none;color:inherit;overflow:hidden;
   border:1px solid color-mix(in srgb,var(--c) 26%,transparent);
   background:radial-gradient(130% 120% at 100% 0%,color-mix(in srgb,var(--c) 15%,transparent),transparent 62%),linear-gradient(170deg,rgba(18,20,30,.9),rgba(9,11,18,.9));
   transition:transform .28s cubic-bezier(.2,.8,.2,1),border-color .28s,box-shadow .28s}
 .calm-door:hover,.calm-door:focus-visible{transform:translateY(-4px);border-color:color-mix(in srgb,var(--c) 70%,transparent);box-shadow:0 22px 50px -26px var(--c),0 0 0 1px color-mix(in srgb,var(--c) 30%,transparent) inset;outline:none}
 .calm-door:focus-visible{outline:2px solid var(--c);outline-offset:3px}
-.calm-door-ico{display:grid;place-items:center;width:46px;height:46px;border-radius:14px;color:var(--c);background:color-mix(in srgb,var(--c) 12%,transparent);border:1px solid color-mix(in srgb,var(--c) 38%,transparent)}
+ .calm-door-ico{display:grid;place-items:center;width:48px;height:48px;border-radius:14px;color:var(--c);background:color-mix(in srgb,var(--c) 12%,transparent);border:1px solid color-mix(in srgb,var(--c) 38%,transparent)}
 .calm-door-ico svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .calm-door-t{font-family:var(--D);font-size:17px;letter-spacing:.1em;font-weight:700;color:#F3EEDD}
 .calm-door-d{font-family:var(--R);font-size:15px;line-height:1.4;color:rgba(236,232,220,.66);margin-top:-8px}
@@ -93,6 +93,8 @@ html[data-omega-calm] body[data-omega-page="dashboard"] .oeh-sub{font-family:var
 
 /* Where the side menu shows (nav.js hides it at 760px and below), it already offers these doors: keep only the search box. */
 @media (min-width:761px){.calm-doors-head,.calm-doors{display:none}.calm-doors-wrap .calm-ask{margin:14px 0 20px}}
+
+@media (max-width:560px){.calm-doors{grid-template-columns:1fr}.calm-door{min-height:116px;flex-direction:row;align-items:center;gap:14px}.calm-door-d{max-width:38ch;margin:0}.calm-door-go{opacity:1;transform:none}}
 
 /* ── 5. Today's three gets room ─────────────────────────────────────────────────────────────────────────────── */
 html[data-omega-calm] body[data-omega-page="dashboard"] #oeh-today-loop{scroll-margin-top:72px}

@@ -170,38 +170,38 @@ class OmegaDomainHubWorkspaces(unittest.TestCase):
         self.assertIn(gate, self.bootstrap)
         self.assertLess(
             self.bootstrap.index(gate),
-            self.bootstrap.index("omega-domain-hub.css?v=20261217-hubs-v2"),
+            self.bootstrap.index("omega-domain-hub.css?v=20261228-panels-v3"),
         )
 
-    def test_embedded_routes_keep_same_origin_session_and_permission_runtime(self):
-        self.assertIn("searchParams.set('omega_embed','1')", self.runtime)
-        self.assertIn("body.omega-embedded", self.styles)
-        self.assertIn("event.origin!==window.location.origin", self.runtime)
-        self.assertIn("event.source!==frame.contentWindow", self.runtime)
-        self.assertIn("classList.add('omega-embedded')", self.bootstrap)
-        self.assertIn("window.parent.location.origin===window.location.origin", self.bootstrap)
-        self.assertIn("hubPaths.indexOf(parentPath)!==-1", self.bootstrap)
-        self.assertIn("function isEmbeddedView()", self.nav)
-        self.assertIn("hubParentPaths.indexOf(window.parent.location.pathname)!==-1", self.nav)
-        self.assertIn("window.parent.location.origin===window.location.origin", self.runtime)
-        self.assertIn("HUB_PATHS.indexOf(parentPath)!==-1", self.runtime)
-        self.assertIn("omega-domain-hubs.js?v=20261217-hubs-v2", self.bootstrap)
+    def test_in_place_panels_preserve_same_origin_session_and_permissions(self):
+        self.assertIn("ensureOmegaPanels()", self.runtime)
+        self.assertIn("api.open(openLink.href,panelHost", self.runtime)
+        self.assertIn("window.OmegaPanels.close(panelHost)", self.runtime)
+        self.assertIn("credentials:'same-origin'", self.runtime)
+        self.assertIn("new URL('/'+row.path,window.location.origin)", self.runtime)
+        self.assertIn("window.location.assign(openLink.href)", self.runtime)
+        self.assertIn("window.location.replace(openLink.href)", self.runtime)
+        self.assertNotIn("document.createElement('iframe')", self.runtime)
+        self.assertNotIn("event.source!==frame.contentWindow", self.runtime)
+        self.assertNotIn("searchParams.set('omega_embed','1')", self.runtime)
 
-    def test_embedded_navigation_keeps_same_origin_routes_inside_the_frame(self):
-        self.assertIn("preserveEmbeddedNavigation", self.runtime)
-        self.assertIn("url.origin!==window.location.origin", self.runtime)
-        self.assertIn("url.searchParams.set('omega_embed','1')", self.runtime)
-        self.assertIn("target.toLowerCase()!=='_self'", self.runtime)
-        self.assertIn("window.addEventListener('click'", self.runtime)
-        self.assertIn("window.addEventListener('submit'", self.runtime)
-        self.assertIn("link.hasAttribute('onclick')", self.runtime)
-        self.assertIn("form.hasAttribute('onsubmit')", self.runtime)
+    def test_in_place_panel_navigation_keeps_query_hash_and_full_page_fallbacks(self):
+        self.assertIn("function moduleUrl(row,moduleQuery,moduleHash)", self.runtime)
+        self.assertIn("window.location.origin", self.runtime)
+        self.assertIn("url.searchParams.append(key,value)", self.runtime)
+        self.assertIn("url.hash=moduleHash||''", self.runtime)
+        self.assertIn("window.OmegaPanels.close(panelHost)", self.runtime)
+        self.assertIn("window.location.assign(openLink.href)", self.runtime)
+        self.assertIn("window.location.replace(openLink.href)", self.runtime)
+        self.assertNotIn("preserveEmbeddedNavigation", self.runtime)
+        self.assertNotIn("document.createElement('iframe')", self.runtime)
 
-    def test_embedded_layout_preserves_existing_auth_visibility_gates(self):
+    def test_in_place_panel_layout_preserves_host_page_and_auth_visibility(self):
         self.assertNotIn("body.omega-embedded .shell{display:", self.styles)
-        self.assertNotIn("body.omega-embedded .side,", self.styles)
-        self.assertNotIn("body.omega-embedded .topbar,", self.styles)
-        self.assertNotIn("body.omega-embedded .main,\nbody.omega-embedded main,\nbody.omega-embedded .page,\nbody.omega-embedded #main-content{display:", self.styles)
+        self.assertNotIn("body.omega-hub-view-active .side{display:", self.styles)
+        self.assertNotIn("body.omega-hub-view-active .topbar{display:", self.styles)
+        self.assertIn(".omega-domain-hub-panel-host", self.styles)
+        self.assertIn("body.omega-hub-view-active", self.styles)
 
     def test_navigation_hub_routes_match_the_canonical_registry(self):
         expected = {hub["section"]: "/" + hub["path"] for hub in self.matrix["hubs"]}
@@ -225,14 +225,14 @@ class OmegaDomainHubWorkspaces(unittest.TestCase):
         self.assertIn("url.pathname===window.location.pathname", self.nav)
         self.assertIn("event.defaultPrevented", self.nav)
 
-    def test_embedded_module_deep_links_preserve_query_and_hash(self):
-        self.assertIn("function updateAddress(path,moduleQuery,moduleHash)", self.runtime)
-        self.assertIn("frameUrl.searchParams.append(key,value)", self.runtime)
-        self.assertIn("frameUrl.hash=moduleHash||''", self.runtime)
-        self.assertIn("standaloneUrl.searchParams.append(key,value)", self.runtime)
-        self.assertNotIn("standaloneUrl.search=frameUrl.search", self.runtime)
+    def test_in_place_module_deep_links_preserve_query_and_hash(self):
+        self.assertIn("function updateAddress(path,moduleQuery,moduleHash,routeHash)", self.runtime)
+        self.assertIn("url.searchParams.set('omega_module_hash',moduleHash)", self.runtime)
+        self.assertIn("url.hash=routeHash!==undefined?routeHash:(moduleHash||'')", self.runtime)
+        self.assertIn("function moduleUrl(row,moduleQuery,moduleHash)", self.runtime)
+        self.assertIn("url.searchParams.append(key,value)", self.runtime)
+        self.assertIn("url.hash=moduleHash||''", self.runtime)
         self.assertIn("params.get('omega_module_query')||''", self.runtime)
-        self.assertIn("preserveEmbeddedNavigation", self.runtime)
 
     def test_dynamic_labels_use_text_content_not_html_injection(self):
         self.assertIn("node.textContent=textValue", self.runtime)
@@ -258,9 +258,8 @@ class OmegaDomainHubWorkspaces(unittest.TestCase):
         self.assertIn("@media(prefers-reduced-motion:reduce)", self.styles)
         self.assertIn(".omega-domain-hub-protected-link{transition:none}", self.styles)
         self.assertIn(":focus-visible", self.styles)
-        self.assertIn("loading='lazy'", self.runtime)
         self.assertIn("aria-live", self.runtime)
-
+        self.assertIn("aria-expanded", self.runtime)
 
     def test_skill_registry_census_matches_root_javascript_files(self):
         registry = (ROOT / "OMEGA_SKILL_REGISTRY.md").read_text(encoding="utf-8")
@@ -306,6 +305,90 @@ class OmegaDomainHubWorkspaces(unittest.TestCase):
         self.assertIn(":focus-visible", styles)
         self.assertIn("@media(max-width:760px)", styles)
         self.assertIn("@media(prefers-reduced-motion:reduce)", styles)
+
+
+    def test_curated_in_place_panels_are_hostable_candidate_routes(self):
+        panel_config = json.loads((ROOT / "config" / "omega-domain-hub-panels.json").read_text(encoding="utf-8"))
+        eligibility = json.loads((ROOT / "config" / "omega-panel-eligibility.json").read_text(encoding="utf-8"))
+        workspace_source = (ROOT / "omega-single-page-workspaces.js").read_text(encoding="utf-8")
+        life = (ROOT / "life.html").read_text(encoding="utf-8")
+
+        start = workspace_source.index("var PANELS={")
+        end = workspace_source.index("};", start)
+        curated = set()
+        for values in re.findall(r"'/[^']+\.html':'([^']*)'", workspace_source[start:end]):
+            curated.update(values.split())
+        life_match = re.search(r"data-omega-panels='(\[.*?\])'", life)
+        self.assertIsNotNone(life_match, "Life's existing tab registry must remain the source for Life tools")
+        curated.update(tab[0] for tab in json.loads(life_match.group(1)))
+
+        protected_match = re.search(r"var PROTECTED_ROUTE_STEMS=\{(.*?)\};", self.runtime, re.S)
+        self.assertIsNotNone(protected_match)
+        protected = {a or b for a, b in re.findall(
+            r"(?:'([^']+)'|([a-zA-Z0-9_-]+))\s*:\s*1", protected_match.group(1)
+        )}
+        section_by_path = {hub["path"].lstrip("/"): hub["section"] for hub in self.matrix["hubs"]}
+        hub_stems = {Path(hub["path"]).stem for hub in self.matrix["hubs"]}
+        expected = {}
+        for page_id in curated:
+            row = next((item for item in self.matrix["pages"] if item["page_id"] == page_id), None)
+            if not row or row["classification"] != "CANDIDATE_MERGE_PANEL":
+                continue
+            if eligibility["pages"].get(page_id, {}).get("status") != "hostable":
+                continue
+            if page_id in protected or page_id in hub_stems:
+                continue
+            section = section_by_path.get(row["candidate_hub"].lstrip("/"))
+            if section:
+                expected.setdefault(section, []).append(page_id)
+        expected = {key: sorted(set(values)) for key, values in expected.items()}
+
+        actual = panel_config["panels"]
+        self.assertEqual(actual, expected)
+        panel_ids = [page_id for values in actual.values() for page_id in values]
+        self.assertEqual(len(panel_ids), 107)
+        self.assertEqual(len(panel_ids), len(set(panel_ids)))
+        self.assertEqual(panel_config["counts"], {"embedded_modules": 107, "hub_sections": 11})
+        self.assertFalse(set(panel_ids) & protected)
+        self.assertTrue(set(actual).issubset({hub["section"] for hub in self.matrix["hubs"]}))
+        for page_id in panel_ids:
+            row = next(item for item in self.matrix["pages"] if item["page_id"] == page_id)
+            self.assertEqual(row["classification"], "CANDIDATE_MERGE_PANEL")
+            self.assertEqual(eligibility["pages"][page_id]["status"], "hostable")
+            self.assertTrue((ROOT / row["path"]).is_file(), row["path"])
+
+    def test_domain_hubs_open_curated_tools_in_place_and_keep_full_page_fallbacks(self):
+        specialist_rows = [
+            row for row in self.matrix["pages"]
+            if row["classification"] == "CANDIDATE_MERGE_PANEL"
+            and row["path"] != row["candidate_hub"]
+        ]
+        panel_config = json.loads((ROOT / "config" / "omega-domain-hub-panels.json").read_text(encoding="utf-8"))
+        embedded = sum(len(values) for values in panel_config["panels"].values())
+        self.assertEqual(len(specialist_rows), 185)
+        self.assertEqual(embedded, 107)
+        self.assertEqual(len(specialist_rows) - embedded, 78)
+
+        for contract in (
+            "panelConfig.panels[hub.section]",
+            "row.panelable=panelSet.has(row.page_id)",
+            "ensureOmegaPanels()",
+            "api.open(openLink.href,panelHost",
+            "window.OmegaPanels.close(panelHost)",
+            "lifeTools.__omegaPanels.open(row.page_id)",
+            "window.location.assign(openLink.href)",
+            "window.location.replace(openLink.href)",
+            "omega-domain-hub-panel-host",
+            "IN WORKSPACE",
+            "FULL PAGE",
+        ):
+            self.assertIn(contract, self.runtime, contract)
+        self.assertNotIn("HUB_FRAMING=false", self.runtime)
+        self.assertNotIn("document.createElement('iframe')", self.runtime)
+        self.assertIn(".omega-domain-hub-panel-host", self.styles)
+        self.assertIn(".omega-domain-hub-module-status", self.styles)
+        self.assertIn("window.OmegaPanels = {", (ROOT / "omega-panels.js").read_text(encoding="utf-8"))
+        self.assertIn("omega-domain-hub-panels.json", self.runtime)
 
 
 if __name__ == "__main__":

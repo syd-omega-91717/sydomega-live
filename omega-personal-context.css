@@ -57,6 +57,8 @@
 @keyframes pc-node-breathe{0%,100%{filter:drop-shadow(0 0 3px rgba(0,229,255,.2));opacity:.86}50%{filter:drop-shadow(0 0 11px rgba(0,229,255,.58));opacity:1}}
 @keyframes pc-edge-flow{to{stroke-dashoffset:-48}}
 .pc-constellation .pc-node{animation:pc-node-breathe 5.2s ease-in-out infinite}
+.pc-constellation .pc-node-hit{cursor:pointer;outline:none}
+.pc-constellation .pc-node-hit:focus-visible .pc-node{stroke:#fff;stroke-width:3;filter:drop-shadow(0 0 12px rgba(0,229,255,.85))}
 .pc-constellation .pc-edge{stroke-dasharray:4 8;animation:pc-edge-flow 18s linear infinite}
 .pc-constellation .pc-node-label{fill:#E8E6DE;font:11px "Courier Prime",monospace;text-anchor:middle;pointer-events:none}
 .pc-constellation .pc-node-core{fill:#020206;opacity:.8}

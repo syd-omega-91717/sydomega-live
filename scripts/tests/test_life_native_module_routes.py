@@ -24,6 +24,7 @@ class LifeNativeModuleRoutes(unittest.TestCase):
         self.assertLess(nav.index("var nativeTarget=nativePanelTarget(rawHref);"),
                         nav.index("if(!HUB_FRAMING) return rawHref;"))
         self.assertIn("panelHost.__omegaPanels.open(nativeTarget.stem)", nav)
+        self.assertIn("url.search || url.hash", nav)
 
     def test_life_panel_list_workspace_registry_and_onehome_table_match(self):
         html = read("life.html")

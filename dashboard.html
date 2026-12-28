@@ -218,6 +218,7 @@ body[data-omega-page="dashboard"] .dtn.dtn-urgent .dtn-go{grid-column:2;grid-row
 #l-today .clock-time{font-size:var(--fs-6,40px)}}
 </style>
 <link rel="stylesheet" href="/omega-readable-layout-v2.css"/>
+<link rel="stylesheet" href="/css/omega-primary-spaces.css">
 <script src="/omega-canvas-hidpi.js"></script>
 </head>
 <body data-omega-page="dashboard">
@@ -972,6 +973,16 @@ function setTab(name){
 
 /* ── COMMAND INDEX DATA ─────────────────────────────────────── */
 var CMD_MODULES=[
+  {icon:'\\u2316',name:'HOME',desc:'Your daily command surface, priorities, and next actions',col:'var(--gold)',href:'/dashboard.html'},
+  {icon:'\\u263C',name:'LIFE',desc:'Daily planning, routines, goals, and personal wellbeing',col:'var(--green)',href:'/mylife.html'},
+  {icon:'\\u2692',name:'WORK',desc:'Projects, career, organizations, and professional execution',col:'var(--cyan)',href:'/projects.html'},
+  {icon:'\\u25C8',name:'INTELLIGENCE',desc:'Research, analysis, assistant tools, and decision support',col:'var(--purple)',href:'/intelligence.html'},
+  {icon:'\\u25C6',name:'MONEY',desc:'Wallet, assets, budgets, investments, and financial records',col:'var(--solar)',href:'/vault.html'},
+  {icon:'\\u25B6',name:'CREATE',desc:'Movies, series, games, media, and the creative studio',col:'var(--purple)',href:'/media.html'},
+  {icon:'\\u25CE',name:'EXPLORE',desc:'World atlas, knowledge, learning, news, and discovery',col:'var(--cyan)',href:'/world.html'},
+  {icon:'\\u2725',name:'PEOPLE',desc:'Family, friends, contacts, community, and shared spaces',col:'var(--green)',href:'/family.html'},
+  {icon:'\\u25C9',name:'ME',desc:'Your identity, profile, privacy, preferences, and security',col:'var(--gold)',href:'/profile.html'},
+
   {icon:'\u2316',name:'COMMAND',desc:'Dashboard, Beacon, Mission Control',col:'var(--gold)',href:'/dashboard.html'},
   {icon:'\u25C8',name:'IDENTITY',desc:'Profile, KYC, Passport, Credentials, Rune',col:'var(--cyan)',href:'/profile.html'},
   {icon:'\u25B2',name:'MASTERY',desc:'Gaming, Achievements, Exam, Forge, Focus',col:'var(--purple)',href:'/gaming.html'},

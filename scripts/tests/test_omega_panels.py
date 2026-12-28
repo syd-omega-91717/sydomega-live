@@ -72,7 +72,7 @@ class OmegaPanels(unittest.TestCase):
 
 
     def test_life_groups_modules_and_returns_to_its_overview(self):
-        m = re.search(r"data-omega-panels='(\\[.*?\\])'", LIFE)
+        m = re.search(r"data-omega-panels='(\[.*?\])'", LIFE)
         self.assertIsNotNone(m)
         tabs = json.loads(m.group(1))
         by_key = {row[0]: row for row in tabs}

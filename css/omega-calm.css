@@ -92,7 +92,7 @@ html[data-omega-calm] body[data-omega-page="dashboard"] .oeh-sub{font-family:var
 .calm-door:hover .calm-door-go,.calm-door:focus-visible .calm-door-go{opacity:1;transform:none}
 
 /* Where the side menu shows (nav.js hides it at 760px and below), it already offers these doors: keep only the search box. */
-@media (min-width:761px){.calm-doors-wrap .calm-ask{margin:14px 0 20px}}
+@media (min-width:761px){.calm-doors-head,.calm-doors{display:none}.calm-doors-wrap .calm-ask{margin:14px 0 20px}}
 
 @media (max-width:560px){.calm-doors{grid-template-columns:1fr}.calm-door{min-height:116px;flex-direction:row;align-items:center;gap:14px}.calm-door-d{max-width:38ch;margin:0}.calm-door-go{opacity:1;transform:none}}
 

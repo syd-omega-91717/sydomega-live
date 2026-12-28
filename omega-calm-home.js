@@ -24,7 +24,7 @@
       i: [['path',{d:'M5 4.5h14a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-11a2 2 0 0 1 2-2z'}],['path',{d:'M10 8.5l5 3.5-5 3.5z'}]] },
     { t: 'Wealth', d: 'Money, assets, payments and investments', c: '#C9A84C', h: '/vault.html',
       i: [['rect',{x:3.5,y:6,width:17,height:13,rx:2.5}],['path',{d:'M3.5 10h17'}],['circle',{cx:16.5,cy:14.5,r:1.2}]] },
-    { t: 'Network', d: 'People, family, contacts and services', c: '#D9B86A', h: '/network.html',
+    { t: 'Network', d: 'People, family, contacts and services', c: '#D9B86A', h: '/order.html',
       i: [['circle',{cx:9,cy:8.5,r:3}],['circle',{cx:17,cy:9.5,r:2.4}],['path',{d:'M3 19c.7-3.4 3.2-5 6-5s5.3 1.6 6 5'}],['path',{d:'M15.5 14.3c2.6-.3 4.6 1 5.5 4'}]] },
     { t: 'Sovereign', d: 'Identity, privacy, security and settings', c: '#F0D98F', h: '/profile.html',
       i: [['path',{d:'M12 3l8 3v5c0 5-3.4 8.2-8 10-4.6-1.8-8-5-8-10V6z'}],['path',{d:'M9 12l2 2 4-4'}]] }

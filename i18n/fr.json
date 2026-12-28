@@ -1379,5 +1379,20 @@
   "sky_area_creating": "Créer",
   "sky_area_myself": "Moi",
   "nav_door_intelligence": "Intelligence",
-  "nav_door_studios": "Studios"
+  "nav_door_studios": "Studios",
+  "pc_constellation_sign_in": "Connectez-vous pour voir votre carte privée",
+  "pc_constellation_unavailable": "Contexte privé indisponible",
+  "pc_constellation_empty": "Ajoutez votre premier élément de contexte",
+  "pc_constellation_add": "Ajouter un contexte",
+  "pc_constellation_private_view": "Contexte privé",
+  "pc_constellation_heading": "Carte de contexte personnel",
+  "pc_constellation_edit": "Modifier le contexte",
+  "pc_constellation_aria": "Carte visuelle de votre contexte privé",
+  "pc_constellation_records": "ÉLÉMENTS",
+  "pc_constellation_connections": "LIENS VISIBLES",
+  "pc_constellation_showing": "AFFICHAGE",
+  "pc_kind_family_context": "Contexte familial",
+  "pc_kind_friend_context": "Contexte amical",
+  "pc_kind_health_context": "Contexte de santé",
+  "pc_kind_financial_context": "Contexte financier"
 }

@@ -36,10 +36,21 @@ function addNavigationEntries(){
   let src=read(navFile);
   // nav.js contains a page-to-section PS map and a separate SECTIONS IA.
   // Characters and movies are added only to the correct structures.
-  if(!src.includes("characters:'archive'")){
+  const cinemaEntry=/(?:'cinema'|cinema)\\s*:\\s*'media'/;
+  if(!cinemaEntry.test(src)) throw new Error('nav.js has no canonical cinema PS entry; refusing unsafe edit');
+  if(!/(?:'characters'|characters)\\s*:\\s*'archive'/.test(src)){
+    src=src.replace(cinemaEntry,"  if(!src.includes("characters:'archive'")){
     const marker="cinema:'media'";
     if(!src.includes(marker)) throw new Error('nav.js has no canonical cinema PS entry; refusing unsafe edit');
     src=src.replace(marker,marker+",characters:'archive',movies:'media'");
+  },'characters':'archive'");
+  }
+  if(!/(?:'movies'|movies)\\s*:\\s*'media'/.test(src)){
+    src=src.replace(cinemaEntry,"  if(!src.includes("characters:'archive'")){
+    const marker="cinema:'media'";
+    if(!src.includes(marker)) throw new Error('nav.js has no canonical cinema PS entry; refusing unsafe edit');
+    src=src.replace(marker,marker+",characters:'archive',movies:'media'");
+  },'movies':'media'");
   }
   const archiveAnchor="['character','CHARACTER','/profile.html#character']";
   // Prefix match: an entry may carry nav.js's 4th 'folded' field.

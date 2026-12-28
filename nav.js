@@ -772,13 +772,13 @@
                 vault:'vault',invest:'vault',services:'order'};
   function groupOf(k){return GROUP_OF[k]||k;}
   var GROUP_COMPACT={
-    identity:['profile','settings','security','membership'],
+    identity:['profile','identity','passport','kyc','credentials','membership','charter','sigil','sovereign-core','settings','security'],
     life:['life','mylife','dreams','habits','journal'],
-    intel:['intel','ascend','academy','courses','focus','contributions','evolution','ladder'],
-    cosmos:['cosmos','horoscope','elements','pantheons','houses','oracle'],
+    intel:['intel','news','research','automation','ascend','academy','courses','focus','contributions','evolution','ladder'],
+    cosmos:['cosmos','orrery','world','worlds','world-atlas','universe','gaming','game-nine-gates','elements','horoscope'],
     vault:['vault','wallet','expenses','portfolio','subscriptions'],
-    order:['order','family','services','consultancy','social','events'],
-    media:['media','movies','series','trailers','publications','visual-atlas']
+    order:['order','family','contacts','network','heritage','bloodline','consultancy','social','travel'],
+    media:['media','movies','series','trailers','publishing','studio','visual-atlas','studio-library','creator']
   };
   var DOOR_LABEL={command:'HOME',identity:'SOVEREIGN',life:'LIFE',intel:'INTELLIGENCE',cosmos:'UNIVERSE',vault:'WEALTH',order:'NETWORK',media:'STUDIOS'};
   var DOOR_I18N={command:'nav_door_command',identity:'nav_door_identity',life:'nav_door_life',intel:'nav_door_intelligence',cosmos:'nav_sec_universe',vault:'nav_door_vault',order:'nav_door_order',media:'nav_door_studios'};

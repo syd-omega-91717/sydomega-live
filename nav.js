@@ -11,7 +11,7 @@
     dashboard:'command',beacon:'command',notifications:'command',search:'command','data-observatory':'command',world:'command','world-atlas':'command',eternity:'command',replay:'command',evidence:'command',recovery:'command',
     command:'command','command-center':'command',gateway:'command',guide:'command',
     profile:'identity',settings:'identity',security:'identity',
-    ascend:'ascend',ascension:'ascend',matrix:'ascend',sculpture:'cosmos',realms:'cosmos',academy:'ascend',courses:'ascend',gaming:'ascend',
+    ascend:'ascend',ascension:'ascend',matrix:'ascend',sculpture:'cosmos',realms:'cosmos',academy:'ascend',courses:'ascend',gaming:'ascend','game-nine-gates':'ascend',
     honors:'achieve',exam:'ascend',contributions:'ascend',
     agents:'cosmos','agent-operations':'govern',pantheons:'cosmos',elements:'cosmos',orrery:'cosmos',
     media:'media','celestial-covenants':'media','visual-atlas':'media','game-origins':'media','game-origins-bridge':'media','game-zodiac-wars':'media','game-twelve-coins':'media','game-omega-civilization':'media','game-last-galactic-empire':'media',worlds:'media','studio-library':'media',
@@ -79,7 +79,7 @@
     {key:'ascend',  icon:'▲', label:'ASCEND',   href:'/ascend.html',col:'#E86A3A',
      sub:[['ascend','GROW HOME','/ascend.html'],['ascension-alias-1','ASCENSION MAP','/honors.html#ascension','folded'],['matrix','THE MATRIX','/matrix.html','folded'],['triads-alias-1','12 TRIADS','/matrix.html#triads','folded'],['grid-alias-1','THE GRID','/matrix.html#grid','folded'],['charter-alias-1','CHARTER','/matrix.html#charter','folded'],['achievements-alias-1','MY RECORD','/honors.html#record','folded'],
           ['standing-dashboard','STANDING DASHBOARD','/standing-dashboard.html','folded'],
-          ['academy','ACADEMY','/academy.html'],['courses','COURSES','/courses.html'],['exam','EXAMINATION','/exam.html','folded'],['gaming','GAMES & MASTERY','/gaming.html'],
+          ['academy','ACADEMY','/academy.html'],['courses','COURSES','/courses.html'],['exam','EXAMINATION','/exam.html','folded'],['gaming','GAMES & MASTERY','/gaming.html'],['game-nine-gates','NINE GATES','/game-nine-gates.html','folded'],
           ['contributions','CONTRIBUTIONS','/contributions.html','folded'],['evolution','EVOLUTION','/evolution.html'],
           ['architect','ARCHITECT','/architect.html','folded'],['clarity','CLARITY','/clarity.html','folded'],['flashcard','FLASHCARDS','/flashcard.html','folded'],
           ['focus','DEEP WORK','/focus.html'],['forge','FORGE','/forge.html'],['library','LIBRARY','/library.html','folded'],
@@ -151,7 +151,7 @@
     {key:'media',  icon:'\u25B6', label:'MEDIA',   href:'/media.html',       col:'#AB82F2',
      sub:[['media','CREATIVE UNIVERSE','/media.html'],['movies','WATCH','/movies.html'],['characters','CHARACTERS','/characters.html'],['saga','THE TWELVE GATES','/saga.html'],['manga','MANGA: EPISODE 1','/manga.html'],
           ['series','SERIES','/series.html','folded'],['trailers','TRAILERS','/trailers.html','folded'],['universe','UNIVERSE','/universe.html','folded'],
-          ['feed','ACTIVITY FEED','/feed.html'],['publications','PUBLICATIONS','/publications.html'],['visual-atlas','VISUAL ATLAS','/visual-atlas.html'],['celestial-covenants','CELESTIAL COVENANTS','/celestial-covenants.html'],['game-origins','ORIGINS SLICE 0','/game-origins.html'],['game-origins-bridge','TWO-HAND BRIDGE','/game-origins-bridge.html'],['game-zodiac-wars','ZODIAC WARS: ASCENSION','/game-zodiac-wars.html'],['game-twelve-coins','TWELVE COINS','/game-twelve-coins.html'],['game-omega-civilization','CIVILIZATION 91717','/game-omega-civilization.html'],['game-last-galactic-empire','LAST GALACTIC EMPIRE','/game-last-galactic-empire.html'],['worlds','WORLDS','/worlds.html'],['studio-library','STUDIO LIBRARY','/studio-library.html']]},
+          ['feed','ACTIVITY FEED','/feed.html'],['publications','PUBLICATIONS','/publications.html'],['visual-atlas','VISUAL ATLAS','/visual-atlas.html'],['celestial-covenants','CELESTIAL COVENANTS','/celestial-covenants.html'],['game-origins','ORIGINS SLICE 0','/game-origins.html'],['game-origins-bridge','TWO-HAND BRIDGE','/game-origins-bridge.html'],['game-zodiac-wars','ZODIAC WARS: ASCENSION','/game-zodiac-wars.html'],['game-twelve-coins','TWELVE COINS','/game-twelve-coins.html'],['game-omega-civilization','CIVILIZATION 91717','/game-omega-civilization.html'],['game-last-galactic-empire','LAST GALACTIC EMPIRE','/game-last-galactic-empire.html'],['worlds','WORLDS','/worlds.html'],['studio-library','STUDIO LIBRARY','/studio-library.html'],['nine-gates-film','THE GATEKEEPER: FIRST SIGNAL','/nine-gates-film.html','folded']]},
     
   ];
 

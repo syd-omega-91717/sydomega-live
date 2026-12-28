@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 620" role="img" aria-labelledby="title desc">
+<title id="title">Nine Gates — Omega cosmic gateway</title><desc id="desc">An obsidian and gold cosmic portal with nine circular worlds surrounding a central Omega sigil.</desc>
+<defs>
+ <radialGradient id="space"><stop stop-color="#13202c"/><stop offset=".55" stop-color="#080b13"/><stop offset="1" stop-color="#020206"/></radialGradient>
+ <radialGradient id="gold"><stop stop-color="#fff1b5"/><stop offset=".22" stop-color="#e8c97a"/><stop offset=".6" stop-color="#9b702c"/><stop offset="1" stop-color="#24190b"/></radialGradient>
+ <radialGradient id="blue"><stop stop-color="#4aefff"/><stop offset=".25" stop-color="#12617a"/><stop offset="1" stop-color="#04101a"/></radialGradient>
+ <radialGradient id="violet"><stop stop-color="#e6b7ff"/><stop offset=".3" stop-color="#653c9e"/><stop offset="1" stop-color="#090615"/></radialGradient>
+ <radialGradient id="ember"><stop stop-color="#ffd18a"/><stop offset=".3" stop-color="#b44823"/><stop offset="1" stop-color="#1b0808"/></radialGradient>
+ <linearGradient id="arch" x2="0" y2="1"><stop stop-color="#e8c97a"/><stop offset=".35" stop-color="#49351a"/><stop offset=".7" stop-color="#11131a"/><stop offset="1" stop-color="#c9a84d"/></linearGradient>
+ <filter id="glow"><feGaussianBlur stdDeviation="7" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ <clipPath id="port"><circle r="52"/></clipPath>
+ <g id="portal"><circle r="61" fill="#030409" stroke="#6e5226" stroke-width="12"/><circle r="54" fill="none" stroke="#e8c97a" stroke-width="1.5"/><circle r="48" fill="none" stroke="#00e5ff" stroke-opacity=".45" stroke-width="1"/><path d="M-61 0H-53M53 0H61M0-61V-53M0 53V61" stroke="#e8c97a" stroke-width="3"/></g>
+</defs>
+<rect width="900" height="620" fill="url(#space)"/>
+<g fill="#d9eaff" opacity=".7"><circle cx="65" cy="72" r="1.5"/><circle cx="142" cy="144" r="1"/><circle cx="794" cy="80" r="1.8"/><circle cx="848" cy="208" r="1"/><circle cx="85" cy="476" r="1"/><circle cx="756" cy="520" r="1.4"/><circle cx="450" cy="35" r="1.2"/><circle cx="315" cy="550" r="1"/><circle cx="605" cy="570" r="1.2"/></g>
+<g opacity=".85" fill="none" stroke="#c9a84d"><ellipse cx="450" cy="310" rx="400" ry="250" stroke-width="3"/><ellipse cx="450" cy="310" rx="370" ry="225" stroke-width="1" stroke-dasharray="5 12"/><ellipse cx="450" cy="310" rx="310" ry="188" stroke-width="1.5"/></g>
+<path d="M105 515V180L190 75H710L795 180V515L720 565H180Z" fill="#080a10" stroke="url(#arch)" stroke-width="16"/>
+<path d="M130 500V190L204 100H696L770 190V500L710 540H190Z" fill="none" stroke="#00e5ff" stroke-opacity=".45" stroke-width="3"/>
+<path d="M160 480V205L220 130H680L740 205V480L690 520H210Z" fill="none" stroke="#c9a84d" stroke-width="2"/>
+<g transform="translate(300 215)"><use href="#portal"/><g clip-path="url(#port)"><rect x="-55" y="-55" width="110" height="110" fill="url(#blue)"/><path d="M-60 25L-10-20L15 5L60-30V60H-60Z" fill="#122d45"/><path d="M-60 30L-10-15L15 10L60-25" fill="none" stroke="#b9eaff" stroke-width="2"/></g></g>
+<g transform="translate(450 215)"><use href="#portal"/><g clip-path="url(#port)"><rect x="-55" y="-55" width="110" height="110" fill="url(#violet)"/><path d="M-50 8Q0-55 50 8Q0 58-50 8Z" fill="none" stroke="#f0d4ff" stroke-width="3"/><circle r="10" fill="#fff" filter="url(#glow)"/></g></g>
+<g transform="translate(600 215)"><use href="#portal"/><g clip-path="url(#port)"><rect x="-55" y="-55" width="110" height="110" fill="#102c1b"/><path d="M0-42L-22 24H22Z" fill="#315f35"/><path d="M0-35V35M-35 22H35" stroke="#c5d9a0" stroke-width="2"/></g></g>
+<g transform="translate(300 365)"><use href="#portal"/><g clip-path="url(#port)"><rect x="-55" y="-55" width="110" height="110" fill="url(#ember)"/><path d="M-60 40L-30-10L-10 12L10-35L45 35Z" fill="#4b1c14"/><path d="M-20 30L0-10L15 30" fill="none" stroke="#ffc47a" stroke-width="3"/></g></g>
+<g transform="translate(600 365)"><use href="#portal"/><g clip-path="url(#port)"><rect x="-55" y="-55" width="110" height="110" fill="url(#blue)"/><path d="M-55 30L-35-10L-18 20L0-35L22 15L40-5L55 30Z" fill="#bceeff" opacity=".8"/></g></g>
+<g transform="translate(300 505)"><use href="#portal"/><g clip-path="url(#port)"><rect x="-55" y="-55" width="110" height="110" fill="#041d29"/><path d="M-55 8Q-25-5 0 8T55 8V60H-55Z" fill="#0b5672"/><path d="M-55 25Q-25 12 0 25T55 25" fill="none" stroke="#a8f5ff" stroke-width="3"/></g></g>
+<g transform="translate(450 505)"><use href="#portal"/><g clip-path="url(#port)"><rect x="-55" y="-55" width="110" height="110" fill="#17202b"/><path d="M-38 34L0-32L38 34Z" fill="#c9a84d"/><path d="M-25 34L0-8L25 34Z" fill="#5d4524"/></g></g>
+<g transform="translate(600 505)"><use href="#portal"/><g clip-path="url(#port)"><rect x="-55" y="-55" width="110" height="110" fill="url(#gold)"/><circle r="28" fill="#fff1b5" opacity=".65" filter="url(#glow)"/></g></g>
+<g transform="translate(450 365)" filter="url(#glow)"><circle r="78" fill="#05060a" stroke="#e8c97a" stroke-width="5"/><circle r="65" fill="none" stroke="#00e5ff" stroke-opacity=".7" stroke-width="2"/><path d="M-30-22V7Q-30 35 0 35Q30 35 30 7V-22" fill="none" stroke="#f6d98b" stroke-width="10" stroke-linecap="round"/><path d="M-45 42H45" stroke="#e8c97a" stroke-width="2"/></g>
+<path d="M450 16V88M450 532V605M70 310H145M755 310H830" stroke="#e8c97a" stroke-width="2" opacity=".8" filter="url(#glow)"/>
+<path d="M450 16L440 36H460Z M450 605L440 585H460Z" fill="#e8c97a"/>
+</svg>

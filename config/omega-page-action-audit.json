@@ -2,11 +2,11 @@
   "schema_version": 1,
   "name": "Ω Page Action / Task Audit",
   "status": "SOURCE_EVIDENCE_ONLY",
-  "page_count": 241,
-  "action_count": 1345,
+  "page_count": 243,
+  "action_count": 1351,
   "counts": {
     "AVAILABLE_WITHOUT_MUTATION": 235,
-    "GOVERNED": 99,
+    "GOVERNED": 105,
     "UNAVAILABLE": 0,
     "UNMAPPED": 1011
   },
@@ -35639,6 +35639,171 @@
       },
       "page": "world",
       "path": "world.html"
+    },
+    {
+      "action_id": 1,
+      "kind": "button",
+      "state": "GOVERNED",
+      "task_id": "GAME::NINE_GATES::DIFFICULTY_INITIATE",
+      "capability_id": null,
+      "explicit_unavailable_reason": null,
+      "identity": {
+        "type": "button",
+        "data-omega-task-id": "GAME::NINE_GATES::DIFFICULTY_INITIATE",
+        "text": "INITIATE"
+      },
+      "evidence": {
+        "disabled": false,
+        "onclick": false,
+        "onsubmit": false,
+        "javascript_href": false,
+        "navigation_target": null,
+        "non_mutating_handler": null,
+        "download": false,
+        "data_task_marker": true,
+        "data_capability_marker": false,
+        "capability_registered": false
+      },
+      "page": "game-nine-gates",
+      "path": "game-nine-gates.html"
+    },
+    {
+      "action_id": 2,
+      "kind": "button",
+      "state": "GOVERNED",
+      "task_id": "GAME::NINE_GATES::DIFFICULTY_ADEPT",
+      "capability_id": null,
+      "explicit_unavailable_reason": null,
+      "identity": {
+        "type": "button",
+        "data-omega-task-id": "GAME::NINE_GATES::DIFFICULTY_ADEPT",
+        "text": "ADEPT"
+      },
+      "evidence": {
+        "disabled": false,
+        "onclick": false,
+        "onsubmit": false,
+        "javascript_href": false,
+        "navigation_target": null,
+        "non_mutating_handler": null,
+        "download": false,
+        "data_task_marker": true,
+        "data_capability_marker": false,
+        "capability_registered": false
+      },
+      "page": "game-nine-gates",
+      "path": "game-nine-gates.html"
+    },
+    {
+      "action_id": 3,
+      "kind": "button",
+      "state": "GOVERNED",
+      "task_id": "GAME::NINE_GATES::DIFFICULTY_APEX",
+      "capability_id": null,
+      "explicit_unavailable_reason": null,
+      "identity": {
+        "type": "button",
+        "data-omega-task-id": "GAME::NINE_GATES::DIFFICULTY_APEX",
+        "text": "APEX"
+      },
+      "evidence": {
+        "disabled": false,
+        "onclick": false,
+        "onsubmit": false,
+        "javascript_href": false,
+        "navigation_target": null,
+        "non_mutating_handler": null,
+        "download": false,
+        "data_task_marker": true,
+        "data_capability_marker": false,
+        "capability_registered": false
+      },
+      "page": "game-nine-gates",
+      "path": "game-nine-gates.html"
+    },
+    {
+      "action_id": 4,
+      "kind": "button",
+      "state": "GOVERNED",
+      "task_id": "GAME::NINE_GATES::NEW_SESSION",
+      "capability_id": null,
+      "explicit_unavailable_reason": null,
+      "identity": {
+        "id": "ng-new",
+        "type": "button",
+        "data-omega-task-id": "GAME::NINE_GATES::NEW_SESSION",
+        "text": "NEW TRANSMISSION"
+      },
+      "evidence": {
+        "disabled": false,
+        "onclick": false,
+        "onsubmit": false,
+        "javascript_href": false,
+        "navigation_target": null,
+        "non_mutating_handler": null,
+        "download": false,
+        "data_task_marker": true,
+        "data_capability_marker": false,
+        "capability_registered": false
+      },
+      "page": "game-nine-gates",
+      "path": "game-nine-gates.html"
+    },
+    {
+      "action_id": 5,
+      "kind": "button",
+      "state": "GOVERNED",
+      "task_id": "GAME::NINE_GATES::HINT",
+      "capability_id": null,
+      "explicit_unavailable_reason": null,
+      "identity": {
+        "id": "ng-hint",
+        "type": "button",
+        "data-omega-task-id": "GAME::NINE_GATES::HINT",
+        "text": "REVEAL A LEGAL MOVE"
+      },
+      "evidence": {
+        "disabled": false,
+        "onclick": false,
+        "onsubmit": false,
+        "javascript_href": false,
+        "navigation_target": null,
+        "non_mutating_handler": null,
+        "download": false,
+        "data_task_marker": true,
+        "data_capability_marker": false,
+        "capability_registered": false
+      },
+      "page": "game-nine-gates",
+      "path": "game-nine-gates.html"
+    },
+    {
+      "action_id": 6,
+      "kind": "button",
+      "state": "GOVERNED",
+      "task_id": "GAME::NINE_GATES::LEGAL_MOVES",
+      "capability_id": null,
+      "explicit_unavailable_reason": null,
+      "identity": {
+        "id": "ng-legal",
+        "type": "button",
+        "data-omega-task-id": "GAME::NINE_GATES::LEGAL_MOVES",
+        "text": "SHOW LEGAL MOVES"
+      },
+      "evidence": {
+        "disabled": false,
+        "onclick": false,
+        "onsubmit": false,
+        "javascript_href": false,
+        "navigation_target": null,
+        "non_mutating_handler": null,
+        "download": false,
+        "data_task_marker": true,
+        "data_capability_marker": false,
+        "capability_registered": false
+      },
+      "page": "game-nine-gates",
+      "path": "game-nine-gates.html"
     }
   ],
   "truth_boundary": "DOM presence does not prove functionality, authorization, truth, production deployment or successful execution.",

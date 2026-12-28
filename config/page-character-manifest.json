@@ -603,7 +603,9 @@
     "world": "command",
     "world-atlas": "command",
     "world-shell": "governance",
-    "worlds": "media"
+    "worlds": "media",
+    "game-nine-gates": "gaming",
+    "nine-gates-film": "media"
   },
   "pageArchetypeFallback": "system"
 }

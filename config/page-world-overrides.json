@@ -178,6 +178,8 @@
     "sovereign-core": "genesis",
     "celestial-covenants": "citadel",
     "saga": "citadel",
-    "manga": "citadel"
+    "manga": "citadel",
+    "game-nine-gates": "arena",
+    "nine-gates-film": "citadel"
   }
 }

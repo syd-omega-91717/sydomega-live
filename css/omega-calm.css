@@ -92,7 +92,7 @@ html[data-omega-calm] body[data-omega-page="dashboard"] .oeh-sub{font-family:var
 .calm-door:hover .calm-door-go,.calm-door:focus-visible .calm-door-go{opacity:1;transform:none}
 
 /* Where the side menu shows (nav.js hides it at 760px and below), it already offers these doors: keep only the search box. */
-@media (min-width:761px){.calm-doors-head,.calm-doors{display:none}.calm-doors-wrap .calm-ask{margin:14px 0 20px}}
+@media (min-width:761px){.calm-doors-wrap .calm-ask{margin:14px 0 20px}}
 
 @media (max-width:560px){.calm-doors{grid-template-columns:1fr}.calm-door{min-height:116px;flex-direction:row;align-items:center;gap:14px}.calm-door-d{max-width:38ch;margin:0}.calm-door-go{opacity:1;transform:none}}
 
@@ -137,3 +137,15 @@ html:not([data-omega-calm]) .calm-toggle-views,html:not([data-omega-calm]) .calm
    the nav; nothing is deleted from the DOM, and turning Calm off restores all of it. */
 html[data-omega-calm] body[data-omega-page="dashboard"] #l-today div:has(>.omega-page-emblem-link),
 html[data-omega-calm] body[data-omega-page="dashboard"] #l-today .lf{display:none!important}
+
+
+/* Ω visual doors: use the existing canonical agent artwork as the image-led entry surface. */
+.calm-door{min-height:190px;padding:0;gap:0;justify-content:flex-end;background:#08090f}
+.calm-door::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(2,2,6,.04) 5%,rgba(2,2,6,.18) 42%,rgba(2,2,6,.94) 100%);pointer-events:none}
+.calm-door-art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 24%;opacity:.84;transition:transform .65s cubic-bezier(.2,.8,.2,1),opacity .3s}
+.calm-door:hover .calm-door-art,.calm-door:focus-visible .calm-door-art{transform:scale(1.045);opacity:1}
+.calm-door-t{position:relative;z-index:2;padding:0 20px 18px;font-size:19px;letter-spacing:.14em;text-shadow:0 2px 14px #000}
+.calm-door-go{z-index:2;right:18px;bottom:18px;color:#fff}
+.calm-door-d,.calm-door-ico{display:none!important}
+@media(max-width:700px){.calm-door{min-height:150px}.calm-door-t{font-size:17px;padding:0 14px 14px}}
+@media(prefers-reduced-motion:reduce){.calm-door-art{transition:none}.calm-door:hover .calm-door-art,.calm-door:focus-visible .calm-door-art{transform:none}}

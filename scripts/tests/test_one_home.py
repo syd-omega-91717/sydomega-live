@@ -89,6 +89,21 @@ class OneHomeTest(unittest.TestCase):
             self.assertTrue((ROOT / path).is_file(), path)
         self.assertIn("x.key==='intel'?'/assets/nav/intel.svg'", nav)
 
+    def test_private_context_constellation_is_local_and_truthful(self):
+        html = read('life.html')
+        js = read('omega-personal-context-constellation.js')
+        css = read('omega-personal-context.css')
+        self.assertIn('id="pc-constellation"', html)
+        self.assertIn('omega-personal-context-constellation.js', html)
+        self.assertIn('api.listMetadata()', js)
+        self.assertIn('api.listLinkMetadata()', js)
+        self.assertIn('state.dataAvailable', js)
+        self.assertIn('all.slice(0,LIMIT)', js)
+        self.assertIn('ADD YOUR FIRST CONTEXT RECORD TO BEGIN', js)
+        self.assertNotIn('fetch(', js.lower())
+        self.assertNotIn('innerhtml', js.lower())
+        self.assertIn('prefers-reduced-motion:reduce', css)
+
     def test_hubs_do_not_frame_pages_the_headers_forbid(self):
         if '"DENY"' not in read('vercel.json'):
             self.skipTest('framing is allowed')

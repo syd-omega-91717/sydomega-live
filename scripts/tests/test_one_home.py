@@ -102,6 +102,7 @@ class OneHomeTest(unittest.TestCase):
         self.assertIn('api.listLinkMetadata()', js)
         self.assertIn('state.dataAvailable', js)
         self.assertIn('all.slice(0,LIMIT)', js)
+        self.assertIn('LIMIT=24', js)
         self.assertIn('ADD YOUR FIRST CONTEXT RECORD TO BEGIN', js)
         self.assertNotIn('fetch(', js.lower())
         self.assertNotIn('innerhtml', js.lower())

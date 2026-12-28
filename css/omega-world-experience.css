@@ -1,0 +1,53 @@
+/* Ω WORLD — visual hierarchy pass. Presentation only; route and evidence behavior stay owned by existing modules. */
+.ow-main{
+  --ow-panel:rgba(10,10,15,.72);
+  --ow-line:rgba(201,168,76,.2);
+  --ow-cyan-line:rgba(0,229,255,.16);
+  max-width:1560px;
+  margin-inline:auto;
+  padding:clamp(16px,2.2vw,30px);
+}
+.ow-main>.omega-back:first-child{display:inline-flex;align-items:center;min-height:40px;padding:8px 12px;border:1px solid var(--ow-line);text-decoration:none;letter-spacing:.08em}
+.ow-main>.ow-kicker{margin-top:clamp(22px,3vw,38px)!important;color:var(--cyan);font:700 12px/1.4 var(--M,monospace);letter-spacing:.2em}
+.ow-main>.ow-title{max-width:1000px;margin:10px 0 12px;font-size:clamp(34px,6vw,66px);line-height:.98;letter-spacing:.035em;text-wrap:balance}
+.ow-main>.ow-lede{max-width:780px;margin:0 0 clamp(22px,3vw,34px);font-size:clamp(15px,1.4vw,18px);line-height:1.65;color:var(--muted)}
+.ow-main>.ow-hud{display:grid;grid-template-columns:repeat( auto-fit,minmax(132px,1fr));gap:8px;margin:0 0 12px}
+.ow-main .ow-stat{min-width:0;min-height:88px;display:flex;flex-direction:column;justify-content:center;gap:8px;padding:13px 14px;border:1px solid var(--ow-line);background:linear-gradient(145deg,rgba(201,168,76,.07),rgba(10,10,15,.7) 58%);box-shadow:inset 0 1px rgba(255,255,255,.035)}
+.ow-main .ow-stat>b{font:700 clamp(20px,2.4vw,28px)/1.05 var(--D,serif);font-variant-numeric:tabular-nums;color:var(--solar);overflow-wrap:anywhere}
+.ow-main .ow-stat>span{font:11px/1.4 var(--M,monospace);letter-spacing:.1em;color:var(--muted)}
+.ow-main>.ow-legend{display:flex;flex-wrap:wrap;gap:8px 18px;margin:0 0 18px;padding:10px 12px;border-left:2px solid var(--cyan);background:rgba(0,229,255,.035)}
+.ow-main>.ow-legend>span{font:11px/1.5 var(--M,monospace);color:var(--muted)}
+.ow-main .ow-world{display:grid;gap:18px}
+.ow-main .ow-spatial-world{min-height:clamp(340px,48vw,620px);overflow:hidden;border:1px solid var(--ow-cyan-line);background:radial-gradient(ellipse at 50% 45%,rgba(0,229,255,.055),transparent 55%),linear-gradient(155deg,rgba(10,10,15,.35),rgba(2,2,6,.8));box-shadow:0 22px 70px rgba(0,0,0,.28),inset 0 0 60px rgba(0,229,255,.025)}
+.ow-main .ow-realm-console,.ow-main .ow-module-directory,.ow-main .ow-provenance,.ow-main .ow-progress,.ow-main .ow-achievement,.ow-main .ow-legacy,.ow-main .omega-world-portal{border-radius:2px}
+.ow-main .ow-module-directory{padding:clamp(16px,2vw,24px);border:1px solid var(--ow-line);background:var(--ow-panel)}
+.ow-main .ow-module-directory>h3{margin:0 0 14px;color:var(--gold);font:700 13px/1.4 var(--M,monospace);letter-spacing:.18em}
+.ow-main .ow-nodes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:9px}
+.ow-main .ow-node{min-width:0;transition:border-color .2s,background-color .2s,transform .2s}
+.ow-main .ow-node:hover{transform:translateY(-2px)}
+.ow-main .ow-node:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+.ow-main .ow-provenance,.ow-main .ow-progress,.ow-main .ow-achievement,.ow-main .ow-legacy{margin-top:16px;padding:clamp(16px,2vw,24px);border:1px solid var(--ow-line);background:linear-gradient(145deg,rgba(201,168,76,.045),rgba(10,10,15,.78) 52%,rgba(0,229,255,.025))}
+.ow-main .ocp-head,.ow-main .ow-progress-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.ow-main .ocp-title,.ow-main .ow-progress-title,.ow-main .ow-legacy>h2{color:var(--gold);font:700 14px/1.4 var(--M,monospace);letter-spacing:.14em}
+.ow-main .ocp-lede,.ow-main .ow-progress-note,.ow-main .ow-legacy-lede{max-width:850px;color:var(--muted);font-size:14px;line-height:1.65}
+.ow-main .ow-guard{margin:18px 0;padding:14px 16px;border-left:2px solid var(--gold);background:rgba(201,168,76,.045);color:var(--muted);font-size:13px;line-height:1.65}
+.ow-main .omega-world-portal{display:inline-block;vertical-align:top;width:calc(33.333% - 12px);min-height:170px;margin:8px 12px 8px 0;padding:20px;border:1px solid var(--ow-line);background:linear-gradient(145deg,rgba(201,168,76,.06),rgba(10,10,15,.78));}
+.ow-main .omega-world-portal h2{margin:0 0 9px;color:var(--gold);font:700 18px/1.25 var(--D,serif)}
+.ow-main .omega-world-portal p{margin:0 0 16px;color:var(--muted);font-size:13px;line-height:1.6}
+.ow-main .omega-world-portal a{display:inline-flex;align-items:center;min-height:38px;color:var(--cyan);font:700 11px/1.4 var(--M,monospace);letter-spacing:.1em;text-decoration:none}
+.ow-main .omega-world-portal a:hover,.ow-main .omega-world-portal a:focus-visible{text-decoration:underline;text-underline-offset:4px}
+@media(max-width:760px){
+  .ow-main{padding:14px}
+  .ow-main>.ow-hud{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ow-main .ow-spatial-world{min-height:340px}
+  .ow-main .omega-world-portal{width:100%;min-height:0;margin:6px 0;padding:16px}
+}
+@media(max-width:380px){
+  .ow-main>.ow-hud{gap:6px}
+  .ow-main .ow-stat{min-height:76px;padding:10px}
+  .ow-main .ow-stat>span{font-size:10px;letter-spacing:.06em}
+}
+@media(prefers-reduced-motion:reduce){
+  .ow-main .ow-node{transition:none}
+  .ow-main .ow-node:hover{transform:none}
+}

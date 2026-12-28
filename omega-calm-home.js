@@ -14,20 +14,13 @@
 
   /* Doors mirror nav.js's doors minus HOME (the page you are on): href/colour from the same sources (SECTIONS in nav.js). Plain words, one line. */
   var DOORS = [
-    { t: 'Life', d: 'Health, routines, family life and plans', c: '#3fb27f', img: '/assets/agents/warden-cancer-640.webp', h: '/life.html',
-      i: [['path',{d:'M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.4A4 4 0 0 1 19 10c0 5.6-7 10-7 10z'}]] },
-    { t: 'Intelligence', d: 'AI, learning, research and decisions', c: '#00E5FF', img: '/assets/agents/tutor-aquarius-640.webp', h: '/intel.html',
-      i: [['circle',{cx:6,cy:7,r:2}],['circle',{cx:18,cy:7,r:2}],['circle',{cx:12,cy:18,r:2}],['path',{d:'M8 8.5l2.7 7M16 8.5l-2.7 7M8 7h8'}]] },
-    { t: 'Universe', d: 'Worlds, games, characters and progress', c: '#AB82F2', img: '/assets/agents/oracle-scorpio-640.webp', h: '/cosmos.html',
-      i: [['circle',{cx:12,cy:12,r:3}],['ellipse',{cx:12,cy:12,rx:9,ry:4,transform:'rotate(-25 12 12)'}]] },
-    { t: 'Studios', d: 'Movies, series, video and creation', c: '#E86A3A', img: '/assets/agents/beacon-sagittarius-640.webp', h: '/media.html',
-      i: [['path',{d:'M5 4.5h14a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-11a2 2 0 0 1 2-2z'}],['path',{d:'M10 8.5l5 3.5-5 3.5z'}]] },
-    { t: 'Wealth', d: 'Money, assets, payments and investments', c: '#C9A84C', img: '/assets/agents/merchant-taurus-640.webp', h: '/vault.html',
-      i: [['rect',{x:3.5,y:6,width:17,height:13,rx:2.5}],['path',{d:'M3.5 10h17'}],['circle',{cx:16.5,cy:14.5,r:1.2}]] },
-    { t: 'Network', d: 'People, family, contacts and services', c: '#D9B86A', img: '/assets/agents/scout-gemini-640.webp', h: '/order.html',
-      i: [['circle',{cx:9,cy:8.5,r:3}],['circle',{cx:17,cy:9.5,r:2.4}],['path',{d:'M3 19c.7-3.4 3.2-5 6-5s5.3 1.6 6 5'}],['path',{d:'M15.5 14.3c2.6-.3 4.6 1 5.5 4'}]] },
-    { t: 'Sovereign', d: 'Identity, privacy, security and settings', c: '#F0D98F', img: '/assets/agents/sovereign-leo-640.webp', h: '/profile.html',
-      i: [['path',{d:'M12 3l8 3v5c0 5-3.4 8.2-8 10-4.6-1.8-8-5-8-10V6z'}],['path',{d:'M9 12l2 2 4-4'}]] }
+    { t:'Life', c:'#3fb27f', h:'/life.html', img:'/assets/agents/warden-cancer-640.webp' },
+    { t:'Intelligence', c:'#00E5FF', h:'/intel.html', img:'/assets/agents/tutor-aquarius-640.webp' },
+    { t:'Universe', c:'#AB82F2', h:'/cosmos.html', img:'/assets/agents/oracle-scorpio-640.webp' },
+    { t:'Studios', c:'#E86A3A', h:'/media.html', img:'/assets/agents/beacon-sagittarius-640.webp' },
+    { t:'Wealth', c:'#C9A84C', h:'/vault.html', img:'/assets/agents/merchant-taurus-640.webp' },
+    { t:'Network', c:'#D9B86A', h:'/order.html', img:'/assets/agents/scout-gemini-640.webp' },
+    { t:'Sovereign', c:'#F0D98F', h:'/profile.html', img:'/assets/agents/sovereign-leo-640.webp' }
   ];
 
   function el(tag, cls, label) {

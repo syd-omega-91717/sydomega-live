@@ -27,13 +27,12 @@ class SignedOutRpcGuards(unittest.TestCase):
 
     def test_client_error_reporting_skips_signed_out_sessions(self):
         source = read("bg.js")
-        start = source.index("CLIENT ERROR MONITORING")
-        end = source.index("SILENT-WRITE GUARD", start)
-        reporter = source[start:end]
-        self.assertIn("sb.auth.getSession()", reporter)
-        self.assertIn("if (!session) return null;", reporter)
-        self.assertIn("intentionally not exposed to anon", reporter)
-        self.assertLess(reporter.index("sb.auth.getSession()"), reporter.index("sb.rpc('report_client_error'"))
+        rpc = source.index("sb.rpc('report_client_error'")
+        session_guard = source.rfind("sb.auth.getSession()", 0, rpc)
+        skip_guard = source.find("if (!session) return null;", session_guard, rpc)
+        self.assertGreaterEqual(session_guard, 0)
+        self.assertGreaterEqual(skip_guard, 0)
+        self.assertIn("intentionally not exposed to anon", source)
 
 
 if __name__ == "__main__":

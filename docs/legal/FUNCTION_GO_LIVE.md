@@ -1,6 +1,6 @@
 # Edge Functions: what is live, what is held, and what unlocks each
 
-Provider inventory reconciled 2026-12-29: all 22 configured functions are ACTIVE, and all 22 deployed entrypoints match their current repository source at main commit `273c96d5dbaffa57d989afa33c792f8bf60aec92`. Live versions and deployed bundle hashes are refreshed in `docs/runtime/supabase-edge-functions-live.json`. This verification covers entrypoint source only; dependency bundles, runtime invocation, secret presence and end-to-end workflows are separate checks. The five local-only functions remain held intentionally; see the gates below.
+Provider inventory reconciled 2026-12-29: all 22 configured functions are ACTIVE, and all 22 deployed entrypoints match their current repository source at main commit `273c96d5dbaffa57d989afa33c792f8bf60aec92`. Live versions and deployed bundle hashes are refreshed in `docs/runtime/supabase-edge-functions-live.json`. This verification covers entrypoint source only; dependency bundles, runtime invocation, secret presence and end-to-end workflows are separate checks. The five local-only functions remain held intentionally; see the gates below. The full database, storage, provider, Auth and security reconciliation is documented in [SUPABASE_PRODUCTION_RECONCILIATION_2026-12-29.md](../runtime/SUPABASE_PRODUCTION_RECONCILIATION_2026-12-29.md).
 
 A function absent from `supabase/config.toml` never deploys, and merging a change to that file
 deploys to production, so "go live" is always a reviewed PR that also updates

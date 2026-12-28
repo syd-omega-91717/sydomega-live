@@ -1,0 +1,41 @@
+/* Ω SYD OMEGA — unified primary spaces on the command surface.
+   This is a navigation reduction only: specialist routes and their data remain intact. */
+#cmd-grid{
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:14px;
+  margin-bottom:22px;
+}
+#cmd-grid .cmd-card{
+  color:var(--ink);
+  text-decoration:none;
+  cursor:pointer;
+  min-height:142px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  gap:8px;
+  padding:20px;
+  border-radius:12px;
+  border:1px solid rgba(201,168,77,.24);
+  background:
+    radial-gradient(ellipse at 100% 0,rgba(0,229,255,.07),transparent 48%),
+    linear-gradient(145deg,rgba(24,22,18,.94),rgba(7,8,13,.98));
+}
+#cmd-grid .cmd-card:hover,
+#cmd-grid .cmd-card:focus-visible{
+  border-color:rgba(201,168,77,.62);
+  box-shadow:0 12px 30px rgba(0,0,0,.32),inset 0 1px 0 rgba(232,201,122,.12);
+}
+#cmd-grid .cc-icon{font-size:28px;margin:0}
+#cmd-grid .cc-name{font-family:var(--D,"Cinzel Decorative",serif);font-size:15px;letter-spacing:.08em}
+#cmd-grid .cc-desc{font-family:var(--R,Rajdhani,sans-serif);font-size:15px;line-height:1.45;opacity:.78}
+#cmd-grid .cmd-card:focus-visible{outline:2px solid var(--cyan,#00E5FF);outline-offset:3px}
+@media(max-width:900px){#cmd-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){
+  #cmd-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+  #cmd-grid .cmd-card{min-height:126px;padding:14px 12px;gap:6px}
+  #cmd-grid .cc-icon{font-size:23px}
+  #cmd-grid .cc-name{font-size:13px;letter-spacing:.04em}
+  #cmd-grid .cc-desc{font-size:14px;line-height:1.35}
+}
+@media(prefers-reduced-motion:reduce){#cmd-grid .cmd-card{transition:none}}

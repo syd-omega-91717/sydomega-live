@@ -218,6 +218,7 @@ body[data-omega-page="dashboard"] .dtn.dtn-urgent .dtn-go{grid-column:2;grid-row
 #l-today .clock-time{font-size:var(--fs-6,40px)}}
 </style>
 <link rel="stylesheet" href="/omega-readable-layout-v2.css"/>
+<link rel="stylesheet" href="/css/omega-primary-spaces.css">
 <script src="/omega-canvas-hidpi.js"></script>
 </head>
 <body data-omega-page="dashboard">
@@ -342,9 +343,6 @@ body[data-omega-page="dashboard"] .dtn.dtn-urgent .dtn-go{grid-column:2;grid-row
              that was not theirs and that nothing checked -- CLAUDE.md 8.1 class 9. -->
         <div class="alert-list" id="alert-list" style="margin-bottom:16px"></div>
 
-        <!-- COMMAND INDEX — 18 MODULE PORTALS -->
-        <div class="sechead" data-reveal="fade-up"><span style="display:flex;align-items:center;gap:8px"><span style="font-size:var(--fs-4,20px)">♇</span><span data-i18n="command_index">COMMAND INDEX</span></span> &middot; 18 <span data-i18n="module_portals">SOVEREIGN MODULE PORTALS</span></div>
-        <div class="cmd-grid" id="cmd-grid" data-omega-depth-tilt></div>
       </div>
     </div>
 
@@ -352,6 +350,9 @@ body[data-omega-page="dashboard"] .dtn.dtn-urgent .dtn-go{grid-column:2;grid-row
     <!-- LAYER: TODAY (the former command.html: daily brief) -->
     <div id="l-today" class="layer-panel active" role="tabpanel" aria-labelledby="tab-today" tabindex="0">
       <div class="pad">
+        <!-- PRIMARY DESTINATIONS -->
+        <div class="sechead" data-reveal="fade-up"><span style="display:flex;align-items:center;gap:8px"><span style="font-size:var(--fs-4,20px)">♇</span><span data-i18n="command_index">COMMAND INDEX</span></span></div>
+        <div class="cmd-grid" id="cmd-grid" data-omega-depth-tilt></div>
 <div class="cs-row" id="cs-row" hidden><button type="button" class="cs-btn" id="cs-btn" aria-pressed="true" data-omega-task-id="dashboard.calm.toggle">Calm view: <b id="cs-state">On</b></button></div>
 <section class="dtn" id="dtn-card" aria-labelledby="dtn-kicker" hidden>
   <div class="dtn-k" id="dtn-kicker">Do this now</div>
@@ -972,41 +973,25 @@ function setTab(name){
 
 /* ── COMMAND INDEX DATA ─────────────────────────────────────── */
 var CMD_MODULES=[
-  {icon:'\u2316',name:'COMMAND',desc:'Dashboard, Beacon, Mission Control',col:'var(--gold)',href:'/dashboard.html'},
-  {icon:'\u25C8',name:'IDENTITY',desc:'Profile, KYC, Passport, Credentials, Rune',col:'var(--cyan)',href:'/profile.html'},
-  {icon:'\u25B2',name:'MASTERY',desc:'Gaming, Achievements, Exam, Forge, Focus',col:'var(--purple)',href:'/gaming.html'},
-  {icon:'\u2605',name:'TREASURY',desc:'Vault, Wallet, Blockchain, Marketplace',col:'var(--solar)',href:'/vault.html'},
-  {icon:'\u25C6',name:'FINANCE',desc:'Budget, Investment, Revenue, Portfolio, Wealth',col:'var(--solar)',href:'/vault.html'},
-  {icon:'\u25CF',name:'AI COMMAND',desc:'12 Agents, Chatbot, Intelligence Engine',col:'var(--green)',href:'/sovereign-ai.html'},
-  {icon:'\u25B6',name:'MEDIA',desc:'Cinema, Series, Trailers, Universe, Studio',col:'var(--purple)',href:'/movies.html'},
-  {icon:'\u2735',name:'HERITAGE',desc:'Bloodline, Family, Chronicle, DNA, Realm',col:'var(--green)',href:'/heritage.html'},
-  {icon:'\u2736',name:'GOVERNANCE',desc:'Policies, Observatory, Compliance, Privacy',col:'var(--gold)',href:'/governance.html'},
-  {icon:'\u25C6',name:'INVEST',desc:'Portfolio, Revenue, Income, Markets, Wealth',col:'var(--solar)',href:'/investment.html'},
-  {icon:'\u25A6',name:'INTELLIGENCE',desc:'Analytics, Sigma, Nexus, Codex, Signal',col:'var(--purple)',href:'/analytics.html'},
-  {icon:'\u2609',name:'COSMOS',desc:'Horoscope, Elements, Tribes, Oracle, Realm',col:'var(--cyan)',href:'/cosmos.html'},
-  {icon:'\u25CF',name:'ENTERPRISE',desc:'Fortune 500, API, SLA, Contracts, Services',col:'var(--gold)',href:'/enterprise.html'},
-  {icon:'\u265A',name:'ASCENSION',desc:'Lattice Matrix, Grades, Phases, Evolution',col:'var(--cyan)',href:'/evolution.html'},
-  {icon:'\u2662',name:'SECURITY',desc:'Guardian, Threats, SOC, Zero Trust',col:'var(--crim)',href:'/observatory.html'},
-  {icon:'\u2600',name:'SOCIAL',desc:'Feed, Events, News, Network, Community',col:'var(--green)',href:'/feed.html'},
-  {icon:'\u2699\uFE0E',name:'AUTOMATE',desc:'Workflows, Automation, Queue, Architect',col:'var(--purple)',href:'/automation.html'},
-  {icon:'\u25C4',name:'RESEARCH',desc:'Lab, Publications, Roadmap, Innovation',col:'var(--solar)',href:'/lab.html'},
-  {icon:'\u03A9',name:'ECOSYSTEM',desc:'Roadmap, Design System, Targets, Vision',col:'var(--gold)',href:'/ecosystem.html'},
-  {icon:'\u270E',name:'PERSONAL OS',desc:'Journal, Vision, Body, Gratitude, Budget',col:'var(--purple)',href:'#',onclick:'setTab(\'personal\')'},
-  {icon:'\u25CB',name:'COSMOS LORE',desc:'Houses, Tribes, Graph, Oracle, Sigil',col:'var(--cyan)',href:'/houses.html'},
-  {icon:'\u2734',name:'STRATEGY',desc:'Vision, Decisions, Command, Targets, OKR',col:'var(--gold)',href:'/vision.html'},
-  {icon:'\u25D9',name:'WELLNESS',desc:'Rituals, Meditate, Stoic, Habits, Sleep',col:'var(--green)',href:'/rituals.html'},
-  {icon:'\u265E',name:'COMMUNITY',desc:'Factions, Tribe, Sovereigns, Leaderboard',col:'var(--cyan)',href:'/factions.html'},
+  {icon:'\u2316',name:'HOME',desc:'Your daily command surface, priorities, and next actions',col:'var(--gold)',href:'/dashboard.html'},
+  {icon:'\u263C',name:'LIFE',desc:'Life systems, wellbeing, reflection, and private context',col:'var(--green)',href:'/life.html'},
+  {icon:'\u2692',name:'WORK',desc:'Projects, career, organizations, and professional execution',col:'var(--cyan)',href:'/projects.html'},
+  {icon:'\u25C8',name:'INTELLIGENCE',desc:'Research, analysis, assistant tools, and decision support',col:'var(--purple)',href:'/intelligence.html'},
+  {icon:'\u25C6',name:'MONEY',desc:'Wallet, assets, budgets, investments, and financial records',col:'var(--solar)',href:'/vault.html'},
+  {icon:'\u25B6',name:'CREATE',desc:'Movies, series, games, media, and the creative studio',col:'var(--purple)',href:'/media.html'},
+  {icon:'\u25CE',name:'EXPLORE',desc:'World atlas, knowledge, learning, news, and discovery',col:'var(--cyan)',href:'/world.html'},
+  {icon:'\u2725',name:'PEOPLE',desc:'Family, friends, contacts, community, and shared spaces',col:'var(--green)',href:'/family.html'},
+  {icon:'\u25C9',name:'ME',desc:'Your identity, profile, privacy, preferences, and security',col:'var(--gold)',href:'/profile.html'}
 ];
 
 function renderCommandGrid(){
   var grid=document.getElementById('cmd-grid');if(!grid) return;
   grid.innerHTML=CMD_MODULES.map(function(m){
-    var clickFn=m.onclick?m.onclick:'location.href=\''+m.href+'\'';
-    return '<div class="cmd-card card card-edge" style="--cc:'+m.col+'" onclick="'+clickFn+'" tabindex="0" role="link" aria-label="'+m.name+'" onkeydown="if(event.key===\'Enter\')('+clickFn+')">'
-      +'<div class="cc-icon" style="color:'+m.col+'">'+m.icon+'</div>'
+    return '<a class="cmd-card card card-edge" href="'+m.href+'" style="--cc:'+m.col+'" aria-label="'+m.name+': '+m.desc+'">'
+      +'<div class="cc-icon" style="color:'+m.col+'" aria-hidden="true">'+m.icon+'</div>'
       +'<div class="cc-name">'+m.name+'</div>'
       +'<div class="cc-desc">'+m.desc+'</div>'
-      +'</div>';
+      +'</a>';
   }).join('');
 }
 renderCommandGrid();

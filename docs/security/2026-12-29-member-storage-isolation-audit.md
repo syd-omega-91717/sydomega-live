@@ -116,3 +116,24 @@ The Storage RLS definitions were inspected, and the zero-object state was confir
 ## Explicit non-claims
 
 This audit does not claim that every table in the database has undergone exhaustive adversarial testing, that Storage file operations were exercised end-to-end, that malware scanning is active, or that owner MFA is enabled. It records only the live evidence and changes listed above.
+
+## Expanded public-schema security inventory
+
+A metadata-only scan of all public-schema tables containing member/owner identifiers or common personal-content fields found:
+
+- 186 scoped tables in the scan.
+- 0 without RLS enabled.
+- 0 selectable by the `anon` role.
+- 0 with no RLS policy.
+- 64 without direct authenticated SELECT privilege (default-deny at the table privilege layer).
+
+This is a structural inventory, not proof that every policy predicate is semantically correct. The live two-member tests above provide behavioral evidence for the named high-value tables; the remaining tables still require grouped, table-specific cross-member tests and mutation-denial tests.
+
+## Storage path ownership predicate tests
+
+Under an authenticated non-owner JWT, the actual `storage.foldername()` ownership predicate was evaluated for both `avatars` and `uploads` paths:
+
+- Own first-folder segment: `true`.
+- Other member's first-folder segment: `false`.
+
+This confirms the path guard's identity comparison. It does not replace end-to-end Storage API tests against actual objects, which remain pending because both buckets are empty.

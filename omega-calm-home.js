@@ -14,13 +14,13 @@
 
   /* Doors mirror nav.js's doors minus HOME (the page you are on): href/colour from the same sources (SECTIONS in nav.js). Plain words, one line. */
   var DOORS = [
+    { t:'Sovereign', c:'#F0D98F', h:'/profile.html', img:'/assets/agents/sovereign-leo-640.webp' },
     { t:'Life', c:'#3fb27f', h:'/life.html', img:'/assets/agents/warden-cancer-640.webp' },
     { t:'Intelligence', c:'#00E5FF', h:'/intel.html', img:'/assets/agents/tutor-aquarius-640.webp' },
     { t:'Universe', c:'#AB82F2', h:'/cosmos.html', img:'/assets/agents/oracle-scorpio-640.webp' },
-    { t:'Studios', c:'#E86A3A', h:'/media.html', img:'/assets/agents/beacon-sagittarius-640.webp' },
     { t:'Wealth', c:'#C9A84C', h:'/vault.html', img:'/assets/agents/merchant-taurus-640.webp' },
     { t:'Network', c:'#D9B86A', h:'/order.html', img:'/assets/agents/scout-gemini-640.webp' },
-    { t:'Sovereign', c:'#F0D98F', h:'/profile.html', img:'/assets/agents/sovereign-leo-640.webp' }
+    { t:'Studios', c:'#E86A3A', h:'/media.html', img:'/assets/agents/beacon-sagittarius-640.webp' }
   ];
 
   function el(tag, cls, label) {

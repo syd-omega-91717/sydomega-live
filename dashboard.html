@@ -343,8 +343,8 @@ body[data-omega-page="dashboard"] .dtn.dtn-urgent .dtn-go{grid-column:2;grid-row
              that was not theirs and that nothing checked -- CLAUDE.md 8.1 class 9. -->
         <div class="alert-list" id="alert-list" style="margin-bottom:16px"></div>
 
-        <!-- COMMAND INDEX — 18 MODULE PORTALS -->
-        <div class="sechead" data-reveal="fade-up"><span style="display:flex;align-items:center;gap:8px"><span style="font-size:var(--fs-4,20px)">♇</span><span data-i18n="command_index">COMMAND INDEX</span></span> &middot; 18 <span data-i18n="module_portals">SOVEREIGN MODULE PORTALS</span></div>
+        <!-- PRIMARY DESTINATIONS -->
+        <div class="sechead" data-reveal="fade-up"><span style="display:flex;align-items:center;gap:8px"><span style="font-size:var(--fs-4,20px)">♇</span><span data-i18n="command_index">COMMAND INDEX</span></span></div>
         <div class="cmd-grid" id="cmd-grid" data-omega-depth-tilt></div>
       </div>
     </div>
@@ -987,12 +987,11 @@ var CMD_MODULES=[
 function renderCommandGrid(){
   var grid=document.getElementById('cmd-grid');if(!grid) return;
   grid.innerHTML=CMD_MODULES.map(function(m){
-    var clickFn=m.onclick?m.onclick:'location.href=\''+m.href+'\'';
-    return '<div class="cmd-card card card-edge" style="--cc:'+m.col+'" onclick="'+clickFn+'" tabindex="0" role="link" aria-label="'+m.name+'" onkeydown="if(event.key===\'Enter\')('+clickFn+')">'
-      +'<div class="cc-icon" style="color:'+m.col+'">'+m.icon+'</div>'
+    return '<a class="cmd-card card card-edge" href="'+m.href+'" style="--cc:'+m.col+'" aria-label="'+m.name+': '+m.desc+'">'
+      +'<div class="cc-icon" style="color:'+m.col+'" aria-hidden="true">'+m.icon+'</div>'
       +'<div class="cc-name">'+m.name+'</div>'
       +'<div class="cc-desc">'+m.desc+'</div>'
-      +'</div>';
+      +'</a>';
   }).join('');
 }
 renderCommandGrid();

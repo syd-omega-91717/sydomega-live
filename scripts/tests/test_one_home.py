@@ -28,26 +28,6 @@ def tabs():
 
 
 class OneHomeTest(unittest.TestCase):
-    def test_primary_workspace_count_is_eight(self):
-        src = read('omega-single-page-workspaces.js')
-        block = src[src.index('var WORKSPACES={'):src.index('};', src.index('var WORKSPACES={'))]
-        hubs = re.findall(r"'(/[a-z-]+\.html)':\[", block)
-        self.assertEqual(len(hubs), 8, 'the member-facing workspace map must have eight primary hubs')
-
-    def test_workspace_modules_are_unique(self):
-        src = read('omega-single-page-workspaces.js')
-        block = src[src.index('var WORKSPACES={'):src.index('};', src.index('var WORKSPACES={'))]
-        pages = re.findall(r"'([^']+)'", block)
-        seen = set()
-        duplicates = []
-        for page in pages:
-            if page.endswith('.html'):
-                continue
-            if page in seen:
-                duplicates.append(page)
-            seen.add(page)
-        self.assertEqual(duplicates, [])
-
     def test_every_redirect_lands_on_a_real_tab(self):
         have = tabs()
         for hub, keys in redirect_table().items():

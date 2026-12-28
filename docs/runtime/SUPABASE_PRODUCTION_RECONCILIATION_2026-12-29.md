@@ -19,7 +19,7 @@ The deployed Supabase database and configured Edge Functions are not missing who
 
 `content-ingest` is no longer pending redeploy: its live version is **18**, and its deployed entrypoint matches the repository. The old version-15 warning in the previous capture is superseded.
 
-**Verification boundary:** this capture compared each deployed `index.ts` entrypoint. It did not re-compare every bundled dependency file, invoke all endpoints, prove secret availability, test provider quotas, or complete end-to-end user workflows. Exact source parity is not the same as runtime readiness.
+**Verification boundary:** all 22 deployed `index.ts` entrypoints were compared byte-for-byte. The declared dependencies for `content-ingest`, `omega-provider-worker` and `omega-knowledge-embedding-worker` were also compared byte-for-byte; other dependency bundles were not re-verified. No endpoints were invoked and secret availability, provider quotas and end-to-end workflows remain unproven. Exact source parity is not the same as runtime readiness.
 
 ## Edge Functions: what is live and what is held
 
@@ -62,6 +62,12 @@ The live `omega_provider_registry` contains **13 providers; 0 configured and 13 
 `Adobe`, `Base44`, `Canva`, `Embedding HTTP`, `Explain Video Generator`, `Figma`, `HeyGen`, `Higgsfield`, `Invideo`, `Lovable`, `Magnific`, `Replit`, and `Runway`.
 
 Their registry rows have not verified provider authentication. Installing or connecting an app inside ChatGPT does not automatically create a server credential for the SYD OMEGA Supabase project. The project-side API keys/OAuth secrets must be configured in Supabase project secrets and then verified through the provider worker. Do not paste secret values into source files, commits or chat.
+
+The deployed provider worker derives the required environment names from each registry key. For each of the 12 connector providers, configure:
+- `OMEGA_PROVIDER_<PROVIDER_KEY>_URL`
+- `OMEGA_PROVIDER_<PROVIDER_KEY>_SECRET`
+
+Use the uppercase provider key with non-alphanumeric characters converted to underscores (for example, `explain_video_generator` becomes `EXPLAIN_VIDEO_GENERATOR`). The worker also requires `OMEGA_PROVIDER_WORKER_SECRET` and the exact-host `OMEGA_PROVIDER_HOST_ALLOWLIST`. The embedding gateway uses `OMEGA_EMBEDDING_GATEWAY`. Configure these as Supabase Edge Function secrets, not as public frontend variables. A provider must then be moved to READY only after its endpoint, credential and allowlisted HTTPS host have been verified.
 
 ## Storage configuration
 

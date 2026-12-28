@@ -214,21 +214,22 @@
       }
     },
     "content-ingest": {
-      "state": "PENDING_DEPLOY",
-      "version": 15,
+      "state": "DEPLOYED",
+      "version": 18,
       "verify_jwt": true,
-      "live_sha256": "ea6ca6e2c8bf979438c3f40e7e1fdf43a9a0f6f3142dee023bd97699d12c3543",
+      "live_sha256": null,
       "repository_blob_sha": "437720a2410f79677d767c3f59c01c6808c0396c",
       "provider_status": "ACTIVE",
-      "source_parity": "SOURCE_AHEAD_OF_PROVIDER",
-      "provider_observed_at": "2026-12-08T20:53:25.787Z",
-      "provider_updated_at": "2026-12-07T14:28:25.776Z",
+      "source_parity": "EXACT_ENTRYPOINT_MATCH",
+      "provider_observed_at": "2026-12-28T23:02:42.494Z",
+      "provider_updated_at": "2026-12-21T14:01:11.318Z",
       "repository_files_blob_sha": {
         "index.ts": "437720a2410f79677d767c3f59c01c6808c0396c",
         "../_shared/keys.ts": "27c9e0547739cfa15ae27288e71bc6856595f8e6",
         "../_shared/content-validation.mjs": "6107b20a08bc09e12e2c2faac0a049646541131a"
       },
-      "pending_note": "Source changed after the 2026-12-08T20:53Z provider capture (KYC byte validation, PR #1736). version and live_sha256 describe the build the provider ran at capture. Not re-verified against the provider; refresh after the main-merge deploy."
+      "deployment_bundle_sha256": "0d66113d03c97e5efa8d93c36f76140a10f9868c45fbc688e21c7c96138b38fb",
+      "source_verification_note": "Live entrypoint content was fetched from Supabase and compared byte-for-byte with supabase/functions/content-ingest/index.ts on main. Supabase exposes the deployment bundle SHA-256, recorded separately; a standalone entrypoint SHA-256 was not populated."
     },
     "content-delivery": {
       "state": "DEPLOYED",
@@ -386,9 +387,24 @@
       "STRIPE_SIGNATURE": 1
     }
   },
-  "reconciliation_note": "All 22 provider functions are ACTIVE and have exact source parity at capture 2026-12-02T18:44:16.126Z. Every provider-returned entrypoint and dependency file was compared byte-for-byte against repository source at commit 09d4e6ce26895a792ef99cc0f932a96a014390cd; the two outbound-egress guarded workers are now verified DEPLOYED, not PENDING_DEPLOY. Provider versions, verify_jwt settings, live SHA-256 values, repository blob SHAs, and provider timestamps are recorded per function. Five local-only functions remain held by design. This snapshot proves source parity and inventory state only, not runtime request behavior, secret availability, quotas, or end-to-end workflows.",
+  "reconciliation_note": "Live Supabase inventory reconciled 2026-12-29: all 22 configured functions are ACTIVE; all 22 deployed entrypoints match the current main-branch repository byte-for-byte. All 448 local migrations have matching applied versions. Five additional local-only functions remain held intentionally under docs/legal/FUNCTION_GO_LIVE.md; they are not production deployment gaps.",
   "classification_updated_at": "2026-12-02T18:44:16.126Z",
   "provider_project_id": "ydqhzvvoyufiiqvzcjns",
   "provider_function_count": 22,
-  "source_tree_commit": "c341b80b3063c4005ec814f9f59c97968e1c5dc9"
+  "source_tree_commit": "c341b80b3063c4005ec814f9f59c97968e1c5dc9",
+  "reconciliation_summary": {
+    "last_verified_at": "2026-12-28T23:02:42.494Z",
+    "project_id": "ydqhzvvoyufiiqvzcjns",
+    "active_provider_functions": 22,
+    "exact_entrypoint_matches": 22,
+    "applied_migrations": 448,
+    "repository_migrations": 448,
+    "intentionally_held_local_functions": [
+      "checkout",
+      "event-ingest",
+      "graphify-ai-ingest",
+      "graphify-ai-query",
+      "weekly-digest"
+    ]
+  }
 }

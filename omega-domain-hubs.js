@@ -161,7 +161,7 @@
       script.onload=done;
       script.onerror=fail;
       document.head.appendChild(script);
-    });
+    }).catch(function(error){panelsLoader=null;throw error;});
     return panelsLoader;
   }
 

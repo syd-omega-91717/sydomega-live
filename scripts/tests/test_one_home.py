@@ -154,11 +154,11 @@ class OneHomeTest(unittest.TestCase):
 
     def test_life_page_has_unique_ids_and_a_real_upload_accept_attribute(self):
         html = read('life.html')
-        ids = re.findall(r'\\bid=["\\']([^"\\']+)["\\']', html)
+        ids = re.findall(r'id="([^"]+)"', html)
         self.assertEqual(len(ids), len(set(ids)), 'Life page contains duplicate DOM IDs')
         self.assertEqual(html.count('id="pc-constellation"'), 1)
         self.assertLess(html.index('id="pc-constellation"'), html.index('id="life-context-fold"'))
-        upload = re.search(r'<input\\b[^>]*\\bid="pc-file"[^>]*>', html)
+        upload = re.search(r'<input[^>]*id="pc-file"[^>]*>', html)
         self.assertIsNotNone(upload, 'personal-context upload must be a real input element')
         self.assertIn('accept=".txt,.md,.csv,.json,text/plain,text/markdown,text/csv,application/json"', upload.group(0))
 

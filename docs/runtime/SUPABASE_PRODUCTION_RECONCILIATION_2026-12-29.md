@@ -110,6 +110,7 @@ The Supabase unified log stream showed:
 - No other configured Edge Function appeared in the sampled function-edge request rows. ACTIVE deployment and source parity therefore do not prove the other functions are exercised.
 - The in-app notification cron job is active every minute and calls `omega_private.deliver_in_app_notifications(100)`.
 - The Realtime publication currently includes `public.notifications` and `public.sovereign_events`.
+- Installed extensions include `pgcrypto`, `vector` (pgvector), `uuid-ossp`, `supabase_vault`, `pgmq`, `pg_net`, `index_advisor`, `plpgsql`, `pg_stat_statements` and `pg_cron`. Other extensions visible in the catalogue are not automatically required; do not install them without a concrete feature dependency.
 
 The log sweep also found avoidable anonymous RPC denials:
 - `get_platform_flag`: 144 anonymous POSTs returned 401; 98 authenticated POSTs returned 200. The public wrapper is intentionally authenticated-only because it can read arbitrary platform-setting keys.

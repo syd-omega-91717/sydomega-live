@@ -167,6 +167,7 @@ GATES = [
     ('production-migration-gate',
      'production builds require exact source/provider parity and an empty pending registry',
      ['scripts/production-migration-gate.py']),
+    # Snapshot consistency is blocking; runtime readiness still requires the live checks documented in the reconciliation.
     ('supabase-live-reconciliation',
      'the captured Supabase migration, Edge Function, auth-registry and held-feature inventory remains internally consistent',
      ['scripts/tests/test_supabase_live_reconciliation.py']),

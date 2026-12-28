@@ -287,10 +287,10 @@
           ['guide','GUIDE','/guide.html'],['eternity','CONTINUITY','/eternity.html','folded'],['replay','REPLAY','/replay.html','folded'],['evidence','EVIDENCE GRAPH','/evidence.html'],['points','SOVEREIGN POINTS','/points.html','folded'],['command','COMMAND BRIEF','/command.html','folded'],
           ['decisions','DECISIONS','/decisions.html','folded'],['missions','MISSIONS','/missions.html'],['recovery','RECOVERY','/recovery.html','folded'],
           ['notes','NOTES','/notes.html','folded'],['projects','PROJECTS','/projects.html'],
-          ['quotes','WISDOM','/quotes.html','folded'],['time','TIME TRACKER','/time.html','folded'],['vision','VISION BOARD','/vision.html','folded']]},
+          ['quotes','WISDOM','/quotes.html','folded'],['time','TIME TRACKER','/time.html','folded'],['vision','VISION BOARD','/vision.html','folded'],['sovereign-core','SOVEREIGN COMMAND CORE','/sovereign-core.html','owner']]},
     {key:'identity',icon:'\u25C8', label:'SOVEREIGN', href:'/profile.html', col:'#00E5FF',
      sub:[['identity-alias-1','IDENTITY HUB','/profile.html#identity','folded'],['profile','PROFILE','/profile.html'],['identity','IDENTITY','/identity.html','folded'],['passport','PASSPORT','/passport.html','folded'],['kyc','KYC VERIFY','/kyc.html','folded'],
-          ['character-alias-1','CHARACTER','/profile.html#character','folded'],['portfolio-alias-1','PORTFOLIO','/profile.html#portfolio','folded'],['settings','SETTINGS','/profile.html#settings','folded'],['security','SECURITY','/security.html','folded'],['credentials','CREDENTIALS','/credentials.html','folded'],['membership','MEMBERSHIP','/membership.html','folded'],['charter','CHARTER','/charter.html','folded'],['sigil','SIGIL','/sigil.html','folded'],['sovereign-core','SOVEREIGN CORE','/sovereign-core.html','owner']]},
+          ['character-alias-1','CHARACTER','/profile.html#character','folded'],['portfolio-alias-1','PORTFOLIO','/profile.html#portfolio','folded'],['settings','SETTINGS','/profile.html#settings','folded'],['security','SECURITY','/security.html','folded'],['credentials','CREDENTIALS','/credentials.html','folded'],['membership','MEMBERSHIP','/membership.html','folded'],['charter','CHARTER','/charter.html','folded'],['sigil','SIGIL','/sigil.html','folded']]] },
     {key:'ascend',  icon:'▲', label:'GROWTH',   href:'/ascend.html',col:'#E86A3A',
      sub:[['ascend','GROW HOME','/ascend.html'],['ascension-alias-1','ASCENSION MAP','/honors.html#ascension','folded'],['matrix','THE MATRIX','/matrix.html','folded'],['triads-alias-1','12 TRIADS','/matrix.html#triads','folded'],['grid-alias-1','THE GRID','/matrix.html#grid','folded'],['charter-alias-1','CHARTER','/matrix.html#charter','folded'],['achievements-alias-1','MY RECORD','/honors.html#record','folded'],
           ['standing-dashboard','STANDING DASHBOARD','/standing-dashboard.html','folded'],
@@ -772,7 +772,7 @@
                 vault:'vault',invest:'vault',services:'order'};
   function groupOf(k){return GROUP_OF[k]||k;}
   var GROUP_COMPACT={
-    identity:['profile','identity','passport','kyc','credentials','membership','charter','sigil','sovereign-core','settings','security'],
+    identity:['profile','identity','passport','kyc','credentials','membership','charter','sigil','settings','security'],
     life:['life','mylife','dreams','habits','journal'],
     intel:['intel','news','research','automation','ascend','academy','courses','focus','contributions','evolution','ladder'],
     cosmos:['cosmos','orrery','world','worlds','world-atlas','universe','gaming','game-nine-gates','elements','horoscope'],

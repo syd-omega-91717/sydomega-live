@@ -400,7 +400,7 @@
     showAll.addEventListener('click',function(){showAllState=!showAllState;renderResults();});
     overview.addEventListener('click',closeModule);
     renderResults();
-    var requested=String(params.get('omega_module')||'').replace(/^\\/+/, '');
+    var requested=String(params.get('omega_module')||'').replace(/^\/+/, '');
     if(requested){
       var initial=rows.filter(function(row){return row.path===requested;})[0];
       if(initial)openModule(initial,params.get('omega_module_query')||'',params.get('omega_module_hash')||window.location.hash,true);

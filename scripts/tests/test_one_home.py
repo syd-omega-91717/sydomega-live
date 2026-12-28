@@ -152,6 +152,16 @@ class OneHomeTest(unittest.TestCase):
         self.assertIn('id="pc-file" type="file" accept=".txt,.md,.csv,.json,text/plain,text/markdown,text/csv,application/json"', html)
         self.assertNotIn('data-omega-task-id="personal-context.import"> accept=', html)
 
+    def test_life_page_has_unique_ids_and_a_real_upload_accept_attribute(self):
+        html = read('life.html')
+        ids = re.findall(r'\\bid=["\\']([^"\\']+)["\\']', html)
+        self.assertEqual(len(ids), len(set(ids)), 'Life page contains duplicate DOM IDs')
+        self.assertEqual(html.count('id="pc-constellation"'), 1)
+        self.assertLess(html.index('id="pc-constellation"'), html.index('id="life-context-fold"'))
+        upload = re.search(r'<input\\b[^>]*\\bid="pc-file"[^>]*>', html)
+        self.assertIsNotNone(upload, 'personal-context upload must be a real input element')
+        self.assertIn('accept=".txt,.md,.csv,.json,text/plain,text/markdown,text/csv,application/json"', upload.group(0))
+
     def test_studios_hero_is_cinematic_and_keeps_rights_truth_visible(self):
         media = read('media.html')
         self.assertIn("background:url('/assets/agents/beacon-sagittarius-640.webp')", media)

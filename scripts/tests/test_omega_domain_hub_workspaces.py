@@ -187,7 +187,7 @@ class OmegaDomainHubWorkspaces(unittest.TestCase):
 
     def test_in_place_panel_navigation_keeps_query_hash_and_full_page_fallbacks(self):
         self.assertIn("function moduleUrl(row,moduleQuery,moduleHash)", self.runtime)
-        self.assertIn("url.origin", self.runtime)
+        self.assertIn("window.location.origin", self.runtime)
         self.assertIn("url.searchParams.append(key,value)", self.runtime)
         self.assertIn("url.hash=moduleHash||''", self.runtime)
         self.assertIn("window.OmegaPanels.close(panelHost)", self.runtime)

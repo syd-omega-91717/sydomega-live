@@ -566,7 +566,7 @@
      SECTIONS, PS, OmegaAxis, every page's own hero and every URL keep the section names. To undo: delete
      DOOR_LABEL (the doors fall back to their section label and nav_sec_ key). */
   var DOOR_LABEL={command:'HOME',identity:'SOVEREIGN',life:'LIFE',intel:'INTELLIGENCE',cosmos:'UNIVERSE',vault:'WEALTH',order:'NETWORK',media:'STUDIOS'};
-  var DOOR_I18N={command:'nav_door_command',identity:'nav_door_sovereign',life:'nav_door_life',intel:'nav_door_intelligence',cosmos:'nav_sec_universe',vault:'nav_door_wealth',order:'nav_door_network',media:'nav_door_studios'};
+  var DOOR_I18N={command:'nav_door_command',identity:'nav_door_identity',life:'nav_door_life',intel:'nav_door_intelligence',cosmos:'nav_sec_universe',vault:'nav_door_vault',order:'nav_door_order',media:'nav_door_studios'};
   function doorOf(secKey){
     var g=groupOf(secKey),head=SECTIONS.filter(function(x){return x.key===g;})[0]||SECTIONS[0];
     return {key:g,label:DOOR_LABEL[g]||head.label,href:head.href,merged:g!==secKey};

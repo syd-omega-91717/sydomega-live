@@ -61,10 +61,34 @@ class OmegaPanels(unittest.TestCase):
         self.assertGreaterEqual(len(tabs), 12)
         keys = [t[0] for t in tabs]
         self.assertEqual(len(keys), len(set(keys)), "tab keys must be unique")
-        for key, label, src in tabs:
+        for row in tabs:
+            self.assertIn(len(row), (3, 4))
+            key, label, src = row[:3]
             self.assertEqual(src, "/%s.html" % key)
             self.assertTrue((ROOT / src.lstrip("/")).exists(), src)
             self.assertTrue(label.isupper(), label)
+            if len(row) == 4:
+                self.assertIn(row[3], {"PERSONAL", "WELLBEING", "PRACTICE"})
+
+
+    def test_life_groups_modules_and_returns_to_its_overview(self):
+        m = re.search(r"data-omega-panels='(\\[.*?\\])'", LIFE)
+        self.assertIsNotNone(m)
+        tabs = json.loads(m.group(1))
+        by_key = {row[0]: row for row in tabs}
+        self.assertEqual(len(tabs), 14)
+        self.assertEqual(set(by_key), {"mylife", "dreams", "body", "workout", "sleep", "mood", "breath", "fasting", "water", "habits", "gratitude", "affirmations", "stoic", "rituals"})
+        self.assertEqual(by_key["mylife"][3], "PERSONAL")
+        self.assertEqual(by_key["dreams"][3], "PERSONAL")
+        self.assertIn('data-omega-panels-home="LIFE OVERVIEW"', LIFE)
+        self.assertIn("var grouped = tabs.some(function (t) { return t[3]; });", JS)
+
+    def test_life_module_scripts_reinitialize_after_panel_reopen(self):
+        for path in ("/omega-mylife.js", "/omega-mylife-overview.js", "/omega-mylife-daily.js", "/omega-mylife-people.js", "/omega-life-sky.js", "/omega-dreams.js"):
+            self.assertIn(path, JS)
+        self.assertIn("n.hasAttribute('data-omega-panel-hide')", JS)
+        for page in ("mylife", "dreams"):
+            self.assertIn('data-omega-panel-hide', (ROOT / (page + '.html')).read_text(encoding="utf-8"))
 
     def test_the_loader_never_runs_the_hosts_own_scripts_twice(self):
         for name in ("bg", "nav", "omega-morph", "omega-analytics-init", "omega-speed-insights-init", "omega-sparkline"):

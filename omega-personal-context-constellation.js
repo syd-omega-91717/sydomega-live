@@ -3,7 +3,7 @@
   var host=document.getElementById('pc-constellation');
   if(!host||window.__omegaContextConstellationLoaded)return;
   window.__omegaContextConstellationLoaded=true;
-  var NS='http://www.w3.org/2000/svg',LIMIT=48;
+  var NS='http://www.w3.org/2000/svg',LIMIT=24;
   var COLORS={goal:'#E8C97A',reflection:'#00E5FF',personality_self_description:'#AB82F2',value:'#D9B86A',skill:'#3FB27F',knowledge:'#78A8FF',relationship:'#E86A3A',family_context:'#D9B86A',friend_context:'#00E5FF',work_context:'#C9A84C',learning:'#78A8FF',preference:'#AB82F2',idea:'#E8C97A',health_context:'#3FB27F',financial_context:'#C9A84C',environment:'#78A8FF'};
   function svg(tag,attrs,text){
     var el=document.createElementNS(NS,tag);
@@ -102,7 +102,7 @@
       group.appendChild(svg('circle',{cx:p.x,cy:p.y,r:16,fill:color,class:'pc-node'}));
       group.appendChild(svg('circle',{cx:p.x,cy:p.y,r:5,fill:'#020206',class:'pc-node-core'}));
       var label=safeLabel;
-      if(label.length>18)label=label.slice(0,17)+'…';
+      if(label.length>13)label=label.slice(0,12)+'…';
       group.appendChild(svg('text',{x:p.x,y:p.y+31,class:'pc-node-label'},label));
       root.appendChild(group);
     });

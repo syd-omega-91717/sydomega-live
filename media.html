@@ -30,10 +30,16 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:cen
 .page{position:relative;z-index:1;padding-top:64px;min-height:100vh}
 
 /* HERO */
-.hero-band{padding:3rem 2rem 2rem;max-width:1400px;margin:0 auto}
+.hero-band{position:relative;isolation:isolate;overflow:hidden;min-height:300px;display:flex;flex-direction:column;justify-content:flex-end;padding:clamp(24px,4vw,56px);max-width:1400px;margin:24px auto 0;border:1px solid var(--border);border-radius:14px;background:#04050a}
+.hero-band::before{content:"";position:absolute;inset:-3%;z-index:-2;background:url('/assets/agents/beacon-sagittarius-640.webp') center 24%/cover no-repeat;opacity:.78;animation:media-hero-drift 30s ease-in-out infinite alternate}
+.hero-band::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(2,2,6,.96),rgba(2,2,6,.62) 48%,rgba(2,2,6,.18)),linear-gradient(0deg,rgba(2,2,6,.88),transparent 70%);pointer-events:none}
+.hero-band>*{position:relative;z-index:1}
 .hero-eyebrow{font-family:monospace;font-size:var(--fs-1,12px);color:var(--cyan);letter-spacing:.2em;text-transform:uppercase;margin-bottom:.75rem}
-.hero-title{font-family:serif;font-size:var(--fs-6,40px);color:var(--gold);line-height:1.15;margin-bottom:.5rem}
-.hero-sub{font-size:var(--fs-3,16px);color:var(--muted);letter-spacing:.05em;max-width:600px}
+.hero-title{font-family:serif;font-size:clamp(38px,6vw,72px);color:var(--gold);line-height:1.05;letter-spacing:.06em;margin-bottom:.5rem;text-shadow:0 4px 24px rgba(0,0,0,.75)}
+.hero-sub{font-size:14px;line-height:1.5;color:rgba(232,224,208,.82);letter-spacing:.02em;max-width:60ch}
+@keyframes media-hero-drift{from{transform:scale(1.02) translate3d(0,0,0)}to{transform:scale(1.08) translate3d(-1%,1%,0)}}
+@media(max-width:700px){.hero-band{min-height:230px;padding:22px 18px}.hero-band::after{background:linear-gradient(90deg,rgba(2,2,6,.96),rgba(2,2,6,.56)),linear-gradient(0deg,rgba(2,2,6,.9),transparent 70%)}}
+@media(prefers-reduced-motion:reduce){.hero-band::before{animation:none}}
 
 /* UNIVERSE STATS */
 .universe-stats{display:grid;grid-template-columns:repeat(6,1fr);gap:1rem;max-width:1400px;margin:0 auto 2.5rem;padding:0 2rem}

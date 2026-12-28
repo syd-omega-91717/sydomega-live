@@ -10,7 +10,7 @@
   var WORKSPACES={
     '/dashboard.html':['beacon','search','notifications','chatbot','missions','world','replay','evidence','recovery','contacts','decisions','network','notes','projects','quotes','time','vision'],
     '/profile.html':['identity','passport','character','credentials','membership'],
-    '/life.html':['body','physiology','workout','nutrition','sleep','mood','breath','habits','journal','rituals','fasting','targets','weekly','affirmations','gratitude','oath','stoic','water'],
+    '/life.html':['mylife','dreams','body','physiology','workout','nutrition','sleep','mood','breath','habits','journal','rituals','fasting','targets','weekly','affirmations','gratitude','oath','stoic','water'],
     '/ascend.html':['academy','courses','focus','contributions','evolution','levels','phases','ascension','domain-mastery','clarity','flashcard','library','mentors','principles','reading','skills','vocabulary','architect','forge'],
     '/cosmos.html':['horoscope','elements','pantheons','houses','chronicle','dna','graph','map','mirror','oracle','realm','rune','tribe','realms','sculpture','cosmic-ledger'],
     '/vault.html':['wallet','subscriptions','ledger','blockchain','advertising','ad-network','sovereign-covenant'],
@@ -81,11 +81,11 @@
      row of navigation on the first page a member sees. Every one of them is in the menu, the full
      launcher or search, and the old #module= links above still redirect. */
   if(location.pathname==='/dashboard.html'){window.OmegaSinglePage={open:function(k){if(modules.indexOf(k)>=0)location.href=route(k);},close:function(){},modules:modules.slice()};return;}
-  /* LIFE: life.html shows each of these twelve as a tab under the daily log (omega-panels.js; nine of them
+  /* LIFE: life.html shows each of these fourteen as a tab under the daily log (omega-panels.js; nine of them
      also have a tile in omega-life-log.js KINDS), so a chip for each was the same links twice. They stay in WORKSPACES:
      the #module= redirect, search and the launcher still reach them. */
   var AS_TABS=(PANELS[location.pathname]||'').split(' ').filter(Boolean);
-  var IN_PAGE=location.pathname==='/life.html'?'body workout sleep mood breath habits fasting gratitude water affirmations stoic rituals'.split(' '):[];
+  var IN_PAGE=location.pathname==='/life.html'?'mylife dreams body workout sleep mood breath habits fasting gratitude water affirmations stoic rituals'.split(' '):[];
   var picker=document.createElement('nav');picker.className='omega-module-picker';picker.setAttribute('aria-label','Workspace capabilities');
   modules.forEach(function(k){
     if(IN_PAGE.indexOf(k)>=0||AS_TABS.indexOf(k)>=0)return;

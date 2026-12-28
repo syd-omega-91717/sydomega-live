@@ -40,6 +40,8 @@
     "life": {
       "canonical": "/life.html",
       "capabilities": [
+        "mylife",
+        "dreams",
         "body",
         "physiology",
         "workout",

@@ -478,9 +478,32 @@
   /* Off: every page is served X-Frame-Options: DENY, so a module routed into its hub's frame showed an empty box.
      Links go to the page itself (bg.js then opens a tabbed page inside its hub). */
   var HUB_FRAMING=false;
+  var NATIVE_PANEL_ROUTE={
+    mylife:'life',dreams:'life',body:'life',workout:'life',sleep:'life',mood:'life',
+    breath:'life',habits:'life',fasting:'life',gratitude:'life',water:'life',
+    affirmations:'life',stoic:'life',rituals:'life'
+  };
+  function nativePanelTarget(rawHref){
+    try{
+      var url=new URL(rawHref,window.location.href);
+      if(url.origin!==window.location.origin || url.search || url.hash) return null;
+      var file=url.pathname.split('/').pop()||'';
+      if(!file.toLowerCase().endsWith('.html')) return null;
+      var stem=file.replace(/\.html$/i,'').toLowerCase();
+      if(HUB_SEPARATE_ROUTE_STEMS[stem]) return null;
+      var section=NATIVE_PANEL_ROUTE[stem],hub=section&&HUB_ROUTE_BY_SECTION[section];
+      if(!hub) return null;
+      var target=new URL(hub,window.location.origin);
+      target.hash=stem;
+      return {stem:stem,pathname:target.pathname,href:target.pathname+target.search+target.hash};
+    }catch(error){return null;}
+  }
   function workspaceHref(rawHref){
     try{
-      if(!HUB_FRAMING || isEmbeddedView()) return rawHref;
+      if(isEmbeddedView()) return rawHref;
+      var nativeTarget=nativePanelTarget(rawHref);
+      if(nativeTarget) return nativeTarget.href;
+      if(!HUB_FRAMING) return rawHref;
       var url=new URL(rawHref,window.location.href);
       if(url.origin!==window.location.origin || url.pathname===window.location.pathname) return rawHref;
       var file=url.pathname.split('/').pop()||'';
@@ -509,6 +532,15 @@
       if(link.target && link.target.toLowerCase()!=='_self') return;
       var raw=link.getAttribute('href')||'';
       if(!raw || /^(#|javascript:|mailto:|tel:|data:|blob:)/i.test(raw)) return;
+      var nativeTarget=nativePanelTarget(raw);
+      if(nativeTarget && window.location.pathname===nativeTarget.pathname){
+        var panelHost=document.querySelector('[data-omega-panels]');
+        if(panelHost && panelHost.__omegaPanels && panelHost.__omegaPanels.has(nativeTarget.stem)){
+          event.preventDefault();
+          panelHost.__omegaPanels.open(nativeTarget.stem);
+          return;
+        }
+      }
       var routed=workspaceHref(raw);
       if(routed===raw) return;
       event.preventDefault();

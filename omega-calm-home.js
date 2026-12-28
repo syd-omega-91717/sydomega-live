@@ -111,9 +111,8 @@
     DOORS.forEach(function (d) {
       var a = el('a', 'calm-door'); a.href = d.h; a.style.setProperty('--c', d.c);
       var art = el('img', 'calm-door-art'); art.src = d.img; art.alt = ''; art.loading = 'lazy'; art.decoding = 'async'; art.setAttribute('aria-hidden', 'true');
-      a.setAttribute('aria-label', d.t);
       var go = span('calm-door-go', '\u2192'); go.setAttribute('aria-hidden', 'true');
-      a.setAttribute('aria-label', d.t + ': ' + d.d); a.appendChild(ico); a.appendChild(span('calm-door-t', d.t)); a.appendChild(go);
+      a.setAttribute('aria-label', d.t); a.appendChild(art); a.appendChild(span('calm-door-t', d.t)); a.appendChild(go);
       navEl.appendChild(a);
     });
     /* One visible way in to the Ctrl+K box (omega-search.js opens it from any [data-search-trigger]). It was reachable only by

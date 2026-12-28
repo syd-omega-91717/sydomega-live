@@ -112,7 +112,7 @@
       var a = el('a', 'calm-door'); a.href = d.h; a.style.setProperty('--c', d.c);
       var art = el('img', 'calm-door-art'); art.src = d.img; art.alt = ''; art.loading = 'lazy'; art.decoding = 'async'; art.setAttribute('aria-hidden', 'true');
       var go = span('calm-door-go', '\u2192'); go.setAttribute('aria-hidden', 'true');
-      a.setAttribute('aria-label', d.t); var title=span('calm-door-t', d.t); if(d.lk)title.setAttribute('data-i18n',d.lk); a.appendChild(art); a.appendChild(title); a.appendChild(go);
+      a.setAttribute('aria-label', d.t); if(d.lk)a.setAttribute('data-i18n-aria-label',d.lk); var title=span('calm-door-t', d.t); if(d.lk)title.setAttribute('data-i18n',d.lk); a.appendChild(art); a.appendChild(title); a.appendChild(go);
       navEl.appendChild(a);
     });
     /* One visible way in to the Ctrl+K box (omega-search.js opens it from any [data-search-trigger]). It was reachable only by
@@ -127,6 +127,7 @@
     ask.appendChild(askK);
     wrap.appendChild(head); wrap.appendChild(ask); wrap.appendChild(navEl);
     oeh.insertAdjacentElement('afterend', wrap);
+    if(window.OmegaI18n&&typeof window.OmegaI18n.translate==='function')window.OmegaI18n.translate(window.OmegaI18n.getLang());
 
     /* The Sky (omega-life-sky.js) goes first on the home tab: the first thing to see and tap. */
     if (window.OmegaSky) {

@@ -118,6 +118,23 @@ class OneHomeTest(unittest.TestCase):
         self.assertIn("window.OmegaI18n.translate(api.getLang())", js)
 
 
+    def test_private_context_constellation_labels_exist_in_all_languages(self):
+        keys = [
+            'pc_constellation_sign_in', 'pc_constellation_unavailable',
+            'pc_constellation_empty', 'pc_constellation_add',
+            'pc_constellation_private_view', 'pc_constellation_heading',
+            'pc_constellation_edit', 'pc_constellation_aria',
+            'pc_constellation_records', 'pc_constellation_connections',
+            'pc_constellation_showing', 'pc_kind_family_context',
+            'pc_kind_friend_context', 'pc_kind_health_context',
+            'pc_kind_financial_context',
+        ]
+        for path in ('i18n.js', 'i18n/ar.json', 'i18n/fr.json', 'i18n/es.json',
+                     'i18n/nl.json', 'i18n/zh.json', 'i18n/hi.json'):
+            content = read(path)
+            for key in keys:
+                self.assertIn(key, content, path)
+
     def test_life_import_input_has_a_valid_accept_attribute(self):
         html = read('life.html')
         self.assertIn('id="pc-file" type="file" accept=".txt,.md,.csv,.json,text/plain,text/markdown,text/csv,application/json"', html)

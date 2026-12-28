@@ -142,6 +142,21 @@
     return { n: n, of: STAGE_COUNT, name: String(names[n - 1]) };
   }
 
+  /* Distance to the next gate: the next canon gate above the member's authority, how far away it is, and (while a ninth stage
+     is still ahead) the stage that crossing it begins. Pure arithmetic on the same two numbers as gatesPassed; null when authority
+     is empty or every gate is already passed, so no distance is ever shown for a score that was not recorded. */
+  function nextGate(authority, canon) {
+    var a = canon && canon.authority, gates = a && a.gates;
+    if (authority === null || authority === undefined || !gates || !gates.length) return null;
+    for (var i = 0; i < gates.length; i++) {
+      if (authority < gates[i]) {
+        var names = a.gate_names || [], at = i + 2;
+        return { n: i + 1, of: gates.length, at: gates[i], gap: gates[i] - authority, stage: at <= STAGE_COUNT && names[at - 1] ? { n: at, name: String(names[at - 1]) } : null };
+      }
+    }
+    return null;
+  }
+
   /* One entity, read from the canon only: the six facets of a sign that the platform already defines, each with the
      words the canon itself uses for what it is, and the page that owns it. Nothing here is invented or computed; a
      facet whose canon text is missing simply shows no second line. Pure (no DOM), so a test can run all 12 signs. */
@@ -440,7 +455,7 @@
     if (hasRoster) await bootRoster(sb, s, window.OmegaCanon);
   }
 
-  window.OmegaCharacterCard = { render: render, renderRoster: renderRoster, renderStory: renderStory, gatesPassed: gatesPassed, stageOf: stageOf, authorityOf: authorityOf, facets: facets };
+  window.OmegaCharacterCard = { render: render, renderRoster: renderRoster, renderStory: renderStory, gatesPassed: gatesPassed, stageOf: stageOf, nextGate: nextGate, authorityOf: authorityOf, facets: facets };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
   else boot();
 })();

@@ -122,14 +122,10 @@
     {key:'life', icon:'\u2665', label:'LIFE', href:'/life.html', col:'#00E5FF',
      sub:[['life','LIFE HOME','/life.html'],['body','BODY','/body.html','folded'],['physiology','PHYSIOLOGY','/physiology.html'],['workout','WORKOUT','/workout.html','folded'],['nutrition','NUTRITION','/nutrition.html'],['sleep','SLEEP','/sleep.html','folded'],['mood','MOOD','/mood.html','folded'],['breath','BREATHWORK','/breath.html','folded'],['habits','HABITS','/habits.html','folded'],['journal','JOURNAL','/journal.html'],['dreams','GOALS & DREAMS','/dreams.html'],['mylife','MY LIFE','/mylife.html'],['rituals','RITUALS','/rituals.html'],['fasting','FASTING','/fasting.html','folded'],['targets','GOALS & TARGETS','/targets.html'],['weekly','WEEKLY REVIEW','/weekly.html'],['affirmations','AFFIRMATIONS','/affirmations.html','folded'],['gratitude','GRATITUDE','/gratitude.html','folded'],['oath','OATH','/oath.html'],['stoic','STOIC PRACTICE','/stoic.html','folded'],['water','HYDRATION','/water.html','folded']]},
     {key:'services',icon:'\u2726', label:'SERVICES', href:'/services.html',col:'#3fb27f',
-     sub:[['services','ALL SERVICES','/services.html'],['consultancy','CONSULTANCY','/consultancy.html'],['contracts','COMMISSIONS','/contracts.html'],
-          ['publishing','PUBLISHING','/publishing.html'],['studio','PRODUCTION STUDIO','/studio.html'],['creation-studio','CREATION STUDIO','/creation-studio.html','folded'],
-          ['project-studio','PROJECT STUDIO','/project-studio.html','folded'],['creator','IDEA FORGE','/creator.html','folded'],['marketing','MARKETING','/marketing.html'],
-          ['news','NEWS INTELLIGENCE','/news.html','folded'],['social','SOCIAL HUB','/social.html'],['events','EVENTS','/events.html'],['travel','TRAVEL','/travel.html','folded'],
-          ['health','HEALTH SERVICE','/health.html','folded']]},
+     sub:[['services','ALL SERVICES','/services.html'],['consultancy','CONSULTANCY','/consultancy.html'],['contracts','COMMISSIONS','/contracts.html'],['marketing','MARKETING','/marketing.html'],['social','SOCIAL HUB','/social.html'],['events','EVENTS','/events.html'],['travel','TRAVEL','/travel.html','folded'],['health','HEALTH SERVICE','/health.html','folded']]},
     {key:'intel',   icon:'\u25CF', label:'INTELLIGENCE',    href:'/intel.html',col:'#AB82F2',
      sub:[['insight','INSIGHT','/insight.html'],['research','RESEARCH','/research.html'],['prediction','ORACLE PREDICTION','/prediction.html'],['intelligence','INTELLIGENCE','/intelligence.html'],['personal-intelligence','PERSONAL INTELLIGENCE','/personal-intelligence.html'],
-          ['automation','AUTOMATION','/automation.html'],['compliance','COMPLIANCE','/compliance.html'],
+          ['automation','AUTOMATION','/automation.html'],['compliance','COMPLIANCE','/compliance.html'],['news','NEWS INTELLIGENCE','/news.html','folded'],
           ['graph-admin','GRAPH ADMIN','/graph-admin.html','folded'],
           
           ['horoscope-page','HOROSCOPE','/horoscope.html','folded'],['atlas','ATLAS','/atlas.html','folded'],['cipher','CIPHER','/cipher.html','folded'],
@@ -156,14 +152,9 @@
           ['ascension','ASCENSION','/ascension.html','folded'],['kings','KINGS LATTICE','/kings.html','folded'],['triads','TRIADS','/triads.html','folded'],
           ['awards-alias-1','AWARDS','/honors.html#awards','folded'],['hercules','HERCULES LABORS','/hercules.html']]},
     {key:'archive',icon:'\u2735', label:'ARCHIVE', href:'/archive.html',     col:'#3fb27f',
-     sub:[['archive','ARCHIVE WORKSPACE','/archive.html'],['heritage','HERITAGE','/heritage.html'],['bloodline','BLOODLINE','/bloodline.html'],['character','CHARACTER','/profile.html#character'],['characters','CHARACTERS','/characters.html'],['character-record','CHARACTER RECORD','/character.html','folded'],
-          ['identity','IDENTITY','/identity.html','folded'],['passport','PASSPORT','/passport.html'],['kyc','KYC','/kyc.html','folded'],
-          ['credentials','CREDENTIALS','/credentials.html','folded'],['charter','CHARTER','/charter.html'],['sigil','SIGIL','/sigil.html'],
-          ['membership','MEMBERSHIP','/membership.html']]},
+     sub:[['archive','ARCHIVE WORKSPACE','/archive.html'],['characters','CHARACTERS','/characters.html'],['character-record','CHARACTER RECORD','/character.html','folded']]},
     {key:'media',  icon:'\u25B6', label:'STUDIOS',   href:'/media.html',       col:'#AB82F2',
-     sub:[['cinema','CINEMA & SAGA','/media.html'],['media','CREATIVE UNIVERSE','/media.html'],['movies','WATCH','/movies.html'],['saga','THE TWELVE GATES','/saga.html'],['manga','MANGA: EPISODE 1','/manga.html'],
-          ['series','SERIES','/series.html','folded'],['trailers','TRAILERS','/trailers.html','folded'],['universe','UNIVERSE','/universe.html','folded'],
-          ['feed','ACTIVITY FEED','/feed.html'],['publications','PUBLICATIONS','/publications.html'],['visual-atlas','VISUAL ATLAS','/visual-atlas.html'],['celestial-covenants','CELESTIAL COVENANTS','/celestial-covenants.html'],['game-origins','ORIGINS SLICE 0','/game-origins.html'],['game-origins-bridge','TWO-HAND BRIDGE','/game-origins-bridge.html'],['game-zodiac-wars','ZODIAC WARS: ASCENSION','/game-zodiac-wars.html'],['game-twelve-coins','TWELVE COINS','/game-twelve-coins.html'],['game-omega-civilization','CIVILIZATION 91717','/game-omega-civilization.html'],['game-last-galactic-empire','LAST GALACTIC EMPIRE','/game-last-galactic-empire.html'],['worlds','WORLDS','/worlds.html'],['studio-library','STUDIO LIBRARY','/studio-library.html'],['nine-gates-film','THE GATEKEEPER: FIRST SIGNAL','/nine-gates-film.html','folded']]},
+     sub:[['cinema','CINEMA','/media.html'],['media','STUDIOS HOME','/media.html'],['movies','WATCH','/movies.html'],['saga','THE TWELVE GATES','/saga.html'],['manga','MANGA: EPISODE 1','/manga.html'],['series','SERIES','/series.html','folded'],['trailers','TRAILERS','/trailers.html','folded'],['feed','ACTIVITY FEED','/feed.html'],['publications','PUBLICATIONS','/publications.html'],['publishing','PUBLISHING','/publishing.html'],['studio','PRODUCTION STUDIO','/studio.html'],['creation-studio','CREATION STUDIO','/creation-studio.html','folded'],['project-studio','PROJECT STUDIO','/project-studio.html','folded'],['creator','IDEA FORGE','/creator.html','folded'],['visual-atlas','VISUAL ATLAS','/visual-atlas.html'],['studio-library','STUDIO LIBRARY','/studio-library.html'],['nine-gates-film','THE GATEKEEPER: FIRST SIGNAL','/nine-gates-film.html','folded']]},
     
   ];
 

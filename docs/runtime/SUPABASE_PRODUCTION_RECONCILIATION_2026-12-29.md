@@ -92,6 +92,14 @@ The private uploads bucket has a size limit but no bucket-level MIME allowlist. 
 
 Three other private-schema tables have RLS enabled with no policies. They remain deny-by-default; do not add broad policies merely to silence an informational advisory.
 
+## Member and platform read-model access
+
+The live log sample recorded 403 responses from the authenticated client to `omega_member_life_surface`, `omega_member_product_reality` and `omega_platform_product_reality`. All three views are configured with `security_invoker=true`, and their view-level SELECT grants exist. Their definitions also reference underlying tables that intentionally have no member SELECT grant or remain deny-by-default, including `project_members`, `ai_memory_embeddings`, `knowledge_spaces`, `marketplace_orders`, `capability_registry` and `stripe_webhook_events`. With invoker security, the view cannot read those dependencies, so the complete view query can fail.
+
+This is a genuine read-model integration gap, not a reason to weaken RLS. Do **not** grant broad SELECT on those tables and do **not** switch these views to SECURITY DEFINER. The correct remediation is to refactor the member projections to use only explicitly member-scoped, already-authorized sources and return `UNAVAILABLE` for protected domains until a narrowly scoped design is approved. The platform-wide projection must remain owner-only and must not expose global financial or marketplace aggregates to ordinary members.
+
+No database migration was applied for this issue. A tracked migration must be generated with the Supabase CLI, reviewed, replayed against a test database and then applied to production; that CLI is not available in this execution environment. Until this is fixed, the Life and Product Reality read models must remain visibly `PARTIAL` / `UNAVAILABLE`, never synthesize zero values or claim full coverage.
+
 ## Ordered completion plan
 
 1. **Auth hardening:** enable leaked-password protection in the Supabase Dashboard and verify the security advisor clears.
@@ -100,7 +108,8 @@ Three other private-schema tables have RLS enabled with no policies. They remain
 4. **RLS performance:** create a tracked Supabase CLI migration for the 16 `auth.uid()` policy optimizations; test it against a branch/database before production.
 5. **Private financial table:** review `omega_private.stripe_refund_state` and add defense-in-depth RLS in a tracked migration without granting client access.
 6. **Feature releases:** satisfy each held function's privacy/legal/consent/quota condition before registering and deploying it. `event-ingest` stays local until a real caller exists.
-7. **Runtime proof:** invoke each configured endpoint with its correct auth boundary and test its actual database/provider side effects. Do not infer runtime health from an ACTIVE deployment or source match.
+7. **Repair member read models:** refactor the three invoker views to avoid restricted base tables while preserving RLS; return explicit UNAVAILABLE states for protected data until safe projections exist.
+8. **Runtime proof:** invoke each configured endpoint with its correct auth boundary and test its actual database/provider side effects. Do not infer runtime health from an ACTIVE deployment or source match.
 
 ## Runtime request evidence — last 24 hours
 

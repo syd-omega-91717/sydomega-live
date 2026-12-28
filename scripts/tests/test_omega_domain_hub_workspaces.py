@@ -308,5 +308,89 @@ class OmegaDomainHubWorkspaces(unittest.TestCase):
         self.assertIn("@media(prefers-reduced-motion:reduce)", styles)
 
 
+    def test_curated_in_place_panels_are_hostable_candidate_routes(self):
+        panel_config = json.loads((ROOT / "config" / "omega-domain-hub-panels.json").read_text(encoding="utf-8"))
+        eligibility = json.loads((ROOT / "config" / "omega-panel-eligibility.json").read_text(encoding="utf-8"))
+        workspace_source = (ROOT / "omega-single-page-workspaces.js").read_text(encoding="utf-8")
+        life = (ROOT / "life.html").read_text(encoding="utf-8")
+
+        start = workspace_source.index("var PANELS={")
+        end = workspace_source.index("};", start)
+        curated = set()
+        for values in re.findall(r"'/[^']+\\.html':'([^']*)'", workspace_source[start:end]):
+            curated.update(values.split())
+        life_match = re.search(r"data-omega-panels='(\\[.*?\\])'", life)
+        self.assertIsNotNone(life_match, "Life's existing tab registry must remain the source for Life tools")
+        curated.update(tab[0] for tab in json.loads(life_match.group(1)))
+
+        protected_match = re.search(r"var PROTECTED_ROUTE_STEMS=\\{(.*?)\\};", self.runtime, re.S)
+        self.assertIsNotNone(protected_match)
+        protected = {a or b for a, b in re.findall(
+            r"(?:'([^']+)'|([a-zA-Z0-9_-]+))\\s*:\\s*1", protected_match.group(1)
+        )}
+        section_by_path = {hub["path"].lstrip("/"): hub["section"] for hub in self.matrix["hubs"]}
+        hub_stems = {Path(hub["path"]).stem for hub in self.matrix["hubs"]}
+        expected = {}
+        for page_id in curated:
+            row = next((item for item in self.matrix["pages"] if item["page_id"] == page_id), None)
+            if not row or row["classification"] != "CANDIDATE_MERGE_PANEL":
+                continue
+            if eligibility["pages"].get(page_id, {}).get("status") != "hostable":
+                continue
+            if page_id in protected or page_id in hub_stems:
+                continue
+            section = section_by_path.get(row["candidate_hub"].lstrip("/"))
+            if section:
+                expected.setdefault(section, []).append(page_id)
+        expected = {key: sorted(set(values)) for key, values in expected.items()}
+
+        actual = panel_config["panels"]
+        self.assertEqual(actual, expected)
+        panel_ids = [page_id for values in actual.values() for page_id in values]
+        self.assertEqual(len(panel_ids), 107)
+        self.assertEqual(len(panel_ids), len(set(panel_ids)))
+        self.assertEqual(panel_config["counts"], {"embedded_modules": 107, "hub_sections": 11})
+        self.assertFalse(set(panel_ids) & protected)
+        self.assertTrue(set(actual).issubset({hub["section"] for hub in self.matrix["hubs"]}))
+        for page_id in panel_ids:
+            row = next(item for item in self.matrix["pages"] if item["page_id"] == page_id)
+            self.assertEqual(row["classification"], "CANDIDATE_MERGE_PANEL")
+            self.assertEqual(eligibility["pages"][page_id]["status"], "hostable")
+            self.assertTrue((ROOT / row["path"]).is_file(), row["path"])
+
+    def test_domain_hubs_open_curated_tools_in_place_and_keep_full_page_fallbacks(self):
+        specialist_rows = [
+            row for row in self.matrix["pages"]
+            if row["classification"] == "CANDIDATE_MERGE_PANEL"
+            and row["path"] != row["candidate_hub"]
+        ]
+        panel_config = json.loads((ROOT / "config" / "omega-domain-hub-panels.json").read_text(encoding="utf-8"))
+        embedded = sum(len(values) for values in panel_config["panels"].values())
+        self.assertEqual(len(specialist_rows), 185)
+        self.assertEqual(embedded, 107)
+        self.assertEqual(len(specialist_rows) - embedded, 78)
+
+        for contract in (
+            "panelConfig.panels[hub.section]",
+            "row.panelable=panelSet.has(row.page_id)",
+            "ensureOmegaPanels()",
+            "api.open(openLink.href,panelHost",
+            "window.OmegaPanels.close(panelHost)",
+            "lifeTools.__omegaPanels.open(row.page_id)",
+            "window.location.assign(openLink.href)",
+            "window.location.replace(openLink.href)",
+            "omega-domain-hub-panel-host",
+            "IN WORKSPACE",
+            "FULL PAGE",
+        ):
+            self.assertIn(contract, self.runtime, contract)
+        self.assertNotIn("HUB_FRAMING=false", self.runtime)
+        self.assertNotIn("document.createElement('iframe')", self.runtime)
+        self.assertIn(".omega-domain-hub-panel-host", self.styles)
+        self.assertIn(".omega-domain-hub-module-status", self.styles)
+        self.assertIn("window.OmegaPanels = {", (ROOT / "omega-panels.js").read_text(encoding="utf-8"))
+        self.assertIn("omega-domain-hub-panels.json", self.runtime)
+
+
 if __name__ == "__main__":
     unittest.main()

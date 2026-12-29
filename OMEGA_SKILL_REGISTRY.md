@@ -101,6 +101,8 @@ Counted at generation time. These are the numbers that kept going stale in prose
 | `omega-*.js` modules | 330 (3447 KB) |
 | `omega-*.js` modules | 330 (3450 KB) |
 | root `.js` files | 349 |
+| `omega-*.js` modules | 331 (3466 KB) |
+| root `.js` files | 350 |
 | `supabase/*.sql` (flat bag) | 127 |
 | `supabase/migrations/*.sql` | 450 (107 numbered `NNNN_`, 343 timestamped) |
 | Edge Functions | 28 |

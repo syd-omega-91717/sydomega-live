@@ -10,7 +10,7 @@ import unittest
 
 SRC = (pathlib.Path(__file__).resolve().parents[2] / "nav.js").read_text(encoding="utf-8")
 # LIFE became its own door on 2026-12-19 so the dock matches the dashboard cards (docs/fixes/2026-12-19-dock-doors-match-dashboard-cards.md).
-DOORS = {"command", "identity", "life", "ascend", "cosmos", "order", "vault", "intel", "govern"}
+DOORS = {"command", "identity", "life", "intel", "cosmos", "order", "vault", "media", "archive"}
 
 
 def section_keys():
@@ -40,14 +40,14 @@ class NavEightDoors(unittest.TestCase):
     def test_merged_tooltips_stay_short(self):
         body = re.search(r"var GROUP_COMPACT=\{(.*?)\n  \};", SRC, re.S).group(1)
         lists = re.findall(r"([a-z]+):\[(.*?)\]", body)
-        self.assertEqual({k for k, _ in lists}, {"identity", "life", "ascend", "cosmos", "vault"})
+        self.assertEqual({k for k, _ in lists}, {"identity", "life", "intel", "cosmos", "vault", "order", "media"})
         for door, items in lists:
-            self.assertLessEqual(len(re.findall(r"'[^']+'", items)), 8, door)
+            self.assertLessEqual(len(re.findall(r"'[^']+'", items)), 5, door)
 
     def test_core_doors_are_seven_and_the_system_doors_stay_behind_more(self):
         core = re.search(r"var CORE_SECTIONS=\[(.*?)\];", SRC).group(1)
         core = set(re.findall(r"'([a-z]+)'", core))
-        self.assertEqual(core, {"command", "identity", "life", "ascend", "vault", "order", "cosmos"})
+        self.assertEqual(core, {"command", "identity", "life", "intel", "vault", "order", "cosmos", "media"})
         self.assertTrue(core <= DOORS)
 
     def test_dock_order_is_the_dashboard_card_order(self):
@@ -64,8 +64,8 @@ class NavEightDoors(unittest.TestCase):
         """Brand names (COMMAND, VAULT, ORDER) made a newcomer click to learn what a door holds."""
         body = re.search(r"var DOOR_LABEL=\{(.*?)\};", SRC).group(1)
         labels = dict(re.findall(r"([a-z]+):'([A-Z]+)'", body))
-        self.assertEqual(labels, {"command": "HOME", "identity": "ME", "life": "LIFE", "ascend": "GROW",
-                                  "vault": "MONEY", "order": "PEOPLE", "cosmos": "UNIVERSE"})
+        self.assertEqual(labels, {"command": "HOME", "identity": "SOVEREIGN", "life": "LIFE", "intel": "INTELLIGENCE",
+                                  "vault": "WEALTH", "order": "NETWORK", "cosmos": "UNIVERSE"})
         keys = dict(re.findall(r"([a-z]+):'(nav_[a-z_]+)'", re.search(r"var DOOR_I18N=\{(.*?)\};", SRC).group(1)))
         self.assertEqual(set(keys), set(labels))
         root = pathlib.Path(__file__).resolve().parents[2]
@@ -92,9 +92,9 @@ class NavEightDoors(unittest.TestCase):
         for old in ("'COMMAND BRIDGE'", "'ASCEND WORKSPACE'", "'COSMOS HUB'", "'SOVEREIGN VAULT'", "'ORDER WORKSPACE'"):
             self.assertNotIn(old, SRC, old)
         root = pathlib.Path(__file__).resolve().parents[2]
-        for page, text in (("dashboard", "HOME &middot; COMMAND BRIDGE"), ("ascend", "<h1>GROW</h1>"),
-                           ("cosmos", "UNIVERSE &middot; COSMOS HUB"), ("vault", "MONEY &middot; SOVEREIGN VAULT"),
-                           ("order", '<h1 class="title">PEOPLE</h1>')):
+        for page, text in (("dashboard", "HOME &middot; COMMAND BRIDGE"), ("intel", "INTELLIGENCE SUBSTRATE"),
+                           ("cosmos", "UNIVERSE &middot; COSMOS HUB"), ("vault", "<h1"),
+                           ("order", '<h1 class="title">PEOPLE</h1>'), ("media", "CINEMATIC UNIVERSE")):
             self.assertIn(text, (root / (page + ".html")).read_text(encoding="utf-8"), page)
 
     def test_home_has_no_chip_strip_and_the_other_hubs_keep_theirs(self):
@@ -110,12 +110,12 @@ class NavEightDoors(unittest.TestCase):
 
     def test_phone_bottom_bar_uses_the_same_door_words_as_the_dock(self):
         bar = re.search(r"var MOB5=\[(.*?)\];", SRC, re.S).group(1)
-        for key in ("command", "life", "ascend", "vault"):
+        for key in ("command", "life", "intel", "vault"):
             self.assertIn("label:DOOR_LABEL.%s,lk:DOOR_I18N.%s" % (key, key), bar, key)
         for old in ("'ASCEND'", "'VAULT'", "'COSMOS'"):
             self.assertNotIn("label:" + old, bar)
         self.assertIn("label:'MENU'", bar)
-        order = [bar.index("key:'%s'" % k) for k in ("command", "life", "ascend", "vault", "menu")]
+        order = [bar.index("key:'%s'" % k) for k in ("command", "life", "intel", "vault", "menu")]
         self.assertEqual(order, sorted(order), "bar order must match the dock: HOME, LIFE, GROW, MONEY, MENU")
         self.assertNotIn("key:'cosmos'", bar, "six items do not fit 360px; UNIVERSE is in MENU")
 

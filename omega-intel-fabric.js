@@ -54,7 +54,9 @@ async function load(){
     sb.from('omega_member_knowledge_loom').select('source_id',{count:'exact',head:true}),
     sb.from('omega_platform_evidence').select('id',{count:'exact',head:true}),
     sb.from('omega_platform_events').select('id',{count:'exact',head:true}).eq('actor_user_id',session.user.id),
-    sb.from('omega_platform_product_reality').select('*').maybeSingle()
+    window.__OMEGA_READ_MODEL_ACCESS===true
+      ? sb.from('omega_platform_product_reality').select('*').maybeSingle()
+      : Promise.resolve({data:null,error:{code:'READ_MODEL_ACCESS_PENDING'}})
   ]);
 
   var loom=queries[0],evidence=queries[1],events=queries[2],reality=queries[3];

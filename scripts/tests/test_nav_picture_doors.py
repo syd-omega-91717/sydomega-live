@@ -16,7 +16,7 @@ class MenuDoors(unittest.TestCase):
         merged = [src for src, dst in grouped if src != dst]
         self.assertEqual(len(self.keys("CORE_SECTIONS")), 8)
         for key in self.keys("CORE_SECTIONS") + merged:
-            self.assertTrue((ROOT / "assets" / "nav" / (key + ".webp")).is_file(), key)
+            self.assertTrue(any((ROOT / "assets" / "nav" / (key + ext)).is_file() for ext in (".webp", ".svg")), key)
 
     def test_a_door_has_no_hover_list_and_the_phone_list_waits_behind_more(self):
         self.assertIn("#omega-side .on-door .on-tip{display:none}", NAV)

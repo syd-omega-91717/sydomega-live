@@ -219,6 +219,11 @@
       "state": "DEPLOYED",
       "version": 18,
       "verify_jwt": true,
+      "live_sha256": null,
+      "repository_blob_sha": "437720a2410f79677d767c3f59c01c6808c0396c",
+      "provider_status": "ACTIVE",
+      "source_parity": "EXACT_ENTRYPOINT_MATCH",
+      "provider_observed_at": "2026-12-28T23:02:42.494Z",
       "live_sha256": "0d66113d03c97e5efa8d93c36f76140a10f9868c45fbc688e21c7c96138b38fb",
       "repository_blob_sha": "437720a2410f79677d767c3f59c01c6808c0396c",
       "provider_status": "ACTIVE",
@@ -229,6 +234,8 @@
         "index.ts": "437720a2410f79677d767c3f59c01c6808c0396c",
         "../_shared/content-validation.mjs": "6107b20a08bc09e12e2c2faac0a049646541131a"
       },
+      "deployment_bundle_sha256": "0d66113d03c97e5efa8d93c36f76140a10f9868c45fbc688e21c7c96138b38fb",
+      "source_verification_note": "Live entrypoint content was fetched from Supabase and compared byte-for-byte with supabase/functions/content-ingest/index.ts on main. Supabase exposes the deployment bundle SHA-256, recorded separately; a standalone entrypoint SHA-256 was not populated."
       "pending_note": "Source changed after the 2026-12-08T20:53Z provider capture (KYC byte validation, PR #1736). version and live_sha256 describe the build the provider ran at capture. Not re-verified against the provider; refresh after the main-merge deploy.",
       "verification_scope": "ENTRYPOINT_AND_DECLARED_DEPENDENCIES"
     },
@@ -390,6 +397,25 @@
       "USER_SESSION": 1
     }
   },
+  "reconciliation_note": "Live Supabase inventory reconciled 2026-12-29: all 22 configured functions are ACTIVE; all 22 deployed entrypoints match the current main-branch repository byte-for-byte. All 448 local migrations have matching applied versions. Five additional local-only functions remain held intentionally under docs/legal/FUNCTION_GO_LIVE.md; they are not production deployment gaps.",
+  "classification_updated_at": "2026-12-02T18:44:16.126Z",
+  "provider_project_id": "ydqhzvvoyufiiqvzcjns",
+  "provider_function_count": 22,
+  "source_tree_commit": "c341b80b3063c4005ec814f9f59c97968e1c5dc9",
+  "reconciliation_summary": {
+    "last_verified_at": "2026-12-28T23:02:42.494Z",
+    "project_id": "ydqhzvvoyufiiqvzcjns",
+    "active_provider_functions": 22,
+    "exact_entrypoint_matches": 22,
+    "applied_migrations": 448,
+    "repository_migrations": 448,
+    "intentionally_held_local_functions": [
+      "checkout",
+      "event-ingest",
+      "graphify-ai-ingest",
+      "graphify-ai-query",
+      "weekly-digest"
+    ]
   "reconciliation_note": "22/22 deployed Edge Function entrypoints match repository main at 273c96d5dbaffa57d989afa33c792f8bf60aec92; the declared dependencies for content-ingest and the two outbound-egress workers also match. 22/22 provider functions are ACTIVE; 5 local-only functions are intentionally held. The 448 local migration files exactly match the 448 provider-applied migration versions. No Supabase migrations or configured Edge Functions are pending deployment. Provider credentials, storage restrictions, Auth hardening and the documented legal/consent gates remain outstanding.",
   "classification_updated_at": "2026-12-28T22:59:07.889Z",
   "provider_project_id": "ydqhzvvoyufiiqvzcjns",

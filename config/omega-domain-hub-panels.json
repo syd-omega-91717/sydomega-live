@@ -1,0 +1,145 @@
+{
+  "schema_version": 1,
+  "policy": "Embed only curated pages that are candidate merge routes, have hostable runtime evidence, and are not protected or ambiguous. All other routes remain standalone.",
+  "counts": {
+    "embedded_modules": 107,
+    "hub_sections": 11
+  },
+  "generated_from": [
+    "omega-single-page-workspaces.js",
+    "life.html",
+    "config/omega-page-hub-ownership.json",
+    "config/omega-panel-eligibility.json"
+  ],
+  "panels": {
+    "ascend": [
+      "academy",
+      "architect",
+      "ascension",
+      "clarity",
+      "contributions",
+      "courses",
+      "evolution",
+      "flashcard",
+      "focus",
+      "forge",
+      "library",
+      "mentors",
+      "principles",
+      "reading",
+      "skills",
+      "vocabulary"
+    ],
+    "achieve": [
+      "domain-mastery",
+      "grades",
+      "hercules",
+      "kings",
+      "leaderboard",
+      "levels",
+      "my-quests",
+      "phases",
+      "quest-progress",
+      "seasonal-events",
+      "triads"
+    ],
+    "cosmos": [
+      "agents",
+      "chronicle",
+      "cosmic-ledger",
+      "dna",
+      "elements",
+      "graph",
+      "horoscope",
+      "houses",
+      "mirror",
+      "oracle",
+      "realm",
+      "realms",
+      "rune",
+      "sculpture",
+      "tribe"
+    ],
+    "order": [
+      "city",
+      "factions",
+      "family",
+      "hall",
+      "interface-omni",
+      "sovereigns"
+    ],
+    "services": [
+      "consultancy",
+      "creation-studio",
+      "events",
+      "marketing",
+      "news",
+      "publishing",
+      "social",
+      "studio",
+      "travel"
+    ],
+    "intel": [
+      "analytics",
+      "atlas",
+      "automation",
+      "cipher",
+      "codex",
+      "insight",
+      "intelligence",
+      "knowledge",
+      "mindmap",
+      "nexus",
+      "prediction",
+      "pulse",
+      "research",
+      "sigma",
+      "signal"
+    ],
+    "govern": [
+      "agent-operations",
+      "architecture",
+      "autonomous-insights",
+      "design-lab",
+      "design-showcase",
+      "design-system",
+      "ecosystem",
+      "governance",
+      "knowledge-loom",
+      "lab",
+      "ops",
+      "platform-kernel",
+      "roadmap"
+    ],
+    "arena": [
+      "agent-network",
+      "queue"
+    ],
+    "vault": [
+      "sigil"
+    ],
+    "media": [
+      "feed",
+      "movies",
+      "publications",
+      "series",
+      "trailers",
+      "universe",
+      "visual-atlas"
+    ],
+    "life": [
+      "affirmations",
+      "body",
+      "breath",
+      "fasting",
+      "gratitude",
+      "habits",
+      "mood",
+      "rituals",
+      "sleep",
+      "stoic",
+      "water",
+      "workout"
+    ]
+  }
+}

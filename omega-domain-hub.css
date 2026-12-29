@@ -113,3 +113,11 @@ body.omega-embedded main>*{max-width:100%}
   position:absolute!important;width:1px!important;height:1px!important;margin:-1px!important;
   padding:0!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important;
 }
+
+.omega-domain-hub-module-content{flex:1;min-width:0}
+.omega-domain-hub-module-status{flex:0 0 auto;padding:4px 7px;border:1px solid rgba(255,255,255,.1);border-radius:999px;color:rgba(232,236,245,.56);font:9px/1.2 "Courier Prime",monospace;letter-spacing:.08em;white-space:nowrap}
+.omega-domain-hub-module-status.is-in-workspace{border-color:rgba(0,229,255,.28);color:#00E5FF}
+.omega-domain-hub-panel-host{display:block;width:100%;min-height:520px;overflow:visible;border:1px solid rgba(0,229,255,.18);border-radius:12px;background:#020206}
+.omega-domain-hub-panel-host .op{width:100%;min-height:520px}
+.omega-domain-hub-standalone-note{margin:0;padding:24px;color:rgba(232,236,245,.72);font:500 14px/1.5 "Rajdhani",sans-serif}
+@media(max-width:760px){.omega-domain-hub-panel-host,.omega-domain-hub-panel-host .op{min-height:65vh}}

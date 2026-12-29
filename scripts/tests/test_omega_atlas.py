@@ -21,6 +21,24 @@ class AtlasContract(unittest.TestCase):
         self.assertIn("!p.owner || isOwner()", ATLAS)
         self.assertNotIn("innerHTML", ATLAS)
 
+    def test_home_waits_for_approval_and_stays_under_onboarding_and_consent(self):
+        self.assertIn("contains('omega-approved')", ATLAS)  # never before the guard reveals the page
+        z = int(ATLAS.split("#omega-atlas.oa-home{z-index:")[1].split("}")[0])
+        onboard = (ROOT / "omega-onboard.js").read_text(encoding="utf-8")
+        legal = (ROOT / "omega-legal.js").read_text(encoding="utf-8")
+        self.assertIn("z-index:9995", onboard)
+        self.assertIn("z-index:9990", legal)
+        self.assertLess(z, 9990)
+
+    def test_home_leaves_the_first_visit_to_the_guided_tour(self):
+        key = "omega_tour_done_"
+        self.assertIn(key + "dashboard", ATLAS)
+        self.assertIn(key, (ROOT / "omega-tour.js").read_text(encoding="utf-8"))
+
+    def test_addresses_match_with_or_without_html(self):
+        # Production serves /habits for /habits.html; both must count as one place.
+        self.assertIn("norm(location.pathname)", ATLAS)
+
 
 if __name__ == "__main__":
     unittest.main()

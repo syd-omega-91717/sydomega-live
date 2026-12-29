@@ -356,10 +356,19 @@
       a.hidden = false;
     }
     client().then(function (sb) {
-      if (!sb) return;
-      return sb.from('profiles').select('id', { count: 'exact', head: true })
-        .eq('access_approved', false).eq('is_owner', false).not('is_rejected', 'is', true)
-        .then(function (r) { if (!r.error) paint(r.count || 0); });
+      if (!sb || !sb.auth || typeof sb.auth.getSession !== 'function') return null;
+      return sb.auth.getSession().then(function (authResult) {
+        var session = authResult && authResult.data && authResult.data.session;
+        if (!session || !session.user) return null;
+        return sb.from('profiles').select('is_owner').eq('id', session.user.id).maybeSingle();
+      }).then(function (me) {
+        /* The waiting count is owner-only. Never query the protected profiles
+           table for anonymous visitors or ordinary members. */
+        if (!me || me.error || !me.data || me.data.is_owner !== true) return null;
+        return sb.from('profiles').select('id', { count: 'exact', head: true })
+          .eq('access_approved', false).eq('is_owner', false).not('is_rejected', 'is', true)
+          .then(function (r) { if (!r.error) paint(r.count || 0); });
+      });
     }).catch(function () { /* no chip beats a wrong one */ });
     return a;
   }

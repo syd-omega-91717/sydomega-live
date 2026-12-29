@@ -167,6 +167,13 @@ GATES = [
     ('production-migration-gate',
      'production builds require exact source/provider parity and an empty pending registry',
      ['scripts/production-migration-gate.py']),
+    # Snapshot consistency is blocking; runtime readiness still requires the live checks documented in the reconciliation.
+    ('signed-out-rpc-guards',
+     'public pages do not issue authenticated-only platform-flag or client-error RPCs without a session',
+     ['scripts/tests/test_signed_out_rpc_guards.py']),
+    ('supabase-live-reconciliation',
+     'the captured Supabase migration, Edge Function, auth-registry and held-feature inventory remains internally consistent',
+     ['scripts/tests/test_supabase_live_reconciliation.py']),
     ('migration-pending-boundary',
      'pending migrations remain distinct from live-applied versions and block release',
      ['scripts/tests/test_migration_pending_boundary.py']),

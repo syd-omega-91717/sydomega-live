@@ -16,6 +16,13 @@ var sb;try{sb=await client();}catch(e){text('obs-truth','UNAVAILABLE · DATABASE
 if(!sb){text('obs-truth','UNAVAILABLE · DATABASE CLIENT UNAVAILABLE');return;}
 var session;try{session=(await sb.auth.getSession()).data.session;}catch(e){text('obs-truth','UNAVAILABLE · SESSION CHECK FAILED');return;}
 if(!session||!session.user){text('obs-truth','UNAVAILABLE · SIGN IN REQUIRED');text('member-truth','UNAVAILABLE');return;}
+if(window.__OMEGA_READ_MODEL_ACCESS!==true){
+var pg=el('platform-grid'),mg=el('member-grid'),gg=el('gap-grid');clear(pg);clear(mg);clear(gg);
+card(pg,'PLATFORM REALITY','UNAVAILABLE','READ MODEL ACCESS PENDING','RLS-safe platform projection has not been approved');
+card(mg,'MEMBER REALITY','UNAVAILABLE','READ MODEL ACCESS PENDING','RLS-safe member projection has not been approved');
+card(gg,'READ MODEL SECURITY','PENDING','RLS REVIEW','No broad grants or SECURITY DEFINER fallback is used');
+text('obs-truth','UNAVAILABLE · RLS-SAFE READ MODELS PENDING');text('member-truth','UNAVAILABLE');return;
+}
 var results=await Promise.all([
 sb.from('omega_platform_product_reality').select('*').maybeSingle(),
 sb.from('omega_member_product_reality').select('*').maybeSingle()

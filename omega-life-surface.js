@@ -17,6 +17,10 @@ async function boot(){
  if(!sb){text('life-surface-truth','UNAVAILABLE');return;}
  var session=(await sb.auth.getSession().catch(function(){return {data:{session:null}}})).data.session;
  if(!session){text('life-surface-truth','SIGN IN REQUIRED');return;}
+ if(window.__OMEGA_READ_MODEL_ACCESS!==true){
+  clear(grid);card(grid,'LIFE DATA','UNAVAILABLE','RLS-SAFE MEMBER PROJECTION PENDING');
+  text('life-surface-truth','UNAVAILABLE · READ MODEL ACCESS PENDING');return;
+ }
  var r=await sb.from('omega_member_life_surface').select('*').maybeSingle();
  if(r.error||!r.data){text('life-surface-truth',r.error?'PARTIAL · SOURCE FAILED':'UNAVAILABLE');return;}
  var s=r.data,p=s.projects||{},m=s.missions||{},q=s.quests||{},t=s.tasks||{},mem=s.ai_memory||{},n=s.notifications||{},a=s.activity||{},pr=s.progression||{};

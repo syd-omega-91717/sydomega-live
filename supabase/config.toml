@@ -59,9 +59,10 @@ verify_jwt = true
 [functions.stripe-webhook]
 verify_jwt = false
 
-# Provider inventory last verified 2026-11-17: all 22 configured functions are ACTIVE and
-# match the auth registry. Deployed entrypoint source parity is recorded in
-# docs/runtime/supabase-edge-functions-live.json. Held back on purpose, not registered:
+# Provider inventory reconciled 2026-12-29: all 22 configured functions are ACTIVE and
+# all deployed entrypoints match repository main. Migration history also matches 448/448.
+# Five local-only functions remain intentionally held; see docs/legal/FUNCTION_GO_LIVE.md.
+# Held back on purpose, not registered:
 # graphify-ai-query, graphify-ai-ingest, checkout, weekly-digest, event-ingest
 # (docs/legal/FUNCTION_GO_LIVE.md).
 [functions.market-price]

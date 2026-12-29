@@ -1096,13 +1096,13 @@ function __omegaAppend(el){
    Static analysis cannot find these -- a syntactically perfect script still
    throws when an element is missing or data arrives in an unexpected shape.
 
-   Reports to public.report_client_error (own database, not a third party).
+   Reports to public.report_client_error (own database, not a third party), for authenticated sessions only; the RPC is intentionally not exposed to anon.
    Safety rules, because a logger that misbehaves is worse than none:
      - never reports an error raised by this block itself (recursion guard)
      - de-duplicates by signature, so one error in a loop logs once
      - hard cap of 5 unique errors per page load
      - fails silently if the RPC or network is unavailable
-     - sends no form data, tokens, or page text -- message/source/line only
+     - sends no form data or tokens; only bounded page/error metadata
    ========================================================================= */
 
 /* =========================================================================
@@ -1168,7 +1168,13 @@ function __omegaAppend(el){
       busy = true;
 
       window.OmegaSB.get().then(function (sb) {
-        return sb.rpc('report_client_error', {
+        if (!sb || !sb.auth || typeof sb.auth.getSession !== 'function') return null;
+        return sb.auth.getSession().then(function (authResult) {
+          var session = authResult && authResult.data && authResult.data.session;
+          /* report_client_error is intentionally authenticated-only in the
+             live RPC policy. Signed-out page errors are skipped, not retried. */
+          if (!session) return null;
+          return sb.rpc('report_client_error', {
           p_page: String(location.pathname || '').slice(0, 300),
           p_message: msg,
           p_source: String(src || '').slice(0, 300),
@@ -1177,6 +1183,7 @@ function __omegaAppend(el){
           p_stack: String(stack || '').slice(0, 2000),
           p_kind: kind,
           p_ua: String(navigator.userAgent || '').slice(0, 300)
+          });
         });
       }).then(function () { busy = false; })
         .catch(function () { busy = false; });   /* never surface a logging failure */

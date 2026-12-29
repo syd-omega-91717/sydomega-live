@@ -621,7 +621,7 @@
 
   /* A door's page, and each section page grouped under a door, opens on its picture. Pages that already
      open on a picture (.ohead) are left alone; HOME keeps its own sky. */
-  var DOOR_ART={identity:'sovereign-leo',life:'warden-cancer',intel:'tutor-aquarius',vault:'merchant-taurus',order:'scout-gemini',
+  var DOOR_ART={identity:'sovereign-leo',life:'warden-cancer',intel:'tutor-aquarius',ascend:'tutor-aquarius',vault:'merchant-taurus',order:'scout-gemini',
     cosmos:'oracle-scorpio',achieve:'historian-pisces',arena:'sentinel-aries',invest:'analyst-capricorn',services:'proxy-libra',
     media:'beacon-sagittarius',archive:'auditor-virgo'};
   /* Module pages behind a door carry the same art as a slimmer strip, so every page says which door it is in.

@@ -1397,6 +1397,15 @@
     var spl=document.createElement('script');spl.id='omega-single-page-loader';spl.src='/omega-single-page-workspaces.js';spl.defer=true;document.head.appendChild(spl);
   }
 
+  /* Ω ATLAS (omega-portal.js) draws the same doors as a full-screen visual map. It reads this, so the
+     menu has one owner and the map cannot list a different set of pages. */
+  window.OmegaAtlasData={doors:GROUPS.map(function(g){
+    return {key:g.key,label:g.label,lk:g.lk,col:g.col,pages:g.sub.map(function(e){return {id:e[0],label:e[1],href:e[2],owner:e[3]==='owner'};})};
+  })};
+  if(!document.querySelector('script[data-omega-portal]')){
+    var op=document.createElement('script');op.src='/omega-portal.js';op.setAttribute('data-omega-portal','1');document.body.appendChild(op);
+  }
+
   /* Top scan bar */
   if(!document.getElementById('omega-top')){
     var tb=document.createElement('div');tb.id='omega-top';document.body.appendChild(tb);

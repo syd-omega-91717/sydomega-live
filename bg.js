@@ -3507,7 +3507,7 @@ setTimeout(function(){
     if(document.getElementById('omega-domain-hubs-js')) return;
     var script=document.createElement('script');
     script.id='omega-domain-hubs-js';
-    script.src='/omega-domain-hubs.js?v=20261217-hubs-v2';
+    script.src='/omega-domain-hubs.js?v=20261228-panels-v3';
     script.async=false;
     head.appendChild(script);
     /* Ω CALM HUBS: the hub pages' tile strip (Calm mode). Not on the dashboard (omega-calm-home.js) nor in an embedded frame. */
@@ -3521,7 +3521,7 @@ setTimeout(function(){
     style=document.createElement('link');
     style.id='omega-domain-hub-css';
     style.rel='stylesheet';
-    style.href='/omega-domain-hub.css?v=20261217-hubs-v2';
+    style.href='/omega-domain-hub.css?v=20261228-panels-v3';
     style.type='text/css';
     style.onload=loadHubScript;
     style.onerror=loadHubScript;

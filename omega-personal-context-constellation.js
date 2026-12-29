@@ -32,7 +32,7 @@
   }
   function translate(){
     var api=window.OmegaI18n;
-    if(api&&typeof api.translate==='function')api.translate(api.getLang());
+    if(api&&typeof api.translate==='function')window.OmegaI18n.translate(api.getLang());
   }
   function openContextForm(event){
     if(event)event.preventDefault();

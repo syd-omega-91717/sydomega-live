@@ -31,7 +31,7 @@ class DoorPagePictures(unittest.TestCase):
     def test_every_door_page_picture_exists(self):
         body = re.search(r"var DOOR_ART=\{(.*?)\};", NAV, re.S).group(1)
         art = re.findall(r"([a-z]+):'([a-z-]+)'", body)
-        self.assertEqual(len(art), 12)
+        self.assertEqual(len(art), 13)
         for _, name in art:
             self.assertTrue((ROOT / "assets" / "agents" / (name + "-640.webp")).is_file(), name)
         self.assertIn("injectDoorPicture();\n", NAV)

@@ -1377,5 +1377,16 @@
   "sky_area_learning": "学习",
   "sky_area_calm": "平静",
   "sky_area_creating": "创作",
-  "sky_area_myself": "自己"
+  "sky_area_myself": "自己",
+  "pc_constellation_sign_in": "登录以查看你的私人关系图",
+  "pc_constellation_unavailable": "私人上下文不可用",
+  "pc_constellation_empty": "添加你的第一条上下文记录",
+  "pc_constellation_add": "添加上下文",
+  "pc_constellation_private_view": "私人上下文",
+  "pc_constellation_heading": "个人上下文图谱",
+  "pc_constellation_edit": "编辑上下文",
+  "pc_constellation_aria": "你的私人上下文可视图",
+  "pc_constellation_records": "条记录",
+  "pc_constellation_connections": "条可见连接",
+  "pc_constellation_showing": "显示"
 }

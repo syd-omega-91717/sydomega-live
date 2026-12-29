@@ -1377,5 +1377,16 @@
   "sky_area_learning": "Aprender",
   "sky_area_calm": "Calma",
   "sky_area_creating": "Crear",
-  "sky_area_myself": "Yo"
+  "sky_area_myself": "Yo",
+  "pc_constellation_sign_in": "Inicia sesión para ver tu mapa privado",
+  "pc_constellation_unavailable": "Contexto privado no disponible",
+  "pc_constellation_empty": "Añade tu primer registro de contexto",
+  "pc_constellation_add": "Añadir contexto",
+  "pc_constellation_private_view": "Contexto privado",
+  "pc_constellation_heading": "Mapa de contexto personal",
+  "pc_constellation_edit": "Editar contexto",
+  "pc_constellation_aria": "Mapa visual de tu contexto privado",
+  "pc_constellation_records": "REGISTROS",
+  "pc_constellation_connections": "CONEXIONES VISIBLES",
+  "pc_constellation_showing": "MOSTRANDO"
 }

@@ -76,6 +76,7 @@
     if(!filtered.length){list.appendChild(node('div','pc-empty',items.length?'No records match this filter.':'Your private context is empty. Add a reflection, goal, skill, knowledge item, relationship note, or import a text file.'));return;}
     filtered.forEach(function(item){
       var card=node('article','pc-item');
+      card.setAttribute('data-context-item-id',item.id);
       card.appendChild(node('h4','',item.title));
       var meta=node('div','pc-meta');
       meta.appendChild(node('span','pc-tag',item.context_kind.replace(/_/g,' ').toUpperCase()));
@@ -111,6 +112,24 @@
       row.append(label,del);list.appendChild(row);
     });
   }
+  window.addEventListener('omega:personal-context:focus-item',function(event){
+    if(!uid||!dataAvailable)return;
+    var id=event.detail&&event.detail.id;
+    if(!id||!items.some(function(item){return item.id===id&&item.user_confirmed===true;}))return;
+    var search=el('pc-search'),filter=el('pc-kind-filter');
+    if(search)search.value='';
+    if(filter)filter.value='';
+    renderItems();
+    var list=el('pc-items');if(!list)return;
+    var cards=list.querySelectorAll('.pc-item');
+    for(var i=0;i<cards.length;i++){
+      if(cards[i].getAttribute('data-context-item-id')!==id)continue;
+      cards[i].scrollIntoView({behavior:'auto',block:'center'});
+      var action=cards[i].querySelector('button');
+      if(action)action.focus({preventScroll:true});
+      break;
+    }
+  });
   function renderAll(){renderItems();renderLinkControls();renderSummary();syncPreferenceControls();updatePublicApi();dispatchChanged();dispatchAiConsent();}
   async function refresh(){
     if(!sb||!uid)return;

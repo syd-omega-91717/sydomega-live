@@ -80,6 +80,15 @@ Lanes are collision avoidance, not a statement about capability.
 - New `supabase/functions/` Edge Function source — **authoring** only.
 - Content, copy, and data inside `omega-*.json` config files.
 
+**Owner's lane split — stricter than anything else in this block.** Claude owns the
+menu and navigation (`nav.js`, `omega-menu.js`, `omega-portal.js`), the home and door
+screens (`dashboard.html`, `life.html` layout, `profile/ascend/vault/order/cosmos/intel`
+landing pages, `omega-calm-home.js`) and the shared visual design (`css/omega-system.css`,
+shared `omega-*.css`, `theme.js`, shared `assets/`). Do not edit them; the only exception
+is the two `nav.js` lines a new page needs. Describe the change you want in your PR
+instead. Open PRs as drafts, keep at most two open, and do not merge or mark ready
+unless the owner asks.
+
 **2.2 — Shared-file lane. Propose a patch; do not rewrite.**
 
 These files have exactly one owner each and are where every textual conflict has

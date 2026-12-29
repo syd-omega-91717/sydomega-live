@@ -6,6 +6,7 @@ function client(){
   return Promise.resolve(root.__omegaSb||null);
 }
 async function read(view){
+  if(root.__OMEGA_READ_MODEL_ACCESS!==true)throw new Error('READ_MODEL_ACCESS_PENDING');
   var sb=await client();
   if(!sb)throw new Error('DATABASE_CLIENT_UNAVAILABLE');
   var session=(await sb.auth.getSession()).data.session;

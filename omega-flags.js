@@ -68,12 +68,19 @@
         return resolve(false);
       }
       window.OmegaSB.get().then(function (sb) {
-        if (!sb || typeof sb.rpc !== 'function') return resolve(false);
-        return sb.rpc('get_platform_flag', { p_key: key }).then(function (r) {
-          /* Supabase resolves with {data,error}; an error here is a closed gate,
-             never an open one. */
-          if (!r || r.error) return resolve(false);
-          resolve(r.data === true);
+        if (!sb || typeof sb.rpc !== 'function' ||
+            !sb.auth || typeof sb.auth.getSession !== 'function') return resolve(false);
+        return sb.auth.getSession().then(function (authResult) {
+          var session = authResult && authResult.data && authResult.data.session;
+          /* get_platform_flag is intentionally authenticated-only. Never send
+             anonymous RPCs; a signed-out member sees the dormant state. */
+          if (!session) return resolve(false);
+          return sb.rpc('get_platform_flag', { p_key: key }).then(function (r) {
+            /* Supabase resolves with {data,error}; an error here is a closed gate,
+               never an open one. */
+            if (!r || r.error) return resolve(false);
+            resolve(r.data === true);
+          });
         });
       }).catch(function () { resolve(false); });
     });

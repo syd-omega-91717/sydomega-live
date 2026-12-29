@@ -52,8 +52,10 @@ class OneHomeTest(unittest.TestCase):
     def test_hubs_do_not_frame_pages_the_headers_forbid(self):
         if '"DENY"' not in read('vercel.json'):
             self.skipTest('framing is allowed')
-        for name in ('nav.js', 'omega-domain-hubs.js'):
-            self.assertIn('var HUB_FRAMING=false;', read(name), name)
+        self.assertIn('var HUB_FRAMING=false;', read('nav.js'))
+        hub_runtime = read('omega-domain-hubs.js')
+        self.assertIn('ensureOmegaPanels()', hub_runtime)
+        self.assertNotIn("document.createElement('iframe')", hub_runtime)
 
 
 if __name__ == '__main__':

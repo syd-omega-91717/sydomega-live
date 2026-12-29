@@ -72,7 +72,8 @@ These are areas where a clean merge is also a correct merge:
   (which is the one shared file a new page must touch — see §3.4 for how).
 - **New `supabase/migrations/` files.** Authoring is safe. *Applying* is not (§5.1).
 - **Page-local content, copy, and structure** inside a single `.html` file —
-  provided the page is not one Claude currently has open in a PR (§3.1).
+  provided the page is not one of the shared screens in §2.2 or open in a Claude
+  PR (§3.1).
 - **`i18n/*.json` translation values** — subject to the triple-write rule in §4.6.
 - **Edge Function source** under `supabase/functions/` — authoring only, never
   deploying.
@@ -89,13 +90,26 @@ These are areas where a clean merge is also a correct merge:
   It is also the file most likely to be open in a Claude PR at any moment. If a
   change genuinely requires `bg.js`, write the exact patch you want as a diff in
   your handoff and let it be applied in one place — do not commit it yourself.
-- **`nav.js`** — except the two additive lines a new page needs (§3.4).
+- **Menu and navigation: `nav.js`, `omega-menu.js`, `omega-portal.js`** — except
+  the two additive lines a new page needs (§3.4). No regrouping, renaming or
+  reordering of doors and sections.
+- **The home and door screens** (`dashboard.html`, `life.html` layout, and each
+  door's landing page: `profile.html`, `ascend.html`, `vault.html`, `order.html`,
+  `cosmos.html`, `intel.html`) and `omega-calm-home.js`.
+- **The shared visual design system** — `css/omega-system.css`, the other shared
+  `omega-*.css` files, `theme.js`, and shared artwork under `assets/`.
 - **`omega-*.js` platform modules** — the loader graph, guard attributes, and
   publish/subscribe globals are interdependent in ways a single-file read does
   not reveal.
 - **`.github/workflows/*`** and `scripts/ci-local.sh` — the gate definitions.
 - **`vercel.json`, `.vercelignore`, `scripts/vercel-build.sh`** — the deploy surface.
 - **RLS policies and `GRANT`s on existing tables.**
+
+If your task needs a file in this lane, stop: state the change and the reason in
+your PR description instead of making it.
+
+**PR discipline (both lists).** Open pull requests as drafts. Keep at most two open
+at once. Do not mark one ready or merge it unless the repository owner asks you to.
 
 ### 2.3 Neither agent acts alone
 

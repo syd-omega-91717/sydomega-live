@@ -1377,5 +1377,16 @@
   "sky_area_learning": "التعلّم",
   "sky_area_calm": "الهدوء",
   "sky_area_creating": "الإبداع",
-  "sky_area_myself": "نفسي"
+  "sky_area_myself": "نفسي",
+  "pc_constellation_sign_in": "سجّل الدخول لعرض خريطتك الخاصة",
+  "pc_constellation_unavailable": "السياق الشخصي غير متاح",
+  "pc_constellation_empty": "أضف أول سجل إلى سياقك",
+  "pc_constellation_add": "إضافة سياق",
+  "pc_constellation_private_view": "السياق الخاص",
+  "pc_constellation_heading": "خريطة السياق الشخصي",
+  "pc_constellation_edit": "تعديل السياق",
+  "pc_constellation_aria": "خريطة مرئية لسياقك الخاص",
+  "pc_constellation_records": "سجلات",
+  "pc_constellation_connections": "روابط ظاهرة",
+  "pc_constellation_showing": "يعرض"
 }

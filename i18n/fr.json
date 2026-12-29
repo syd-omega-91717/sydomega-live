@@ -1377,5 +1377,16 @@
   "sky_area_learning": "Apprendre",
   "sky_area_calm": "Calme",
   "sky_area_creating": "Créer",
-  "sky_area_myself": "Moi"
+  "sky_area_myself": "Moi",
+  "pc_constellation_sign_in": "Connectez-vous pour voir votre carte privée",
+  "pc_constellation_unavailable": "Contexte privé indisponible",
+  "pc_constellation_empty": "Ajoutez votre premier élément de contexte",
+  "pc_constellation_add": "Ajouter un contexte",
+  "pc_constellation_private_view": "Contexte privé",
+  "pc_constellation_heading": "Carte de contexte personnel",
+  "pc_constellation_edit": "Modifier le contexte",
+  "pc_constellation_aria": "Carte visuelle de votre contexte privé",
+  "pc_constellation_records": "ÉLÉMENTS",
+  "pc_constellation_connections": "LIENS VISIBLES",
+  "pc_constellation_showing": "AFFICHAGE"
 }

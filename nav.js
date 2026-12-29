@@ -611,7 +611,7 @@
     row.setAttribute('aria-label','More in '+doorOf(head.key).label);
     merged.forEach(function(x){
       var a=document.createElement('a');a.className='nd-door';a.href=x.href;
-      var img=document.createElement('img');img.src=x.key==='intel'?'/assets/nav/intel.svg':'/assets/nav/'+x.key+'.webp';img.alt='';img.width=44;img.height=44;
+      var img=document.createElement('img');img.src=x.key==='intel'?'/assets/nav/intel.svg':x.key==='govern'?'/assets/nav/govern.svg':x.key==='insight'?'/assets/nav/insight.svg':'/assets/nav/'+x.key+'.webp';img.alt='';img.width=44;img.height=44;
       var name=document.createElement('span');name.textContent=x.label.charAt(0)+x.label.slice(1).toLowerCase();
       a.appendChild(img);a.appendChild(name);row.appendChild(a);
     });

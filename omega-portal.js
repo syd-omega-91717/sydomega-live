@@ -11,15 +11,20 @@
   var SEEN_KEY = 'omega_atlas_seen';
   var NS = 'http://www.w3.org/2000/svg';
   var doors = window.OmegaAtlasData.doors;
-  var root, stage, sky, search, film, opener, openDoor = null, raf = 0, stars = [];
+  var root, stage, sky, search, film, x, opener, openDoor = null, raf = 0, stars = [];
   var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  function path(href) { return href.split('#')[0]; }
+  /* Production serves /habits for /habits.html (Cloudflare Pages), so both forms are one place. */
+  function norm(p) { return p.replace(/\.html$/, ''); }
+  function path(href) { return norm(href.split('#')[0]); }
+  /* The member's arrival screen: the dashboard itself, not a deep link into one of its tabs. */
+  var HOME_HASH = { '': 1, '#today': 1 };
+  function onDashboard() { return norm(location.pathname) === '/dashboard'; }
   function readSeen() {
-    try { var v = JSON.parse(localStorage.getItem(SEEN_KEY)); return Array.isArray(v) ? v : []; } catch (e) { return []; }
+    try { var v = JSON.parse(localStorage.getItem(SEEN_KEY)); return Array.isArray(v) ? v.map(norm) : []; } catch (e) { return []; }
   }
   function markHere() {
-    var seen = readSeen(), here = location.pathname;
+    var seen = readSeen(), here = norm(location.pathname);
     if (seen.indexOf(here) > -1) return;
     seen.push(here);
     try { localStorage.setItem(SEEN_KEY, JSON.stringify(seen)); } catch (e) { /* private mode: the count simply stays put */ }
@@ -69,6 +74,8 @@
     s.textContent = [
       '#omega-atlas{position:fixed;inset:0;z-index:10050;display:none;overflow:auto;overscroll-behavior:contain;background:radial-gradient(ellipse at 50% 35%,#141432 0%,#07070d 70%);color:#F4EFE0}',
       '#omega-atlas.oa-open{display:block;animation:oa-in .35s ease both}',
+      /* As the home screen it stays under first-run onboarding (9995) and the consent banner (9990). */
+      '#omega-atlas.oa-home{z-index:9980}#omega-atlas.oa-home .oa-stage{padding-bottom:calc(90px + var(--omega-transient-bottom,0px))}',
       '@keyframes oa-in{from{opacity:0;transform:scale(1.04)}to{opacity:1;transform:none}}',
       '#oa-sky{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}',
       '.oa-bar{position:sticky;top:0;z-index:3;display:flex;gap:10px;align-items:center;padding:14px 18px;background:linear-gradient(#07070d 55%,transparent)}',
@@ -132,7 +139,11 @@
     var a = el('a', 'oa-tile' + (seen.indexOf(path(p.href)) > -1 ? ' oa-seen' : ''));
     a.href = p.href; a.style.setProperty('--c', col);
     a.appendChild(sigil(p.id)); a.appendChild(el('span', '', p.label));
-    a.addEventListener('click', function () { close(); });
+    a.addEventListener('click', function (e) {
+      /* The dashboard is already underneath: reloading it would only reopen this map. */
+      if (onDashboard() && p.href.indexOf('#') < 0 && path(p.href) === '/dashboard') e.preventDefault();
+      close();
+    });
     return a;
   }
 
@@ -206,7 +217,7 @@
     var play = el('button', 'oa-btn', '▶'); play.type = 'button'; play.setAttribute('aria-label', 'Play the Omega film'); play.addEventListener('click', playFilm);
     search = el('input'); search.type = 'search'; search.placeholder = '⌕'; search.setAttribute('aria-label', 'Search every page');
     search.addEventListener('input', render);
-    var x = el('button', 'oa-btn', '✕'); x.type = 'button'; x.setAttribute('aria-label', 'Close'); x.addEventListener('click', close);
+    x = el('button', 'oa-btn'); x.type = 'button'; x.addEventListener('click', close);
     bar.appendChild(play); bar.appendChild(search); bar.appendChild(x);
     stage = el('div', 'oa-stage');
     film = el('div'); film.id = 'oa-film';
@@ -236,13 +247,20 @@
   }
 
   var lastFocus = null, overflow = '';
-  function open() {
+  function open(asHome) {
     if (!root) build();
-    if (root.classList.contains('oa-open')) return;
+    if (root.classList.contains('oa-open')) {
+      if (asHome === true || !root.classList.contains('oa-home')) return;
+      close(); /* asked for from the drawer while it is the home screen: bring it to the front */
+    }
     lastFocus = document.activeElement; openDoor = null; search.value = '';
     overflow = document.body.style.overflow; document.body.style.overflow = 'hidden';
-    root.classList.add('oa-open'); render(); startSky(); search.focus({ preventScroll: true });
-    if (window.matchMedia('(pointer: coarse)').matches) search.blur();
+    var home = asHome === true;
+    x.textContent = home ? 'Today →' : '✕'; x.setAttribute('aria-label', home ? 'Go to today' : 'Close');
+    root.classList.toggle('oa-home', home);
+    root.classList.add('oa-open'); render(); startSky();
+    /* On arrival nothing steals focus or raises a phone keyboard. */
+    if (!home && !window.matchMedia('(pointer: coarse)').matches) search.focus({ preventScroll: true });
   }
   function close() {
     if (!root || !root.classList.contains('oa-open')) return;
@@ -264,5 +282,25 @@
   markHere();
   styles();
   trigger();
-  window.OmegaAtlas = { open: open, close: close };
+  window.OmegaAtlas = { open: function () { open(false); }, close: close };
+
+  /* Home screen: open over the dashboard once the approval guard has revealed it (never before). */
+  /* A first visit belongs to the dashboard: its guided tour (omega-tour.js) points at things this map would hide,
+     so the map becomes home only once that tour has been finished or closed. */
+  function toured() {
+    try { return !!(localStorage.getItem('omega_tour_done_dashboard') || sessionStorage.getItem('omega_tour_done_dashboard')); }
+    catch (e) { return false; }
+  }
+  function arrive() {
+    if (!onDashboard() || !HOME_HASH[location.hash] || !toured()) return;
+    if (document.body.classList.contains('omega-approved')) { open(true); return; }
+    var wait = new MutationObserver(function () {
+      if (!document.body.classList.contains('omega-approved')) return;
+      wait.disconnect(); open(true);
+    });
+    wait.observe(document.body, { attributes: true, attributeFilter: ['class'] });
+  }
+  arrive();
+  /* Back to the dashboard from the browser's page cache is an arrival too. */
+  window.addEventListener('pageshow', function (e) { if (e.persisted) arrive(); });
 })();

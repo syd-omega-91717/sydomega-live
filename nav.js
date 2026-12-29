@@ -621,7 +621,7 @@
 
   /* A door's page, and each section page grouped under a door, opens on its picture. Pages that already
      open on a picture (.ohead) are left alone; HOME keeps its own sky. */
-  var DOOR_ART={identity:'sovereign-leo',life:'warden-cancer',intel:'tutor-aquarius',ascend:'tutor-aquarius',vault:'merchant-taurus',order:'scout-gemini',
+  var DOOR_ART={identity:'sovereign-leo',life:'warden-cancer',intel:'tutor-aquarius',vault:'merchant-taurus',order:'scout-gemini',
     cosmos:'oracle-scorpio',achieve:'historian-pisces',arena:'sentinel-aries',invest:'analyst-capricorn',services:'proxy-libra',
     media:'beacon-sagittarius',archive:'auditor-virgo'};
   /* Module pages behind a door carry the same art as a slimmer strip, so every page says which door it is in.
@@ -804,13 +804,13 @@
                 vault:'vault',invest:'vault',services:'order'};
   function groupOf(k){return GROUP_OF[k]||k;}
   var GROUP_COMPACT={
-    identity:['profile','identity','passport','kyc','credentials','membership','charter','sigil','settings','security'],
+    identity:['profile','identity','passport','credentials','settings'],
     life:['life','mylife','dreams','habits','journal'],
-    intel:['intel','news','research','automation','ascend','academy','courses','focus','contributions','evolution','ladder'],
-    cosmos:['cosmos','orrery','world','worlds','world-atlas','universe','gaming','game-nine-gates','elements','horoscope'],
+    intel:['intel','news','research','automation','academy'],
+    cosmos:['cosmos','world','horoscope','gaming','elements'],
     vault:['vault','wallet','expenses','portfolio','subscriptions'],
-    order:['order','family','contacts','network','heritage','bloodline','consultancy','social','travel'],
-    media:['media','movies','series','trailers','publishing','studio','visual-atlas','studio-library','creator']
+    order:['order','family','contacts','network','social'],
+    media:['media','movies','series','trailers','creator']
   };
   var DOOR_LABEL={command:'HOME',identity:'SOVEREIGN',life:'LIFE',intel:'INTELLIGENCE',cosmos:'UNIVERSE',vault:'WEALTH',order:'NETWORK',media:'STUDIOS'};
   var DOOR_I18N={command:'nav_door_command',identity:'nav_door_identity',life:'nav_door_life',intel:'nav_door_intelligence',cosmos:'nav_sec_universe',vault:'nav_door_vault',order:'nav_door_order',media:'nav_door_studios'};

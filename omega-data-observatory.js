@@ -20,7 +20,7 @@ if(window.__OMEGA_READ_MODEL_ACCESS!==true){
 var pg=el('platform-grid'),mg=el('member-grid'),gg=el('gap-grid');clear(pg);clear(mg);clear(gg);
 card(pg,'PLATFORM REALITY','UNAVAILABLE','READ MODEL ACCESS PENDING','RLS-safe platform projection has not been approved');
 card(mg,'MEMBER REALITY','UNAVAILABLE','READ MODEL ACCESS PENDING','RLS-safe member projection has not been approved');
-card(gg,'READ MODEL SECURITY','PENDING','RLS REVIEW','No broad grants or SECURITY DEFINER fallback is used');
+card(gg,'READ MODEL SECURITY','PENDING','RLS REVIEW','No broad grants or elevated-privilege fallback is used');
 text('obs-truth','UNAVAILABLE · RLS-SAFE READ MODELS PENDING');text('member-truth','UNAVAILABLE');return;
 }
 var results=await Promise.all([

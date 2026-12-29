@@ -44,7 +44,7 @@ class NavEightDoors(unittest.TestCase):
         for door, items in lists:
             self.assertLessEqual(len(re.findall(r"'[^']+'", items)), 5, door)
 
-    def test_core_doors_are_seven_and_the_system_doors_stay_behind_more(self):
+    def test_eight_primary_doors_keep_archive_secondary(self):
         core = re.search(r"var CORE_SECTIONS=\[(.*?)\];", SRC).group(1)
         core = set(re.findall(r"'([a-z]+)'", core))
         self.assertEqual(core, {"command", "identity", "life", "intel", "vault", "order", "cosmos", "media"})
@@ -65,7 +65,7 @@ class NavEightDoors(unittest.TestCase):
         body = re.search(r"var DOOR_LABEL=\{(.*?)\};", SRC).group(1)
         labels = dict(re.findall(r"([a-z]+):'([A-Z]+)'", body))
         self.assertEqual(labels, {"command": "HOME", "identity": "SOVEREIGN", "life": "LIFE", "intel": "INTELLIGENCE",
-                                  "vault": "WEALTH", "order": "NETWORK", "cosmos": "UNIVERSE"})
+                                  "vault": "WEALTH", "order": "NETWORK", "cosmos": "UNIVERSE", "media": "STUDIOS"})
         keys = dict(re.findall(r"([a-z]+):'(nav_[a-z_]+)'", re.search(r"var DOOR_I18N=\{(.*?)\};", SRC).group(1)))
         self.assertEqual(set(keys), set(labels))
         root = pathlib.Path(__file__).resolve().parents[2]
@@ -116,7 +116,7 @@ class NavEightDoors(unittest.TestCase):
             self.assertNotIn("label:" + old, bar)
         self.assertIn("label:'MENU'", bar)
         order = [bar.index("key:'%s'" % k) for k in ("command", "life", "intel", "vault", "menu")]
-        self.assertEqual(order, sorted(order), "bar order must match the dock: HOME, LIFE, GROW, MONEY, MENU")
+        self.assertEqual(order, sorted(order), "bar order must match the dock: HOME, LIFE, INTELLIGENCE, WEALTH, MENU")
         self.assertNotIn("key:'cosmos'", bar, "six items do not fit 360px; UNIVERSE is in MENU")
 
     def test_dock_and_drawer_render_from_groups_not_sections(self):

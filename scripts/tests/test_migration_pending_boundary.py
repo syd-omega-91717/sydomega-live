@@ -71,7 +71,7 @@ class MigrationPendingBoundaryTests(unittest.TestCase):
         self.assertEqual({str(m["version"]) for m in self.remote["migrations"]}, self.remote_versions)
         self.assertEqual(self.remote.get("latestRemoteMigration"), "20261228231501")
         self.assertEqual(self.remote.get("latestRemoteMigration"), self.remote.get("versions", [])[-1])
-        self.assertEqual(self.remote.get("_captured"), "2026-12-18")
+        self.assertEqual(self.remote.get("_captured"), "2026-12-29")
         self.assertNotIn("ydqhzvvoyufiiqvzcjns", self.remote.get("source", ""))
 
     def test_media_catalog_select_migration_is_authenticated_only_and_provider_applied(self) -> None:

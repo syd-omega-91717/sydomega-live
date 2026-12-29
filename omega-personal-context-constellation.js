@@ -79,6 +79,9 @@
     var items=all.slice(0,LIMIT),visible={};
     items.forEach(function(item,i){visible[item.id]=i;});
     var width=840,height=420,cx=420,cy=205,rx=315,ry=145,positions=[];
+    /* A phone gets a squarer canvas so the labels are not scaled down to nothing. */
+    var narrow=window.matchMedia('(max-width: 600px)').matches;
+    var width=narrow?420:840,height=420,cx=width/2,cy=205,rx=narrow?150:315,ry=narrow?160:145,positions=[];
     items.forEach(function(item,i){
       var angle=-Math.PI/2+(Math.PI*2*i/items.length),ring=i%2===0?.68:1;
       positions.push({x:cx+Math.cos(angle)*rx*ring,y:cy+Math.sin(angle)*ry*ring});
@@ -98,6 +101,7 @@
       /* The database sensitivity enum is standard | sensitive | highly_sensitive.
          Never expose a title or category for non-standard or intrinsically private records. */
       var masked=item.sensitivity!=='standard'||['family_context','friend_context','health_context','financial_context'].indexOf(kind)>=0;
+      var masked=item.sensitivity!=='standard'||['relationship','family_context','friend_context','health_context','financial_context'].indexOf(kind)>=0;
       var color=masked?'#8B93A1':(COLORS[kind]||'#8B93A1');
       var safeLabel=masked?t('pc_constellation_private_view','PRIVATE CONTEXT'):String(item.title||kind);
       var group=svg('g',{role:'button',tabindex:0,class:'pc-node-hit','aria-label':t('pc_constellation_edit','EDIT CONTEXT')});

@@ -229,7 +229,6 @@
         "index.ts": "437720a2410f79677d767c3f59c01c6808c0396c",
         "../_shared/content-validation.mjs": "6107b20a08bc09e12e2c2faac0a049646541131a"
       },
-      "pending_note": "Source changed after the 2026-12-08T20:53Z provider capture (KYC byte validation, PR #1736). version and live_sha256 describe the build the provider ran at capture. Not re-verified against the provider; refresh after the main-merge deploy.",
       "verification_scope": "ENTRYPOINT_AND_DECLARED_DEPENDENCIES"
     },
     "content-delivery": {

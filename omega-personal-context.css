@@ -68,3 +68,9 @@
 @media(prefers-reduced-motion:reduce){.pc-constellation *{animation:none!important;transition:none!important}}
 
 .pc-constellation>.pc-button{display:flex;width:max-content;margin:0 auto 16px}
+.pc-constellation-meta{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 7px;padding:0 14px 12px;color:rgba(232,232,238,.58);font:11px "Courier Prime",monospace;letter-spacing:.08em}
+@media(max-width:600px){.pc-constellation svg{min-height:140px}.pc-constellation .pc-node-label{font-size:15px}}
+@media(prefers-reduced-motion:reduce){.pc-constellation *{animation:none!important;transition:none!important}}
+
+.pc-constellation>.pc-button{display:flex;width:max-content;margin:0 auto 16px}
+.pc-constellation-meta strong{color:#E8C97A}.pc-constellation-meta strong~span{margin-right:10px}

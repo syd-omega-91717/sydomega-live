@@ -149,7 +149,19 @@
     /* nav.js is injected by bg.js, so it may publish after us */
     var tries = 0;
     (function wait() {
-      if (window.OmegaAxis && window.OmegaAxis.pages) return void mount(host, window.OmegaAxis);
+      if (window.OmegaAxis && window.OmegaAxis.pages) {
+        mount(host, window.OmegaAxis);
+        /* bg.js marks the owner after a profile read, often later than this */
+        if (!document.body.classList.contains('omega-owner')) {
+          var seen = new MutationObserver(function () {
+            if (!document.body.classList.contains('omega-owner')) return;
+            seen.disconnect();
+            mount(host, window.OmegaAxis);
+          });
+          seen.observe(document.body, { attributes: true, attributeFilter: ['class'] });
+        }
+        return;
+      }
       if (++tries < 100) setTimeout(wait, 100);
     })();
   }

@@ -34,29 +34,30 @@ function addMount(file,realm){
 }
 function addNavigationEntries(){
   let src=read(navFile);
-  // nav.js contains a page-to-section PS map and a separate SECTIONS IA.
-  // Characters and movies are added only to the correct structures.
-  if(!src.includes("characters:'archive'")){
-    const marker="cinema:'media'";
-    if(!src.includes(marker)) throw new Error('nav.js has no canonical cinema PS entry; refusing unsafe edit');
-    src=src.replace(marker,marker+",characters:'archive',movies:'media'");
+  // Accept both quoted and unquoted keys in the canonical page-to-section map.
+  const cinemaEntry=/(?:'cinema'|cinema)\s*:\s*'media'/;
+  const cinemaMatch=src.match(cinemaEntry);
+  if(!cinemaMatch) throw new Error('nav.js has no canonical cinema PS entry; refusing unsafe edit');
+  if(!/(?:'characters'|characters)\s*:\s*'archive'/.test(src)){
+    src=src.replace(cinemaEntry,cinemaMatch[0]+",'characters':'archive'");
+  }
+  if(!/(?:'movies'|movies)\s*:\s*'media'/.test(src)){
+    const currentCinema=src.match(cinemaEntry);
+    src=src.replace(cinemaEntry,currentCinema[0]+",'movies':'media'");
   }
   const archiveAnchor="['character','CHARACTER','/profile.html#character']";
-  // Prefix match: an entry may carry nav.js's 4th 'folded' field.
   if(!src.includes("['characters','CHARACTERS','/characters.html'")){
     const at=src.indexOf(archiveAnchor);
     if(at<0) throw new Error('nav.js has no canonical identity navigation anchor; refusing unsafe edit');
     const end=at+archiveAnchor.length;
     src=src.slice(0,end)+",['characters','CHARACTERS','/characters.html']"+src.slice(end);
   }
-  const mediaAnchor="['cinema','CINEMA & SAGA','/media.html']";
-  // Match the entry by key and URL, not by its label: the label is member-facing copy and was
-  // renamed MOVIES -> WATCH (2026-11-14), after which this check threw on every run.
+  const mediaAnchor="['cinema','CINEMA','/media.html']";
   if(!/\['movies','[^']+','\/movies\.html'/.test(src)){
     const at=src.indexOf(mediaAnchor);
     if(at<0) throw new Error('nav.js has no canonical universe navigation anchor; refusing unsafe edit');
-    const end=at+mediaAnchor.length;
-    src=src.slice(0,end)+",['movies','MOVIES','/movies.html']"+src.slice(end);
+    const atEnd=at+mediaAnchor.length;
+    src=src.slice(0,atEnd)+",['movies','MOVIES','/movies.html']"+src.slice(atEnd);
   }
   write(navFile,src);
   return true;

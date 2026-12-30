@@ -378,7 +378,7 @@ class PageWiring(unittest.TestCase):
 
     def test_navigation_knows_the_page(self):
         nav = read("nav.js")
-        self.assertIn("saga:'media'", nav)
+        self.assertIn("'saga':'media'", nav)
         self.assertIn("/saga.html", nav)
 
     def test_modules_never_write_markup_or_run_strings(self):

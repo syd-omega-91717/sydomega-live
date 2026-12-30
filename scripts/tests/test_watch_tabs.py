@@ -55,7 +55,7 @@ class WatchTabs(unittest.TestCase):
         nav = (ROOT / "nav.js").read_text(encoding="utf-8")
         self.assertIn("['movies','WATCH','/movies.html']", nav)
         self.assertIn("['trailers','TRAILERS','/trailers.html','folded']", nav)
-        self.assertIn("cosmos:['cosmos','horoscope','media','movies'],", nav)
+        self.assertIn("media:['media','movies','series','trailers','creator'],", nav)
         self.assertTrue((ROOT / "trailers.html").exists())
 
     def test_the_active_tab_outranks_the_global_link_tint(self):

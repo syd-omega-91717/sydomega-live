@@ -1206,7 +1206,7 @@
     DOOR_ORDER.forEach(function(key){
       var sec=GROUPS.filter(function(x){return x.key===key;})[0];if(!sec)return;
       var a=document.createElement('a');a.className='nd-tile'+(key===ACTIVE_GROUP?' nd-on':'');a.href=sec.href;
-      var img=document.createElement('img');img.src='/assets/nav/'+key+'.webp';img.alt='';img.width=192;img.height=192;img.loading='lazy';
+      var img=document.createElement('img');img.src='/assets/nav/'+key+(key==='intel'?'.svg':'.webp');img.alt='';img.width=192;img.height=192;img.loading='lazy';
       var name=document.createElement('span');name.textContent=sec.label;name.setAttribute('data-i18n',sec.lk);
       a.appendChild(img);a.appendChild(name);
       a.addEventListener('click',function(){setTimeout(closeDrawer,100);});

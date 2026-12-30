@@ -186,11 +186,11 @@ async function loadRanking(pr){
   document.getElementById('h-signs').textContent=new Set(board.map(function(m){return m.sign;}).filter(Boolean)).size;
   throne.innerHTML=board.slice(0,3).map(function(m,i){
     return'<div class="throne-card card t'+(i+1)+'">'
-      +'<div class="tc-rank">#'+m.rank+'</div>'
+      +'<div class="tc-rank">#'+esc(m.rank)+'</div>'
       +'<div class="tc-name">'+esc(m.name)+(m.rank===me?'<span class="h-tag">YOU</span>':'')+'</div>'
       +'<div class="h-meta">AUTHORITY '+Number(m.authority).toFixed(2)+'</div>'
       +'<div class="h-meta">'+esc(m.sign||'UNSEALED')+'</div>'
-      +'<div class="h-meta h-mat">'+material(m)+'</div>'
+      +'<div class="h-meta h-mat">'+esc(material(m))+'</div>'
       +'</div>';
   }).join('');
   box.innerHTML=board.map(function(m){
@@ -202,10 +202,10 @@ async function loadRanking(pr){
     if(m.trophies)creds.push(m.trophies+' TRO');
     if(m.medals)creds.push(m.medals+' MED');
     return'<div class="tbl-row hall-row'+(m.is_owner?' owner':'')+(m.rank===me?' me':'')+'">'
-      +'<div class="h-rank">'+m.rank+'</div>'
+      +'<div class="h-rank">'+esc(m.rank)+'</div>'
       +'<div><div class="h-name">'+esc(m.name)+(m.is_owner?'<span class="h-tag">SOVEREIGN</span>':'')+(m.rank===me?'<span class="h-tag">YOU</span>':'')+'</div>'
-      +'<div class="h-meta">'+sign+elem+' &middot; ('+m.axis_a+', '+m.axis_b+', '+m.axis_c+') &middot; <span class="h-mat">'+material(m)+'</span>'
-      +(creds.length?' &middot; '+creds.join(' / '):'')+'</div></div>'
+      +'<div class="h-meta">'+sign+elem+' &middot; ('+esc(m.axis_a)+', '+esc(m.axis_b)+', '+esc(m.axis_c)+') &middot; <span class="h-mat">'+esc(material(m))+'</span>'
+      +(creds.length?' &middot; '+esc(creds.join(' / ')):'')+'</div></div>'
       +'<div class="h-auth"><div class="h-auth-val">'+Number(m.authority).toFixed(3)+'</div>'
       +'<div class="auth-bar-wrap"><div class="auth-bar-fill" style="width:'+pct+'%"></div></div></div>'
       +'</div>';

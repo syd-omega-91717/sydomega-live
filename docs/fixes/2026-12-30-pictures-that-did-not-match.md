@@ -7,4 +7,4 @@ Every picture on the menu, hubs and media pages was viewed, not judged by filena
 - All twelve episode posters showed a half-typed sentence; `episode.html` now takes the poster at 6 s.
 - Cards: Levels, Mastery, Kings and Architect now show the matching stage medal, Forge shows the forge portrait, Monitoring shows Sentinel.
 
-Not changed: the medallions read 9117 (Gemini 917117) where the brand is 91717. Many cards still use a zodiac medallion as a generic icon because no artwork exists for them.
+Later the same day, at the owner's word, eight medallions were set to 91717 (five read 9117 or 917117, three were unreadable) and their films and episodes re-rendered. Many cards still use a zodiac medallion as a generic icon because no artwork exists for them.

@@ -14575,6 +14575,7 @@
       "scripts": [
         "bg.js",
         "omega-analytics-init.js",
+        "omega-door-cube.js",
         "omega-gateway.js",
         "omega-morph.js",
         "omega-speed-insights-init.js"

@@ -231,6 +231,11 @@ applied to the identity card), `cosmetics.html` (`point_perks` with a `slot`, bo
 `member_quests`, no points). Server-side gated and verified live by impersonation —
 `FIXES_LOG.md`, 2026-10-03.
 
+**Gateway door cube (2026-12-30).** `gateway.html` mounts `omega-door-cube.js`: a 9/9 day countdown, one button per
+nav section and a 3x3x3 cube whose front face links up to nine of that section's pages. Data is `window.OmegaAxis`
+(`nav.js`) only. Rendered headless at 375 and 1280px: 203 member-visible destinations reachable, no page errors.
+Not verified on the live site or with an owner account.
+
 ## 2. Backend module inventory (93 `omega-*.js` files on disk, 88 injected by `bg.js`)
 
 > **2026-10-03:** `omega-quests.js`, `omega-quest-handler.js` and `omega-quest-ui.js` were

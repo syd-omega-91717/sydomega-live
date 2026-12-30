@@ -13,6 +13,10 @@
   if (window.OmegaDoorCube) return;
   var DAY = 86400000, PER = 9;
 
+  /* Pages that only forward to another page: a door to one would list its
+     destination twice. A test holds this to the files that really redirect. */
+  var FORWARDS = ['command-center', 'command', 'security', 'settings', 'standing-dashboard'];
+
   /* Days to the next 9 September, and how far through that year-long cycle
      today is. UTC on calendar fields so a DST shift cannot lose a day. */
   function countdown(now) {
@@ -83,7 +87,7 @@
 
   function mount(host, axis) {
     var owner = !!(window.__omegaIsOwner || document.body.classList.contains('omega-owner'));
-    var pages = axis.pages().filter(function (p) { return owner || !p.owner; });
+    var pages = axis.pages().filter(function (p) { return (owner || !p.owner) && FORWARDS.indexOf(p.href.slice(1, -5)) < 0; });
     var secs = axis.sections().filter(function (s) { return pages.some(function (p) { return p.section === s.key; }); });
     if (!secs.length) return false;
 

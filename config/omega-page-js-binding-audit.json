@@ -3,8 +3,8 @@
   "name": "Ω Page JavaScript Binding Audit",
   "status": "STATIC_SOURCE_CORRELATION_ONLY",
   "page_count": 243,
-  "control_count": 2395,
-  "direct_binding_count": 274,
+  "control_count": 2394,
+  "direct_binding_count": 273,
   "delegated_binding_count": 874,
   "missing_local_script_count": 0,
   "pages": [
@@ -14545,8 +14545,8 @@
     },
     {
       "page": "gateway.html",
-      "control_count": 2,
-      "controls_with_static_direct_bindings": 1,
+      "control_count": 1,
+      "controls_with_static_direct_bindings": 0,
       "unmatched_controls": [
         1
       ],
@@ -14561,39 +14561,18 @@
           "attributes": {},
           "type": null,
           "name": null
-        },
-        {
-          "control_id": 2,
-          "tag": "input",
-          "id": "gw-filter",
-          "classes": [],
-          "attributes": {},
-          "type": "search",
-          "name": null
         }
       ],
       "scripts": [
         "bg.js",
         "omega-analytics-init.js",
         "omega-door-cube.js",
-        "omega-gateway.js",
         "omega-morph.js",
         "omega-speed-insights-init.js"
       ],
       "external_scripts": [],
       "missing_local_scripts": [],
-      "direct_bindings": [
-        {
-          "source": "omega-gateway.js",
-          "event": "input",
-          "selector": "gw-filter",
-          "selector_method": "getElementById",
-          "control_ids": [
-            2
-          ],
-          "binding_kind": "direct_variable"
-        }
-      ],
+      "direct_bindings": [],
       "delegated_bindings": [
         {
           "source": "bg.js",

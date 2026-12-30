@@ -233,7 +233,7 @@ applied to the identity card), `cosmetics.html` (`point_perks` with a `slot`, bo
 
 **Gateway door cube (2026-12-30).** `gateway.html` mounts `omega-door-cube.js`: a 9/9 day countdown, one button per
 nav section and a 3x3x3 cube whose front face links up to nine of that section's pages. Data is `window.OmegaAxis`
-(`nav.js`) only. Rendered headless at 375 and 1280px: 203 member-visible destinations reachable, no page errors.
+(`nav.js`) only. Rendered headless at 375 and 1280px: 198 member-visible destinations reachable (redirect pages skipped; the old tile grid and omega-gateway.js removed), no page errors.
 Not verified on the live site or with an owner account.
 
 ## 2. Backend module inventory (93 `omega-*.js` files on disk, 88 injected by `bg.js`)

@@ -27,8 +27,8 @@
     gateway:[12,'a','\u26E9'], index:[12,'c','\u2394'],
     'agent-network':[12,'a','\u2739'], 'design-showcase':[12,'c','\u25F1'],
     /* The four system pages that a member actually sees. They are STATES, not
-       destinations -- omega-gateway.js keeps its own EXCLUDE map so a registry
-       entry here never turns one into a gateway tile. They carry entries only
+       destinations, so a registry entry here does not make one of them a place to
+       visit. They carry entries only
        so each draws its own mark instead of the generic 12-fold omega. The two
        internal harnesses (verify-deployment, verify-modules) stay out: nobody
        browses to them. */

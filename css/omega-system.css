@@ -1370,4 +1370,4 @@ a[href]:hover:not(.on):not(.nav-home):not(.nav-back):not(.skip-link) {
   body > aside#omega-side + main { display: flow-root; width: auto !important; }
 }
 /* Round emblem art is shown whole, never cropped. */
-.odoor img[src*="/legacy/sign-"]{object-fit:contain;padding:8px 8px 26px!important;box-sizing:border-box}
+.odoor img[src*="/legacy/sign-"],.odoor img[src*="/legacy/stage-"]{object-fit:contain;padding:8px 8px 26px!important;box-sizing:border-box}

@@ -234,7 +234,7 @@
   });
 
   window.SCENE = {
-    fps: FPS, frames: FRAMES, ready: ready, posterFrame: Math.round(9.6 * FPS),
+    fps: FPS, frames: FRAMES, ready: ready, posterFrame: Math.round(6 * FPS),
     render: render,
     frame: function (i) { render(i); return cv.toDataURL('image/png'); }
   };

@@ -15,7 +15,7 @@ LOG = (ROOT / "omega-life-log.js").read_text(encoding="utf-8")
 
 class LifeOpensOnTheLog(unittest.TestCase):
     def test_the_heading_is_the_menu_word(self):
-        self.assertIn('<p class="life-kicker">Ω ME · LIFE</p><h1>LIFE</h1>', HTML)
+        self.assertIn('<p class="life-kicker">Ω LIFE</p><h1>LIFE</h1>', HTML)
         self.assertNotIn("governed member surface", HTML)
 
     def test_the_chips_left_out_are_exactly_the_tabs_life_hosts(self):

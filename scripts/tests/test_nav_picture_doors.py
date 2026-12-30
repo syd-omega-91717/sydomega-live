@@ -14,9 +14,9 @@ class MenuDoors(unittest.TestCase):
     def test_every_door_and_grouped_section_has_its_picture(self):
         grouped = re.findall(r"([a-z]+):'([a-z]+)'", re.search(r"var GROUP_OF=\{(.*?)\};", NAV, re.S).group(1))
         merged = [src for src, dst in grouped if src != dst]
-        self.assertEqual(len(self.keys("CORE_SECTIONS")), 7)
+        self.assertEqual(len(self.keys("CORE_SECTIONS")), 8)
         for key in self.keys("CORE_SECTIONS") + merged:
-            self.assertTrue((ROOT / "assets" / "nav" / (key + ".webp")).is_file(), key)
+            self.assertTrue(any((ROOT / "assets" / "nav" / (key + ext)).is_file() for ext in (".webp", ".svg")), key)
 
     def test_a_door_has_no_hover_list_and_the_phone_list_waits_behind_more(self):
         self.assertIn("#omega-side .on-door .on-tip{display:none}", NAV)
@@ -31,7 +31,7 @@ class DoorPagePictures(unittest.TestCase):
     def test_every_door_page_picture_exists(self):
         body = re.search(r"var DOOR_ART=\{(.*?)\};", NAV, re.S).group(1)
         art = re.findall(r"([a-z]+):'([a-z-]+)'", body)
-        self.assertEqual(len(art), 12)
+        self.assertEqual(len(art), 13)
         for _, name in art:
             self.assertTrue((ROOT / "assets" / "agents" / (name + "-640.webp")).is_file(), name)
         self.assertIn("injectDoorPicture();\n", NAV)

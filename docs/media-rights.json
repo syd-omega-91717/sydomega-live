@@ -1069,6 +1069,30 @@
       "licence": "owner-generated",
       "evidence": "Generated directly as original source code in this project session; no external asset or stock material used.",
       "added": "2026-12-28"
+    },
+    {
+      "path": "assets/nav/intel.svg",
+      "source": "Original vector artwork created for the SYD OMEGA Intelligence navigation door; no third-party source is identified in the repository contribution.",
+      "creator": "S.Y.D OMEGA 91717 (repository author of the original-emblem commit)",
+      "licence": "owner-original",
+      "evidence": "Original project artwork recorded in commit 59845f12017460c3ff0a1c96852e951cf1a28900.",
+      "added": "2026-12-28"
+    },
+    {
+      "path": "assets/nav/govern.svg",
+      "source": "Original vector artwork created in this project session for the SYD OMEGA Governance grouped navigation destination; no third-party assets embedded.",
+      "creator": "AI-assisted original SVG source generated in the ChatGPT project session.",
+      "licence": "owner-generated",
+      "evidence": "Hand-authored SVG markup generated directly for this repository change; contains no external image, font file or stock asset.",
+      "added": "2026-12-29"
+    },
+    {
+      "path": "assets/nav/insight.svg",
+      "source": "Original vector artwork created in this project session for the SYD OMEGA Intelligence Insight grouped navigation destination; no third-party assets embedded.",
+      "creator": "AI-assisted original SVG source generated in the ChatGPT project session.",
+      "licence": "owner-generated",
+      "evidence": "Hand-authored SVG markup generated directly for this repository change; contains no external image, font file or stock asset.",
+      "added": "2026-12-29"
     }
   ]
 }

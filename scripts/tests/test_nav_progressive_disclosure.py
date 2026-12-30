@@ -64,7 +64,7 @@ class Controls(unittest.TestCase):
         self.assertLess(i_close, i_more)
 
     def test_both_surfaces_share_one_remembered_setting(self):
-        self.assertGreaterEqual(NAV.count("omega_nav_all"), 4)      # read once, written by the dock and by the drawer
+        self.assertEqual(NAV.count("omega_nav_all"), 3)      # one guarded read, one dock write and one drawer write
         self.assertIn("#omega-side:not(.on-all) .on-item.on-more-item{display:none!important}", NAV)
         self.assertIn("#omega-drawer:not(.ds-all) .ds-section.ds-more{display:none}", NAV)
 

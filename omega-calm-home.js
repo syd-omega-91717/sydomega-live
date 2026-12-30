@@ -14,18 +14,13 @@
 
   /* Doors mirror nav.js's doors minus HOME (the page you are on): href/colour from the same sources (SECTIONS in nav.js). Plain words, one line. */
   var DOORS = [
-    { t: 'Me',       d: 'Your profile, identity and settings',  c: '#00E5FF', h: '/profile.html',
-      i: [['circle',{cx:12,cy:8,r:3.6}],['path',{d:'M4.5 20c.9-4 4-6 7.5-6s6.6 2 7.5 6'}]] },
-    { t: 'Life',     d: 'Habits, body, sleep and reflection',   c: '#3fb27f', h: '/life.html',
-      i: [['path',{d:'M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.4A4 4 0 0 1 19 10c0 5.6-7 10-7 10z'}]] },
-    { t: 'Grow',     d: 'Learn, practise and level up',         c: '#E86A3A', h: '/ascend.html',
-      i: [['path',{d:'M4 19h16'}],['path',{d:'M6 19v-5M12 19V9M18 19V5'}],['path',{d:'M5 8l4-4 3 3 6-5'}]] },
-    { t: 'Money',    d: 'Your vault, wallet and subscriptions', c: '#C9A84C', h: '/vault.html',
-      i: [['rect',{x:3.5,y:6,width:17,height:13,rx:2.5}],['path',{d:'M3.5 10h17'}],['circle',{cx:16.5,cy:14.5,r:1.2}]] },
-    { t: 'People',   d: 'Family, community and your circle',    c: '#D9B86A', h: '/order.html',
-      i: [['circle',{cx:9,cy:8.5,r:3}],['circle',{cx:17,cy:9.5,r:2.4}],['path',{d:'M3 19c.7-3.4 3.2-5 6-5s5.3 1.6 6 5'}],['path',{d:'M15.5 14.3c2.6-.3 4.6 1 5.5 4'}]] },
-    { t: 'Universe', d: 'Signs, agents, realms and the oracle', c: '#AB82F2', h: '/cosmos.html',
-      i: [['circle',{cx:12,cy:12,r:3}],['ellipse',{cx:12,cy:12,rx:9,ry:4,transform:'rotate(-25 12 12)'}]] }
+    { t: 'Sovereign', lk:'nav_door_identity', c:'#F0D98F', h:'/profile.html', img:'/assets/agents/sovereign-leo-640.webp' },
+    { t: 'Life', lk:'nav_door_life', c:'#3fb27f', h:'/life.html', img:'/assets/agents/warden-cancer-640.webp' },
+    { t: 'Intelligence', lk:'nav_door_intelligence', c:'#00E5FF', h:'/intel.html', img:'/assets/agents/tutor-aquarius-640.webp' },
+    { t: 'Universe', lk:'nav_sec_universe', c:'#AB82F2', h:'/cosmos.html', img:'/assets/agents/oracle-scorpio-640.webp' },
+    { t: 'Wealth', lk:'nav_door_vault', c:'#C9A84C', h:'/vault.html', img:'/assets/agents/merchant-taurus-640.webp' },
+    { t: 'Network', lk:'nav_door_order', c:'#D9B86A', h:'/order.html', img:'/assets/agents/scout-gemini-640.webp' },
+    { t: 'Studios', lk:'nav_door_studios', c:'#E86A3A', h:'/media.html', img:'/assets/agents/beacon-sagittarius-640.webp' }
   ];
 
   function el(tag, cls, label) {
@@ -111,13 +106,13 @@
     wrap.setAttribute('aria-labelledby', 'calm-doors-h');
     var head = el('div', 'calm-doors-head');
     var h2 = el('h2', '', 'Where to?'); h2.id = 'calm-doors-h';
-    head.appendChild(h2); head.appendChild(span('', 'Everything is behind one of these'));
+    head.appendChild(h2);
     var navEl = el('nav', 'calm-doors'); navEl.setAttribute('aria-label', 'Main areas');
     DOORS.forEach(function (d) {
       var a = el('a', 'calm-door'); a.href = d.h; a.style.setProperty('--c', d.c);
-      var ico = span('calm-door-ico'); ico.setAttribute('aria-hidden', 'true'); ico.appendChild(icon(d.i));
+      var art = el('img', 'calm-door-art'); art.src = d.img; art.alt = ''; art.loading = 'lazy'; art.decoding = 'async'; art.setAttribute('aria-hidden', 'true');
       var go = span('calm-door-go', '\u2192'); go.setAttribute('aria-hidden', 'true');
-      a.appendChild(ico); a.appendChild(span('calm-door-t', d.t)); a.appendChild(span('calm-door-d', d.d)); a.appendChild(go);
+      a.setAttribute('aria-label', d.t); if(d.lk)a.setAttribute('data-i18n-aria-label',d.lk); var title=span('calm-door-t', d.t); if(d.lk)title.setAttribute('data-i18n',d.lk); a.appendChild(art); a.appendChild(title); a.appendChild(go);
       navEl.appendChild(a);
     });
     /* One visible way in to the Ctrl+K box (omega-search.js opens it from any [data-search-trigger]). It was reachable only by
@@ -132,6 +127,7 @@
     ask.appendChild(askK);
     wrap.appendChild(head); wrap.appendChild(ask); wrap.appendChild(navEl);
     oeh.insertAdjacentElement('afterend', wrap);
+    if(window.OmegaI18n&&typeof window.OmegaI18n.translate==='function')window.OmegaI18n.translate(window.OmegaI18n.getLang());
 
     /* The Sky (omega-life-sky.js) goes first on the home tab: the first thing to see and tap. */
     if (window.OmegaSky) {

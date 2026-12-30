@@ -2,7 +2,7 @@
   "schema_version": 1,
   "policy": "Embed only curated pages that are candidate merge routes, have hostable runtime evidence, and are not protected or ambiguous. All other routes remain standalone.",
   "counts": {
-    "embedded_modules": 107,
+    "embedded_modules": 106,
     "hub_sections": 11
   },
   "generated_from": [
@@ -65,8 +65,7 @@
       "factions",
       "family",
       "hall",
-      "interface-omni",
-      "sovereigns"
+      "interface-omni"
     ],
     "services": [
       "consultancy",

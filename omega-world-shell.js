@@ -47,7 +47,7 @@ label: 'UNIVERSE', pages: ['media', 'series', 'trailers', 'universe', 'hall', 'c
 }, vault: {
 label: 'VAULT', pages: ['vault', 'wallet', 'treasury', 'blockchain', 'subscriptions', 'marketplace', 'portfolio', 'income', 'investment', 'budget', 'expenses', 'wealth', 'advertising', 'sovereign-covenant']
 }, order: {
-label: 'ORDER', pages: ['family', 'bloodline', 'heritage', 'sovereigns', 'factions', 'approvals', 'interface-omni']
+label: 'ORDER', pages: ['family', 'bloodline', 'heritage', 'hall', 'factions', 'approvals', 'interface-omni']
 }, services: {
 label: 'SERVICES', pages: ['services', 'consultancy', 'contracts', 'publishing', 'studio', 'marketing', 'news', 'social', 'events', 'travel', 'health']
 }, intel: {

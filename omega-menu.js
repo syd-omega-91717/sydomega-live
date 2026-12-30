@@ -63,7 +63,6 @@
       ['\u25A6', 'City', '/city.html'],
       ['\u2693', 'Bloodline', '/family.html#bloodline'],
       ['\u26EA', 'Heritage', '/family.html#heritage'],
-      ['\u265B', 'Sovereigns', '/sovereigns.html'],
       ['\u2696', 'Charter', '/matrix.html#charter'],
       ['\u2696', 'Compliance', '/compliance.html']
     ]],

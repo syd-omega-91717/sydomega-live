@@ -67,7 +67,7 @@
     achieve:'leaderboard domain-mastery grades levels phases ascension kings triads hercules my-quests quest-progress seasonal-events',
     ascend:'academy focus contributions evolution clarity flashcard library mentors principles reading skills vocabulary architect forge courses',
     cosmos:'horoscope elements dna graph mirror oracle realm rune tribe realms sculpture cosmic-ledger houses chronicle',
-    order:'family heritage bloodline hall sovereigns factions city interface-omni',
+    order:'family heritage bloodline hall factions city interface-omni',
     services:'consultancy publishing marketing events social studio creation-studio travel',
     intel:'intelligence automation atlas cipher codex mindmap nexus pulse sigma signal news insight research prediction',
     govern:'governance roadmap ecosystem knowledge knowledge-loom maintenance control-center platform-kernel agent-operations ops architecture autonomous-insights lab design-system design-showcase design-lab',

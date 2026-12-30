@@ -1,182 +1,19 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
-<meta charset="UTF-8"/>
-<!-- omega-morph:start --><style id="omega-vt">:where(html){background-color:#0A0A0F;color-scheme:dark}@view-transition{navigation:auto}::view-transition-group(omega-morph){animation-duration:.5s;animation-timing-function:cubic-bezier(.2,.8,.2,1)}::view-transition-old(omega-morph),::view-transition-new(omega-morph){height:100%;object-fit:contain}@media(prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}</style><script id="omega-vt-morph" src="/omega-morph.js"></script><!-- omega-morph:end -->
-<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<meta charset="UTF-8">
+<!-- omega-morph:start --><style id="omega-vt">:where(html){background-color:#0A0A0F;color-scheme:dark}@view-transition{navigation:auto}::view-transition-group(omega-morph){animation-duration:.5s;animation-timing-function:cubic-bezier(.2,.8,.2,1)}::view-transition-old(omega-morph),::view-transition-new(omega-morph){height:100%;object-fit:contain}@media(prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}</style><script id="omega-vt-morph" src="/omega-morph.js"></script><!-- omega-morph:end --><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="SYD OMEGA 91717 — Hall of Sovereigns moved to the Hall of the Order">
 <title>&#937; SYD OMEGA 91717 &mdash; Hall of Sovereigns</title>
-<meta name="description" content="The ranked order — sovereign leaderboard by authority, sign, and matrix standing."/>
-<meta name="theme-color" content="#C9A84C"/>
-<style>
-#lb-table .tbl-row{transition:background .15s}
-#lb-table .tbl-row:hover{background:rgba(13,13,21,.7)}
-.rank-cell{font-family:var(--D);font-size:var(--fs-4,20px);min-width:50px}
-.rank-1{color:var(--gold);text-shadow:0 0 16px rgba(201,168,76,.5)}
-.rank-2{color:#C7CDD6}
-.rank-3{color:#D9B86A}
-.rank-other{color:var(--muted)}
-.sov-you{color:var(--cyan)}
-.sov-other{color:var(--ink)}
-.sign-badge{font-family:var(--M);font-size:12px;letter-spacing:1px;padding:2px 7px;border:1px solid rgba(201,168,76,.25);color:var(--solar)}
-.auth-val{font-family:var(--D);font-size:14px}
-.mat-badge{font-family:var(--M);font-size:12px;letter-spacing:1px;padding:2px 7px;border:1px solid}
-.tier-bar{height:3px;background:rgba(201,168,76,.1);margin-top:4px}
-.tier-fill{height:100%}
-.throne-row{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
-.throne-card{border:1px solid var(--line);background:var(--surface);padding:18px;text-align:center;position:relative}
-.throne-card.t1{border-color:rgba(201,168,76,.5);background:rgba(201,168,76,.04)}
-.throne-card.t2{border-color:rgba(199,205,214,.3)}
-.throne-card.t3{border-color:rgba(217,184,106,.3)}
-.tc-rank{font-family:var(--D);font-size:var(--fs-5,28px);margin-bottom:8px}
-.tc-label{font-family:var(--D);font-size:var(--fs-2,14px);margin-bottom:4px}
-.tc-auth{font-family:var(--M);font-size:12px;letter-spacing:2px;color:var(--muted)}
-.tc-sign{font-family:var(--M);font-size:12px;letter-spacing:2px;margin-top:8px;padding:2px 8px;border:1px solid rgba(201,168,76,.2);display:inline-block;color:var(--solar)}
-.priv-notice{border:1px solid rgba(201,168,76,.25);background:rgba(201,168,76,.04);padding:12px 16px;font-family:var(--M);font-size:12px;color:var(--muted);letter-spacing:1px;line-height:1.7;margin-bottom:16px;display:flex;gap:10px;align-items:flex-start}
-.empty{font-family:var(--M);font-size:12px;color:var(--muted);padding:24px;text-align:center}
-@media(max-width:600px){#lb-table .tbl-row span:nth-child(5),#lb-table .tbl-head span:nth-child(5){display:none}}
-</style>
+<link rel="manifest" href="/manifest.json">
+<meta http-equiv="refresh" content="0;url=/hall.html"/>
 </head>
 <body>
 <aside id="omega-side" data-page="sovereigns"></aside>
-<div class="page-shell" id="app" style="display:none">
-<header class="topbar">
-  <div class="topbar-title">HALL OF SOVEREIGNS<span class="topbar-sub">THE RANKED ORDER &middot; AUTHORITY BY MATRIX</span></div>
-  <canvas data-omega-ring data-ring-size="40" data-ring-color="gold" data-ring-value="0" data-ring-live aria-label="Authority ring"></canvas>
-</header>
-<div class="tab-bar">
-  <button class="tab-btn active" onclick="setTab('leaderboard')">LEADERBOARD</button>
-  <button class="tab-btn" onclick="setTab('throne')">APEX THRONE</button>
-  <button class="tab-btn" onclick="setTab('stats')">STATS</button>
-  <button class="tab-btn" onclick="setTab('science')">SCIENCE</button>
-</div>
-
-<div class="tab-panel active" id="tab-leaderboard">
-  <div class="sechead">ALL SOVEREIGNS BY AUTHORITY</div>
-  <div class="priv-notice">
-    <span style="color:var(--gold);flex-shrink:0">&#x25CF;</span>
-    <span>SOVEREIGN PRIVACY PROTOCOL ACTIVE &mdash; All member identities are protected. Only sovereign rank numbers and matrix metrics are visible. No account names, emails, or personal details are shown.</span>
-  </div>
-  <div style="overflow-x:auto">
-    <div class="tbl-wrap" id="lb-table">
-      <div class="tbl-head" style="grid-template-columns:70px 140px 110px 1fr 110px 160px">
-        <span>RANK</span><span>SOVEREIGN</span><span>SIGN</span><span>AUTHORITY</span><span>TIER</span><span>MATRIX</span>
-      </div>
-      <div id="lb-body"><div class="tbl-row empty" style="display:block">LOADING LEADERBOARD&hellip;</div></div>
-    </div>
-  </div>
-</div>
-
-<div class="tab-panel" id="tab-throne">
-  <div class="sechead">THE APEX THRONE &mdash; TOP 3 SOVEREIGNS</div>
-  <div class="throne-row" id="throne-row" data-loading></div>
-</div>
-
-<div class="tab-panel" id="tab-stats">
-  <div class="sechead">ORDER STATISTICS</div>
-  <div class="kpi-row" data-stagger data-stagger-gap="70" id="stats-row">
-    <div class="kpi-card" data-reveal="fade-up"><div class="kpi-val" id="stat-total">--</div><div class="kpi-label">TOTAL SOVEREIGNS</div></div>
-    <div class="kpi-card" data-reveal="fade-up"><div class="kpi-val" id="stat-apex">--</div><div class="kpi-label">APEX AUTHORITY</div></div>
-    <div class="kpi-card" data-reveal="fade-up"><div class="kpi-val" id="stat-signs">--</div><div class="kpi-label">ACTIVE SIGNS</div></div>
-    <div class="kpi-card" data-reveal="fade-up"><div class="kpi-val" id="stat-avg">--</div><div class="kpi-label">AVG AUTHORITY</div></div>
-  </div>
-</div>
-
-<div class="tab-panel" id="tab-science">
-  <div class="sechead">LEADERBOARD ARCHITECTURE</div>
-  <div class="card-grid">
-    <div class="card"><div class="card-title">PRIVACY BY DESIGN</div><div class="card-body">No member name, email, or personal identifier is shown in the Hall of Sovereigns. Members are identified only by their rank number and whether "YOU" indicates their own row. The privacy protocol is enforced client-side by substituting identity with rank ordinal before rendering.</div></div>
-    <div class="card"><div class="card-title">AUTHORITY RANKING</div><div class="card-body">Ranking is by authority score: AUTH = sqrt(A³ + B³ + C³) × φ/e. The leaderboard fetches approved profiles ordered by axis_a (as a proxy), then computes authority client-side and re-sorts the result. This avoids a server-side sort on a computed column while keeping the ranking accurate.</div></div>
-    <div class="card"><div class="card-title">MATERIAL TIERS</div><div class="card-body">The twelve Material Tiers — Sand through Omega Master — map to the floor of the minimum axis score. A member at A=6, B=4, C=7 has a minimum of 4, placing them at Steel. The material tier is a visual shorthand for overall balance, not just total authority. Imbalanced members have lower material tiers than their total authority would imply.</div></div>
-    <div class="card"><div class="card-title">THRONE DISPLAY</div><div class="card-body">The Apex Throne highlights the top three sovereigns with special visual treatment: gold border for rank 1, silver for rank 2, bronze for rank 3. The throne panel is a separate view to give the top three appropriate ceremony without overwhelming the main leaderboard table.</div></div>
-  </div>
-</div>
-<div data-page-emblem="sovereigns" style="margin:20px auto 0"></div>
-</div>
-
-<script type="module">
-import{createClient}from'/vendor/supabase-js.js';
-var sb=window.__omegaSb||(window.__omegaSb=createClient('https://ydqhzvvoyufiiqvzcjns.supabase.co','sb_publishable_9KlhhnvRs4OKgw6nxXHmYw_GxszJ46q'));
-function textNode(tag,cls,text){var el=document.createElement(tag);if(cls)el.className=cls;el.textContent=String(text==null?'':text);return el;}
-
-var MATS=['Sand','Glass','Iron','Steel','Titanium','Carbon','Gold','Platinum','Diamond','Adamant','Aether','Omega Master'];
-var MAT_COL=['#D9B86A','#A9C2D8','#C7CDD6','#8B8F9C','#78909C','#607D8B','#C9A84C','#E8D5B7','#9B6BF0','#E2C86D','#00E5FF','#C9A84C'];
-var PHI=1.6180339887,EU=2.7182818285;
-var ranked=[];
-var uid='';
-
-window.setTab=setTab;
-function setTab(name){
-  document.querySelectorAll('.tab-btn').forEach(function(b,i){b.classList.toggle('active',['leaderboard','throne','stats','science'][i]===name);});
-  document.querySelectorAll('.tab-panel').forEach(function(p){p.classList.toggle('active',p.id==='tab-'+name);});
-}
-
-function matIdx(r){return Math.min(11,Math.max(0,Math.floor(Math.min(r.a,r.b,r.c))-1));}
-
-function renderLeaderboard(){
-  var lb=document.getElementById('lb-body');lb.replaceChildren();
-  if(!ranked.length){var empty=textNode('div','tbl-row empty','No sovereigns ranked yet. Be the first to evolve.');empty.style.display='block';lb.appendChild(empty);return;}
-  var cols='grid-template-columns:70px 140px 110px 1fr 110px 160px';
-  ranked.forEach(function(r,i){
-    var rank=i+1,rankCls=rank===1?'rank-1':rank===2?'rank-2':rank===3?'rank-3':'rank-other';
-    var label=r.isMe?'YOU':'SOVEREIGN #'+rank,labelCls=r.isMe?'sov-you':'sov-other',mi=matIdx(r),matCol=MAT_COL[mi];
-    var authPct=Math.max(0,Math.min(100,(r.auth/27.8367)*100));
-    var rankCol=rank<=3?['#C9A84C','#C7CDD6','#D9B86A'][i]:'var(--ink)';
-    var tr=document.createElement('div');tr.className='tbl-row';tr.style.cssText=cols;
-    if(r.isMe)tr.style.background='rgba(0,229,255,.04)';
-    var rankWrap=document.createElement('span');rankWrap.appendChild(textNode('span','rank-cell '+rankCls,'#'+rank));
-    var labelWrap=document.createElement('span');labelWrap.appendChild(textNode('span',labelCls,label));
-    var signWrap=document.createElement('span');signWrap.appendChild(textNode('span','sign-badge',r.sign));
-    var authWrap=document.createElement('span'),auth=textNode('span','auth-val',r.auth.toFixed(2));auth.style.color=rankCol;
-    var bar=document.createElement('div');bar.className='tier-bar';var fill=document.createElement('div');fill.className='tier-fill';fill.style.width=authPct+'%';fill.style.background='linear-gradient(90deg,'+matCol+',transparent)';bar.appendChild(fill);authWrap.append(auth,bar);
-    var matWrap=document.createElement('span'),badge=textNode('span','mat-badge',MATS[mi]);badge.style.color=matCol;badge.style.borderColor=matCol+'44';matWrap.appendChild(badge);
-    var matrix=textNode('span',null,'('+r.a.toFixed(1)+','+r.b.toFixed(1)+','+r.c.toFixed(1)+')');matrix.style.color='var(--muted)';
-    tr.append(rankWrap,labelWrap,signWrap,authWrap,matWrap,matrix);lb.appendChild(tr);
-  });
-}
-
-function renderThrone(){
-  var tr=document.getElementById('throne-row');tr.replaceChildren();
-  if(!ranked.length){tr.appendChild(textNode('div','empty','No data.'));return;}
-  ranked.slice(0,3).forEach(function(r,i){
-    var cn=['t1','t2','t3'][i],col=['#C9A84C','#C7CDD6','#D9B86A'][i],label=r.isMe?'YOU':'SOVEREIGN #'+(i+1),mi=matIdx(r);
-    var d=document.createElement('div');d.className='throne-card card '+cn;
-    var rank=textNode('div','tc-rank','#'+(i+1));rank.style.color=col;
-    var labelEl=textNode('div','tc-label',label);labelEl.style.color=col;
-    var auth=textNode('div','tc-auth','AUTHORITY '+r.auth.toFixed(2));
-    var sign=textNode('div','tc-sign',r.sign);
-    var mat=textNode('div',null,MATS[mi]);mat.style.cssText='font-family:var(--M);font-size:12px;color:'+MAT_COL[mi]+';margin-top:6px;letter-spacing:2px';
-    d.append(rank,labelEl,auth,sign,mat);tr.appendChild(d);
-  });
-}
-
-function renderStats(){
-  if(!ranked.length)return;
-  document.getElementById('stat-total').textContent=ranked.length;
-  document.getElementById('stat-apex').textContent=ranked[0].auth.toFixed(2);
-  document.getElementById('stat-signs').textContent=new Set(ranked.map(function(r){return r.sign;})).size;
-  document.getElementById('stat-avg').textContent=(ranked.reduce(function(s,r){return s+r.auth;},0)/ranked.length).toFixed(2);
-}
-
-async function boot(){
-  var sess=(await sb.auth.getSession()).data.session;
-  if(!sess){window.location.href='/account.html';return;}
-  uid=sess.user.id;
-  var pr=(await sb.from('profiles').select('is_owner,access_approved').eq('id',uid).maybeSingle()).data||{};
-  if(!pr.is_owner&&!pr.access_approved){window.location.href='/pending.html';return;}
-  document.getElementById('app').style.display='flex';
-  if(window.__omegaPopulate)window.__omegaPopulate(pr,sess.user);
-  var r=await sb.from('profiles').select('id,sign,axis_a,axis_b,axis_c').eq('access_approved',true).not('axis_a','is',null).order('axis_a',{ascending:false}).limit(200);
-  var rows=r.data||[];
-  ranked=rows.map(function(row){
-    var a=parseFloat(row.axis_a)||1,b=parseFloat(row.axis_b)||1,c=parseFloat(row.axis_c)||1;
-    return{id:row.id,isMe:row.id===uid,sign:row.sign||'--',a:a,b:b,c:c,auth:Math.sqrt(Math.pow(a,3)+Math.pow(b,3)+Math.pow(c,3))*PHI/EU};
-  }).sort(function(a,b){return b.auth-a.auth;});
-  renderLeaderboard();
-  renderThrone();
-  renderStats();
-}
-boot();
-</script>
+<main class="main">
+<h1 style="font-family:Rajdhani,sans-serif;color:#C9A84C;text-align:center;margin:18vh 16px 12px;font-size:clamp(1.3rem,3vw,2rem);letter-spacing:.08em">HALL OF SOVEREIGNS MOVED</h1>
+<p style="font-family:Rajdhani,sans-serif;color:var(--muted,#D8D0C0);text-align:center;margin:0 16px 24px;font-size:16px;line-height:1.6">The ranking now lives in the Hall of the Order. <a href="/hall.html" style="color:#00E5FF">Continue to the hall</a>.</p>
+</main>
 <script src="/bg.js" defer></script>
-<script type="module" src="/omega-analytics-init.js"></script><script type="module" src="/omega-speed-insights-init.js"></script></body>
+</body>
 </html>

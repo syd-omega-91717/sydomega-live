@@ -314,7 +314,7 @@
           ['advertising','ADVERTISING','/advertising.html'],['ad-network','AD NETWORK','/ad-network.html','folded'],['sovereign-covenant','COVENANT','/sovereign-covenant.html','owner']]},
     {key:'order',   icon:'\u22D4', label:'NETWORK',    href:'/order.html',   col:'#D9B86A',
      sub:[['order','PEOPLE HOME','/order.html'],['family','FAMILY','/family.html'],['bloodline-alias-1','BLOODLINE','/family.html#bloodline','folded'],['heritage-alias-1','HERITAGE','/family.html#heritage','folded'],['heritage','HERITAGE','/heritage.html','folded'],['bloodline','BLOODLINE','/bloodline.html','folded'],
-          ['hall','HALL OF THE ORDER','/hall.html'],['sovereigns','SOVEREIGNS','/sovereigns.html'],['factions','FACTIONS','/factions.html'],
+          ['hall','HALL OF THE ORDER','/hall.html'],['factions','FACTIONS','/factions.html'],
           ['city','CITY','/city.html'],['contacts','CONTACTS','/contacts.html','folded'],['network','NETWORK','/network.html','folded'],['approvals','APPROVALS','/approvals.html','owner'],['interface-omni','CONTROL DECK','/interface-omni.html','folded']]},
     {key:'life', icon:'\u2665', label:'LIFE', href:'/life.html', col:'#00E5FF',
      sub:[['life','LIFE HOME','/life.html'],['body','BODY','/body.html','folded'],['physiology','PHYSIOLOGY','/physiology.html'],['workout','WORKOUT','/workout.html','folded'],['nutrition','NUTRITION','/nutrition.html'],['sleep','SLEEP','/sleep.html','folded'],['mood','MOOD','/mood.html','folded'],['breath','BREATHWORK','/breath.html','folded'],['habits','HABITS','/habits.html','folded'],['journal','JOURNAL','/journal.html'],['dreams','GOALS & DREAMS','/dreams.html'],['mylife','MY LIFE','/mylife.html'],['rituals','RITUALS','/rituals.html'],['fasting','FASTING','/fasting.html','folded'],['targets','GOALS & TARGETS','/targets.html'],['weekly','WEEKLY REVIEW','/weekly.html'],['affirmations','AFFIRMATIONS','/affirmations.html','folded'],['gratitude','GRATITUDE','/gratitude.html','folded'],['oath','OATH','/oath.html'],['stoic','STOIC PRACTICE','/stoic.html','folded'],['water','HYDRATION','/water.html','folded']]},
@@ -756,7 +756,7 @@
     ascend:['ascend','academy','focus','evolution','contributions','forge'],
     cosmos:['orrery','cosmos','sculpture','realms','world-atlas','elements','pantheons','houses','agents','horoscope'],
     vault:['vault','wallet','subscriptions','marketplace','blockchain'],
-    order:['order','family','approvals','hall','sovereigns'],
+    order:['order','family','approvals','hall'],
     services:['services','creation-studio','consultancy','contracts','publishing','travel'],
     /* Legacy knowledge-graph routes redirect to insight.html; graph.html remains the separate Cosmos constellation. */
     intel:['insight','intel','intelligence','research','knowledge-loom','cipher'],

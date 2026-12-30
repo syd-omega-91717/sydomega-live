@@ -65,6 +65,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 # Pages that are legitimately not member destinations. Each carries its reason.
 SYSTEM_PAGES = {
+    'sovereigns':          'redirects to hall.html, where its ranking now lives',
     '404':                 'error state, reached by a bad URL not a link',
     'account':             'sign-in / sign-up, for signed-out visitors',
     'enter':               'the VAULT GATEWAY sign-in page, for signed-out visitors',

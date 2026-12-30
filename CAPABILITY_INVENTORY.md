@@ -183,7 +183,7 @@ without taking on server-side storage of sensitive data.
 
 ### ORDER — family, governance-flavored social structure
 `family.html` (silent-failure writes fixed this session — `REPOSITORY_AUDIT.md` §6.3),
-`bloodline.html`, `heritage.html`, `hall.html`, `sovereigns.html` ⚠️✅ (public leaderboard —
+`bloodline.html`, `heritage.html`, `hall.html` (ranking, throne and tiers; `sovereigns.html` now redirects here) ⚠️✅ (public leaderboard —
 stored XSS on `profiles.sign`, visible to every approved member, fixed this session — the
 widest-blast-radius XSS found so far), `factions.html`,
 `city.html`, `approvals.html` ⚠️✅ (owner's member-approval console — stored-XSS fixed a prior

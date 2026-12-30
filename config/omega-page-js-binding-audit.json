@@ -3,8 +3,8 @@
   "name": "Ω Page JavaScript Binding Audit",
   "status": "STATIC_SOURCE_CORRELATION_ONLY",
   "page_count": 243,
-  "control_count": 2394,
-  "direct_binding_count": 273,
+  "control_count": 2395,
+  "direct_binding_count": 274,
   "delegated_binding_count": 874,
   "missing_local_script_count": 0,
   "pages": [
@@ -22065,7 +22065,7 @@
     },
     {
       "page": "life.html",
-      "control_count": 31,
+      "control_count": 32,
       "controls_with_static_direct_bindings": 0,
       "unmatched_controls": [
         1,
@@ -22098,7 +22098,8 @@
         28,
         29,
         30,
-        31
+        31,
+        32
       ],
       "controls": [
         {
@@ -22147,7 +22148,10 @@
           "classes": [
             "pc-button"
           ],
-          "attributes": {},
+          "attributes": {
+            "data-open-context": null,
+            "data-i18n": "pc_constellation_edit"
+          },
           "type": null,
           "name": null
         },
@@ -22164,6 +22168,17 @@
         },
         {
           "control_id": 6,
+          "tag": "a",
+          "id": null,
+          "classes": [
+            "pc-button"
+          ],
+          "attributes": {},
+          "type": null,
+          "name": null
+        },
+        {
+          "control_id": 7,
           "tag": "button",
           "id": "pc-export",
           "classes": [
@@ -22176,7 +22191,7 @@
           "name": null
         },
         {
-          "control_id": 7,
+          "control_id": 8,
           "tag": "input",
           "id": "pc-pref-ai_personalization_enabled",
           "classes": [],
@@ -22185,7 +22200,7 @@
           "name": null
         },
         {
-          "control_id": 8,
+          "control_id": 9,
           "tag": "input",
           "id": "pc-pref-web_research_enabled",
           "classes": [],
@@ -22194,7 +22209,7 @@
           "name": null
         },
         {
-          "control_id": 9,
+          "control_id": 10,
           "tag": "input",
           "id": "pc-pref-proactive_alerts_enabled",
           "classes": [],
@@ -22203,7 +22218,7 @@
           "name": null
         },
         {
-          "control_id": 10,
+          "control_id": 11,
           "tag": "input",
           "id": "pc-pref-sensitive_data_processing_enabled",
           "classes": [],
@@ -22212,7 +22227,7 @@
           "name": null
         },
         {
-          "control_id": 11,
+          "control_id": 12,
           "tag": "form",
           "id": "pc-form",
           "classes": [
@@ -22223,7 +22238,7 @@
           "name": null
         },
         {
-          "control_id": 12,
+          "control_id": 13,
           "tag": "input",
           "id": "pc-title",
           "classes": [],
@@ -22232,7 +22247,7 @@
           "name": "title"
         },
         {
-          "control_id": 13,
+          "control_id": 14,
           "tag": "select",
           "id": "pc-kind",
           "classes": [],
@@ -22241,7 +22256,7 @@
           "name": "context_kind"
         },
         {
-          "control_id": 14,
+          "control_id": 15,
           "tag": "select",
           "id": "pc-sensitivity",
           "classes": [],
@@ -22250,7 +22265,7 @@
           "name": "sensitivity"
         },
         {
-          "control_id": 15,
+          "control_id": 16,
           "tag": "textarea",
           "id": "pc-content",
           "classes": [],
@@ -22259,7 +22274,7 @@
           "name": "content"
         },
         {
-          "control_id": 16,
+          "control_id": 17,
           "tag": "input",
           "id": "pc-tags",
           "classes": [],
@@ -22268,7 +22283,7 @@
           "name": "tags"
         },
         {
-          "control_id": 17,
+          "control_id": 18,
           "tag": "input",
           "id": "pc-file",
           "classes": [],
@@ -22279,7 +22294,7 @@
           "name": null
         },
         {
-          "control_id": 18,
+          "control_id": 19,
           "tag": "input",
           "id": "pc-item-ai-consent",
           "classes": [],
@@ -22288,7 +22303,7 @@
           "name": null
         },
         {
-          "control_id": 19,
+          "control_id": 20,
           "tag": "button",
           "id": "pc-save",
           "classes": [
@@ -22301,7 +22316,7 @@
           "name": null
         },
         {
-          "control_id": 20,
+          "control_id": 21,
           "tag": "button",
           "id": "pc-cancel-edit",
           "classes": [
@@ -22314,7 +22329,7 @@
           "name": null
         },
         {
-          "control_id": 21,
+          "control_id": 22,
           "tag": "input",
           "id": "pc-search",
           "classes": [],
@@ -22323,7 +22338,7 @@
           "name": null
         },
         {
-          "control_id": 22,
+          "control_id": 23,
           "tag": "select",
           "id": "pc-kind-filter",
           "classes": [],
@@ -22332,7 +22347,7 @@
           "name": null
         },
         {
-          "control_id": 23,
+          "control_id": 24,
           "tag": "form",
           "id": "pc-link-form",
           "classes": [
@@ -22343,7 +22358,7 @@
           "name": null
         },
         {
-          "control_id": 24,
+          "control_id": 25,
           "tag": "select",
           "id": "pc-link-from",
           "classes": [],
@@ -22352,7 +22367,7 @@
           "name": null
         },
         {
-          "control_id": 25,
+          "control_id": 26,
           "tag": "select",
           "id": "pc-link-kind",
           "classes": [],
@@ -22361,7 +22376,7 @@
           "name": null
         },
         {
-          "control_id": 26,
+          "control_id": 27,
           "tag": "select",
           "id": "pc-link-to",
           "classes": [],
@@ -22370,7 +22385,7 @@
           "name": null
         },
         {
-          "control_id": 27,
+          "control_id": 28,
           "tag": "input",
           "id": "pc-link-note",
           "classes": [],
@@ -22379,7 +22394,7 @@
           "name": null
         },
         {
-          "control_id": 28,
+          "control_id": 29,
           "tag": "button",
           "id": "pc-link-save",
           "classes": [
@@ -22389,17 +22404,6 @@
             "data-omega-task-id": "personal-context.link"
           },
           "type": "submit",
-          "name": null
-        },
-        {
-          "control_id": 29,
-          "tag": "a",
-          "id": null,
-          "classes": [
-            "pc-button"
-          ],
-          "attributes": {},
-          "type": null,
           "name": null
         },
         {
@@ -22423,6 +22427,17 @@
           "attributes": {},
           "type": null,
           "name": null
+        },
+        {
+          "control_id": 32,
+          "tag": "a",
+          "id": null,
+          "classes": [
+            "pc-button"
+          ],
+          "attributes": {},
+          "type": null,
+          "name": null
         }
       ],
       "scripts": [
@@ -22436,6 +22451,7 @@
         "omega-life.js",
         "omega-morph.js",
         "omega-panels.js",
+        "omega-personal-context-constellation.js",
         "omega-personal-context.js",
         "omega-product-reality.js",
         "omega-relearn-sigil-mana.js",
@@ -22467,6 +22483,14 @@
           "selector_method": "getElementById",
           "control_ids": [],
           "binding_kind": "direct_chain"
+        },
+        {
+          "source": "omega-personal-context-constellation.js",
+          "event": "click",
+          "selector": "[data-open-context]",
+          "selector_method": "querySelector",
+          "control_ids": [],
+          "binding_kind": "direct_variable"
         }
       ],
       "delegated_bindings": [

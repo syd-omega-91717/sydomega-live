@@ -389,14 +389,14 @@
       "USER_SESSION": 1
     }
   },
-  "reconciliation_note": "22/22 deployed Edge Function entrypoints match repository main at 273c96d5dbaffa57d989afa33c792f8bf60aec92; the declared dependencies for content-ingest and the two outbound-egress workers also match. 22/22 provider functions are ACTIVE; 5 local-only functions are intentionally held. The 448 local migration files exactly match the 448 provider-applied migration versions. No Supabase migrations or configured Edge Functions are pending deployment. Provider credentials, storage restrictions, Auth hardening and the documented legal/consent gates remain outstanding.",
+  "reconciliation_note": "22/22 deployed Edge Function entrypoints match repository main at 273c96d5dbaffa57d989afa33c792f8bf60aec92; the declared dependencies for content-ingest and the two outbound-egress workers also match. 22/22 provider functions are ACTIVE; 5 local-only functions are intentionally held. The 451 local migration files exactly match the 451 provider-applied migration versions. No Supabase migrations or configured Edge Functions are pending deployment. Provider credentials, storage restrictions, Auth hardening and the documented legal/consent gates remain outstanding.",
   "classification_updated_at": "2026-12-28T22:59:07.889Z",
   "provider_project_id": "ydqhzvvoyufiiqvzcjns",
   "provider_function_count": 22,
   "source_tree_commit": "273c96d5dbaffa57d989afa33c792f8bf60aec92",
   "migration_inventory": {
-    "repository_migration_count": 450,
-    "provider_applied_migration_count": 450,
+    "repository_migration_count": 451,
+    "provider_applied_migration_count": 451,
     "repository_only_versions": [],
     "provider_only_versions": [],
     "status": "EXACT_PARITY"

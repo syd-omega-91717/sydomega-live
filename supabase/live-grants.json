@@ -456,7 +456,13 @@
       "table": "----"
     },
     "project_members": {
-      "table": "----"
+      "table": "----",
+      "columns": {
+        "SELECT": [
+          "profile_id",
+          "project_id"
+        ]
+      }
     },
     "seasonal_events": {
       "table": "S---"
@@ -519,7 +525,13 @@
       "table": "SI--"
     },
     "knowledge_spaces": {
-      "table": "----"
+      "table": "----",
+      "columns": {
+        "SELECT": [
+          "id",
+          "owner_id"
+        ]
+      }
     },
     "omega_media_jobs": {
       "table": "S---"
@@ -627,7 +639,13 @@
       "table": "S---"
     },
     "marketplace_orders": {
-      "table": "----"
+      "table": "----",
+      "columns": {
+        "SELECT": [
+          "buyer_id",
+          "seller_id"
+        ]
+      }
     },
     "media_reservations": {
       "table": "SI--"
@@ -752,7 +770,13 @@
       "table": "S---"
     },
     "ai_memory_embeddings": {
-      "table": "----"
+      "table": "----",
+      "columns": {
+        "SELECT": [
+          "status",
+          "user_id"
+        ]
+      }
     },
     "ai_workspace_members": {
       "table": "----"

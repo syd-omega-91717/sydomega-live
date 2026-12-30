@@ -1,8 +1,8 @@
 {
-  "_captured": "2026-12-29",
-  "source": "Ledger re-read 2026-12-29 (select from supabase_migrations.schema_migrations on the canonical project): 450 versions, latest 20261228231501; 20261228230813 and 20261228231501 were already applied. Presence in the ledger does not by itself verify their behaviour. Supabase provider migration ledger read on 2026-12-18 of the canonical production project (ap-southeast-1) via the authorized connector. 20261218092600 (member_profile_items_dormant) was applied that day by apply_migration from a Claude Code session after the owner approved that exact call, and read back from supabase_migrations.schema_migrations. Applied state inspected directly: public.member_profile_items has RLS on and four own-row policies; anon has no privilege; authenticated cannot insert or update user_id; platform_settings.life_profile_items_enabled = false; 0 rows. A rolled-back probe as an impersonated authenticated user was refused with 42501 while the flag is false and saw 0 rows. 20261218123940 (member_people_dormant) was applied the same day the same way after the owner approved applying it, and read back: public.member_people has RLS on and four own-row policies; anon has no privilege; authenticated cannot insert or update user_id; first_name/relationship/last_contact_on/keep_in_touch_days are the only insertable columns; platform_settings.life_profile_people_enabled = false; 0 rows. 20261218121156 (member_daily_entries_dormant) was applied the same day the same way after the owner approved applying it, and read back: public.member_daily_entries has RLS on and four own-row policies; anon has no privilege; authenticated cannot insert or update user_id; platform_settings.life_profile_daily_enabled = false; 0 rows. Earlier: 20261218092600 and 20261217222340 (member_goals_dormant) applied 2026-12-17 the same way; ledger read 2026-12-13 confirmed 444 versions, latest 20261208204900 (kyc_ingest_only_rpc).",
-  "remoteMigrationCount": 450,
-  "latestRemoteMigration": "20261228231501",
+  "_captured": "2026-12-30",
+  "source": "2026-12-30: 20261230102852 (member_view_read_grants) applied by apply_migration after the owner approved that exact call; 451 versions. Ledger re-read 2026-12-29 (select from supabase_migrations.schema_migrations on the canonical project): 450 versions, latest 20261228231501; 20261228230813 and 20261228231501 were already applied. Presence in the ledger does not by itself verify their behaviour. Supabase provider migration ledger read on 2026-12-18 of the canonical production project (ap-southeast-1) via the authorized connector. 20261218092600 (member_profile_items_dormant) was applied that day by apply_migration from a Claude Code session after the owner approved that exact call, and read back from supabase_migrations.schema_migrations. Applied state inspected directly: public.member_profile_items has RLS on and four own-row policies; anon has no privilege; authenticated cannot insert or update user_id; platform_settings.life_profile_items_enabled = false; 0 rows. A rolled-back probe as an impersonated authenticated user was refused with 42501 while the flag is false and saw 0 rows. 20261218123940 (member_people_dormant) was applied the same day the same way after the owner approved applying it, and read back: public.member_people has RLS on and four own-row policies; anon has no privilege; authenticated cannot insert or update user_id; first_name/relationship/last_contact_on/keep_in_touch_days are the only insertable columns; platform_settings.life_profile_people_enabled = false; 0 rows. 20261218121156 (member_daily_entries_dormant) was applied the same day the same way after the owner approved applying it, and read back: public.member_daily_entries has RLS on and four own-row policies; anon has no privilege; authenticated cannot insert or update user_id; platform_settings.life_profile_daily_enabled = false; 0 rows. Earlier: 20261218092600 and 20261217222340 (member_goals_dormant) applied 2026-12-17 the same way; ledger read 2026-12-13 confirmed 444 versions, latest 20261208204900 (kyc_ingest_only_rpc).",
+  "remoteMigrationCount": 451,
+  "latestRemoteMigration": "20261230102852",
   "versions": [
     "0001",
     "0002",
@@ -453,7 +453,8 @@
     "20261218121156",
     "20261218123940",
     "20261228230813",
-    "20261228231501"
+    "20261228231501",
+    "20261230102852"
   ],
   "migrations": [
     {
@@ -2252,6 +2253,10 @@
     {
       "version": "20261228231501",
       "name": "storage_upload_mime_allowlists_and_avatar_limit"
+    },
+    {
+      "version": "20261230102852",
+      "name": "member_view_read_grants"
     }
   ]
 }

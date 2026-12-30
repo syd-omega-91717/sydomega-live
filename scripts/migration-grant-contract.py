@@ -71,7 +71,6 @@ def deny_only(tail):
 LOCKED_OUT = 'policies, no client grant live; read by no page -- GAP_ANALYSIS.md S'
 GRANTED_BY_HAND = 'granted live by a statement no migration file holds'
 KNOWN = {
-    'ai_memory_embeddings': LOCKED_OUT,
     'omega_audit_log': LOCKED_OUT,
     'omega_referral_attributions': LOCKED_OUT,
     'omega_referral_codes': LOCKED_OUT,

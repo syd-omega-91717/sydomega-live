@@ -415,7 +415,7 @@
          widest-reaching contrast failure in the repo. var(--muted) is 5.41:1
          and follows theme.js, so the dock stays dim without being unreadable. */
       '.on-lbl{font-family:"Courier Prime",monospace;font-size:12px;letter-spacing:1.5px;color:var(--muted);text-align:center;line-height:1;transition:color .15s}',
-      '.on-item:hover .on-lbl,.on-icon.on-active .on-lbl{color:var(--col,#C9A84C)}#omega-side .on-icon .on-lbl{font-size:10px;letter-spacing:.2px}',
+      '.on-item:hover .on-lbl,.on-icon.on-active .on-lbl{color:var(--col,#C9A84C)}#omega-side .on-icon .on-lbl{font-family:Rajdhani,"Roboto Condensed","Arial Narrow",sans-serif;font-stretch:condensed;font-size:12px;letter-spacing:-.6px}',
       /* Fly-out tooltip */
       /* position:FIXED, not absolute. .on-sections and #omega-side are both
          overflow:auto and 79px wide, so an absolutely-positioned panel at

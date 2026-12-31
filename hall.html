@@ -56,7 +56,7 @@
 <div class="tab-panel active" id="tab-overview">
   <div class="sechead">ORDER STATISTICS</div>
   <div class="kpi-row" data-stagger data-stagger-gap="70">
-    <div class="kpi-card" data-reveal="fade-up"><div class="kpi-val" id="h-members">—</div><div class="kpi-label">MEMBERS</div></div>
+    <div class="kpi-card" data-reveal="fade-up"><div class="kpi-val" id="h-members">—</div><div class="kpi-label">ACCOUNTS</div></div>
     <div class="kpi-card" data-reveal="fade-up"><div class="kpi-val" id="h-approved">—</div><div class="kpi-label">APPROVED</div></div>
     <div class="kpi-card" data-reveal="fade-up"><div class="kpi-val" id="h-certs">—</div><div class="kpi-label">CERTIFICATES</div></div>
     <div class="kpi-card" data-reveal="fade-up"><div class="kpi-val" id="h-events">—</div><div class="kpi-label">EVOLUTION EVENTS</div></div>
@@ -89,7 +89,7 @@
 <div class="tab-panel" id="tab-science">
   <div class="sechead">HALL ARCHITECTURE</div>
   <div class="card-grid">
-    <div class="card"><div class="card-title">THE LIVING RECORD</div><div class="card-body">The Hall of the Order is a real-time record of every approved sovereign member. Statistics are pulled live from the database via the order_stats RPC — member count, certificate count, and evolution events are always current.</div></div>
+    <div class="card"><div class="card-title">THE LIVING RECORD</div><div class="card-body">The Hall of the Order is a real-time record of every approved sovereign member. Statistics are pulled live from the database via the order_stats RPC — account count, certificate count, and evolution events are always current.</div></div>
     <div class="card"><div class="card-title">AUTHORITY RANKING</div><div class="card-body">Members are ranked by authority score (AUTH = √(A³+B³+C³) × φ/e). The roster shows up to 200 ascendants and the Apex Throne the top three. Owners are always sovereign-tagged and displayed with their canonical authority regardless of axes.</div></div>
     <div class="card"><div class="card-title">ELEMENT DISTRIBUTION</div><div class="card-body">The five elements (Fire, Water, Wind, Metal, Sand) are distributed by sovereign sign. Distribution reflects which signs are most represented in the current member base — a live snapshot of the Order's elemental balance.</div></div>
     <div class="card"><div class="card-title">PRIVACY</div><div class="card-body">The Hall shows approved members their names, signs, elements, axis scores, authority and honour counts. Email addresses and asset holdings are never shown, and family accounts are not ranked.</div></div>
@@ -159,9 +159,10 @@ function material(m){
    one row matches your name, sign and axes. */
 function ownRank(board,pr){
   function axis(v){return Math.round(Math.max(Number(v)||0.001,0.001)*1000)/1000;}
-  var name=String(pr.display_name||'').trim();
+  /* public_leaderboard() names a member with no display name this way */
+  var name=String(pr.display_name||'').trim()||'Initiate-'+String(pr.id||'').slice(0,4);
   var mine=board.filter(function(m){
-    return name&&m.name===name&&m.sign===pr.sign&&Number(m.axis_a)===axis(pr.axis_a)
+    return m.name===name&&m.sign===pr.sign&&Number(m.axis_a)===axis(pr.axis_a)
       &&Number(m.axis_b)===axis(pr.axis_b)&&Number(m.axis_c)===axis(pr.axis_c);
   });
   return mine.length===1?mine[0].rank:null;
@@ -184,7 +185,8 @@ async function loadRanking(pr){
   document.getElementById('h-apex').textContent=Number(board[0].authority).toFixed(2);
   document.getElementById('h-avg').textContent=(total/board.length).toFixed(2);
   document.getElementById('h-signs').textContent=new Set(board.map(function(m){return m.sign;}).filter(Boolean)).size;
-  throne.innerHTML=board.slice(0,3).map(function(m,i){
+  var apex=board.filter(function(m){return Number(m.authority)>0;}).slice(0,3);
+  throne.innerHTML=!apex.length?note('No authority earned yet.'):apex.map(function(m,i){
     return'<div class="throne-card card t'+(i+1)+'">'
       +'<div class="tc-rank">#'+esc(m.rank)+'</div>'
       +'<div class="tc-name">'+esc(m.name)+(m.rank===me?'<span class="h-tag">YOU</span>':'')+'</div>'

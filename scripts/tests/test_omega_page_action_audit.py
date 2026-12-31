@@ -494,7 +494,6 @@ class PageActionNavigationTests(unittest.TestCase):
             ("media", "media-tab-catalog"): "media-catalog-navigation",
             ("media", "media-tab-universe"): "media-catalog-navigation",
             ("media", "media-tab-saga"): "media-catalog-navigation",
-            ("media", "media-tab-science"): "media-catalog-navigation",
             ("media", "media-filter-all"): "media-catalog-navigation",
             ("media", "media-filter-film"): "media-catalog-navigation",
             ("media", "media-filter-series"): "media-catalog-navigation",

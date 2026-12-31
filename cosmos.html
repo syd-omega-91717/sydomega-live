@@ -203,7 +203,6 @@ a{color:inherit;text-decoration:none}
       <div class="tab-btn active" data-tab="agents"><div class="tb-icon" style="color:#00E5FF">&#x25C9;</div><div class="tb-label" data-i18n="cosmos_tab_agents">&#9670; AGENTS</div></div>
       <div class="tab-btn" data-tab="cosmos"><div class="tb-icon" style="color:#9B6BF0">&#x2609;</div><div class="tb-label" data-i18n="cosmos_tab_horoscope">&#9670; COSMOS</div></div>
       <div class="tab-btn" data-tab="gates"><div class="tb-icon" style="color:#C9A84C">&#x2302;</div><div class="tb-label" data-i18n="cosmos_tab_gates">&#9670; GATES</div></div>
-      <div class="tab-btn" data-tab="science"><div class="tb-icon" style="color:#E2C86D">&#x2736;</div><div class="tb-label" data-i18n="cosmos_tab_science">&#9670; SCIENCE</div></div>
     </div>
 
     <!-- TAB: AGENTS -->
@@ -302,24 +301,6 @@ a{color:inherit;text-decoration:none}
       <div class="agents-grid" id="pantheons-grid" data-omega-orbital="pantheons"></div>
     </div>
 
-    <!-- TAB: SCIENCE -->
-    <div class="tab-panel" id="tab-science">
-      <div class="sechead" data-i18n="cosmos_constants_heading">&#9670; SYSTEM CONSTANTS &middot; THE AUTHORITY ENGINE</div>
-      <div class="gates-grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;margin-bottom:20px">
-        <div class="gate-card card"><div class="gc-n" style="color:var(--gold);font-size:1rem">AUTH = sqrt(A&#179;+B&#179;+C&#179;)&times;&phi;/e</div><div class="gc-auth">AUTHORITY FORMULA</div></div>
-        <div class="gate-card card"><div class="gc-n">27.8367</div><div class="gc-auth">APEX (OWNER AUTHORITY)</div></div>
-        <div class="gate-card card"><div class="gc-n">1.6180339887</div><div class="gc-auth">&phi; &mdash; GOLDEN RATIO</div></div>
-        <div class="gate-card card"><div class="gc-n">2.7182818285</div><div class="gc-auth">e &mdash; EULER'S NUMBER</div></div>
-      </div>
-      <div class="sechead" data-i18n="cosmos_gates_thresholds">GATE THRESHOLDS</div>
-      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px">
-        <div class="gate-card card"><div class="gc-n">0.001</div><div class="gc-auth">AXIS FLOOR</div></div>
-        <div class="gate-card card gate-card--unlocked"><div class="gc-n">1.618</div><div class="gc-auth">GATE I &mdash; &phi;</div></div>
-        <div class="gate-card card gate-card--unlocked"><div class="gc-n">2.718</div><div class="gc-auth">GATE II &mdash; e</div></div>
-        <div class="gate-card card gate-card--unlocked"><div class="gc-n">9.000</div><div class="gc-auth">GATE III &mdash; SOVEREIGN</div></div>
-        <div class="gate-card card gate-card--unlocked"><div class="gc-n">27.8367</div><div class="gc-auth">GATE IV &mdash; APEX</div></div>
-      </div>
-    </div>
   <div data-page-emblem="cosmos" style="margin:20px auto 0"></div>
 </main>
 </div>
@@ -332,8 +313,7 @@ var sb=window.__omegaSb||(window.__omegaSb=createClient('https://ydqhzvvoyufiiqv
 var TAB_GROUPS={
   agents:['tab-agents'],
   cosmos:['tab-horoscope','tab-elements','tab-pantheons'],
-  gates:['tab-gates'],
-  science:['tab-science']
+  gates:['tab-gates']
 };
 function setTab(name){
   document.querySelectorAll('.tab-btn').forEach(function(b){b.classList.toggle('active',b.dataset.tab===name);});

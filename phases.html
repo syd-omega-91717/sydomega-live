@@ -22,13 +22,11 @@
     </div>
 
     <div class="tab-bar" role="tablist">
-      <button class="tab-btn active" data-tab="all" role="tab">ALL PHASES</button>
-      <button class="tab-btn" data-tab="journey" role="tab">JOURNEY MAP</button>
-      <button class="tab-btn" data-tab="my" role="tab">MY PHASE</button>
+      <button class="tab-btn active" data-tab="all" role="tab">PHASES</button>
       <button class="tab-btn" data-tab="science" role="tab">SCIENCE</button>
     </div>
 
-    <!-- ALL PHASES TAB -->
+    <!-- PHASES TAB -->
     <div class="tab-panel active pad" id="tab-all">
       <div class="kpi-row" data-stagger data-stagger-gap="70">
         <div class="kpi" data-reveal="fade-up" style="--kc:var(--cyan)"><div class="kpi-n" id="stat-auth">--</div><div class="kpi-l">AUTHORITY</div></div>
@@ -37,35 +35,7 @@
         <div class="kpi" data-reveal="fade-up" style="--kc:var(--green)"><div class="kpi-n" id="stat-c">--</div><div class="kpi-l">AXIS C CONTRIBUTION</div></div>
       </div>
       <div class="sechead">12 SOVEREIGN PHASES &middot; THE JOURNEY ARC</div>
-      <div id="phase-grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px"></div>
-    </div>
-
-    <!-- JOURNEY MAP TAB -->
-    <div class="tab-panel pad" id="tab-journey" style="display:none">
-      <div class="sechead">THE SOVEREIGN JOURNEY &middot; CHRONOLOGICAL ARC</div>
-      <div id="journey-line" style="position:relative;padding:0 0 0 28px"></div>
-    </div>
-
-    <!-- MY PHASE TAB -->
-    <div class="tab-panel pad" id="tab-my" style="display:none">
-      <div class="sechead">YOUR CURRENT PHASE</div>
-      <div class="glass-cyan" style="text-align:center;padding:32px;margin-bottom:20px">
-        <div style="font-family:var(--M);font-size:12px;letter-spacing:3px;color:var(--muted);margin-bottom:10px">CURRENT PHASE</div>
-        <div style="font-family:var(--D);font-size:clamp(20px,4vw,32px);color:var(--cyan)" id="my-phase-name">--</div>
-        <div style="font-family:var(--M);font-size:12px;letter-spacing:2px;color:var(--muted);margin-top:8px" id="my-phase-gate">--</div>
-        <!-- Same conic gauge as levels.html, in the cyan variant. The label is
-             static text beneath the value so the readout itself is one number,
-             not a sentence. -->
-        <div style="margin:20px auto 0;display:flex;justify-content:center">
-          <div class="omg-ring cyan" id="my-phase-ring" style="--size:clamp(142px,26vw,172px)">
-            <div style="text-align:center;line-height:1.25">
-              <div style="font-family:var(--D);font-size:clamp(20px,4vw,26px);color:var(--cyan)" id="my-phase-pct">0%</div>
-              <div style="font-family:var(--M);font-size:12px;letter-spacing:2px;color:var(--muted)">TO APEX</div>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div id="my-phase-detail"></div>
+      <ol id="phase-stack" aria-label="The twelve phases, highest first"></ol>
     </div>
 
     <!-- SCIENCE TAB -->
@@ -89,8 +59,6 @@
           <div style="font-size:12px;line-height:1.8;color:var(--muted)">Phase I (Awakening) begins the journey with AUTH ≥ 0. Phase XII (Apex) requires all three axes at 9.000 — A=B=C=9, yielding AUTH = 27.8367. The journey is the curriculum; the lattice is the school.</div>
         </div>
       </div>
-      <div class="sechead" style="margin-top:20px">AUTH THRESHOLDS PER PHASE</div>
-      <div style="display:grid;gap:6px" id="science-thresholds"></div>
     </div>
 
     <div data-page-emblem="phases" style="margin:20px auto 0"></div>
@@ -101,11 +69,8 @@
 .tab-btn{font-family:var(--M);font-size:12px;letter-spacing:1.5px;padding:10px 18px;cursor:pointer;border-bottom:3px solid transparent;color:var(--muted);background:none;border-top:none;border-left:none;border-right:none;white-space:nowrap;transition:.18s;flex-shrink:0}
 .tab-btn:hover{color:var(--cyan);background:rgba(0,229,255,.04)}
 .tab-btn.active{border-bottom-color:var(--cyan);color:var(--cyan);background:rgba(0,229,255,.06)}
-.phase-card{border:1px solid var(--line);background:rgba(10,10,15,.55);border-radius:2px;padding:16px;transition:.18s;--card-accent:var(--pc,var(--cyan))}
-.phase-card:hover{transform:translateY(-2px);border-color:rgba(0,229,255,.3)}
-.journey-stop{margin-bottom:20px;position:relative}
-.journey-stop::before{content:'';position:absolute;left:-23px;top:6px;width:8px;height:8px;border-radius:50%;background:var(--pc,var(--cyan));border:2px solid var(--void)}
 </style>
+<script src="/omega-stack.js"></script>
 <script>
 var PHASES=[
   {n:1, name:'The Awakening',  gate:'Gate I · INITIATE',   thr:2.3197,  color:'#C9A84C', desc:'The sovereign hears the lattice for the first time. The nine elements stir. The journey begins.'},
@@ -122,38 +87,20 @@ var PHASES=[
   {n:12,name:'The Apex',       gate:'Gate XII · APEX SOVEREIGN', thr:27.8367, color:'#E2C86D', desc:'A=9, B=9, C=9. AUTH=27.8367. The lattice is complete. The sovereign reaches Omega.'},
 ];
 var ROM=['I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII'];
-function build(){
-  var pg=document.getElementById('phase-grid');
-  if(pg){pg.innerHTML=PHASES.map(function(p){
-    return '<div class="phase-card card card-edge" style="--pc:'+p.color+'">'
-      +'<div style="font-family:var(--M);font-size:12px;letter-spacing:3px;color:var(--muted);margin-bottom:5px">PHASE '+ROM[p.n-1]+'</div>'
-      +'<div style="font-family:var(--D);font-size:14px;color:var(--ink);margin-bottom:6px">'+p.name+'</div>'
-      +'<div style="font-family:var(--M);font-size:12px;letter-spacing:1.5px;color:'+p.color+';margin-bottom:8px">'+p.gate+'</div>'
-      +'<div style="font-size:12px;line-height:1.7;color:var(--muted)">'+p.desc+'</div>'
-      +'<div style="margin-top:8px;font-family:var(--M);font-size:12px;color:var(--muted)">AUTH &ge; '+p.thr+'</div>'
-      +'</div>';
-  }).join('');}
-  var jl=document.getElementById('journey-line');
-  if(jl){
-    jl.style.cssText='position:relative;padding:0 0 0 28px';
-    jl.innerHTML='<div style="position:absolute;left:9px;top:0;bottom:0;width:1px;background:linear-gradient(180deg,var(--cyan),transparent)"></div>'
-      +PHASES.map(function(p){
-      return '<div class="journey-stop" style="--pc:'+p.color+'">'
-        +'<div style="font-family:var(--M);font-size:12px;letter-spacing:2px;color:'+p.color+';margin-bottom:3px">PHASE '+ROM[p.n-1]+' · '+p.gate+'</div>'
-        +'<div style="font-family:var(--D);font-size:var(--fs-2,14px);color:var(--ink);margin-bottom:3px">'+p.name+'</div>'
-        +'<div style="font-size:12px;color:var(--muted)">'+p.desc+' AUTH &ge; '+p.thr+'</div>'
-        +'</div>';
-    }).join('');}
-  var st=document.getElementById('science-thresholds');
-  if(st){st.innerHTML=PHASES.map(function(p){
-    return '<div style="display:flex;align-items:center;gap:12px;padding:6px 10px;border:1px solid var(--line);border-left:3px solid '+p.color+'">'
-      +'<span style="font-family:var(--M);font-size:12px;min-width:60px;color:'+p.color+'">PHASE '+ROM[p.n-1]+'</span>'
-      +'<span style="font-family:var(--M);font-size:12px;color:var(--ink);flex:1">'+p.name+' · '+p.gate+'</span>'
-      +'<span style="font-family:var(--D);font-size:12px;color:var(--muted)">AUTH &ge; '+p.thr+'</span>'
-      +'</div>';
-  }).join('');}
+/* auth is null until the member's profile has loaded: then no layer is marked. */
+function build(auth){
+  var known=typeof auth==='number';
+  var reached=known?PHASES.filter(function(p){return auth>=p.thr;}).length:0;
+  var current=known?Math.max(1,reached):0;
+  OmegaStack.render(document.getElementById('phase-stack'),PHASES.map(function(p){
+    var now=p.n===current,done=p.n<current,next=PHASES[reached];
+    var state=!known?'':now?(reached?' · YOU ARE HERE':' · YOUR FIRST PHASE'):done?' · REACHED':' · LOCKED';
+    return {name:ROM[p.n-1]+' · '+p.name,color:p.color,state:now?'now':done?'open':'',
+      meta:p.gate+' · AT '+p.thr.toFixed(4)+' AUTH'+state,desc:p.desc,
+      next:now&&next?(next.thr-auth).toFixed(4)+' AUTH to '+next.name:''};
+  }));
 }
-build();
+build(null);
 function setTab(name){
   document.querySelectorAll('.tab-btn').forEach(function(b){b.classList.remove('active');});
   document.querySelectorAll('.tab-panel').forEach(function(p){p.style.display='none';});
@@ -161,23 +108,6 @@ function setTab(name){
   var panel=document.getElementById('tab-'+name);if(panel)panel.style.display='block';
 }
 document.querySelectorAll('.tab-btn').forEach(function(b){b.addEventListener('click',function(){setTab(b.dataset.tab);});});
-function updateMyPhase(auth){
-  var phIdx=PHASES.findIndex(function(p){return auth<p.thr;});
-  if(phIdx<0)phIdx=11;else if(phIdx>0)phIdx=phIdx-1;
-  var p=PHASES[phIdx];
-  function sid(id,v){var el=document.getElementById(id);if(el)el.textContent=String(v);}
-  sid('my-phase-name',p.name);sid('my-phase-gate',p.gate);
-  var pct=(auth/27.8367*100).toFixed(1);
-  sid('my-phase-pct',pct+'%');
-  var ring=document.getElementById('my-phase-ring');
-  if(ring)setTimeout(function(){ring.style.setProperty('--p',Math.min(100,pct)+'%');},100);
-  var det=document.getElementById('my-phase-detail');
-  if(det){det.innerHTML='<div class="glass" style="--card-accent:'+p.color+'">'
-    +'<div style="font-family:var(--D);font-size:var(--fs-2,14px);color:'+p.color+';margin-bottom:8px">'+p.name+' &middot; '+p.gate+'</div>'
-    +'<div style="font-size:12px;line-height:1.8;color:var(--muted)">'+p.desc+'</div>'
-    +'<div style="margin-top:10px;font-family:var(--M);font-size:12px;color:var(--muted)">THRESHOLD: AUTH &ge; '+p.thr+' &middot; NEXT: '+(phIdx<11?PHASES[phIdx+1].name+' (AUTH &ge; '+PHASES[phIdx+1].thr+')'  :'APEX REACHED')+'</div>'
-    +'</div>';}
-}
 </script>
 <script type="module">
 import{createClient}from'/vendor/supabase-js.js';
@@ -196,7 +126,7 @@ function sid(id,v){var el=document.getElementById(id);if(el)el.textContent=Strin
     var auth=pr.is_owner?27.8367:Math.sqrt(Math.pow(a,3)+Math.pow(b,3)+Math.pow(c,3))*PHI/EU;
     sid('hdr-auth',auth.toFixed(4));sid('stat-auth',auth.toFixed(4));
     sid('stat-a',a.toFixed(3));sid('stat-b',b.toFixed(3));sid('stat-c',c.toFixed(3));
-    updateMyPhase(auth);
+    build(auth);
   }catch(e){document.getElementById('app').style.display='flex';console.warn(e);}
 })();
 </script>

@@ -3,7 +3,7 @@
   "name": "Ω Page JavaScript Binding Audit",
   "status": "STATIC_SOURCE_CORRELATION_ONLY",
   "page_count": 243,
-  "control_count": 2387,
+  "control_count": 2385,
   "direct_binding_count": 273,
   "delegated_binding_count": 874,
   "missing_local_script_count": 0,
@@ -3008,7 +3008,8 @@
         "omega-canvas-hidpi.js",
         "omega-esc.js",
         "omega-morph.js",
-        "omega-speed-insights-init.js"
+        "omega-speed-insights-init.js",
+        "omega-stack.js"
       ],
       "external_scripts": [],
       "missing_local_scripts": [],
@@ -29072,14 +29073,12 @@
     },
     {
       "page": "phases.html",
-      "control_count": 5,
+      "control_count": 3,
       "controls_with_static_direct_bindings": 0,
       "unmatched_controls": [
         1,
         2,
-        3,
-        4,
-        5
+        3
       ],
       "controls": [
         {
@@ -29115,32 +29114,6 @@
             "tab-btn"
           ],
           "attributes": {
-            "data-tab": "journey"
-          },
-          "type": null,
-          "name": null
-        },
-        {
-          "control_id": 4,
-          "tag": "button",
-          "id": null,
-          "classes": [
-            "tab-btn"
-          ],
-          "attributes": {
-            "data-tab": "my"
-          },
-          "type": null,
-          "name": null
-        },
-        {
-          "control_id": 5,
-          "tag": "button",
-          "id": null,
-          "classes": [
-            "tab-btn"
-          ],
-          "attributes": {
             "data-tab": "science"
           },
           "type": null,
@@ -29151,7 +29124,8 @@
         "bg.js",
         "omega-analytics-init.js",
         "omega-morph.js",
-        "omega-speed-insights-init.js"
+        "omega-speed-insights-init.js",
+        "omega-stack.js"
       ],
       "external_scripts": [],
       "missing_local_scripts": [],

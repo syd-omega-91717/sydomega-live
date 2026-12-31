@@ -236,6 +236,8 @@ nav section and a 3x3x3 cube whose front face links up to nine of that section's
 (`nav.js`) only. Rendered headless at 375 and 1280px: 198 member-visible destinations reachable (redirect pages skipped; the old tile grid and omega-gateway.js removed), no page errors.
 Not verified on the live site or with an owner account.
 
+**Layered ladder (2026-12-31).** `omega-stack.js` draws an ordered ladder as plates on one axis, highest on top. `ascension.html` (nine stages) and `phases.html` (twelve phases) load it; each page owns its own data.
+
 ## 2. Backend module inventory (93 `omega-*.js` files on disk, 88 injected by `bg.js`)
 
 > **2026-10-03:** `omega-quests.js`, `omega-quest-handler.js` and `omega-quest-ui.js` were

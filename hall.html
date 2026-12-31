@@ -26,6 +26,15 @@
 .elem-bar-track{flex:1;height:10px;background:rgba(255,255,255,.05);overflow:hidden}
 .elem-bar-fill{height:100%;background:linear-gradient(90deg,rgba(201,168,76,.6),rgba(0,229,255,.4));transition:width .5s ease}
 .elem-bar-num{width:24px;text-align:right;color:var(--muted)}
+.h-mat{color:var(--solar)}
+.hall-row.tbl-row.me{border-color:var(--cyan)!important}
+.throne-row{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+.throne-card{border:1px solid var(--line);background:var(--surface);padding:18px;text-align:center}
+.throne-card.t1{border-color:rgba(201,168,76,.5);background:rgba(201,168,76,.04)}
+.throne-card.t2{border-color:rgba(199,205,214,.3)}
+.throne-card.t3{border-color:rgba(217,184,106,.3)}
+.tc-rank{font-family:var(--D);font-size:var(--fs-5,28px);color:var(--gold);margin-bottom:8px}
+.tc-name{font-family:var(--M);font-size:14px;color:var(--ink);margin-bottom:6px;overflow-wrap:anywhere}
 </style>
 </head>
 <body>
@@ -37,18 +46,23 @@
 </header>
 <section data-omega-order-core aria-label="The Order"></section>
 <div class="tab-bar">
-  <button class="tab-btn active" onclick="setTab('overview')">OVERVIEW</button>
-  <button class="tab-btn" onclick="setTab('roster')">ROSTER</button>
-  <button class="tab-btn" onclick="setTab('elements')">ELEMENTS</button>
-  <button class="tab-btn" onclick="setTab('science')">SCIENCE</button>
+  <button class="tab-btn active" data-tab="overview">OVERVIEW</button>
+  <button class="tab-btn" data-tab="roster">ROSTER</button>
+  <button class="tab-btn" data-tab="throne">APEX THRONE</button>
+  <button class="tab-btn" data-tab="elements">ELEMENTS</button>
+  <button class="tab-btn" data-tab="science">SCIENCE</button>
 </div>
 
 <div class="tab-panel active" id="tab-overview">
   <div class="sechead">ORDER STATISTICS</div>
   <div class="kpi-row" data-stagger data-stagger-gap="70">
     <div class="kpi-card" data-reveal="fade-up"><div class="kpi-val" id="h-members">—</div><div class="kpi-label">MEMBERS</div></div>
+    <div class="kpi-card" data-reveal="fade-up"><div class="kpi-val" id="h-approved">—</div><div class="kpi-label">APPROVED</div></div>
     <div class="kpi-card" data-reveal="fade-up"><div class="kpi-val" id="h-certs">—</div><div class="kpi-label">CERTIFICATES</div></div>
     <div class="kpi-card" data-reveal="fade-up"><div class="kpi-val" id="h-events">—</div><div class="kpi-label">EVOLUTION EVENTS</div></div>
+    <div class="kpi-card" data-reveal="fade-up"><div class="kpi-val" id="h-apex">—</div><div class="kpi-label">APEX AUTHORITY</div></div>
+    <div class="kpi-card" data-reveal="fade-up"><div class="kpi-val" id="h-avg">—</div><div class="kpi-label">AVG AUTHORITY</div></div>
+    <div class="kpi-card" data-reveal="fade-up"><div class="kpi-val" id="h-signs">—</div><div class="kpi-label">ACTIVE SIGNS</div></div>
   </div>
   <div id="h-status" style="font-family:var(--M);font-size:12px;color:var(--muted);padding:8px">Reading the record&hellip;</div>
 </div>
@@ -58,6 +72,11 @@
   <div id="h-board">
     <div style="font-family:var(--M);font-size:12px;color:var(--muted);padding:12px">Loading roster&hellip;</div>
   </div>
+</div>
+
+<div class="tab-panel" id="tab-throne">
+  <div class="sechead">THE APEX THRONE &mdash; TOP 3</div>
+  <div class="throne-row" id="h-throne"></div>
 </div>
 
 <div class="tab-panel" id="tab-elements">
@@ -71,9 +90,10 @@
   <div class="sechead">HALL ARCHITECTURE</div>
   <div class="card-grid">
     <div class="card"><div class="card-title">THE LIVING RECORD</div><div class="card-body">The Hall of the Order is a real-time record of every approved sovereign member. Statistics are pulled live from the database via the order_stats RPC — member count, certificate count, and evolution events are always current.</div></div>
-    <div class="card"><div class="card-title">AUTHORITY RANKING</div><div class="card-body">Members are ranked by authority score (AUTH = √(A³+B³+C³) × φ/e). The leaderboard shows the top 25 ascendants. Owners are always sovereign-tagged and displayed with their canonical authority regardless of axes.</div></div>
+    <div class="card"><div class="card-title">AUTHORITY RANKING</div><div class="card-body">Members are ranked by authority score (AUTH = √(A³+B³+C³) × φ/e). The roster shows up to 200 ascendants and the Apex Throne the top three. Owners are always sovereign-tagged and displayed with their canonical authority regardless of axes.</div></div>
     <div class="card"><div class="card-title">ELEMENT DISTRIBUTION</div><div class="card-body">The five elements (Fire, Water, Wind, Metal, Sand) are distributed by sovereign sign. Distribution reflects which signs are most represented in the current member base — a live snapshot of the Order's elemental balance.</div></div>
-    <div class="card"><div class="card-title">PRIVACY</div><div class="card-body">Only names, signs, elements, and authority scores appear in the Hall. Private profile data (email, axes detail, asset holdings) is never exposed. Members who have opted into portfolio visibility may appear with expanded data in future cycles.</div></div>
+    <div class="card"><div class="card-title">PRIVACY</div><div class="card-body">The Hall shows approved members their names, signs, elements, axis scores, authority and honour counts. Email addresses and asset holdings are never shown, and family accounts are not ranked.</div></div>
+    <div class="card"><div class="card-title">MATERIAL TIERS</div><div class="card-body">The twelve Material Tiers, Sand through Omega Master, follow the lowest of a member's three axis scores, so they show balance rather than total authority.</div></div>
   </div>
 </div>
 <div data-page-emblem="hall" style="margin:20px auto 0"></div>
@@ -83,15 +103,17 @@
 <script>
 var esc = (window.OmegaEsc && OmegaEsc.esc) || (function () { return ''; });
 function setTab(name){
-  document.querySelectorAll('.tab-btn').forEach(function(b,i){b.classList.toggle('active',['overview','roster','elements','science'][i]===name);});
+  document.querySelectorAll('.tab-btn').forEach(function(b){b.classList.toggle('active',b.dataset.tab===name);});
   document.querySelectorAll('.tab-panel').forEach(function(p){p.classList.toggle('active',p.id==='tab-'+name);});
 }
+document.querySelectorAll('.tab-btn').forEach(function(b){b.addEventListener('click',function(){setTab(b.dataset.tab);});});
 </script>
 <script type="module">
 import{createClient}from'/vendor/supabase-js.js';
 var sb=window.__omegaSb||(window.__omegaSb=createClient('https://ydqhzvvoyufiiqvzcjns.supabase.co','sb_publishable_9KlhhnvRs4OKgw6nxXHmYw_GxszJ46q'));
 var ELEM_ORDER=['Fire','Water','Wind','Metal','Sand'];
 var APEX=27.8367;
+var MATS=['Sand','Glass','Iron','Steel','Titanium','Carbon','Gold','Platinum','Diamond','Adamant','Aether','Omega Master'];
 
 async function boot(){
   var sess=(await sb.auth.getSession()).data.session;
@@ -101,55 +123,93 @@ async function boot(){
   document.getElementById('app').style.display='flex';
   if(window.__omegaPopulate)window.__omegaPopulate(pr,sess.user);
 
+  loadStats();
+  loadRanking(pr);
+}
+
+async function loadStats(){
   var status=document.getElementById('h-status');
-  try{
-    var{data,error}=await sb.rpc('order_stats');
-    if(error){status.textContent='Could not read the record ('+error.message+').';return;}
-    var d=data||{};
-    document.getElementById('h-members').textContent=d.members||0;
-    document.getElementById('h-certs').textContent=d.certificates||0;
-    document.getElementById('h-events').textContent=d.events||0;
-    status.textContent='';
+  var r=await sb.rpc('order_stats');
+  if(r.error){status.textContent='Could not read the record ('+r.error.message+').';return;}
+  var d=r.data||{};
+  document.getElementById('h-members').textContent=d.members||0;
+  document.getElementById('h-approved').textContent=d.approved||0;
+  document.getElementById('h-certs').textContent=d.certificates||0;
+  document.getElementById('h-events').textContent=d.events||0;
+  status.textContent='';
 
-    var els=d.elements||{};
-    var max=1;
-    ELEM_ORDER.forEach(function(e){if((els[e]||0)>max)max=els[e]||0;});
-    document.getElementById('h-elements').innerHTML=ELEM_ORDER.map(function(e){
-      var n=els[e]||0;
-      return'<div class="elem-bar-row">'
-        +'<div class="elem-bar-lbl">'+e.toUpperCase()+'</div>'
-        +'<div class="elem-bar-track"><div class="elem-bar-fill" style="width:'+Math.round((n/max)*100)+'%"></div></div>'
-        +'<div class="elem-bar-num">'+n+'</div>'
-        +'</div>';
-    }).join('');
+  var els=d.elements||{};
+  var max=1;
+  ELEM_ORDER.forEach(function(e){if((els[e]||0)>max)max=els[e]||0;});
+  document.getElementById('h-elements').innerHTML=ELEM_ORDER.map(function(e){
+    var n=els[e]||0;
+    return'<div class="elem-bar-row">'
+      +'<div class="elem-bar-lbl">'+e.toUpperCase()+'</div>'
+      +'<div class="elem-bar-track"><div class="elem-bar-fill" style="width:'+Math.round((n/max)*100)+'%"></div></div>'
+      +'<div class="elem-bar-num">'+n+'</div>'
+      +'</div>';
+  }).join('');
+}
 
-    try{
-      var{data:board,error:berr}=await sb.rpc('public_leaderboard',{p_limit:25});
-      var box=document.getElementById('h-board');
-      if(berr||!board||!board.length){
-        box.innerHTML='<div style="font-family:var(--M);font-size:12px;color:var(--muted);padding:12px">'+
-          (berr?'Leaderboard unavailable.':'No ascendants yet. Be the first.')+'</div>';
-      }else{
-        box.innerHTML=board.map(function(m){
-          var pct=Math.max(3,Math.min(100,Math.round((Number(m.authority||0)/APEX)*100)));
-          var sign=esc(m.sign||'UNSEALED');
-          var elem=m.element?(' &middot; '+esc(m.element)):'';
-          var creds=[];
-          if(m.certificates)creds.push(m.certificates+' CERT');
-          if(m.trophies)creds.push(m.trophies+' TRO');
-          if(m.medals)creds.push(m.medals+' MED');
-          return'<div class="tbl-row hall-row'+(m.is_owner?' owner':'')+'">'
-            +'<div class="h-rank">'+m.rank+'</div>'
-            +'<div><div class="h-name">'+esc(m.name)+(m.is_owner?'<span class="h-tag">SOVEREIGN</span>':'')+'</div>'
-            +'<div class="h-meta">'+sign+elem+' &middot; ('+m.axis_a+', '+m.axis_b+', '+m.axis_c+')'
-            +(creds.length?' &middot; '+creds.join(' / '):'')+'</div></div>'
-            +'<div class="h-auth"><div class="h-auth-val">'+Number(m.authority).toFixed(3)+'</div>'
-            +'<div class="auth-bar-wrap"><div class="auth-bar-fill" style="width:'+pct+'%"></div></div></div>'
-            +'</div>';
-        }).join('');
-      }
-    }catch(e){console.warn('leaderboard',e);}
-  }catch(e){status.textContent='Could not read the record.';console.warn(e);}
+function material(m){
+  return MATS[Math.min(11,Math.max(0,Math.floor(Math.min(m.axis_a,m.axis_b,m.axis_c))-1))];
+}
+
+/* The ranking carries no member id, so your own row is marked only when exactly
+   one row matches your name, sign and axes. */
+function ownRank(board,pr){
+  function axis(v){return Math.round(Math.max(Number(v)||0.001,0.001)*1000)/1000;}
+  var name=String(pr.display_name||'').trim();
+  var mine=board.filter(function(m){
+    return name&&m.name===name&&m.sign===pr.sign&&Number(m.axis_a)===axis(pr.axis_a)
+      &&Number(m.axis_b)===axis(pr.axis_b)&&Number(m.axis_c)===axis(pr.axis_c);
+  });
+  return mine.length===1?mine[0].rank:null;
+}
+
+function note(text){
+  return'<div style="font-family:var(--M);font-size:12px;color:var(--muted);padding:12px">'+text+'</div>';
+}
+
+async function loadRanking(pr){
+  var box=document.getElementById('h-board'),throne=document.getElementById('h-throne');
+  var r=await sb.rpc('public_leaderboard',{p_limit:200});
+  var board=r.data;
+  if(r.error||!board||!board.length){
+    box.innerHTML=throne.innerHTML=note(r.error?'Leaderboard unavailable.':'No ascendants yet. Be the first.');
+    return;
+  }
+  var me=ownRank(board,pr);
+  var total=board.reduce(function(sum,m){return sum+Number(m.authority||0);},0);
+  document.getElementById('h-apex').textContent=Number(board[0].authority).toFixed(2);
+  document.getElementById('h-avg').textContent=(total/board.length).toFixed(2);
+  document.getElementById('h-signs').textContent=new Set(board.map(function(m){return m.sign;}).filter(Boolean)).size;
+  throne.innerHTML=board.slice(0,3).map(function(m,i){
+    return'<div class="throne-card card t'+(i+1)+'">'
+      +'<div class="tc-rank">#'+esc(m.rank)+'</div>'
+      +'<div class="tc-name">'+esc(m.name)+(m.rank===me?'<span class="h-tag">YOU</span>':'')+'</div>'
+      +'<div class="h-meta">AUTHORITY '+Number(m.authority).toFixed(2)+'</div>'
+      +'<div class="h-meta">'+esc(m.sign||'UNSEALED')+'</div>'
+      +'<div class="h-meta h-mat">'+esc(material(m))+'</div>'
+      +'</div>';
+  }).join('');
+  box.innerHTML=board.map(function(m){
+    var pct=Math.max(3,Math.min(100,Math.round((Number(m.authority||0)/APEX)*100)));
+    var sign=esc(m.sign||'UNSEALED');
+    var elem=m.element?(' &middot; '+esc(m.element)):'';
+    var creds=[];
+    if(m.certificates)creds.push(m.certificates+' CERT');
+    if(m.trophies)creds.push(m.trophies+' TRO');
+    if(m.medals)creds.push(m.medals+' MED');
+    return'<div class="tbl-row hall-row'+(m.is_owner?' owner':'')+(m.rank===me?' me':'')+'">'
+      +'<div class="h-rank">'+esc(m.rank)+'</div>'
+      +'<div><div class="h-name">'+esc(m.name)+(m.is_owner?'<span class="h-tag">SOVEREIGN</span>':'')+(m.rank===me?'<span class="h-tag">YOU</span>':'')+'</div>'
+      +'<div class="h-meta">'+sign+elem+' &middot; ('+esc(m.axis_a)+', '+esc(m.axis_b)+', '+esc(m.axis_c)+') &middot; <span class="h-mat">'+esc(material(m))+'</span>'
+      +(creds.length?' &middot; '+esc(creds.join(' / ')):'')+'</div></div>'
+      +'<div class="h-auth"><div class="h-auth-val">'+Number(m.authority).toFixed(3)+'</div>'
+      +'<div class="auth-bar-wrap"><div class="auth-bar-fill" style="width:'+pct+'%"></div></div></div>'
+      +'</div>';
+  }).join('');
 }
 boot();
 </script>

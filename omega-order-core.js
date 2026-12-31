@@ -1,12 +1,10 @@
 /* ==========================================================================
    Ω SYD OMEGA 91717 — omega-order-core.js  (hall.html only)
 
-   ORDER: the community on one board -- who is here, who leads, what is
-   coming, what was said -- from the tables that hold it, each section ending
-   in the one action that adds to it.
+   ORDER: what is coming and what was said, from the tables that hold it, each
+   section ending in the one action that adds to it. Member counts, elements and
+   the ranking are the page's own tabs and are not repeated here.
 
-     ORDER      rpc order_stats(): members, approved, element spread
-     LEADERS    rpc public_leaderboard(5): rank, name, authority
      GATHERINGS member_events with event_date today or later (RLS: readable
                 by every member); RSVP stays on events.html, keyed by title
      VOICES     member_posts with status 'published' (RLS)
@@ -38,11 +36,6 @@
       '.odc{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin:18px clamp(14px,3vw,36px) 22px}',
       '.odc-card{display:grid;gap:8px;align-content:start;padding:16px;border-radius:14px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.03)}',
       '.odc-h{font-family:var(--M,monospace);font-size:var(--fs-1,12px);letter-spacing:.18em;color:var(--muted,#9aa)}',
-      '.odc-big{display:flex;align-items:baseline;gap:6px 14px;flex-wrap:wrap}',
-      '.odc-big b{font-family:var(--R,sans-serif);font-size:var(--fs-5,28px);line-height:1;color:var(--ink,#eee)}',
-      '.odc-big span{font-family:var(--M,monospace);font-size:var(--fs-1,12px);letter-spacing:.12em;color:var(--muted,#9aa)}',
-      '.odc-bar{display:grid;grid-template-columns:70px 1fr auto;gap:8px;align-items:center;font-family:var(--M,monospace);font-size:var(--fs-1,12px);color:var(--muted,#9aa)}',
-      '.odc-bar i{display:block;height:6px;border-radius:3px;background:var(--gold,#d4af37)}',
       '.odc-li{display:grid;grid-template-columns:auto 1fr auto;gap:2px 10px;align-items:baseline;padding:6px 0;border-top:1px solid rgba(255,255,255,.06);font-family:var(--R,sans-serif);color:var(--ink,#eee)}',
       '.odc-li small{font-family:var(--M,monospace);font-size:var(--fs-1,12px);color:var(--muted,#9aa)}',
       '.odc-li b{font-family:var(--M,monospace);font-size:var(--fs-1,12px);color:var(--gold,#d4af37)}',
@@ -53,36 +46,6 @@
   }
 
   function card(root, title) { var c = el('section', 'odc-card', null, root); el('div', 'odc-h', title, c); return c; }
-
-  function order(root, st) {
-    var c = card(root, 'THE ORDER');
-    if (!st) { el('div', 'odc-empty', 'ORDER STATS UNAVAILABLE', c); return; }
-    var big = el('div', 'odc-big', null, c);
-    el('b', null, String(st.members || 0), big); el('span', null, 'MEMBERS', big);
-    el('b', null, String(st.approved || 0), big); el('span', null, 'APPROVED', big);
-    var els = st.elements && typeof st.elements === 'object' ? st.elements : {};
-    var keys = Object.keys(els), max = Math.max.apply(null, keys.map(function (k) { return +els[k] || 0; }).concat([1]));
-    keys.sort(function (a, b) { return (+els[b] || 0) - (+els[a] || 0); }).forEach(function (k) {
-      var r = el('div', 'odc-bar', null, c);
-      el('span', null, String(k).toUpperCase(), r);
-      el('i', null, null, r).style.width = Math.round((+els[k] || 0) / max * 100) + '%';
-      el('span', null, String(els[k]), r);
-    });
-    if (!keys.length) el('div', 'odc-empty', 'NO ELEMENTS RECORDED YET', c);
-  }
-
-  function leaders(root, lb) {
-    var c = card(root, 'LEADERS · AUTHORITY');
-    if (!Array.isArray(lb)) { el('div', 'odc-empty', 'LEADERBOARD UNAVAILABLE', c); return; }
-    if (!lb.length) el('div', 'odc-empty', 'NO RANKED MEMBERS YET', c);
-    lb.slice(0, 5).forEach(function (m, i) {
-      var r = el('div', 'odc-li', null, c);
-      el('b', null, '#' + (m.rank || i + 1), r);
-      el('span', null, (m.name || 'Member') + (m.is_owner ? ' · OWNER' : ''), r);
-      el('small', null, isFinite(+m.authority) ? (+m.authority).toFixed(2) : '—', r);
-    });
-    link(c, '/sovereigns.html', 'FULL RANKING ↗');
-  }
 
   function gatherings(root, evs) {
     var c = card(root, 'GATHERINGS');
@@ -119,16 +82,12 @@
     style();
     root.classList.add('odc');
     var r = await Promise.all([
-      sb.rpc('order_stats').then(function (x) { return x.error || !x.data || Array.isArray(x.data) ? null : x.data; }),
-      sb.rpc('public_leaderboard', { p_limit: 5 }).then(function (x) { return x.error ? null : x.data; }),
       sb.from('member_events').select('title,event_date,format,event_type').gte('event_date', today()).order('event_date', { ascending: true }).limit(4),
       sb.from('member_posts').select('post_type,title,body,created_at').eq('status', 'published').order('created_at', { ascending: false }).limit(4)
     ]);
     root.textContent = '';
-    order(root, r[0]);
-    leaders(root, r[1]);
-    gatherings(root, r[2].error ? null : (r[2].data || []));
-    voices(root, r[3].error ? null : (r[3].data || []));
+    gatherings(root, r[0].error ? null : (r[0].data || []));
+    voices(root, r[1].error ? null : (r[1].data || []));
   }
 
   window.OmegaOrderCore = {};

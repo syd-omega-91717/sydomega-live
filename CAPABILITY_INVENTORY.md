@@ -183,7 +183,7 @@ without taking on server-side storage of sensitive data.
 
 ### ORDER — family, governance-flavored social structure
 `family.html` (silent-failure writes fixed this session — `REPOSITORY_AUDIT.md` §6.3),
-`bloodline.html`, `heritage.html`, `hall.html`, `sovereigns.html` ⚠️✅ (public leaderboard —
+`bloodline.html`, `heritage.html`, `hall.html` (ranking, throne and tiers; `sovereigns.html` now redirects here) ⚠️✅ (public leaderboard —
 stored XSS on `profiles.sign`, visible to every approved member, fixed this session — the
 widest-blast-radius XSS found so far), `factions.html`,
 `city.html`, `approvals.html` ⚠️✅ (owner's member-approval console — stored-XSS fixed a prior
@@ -230,6 +230,11 @@ applied to the identity card), `cosmetics.html` (`point_perks` with a `slot`, bo
 `purchase_perk()`, equipped with `set_perk_equipped()`), `my-quests.html` (private
 `member_quests`, no points). Server-side gated and verified live by impersonation —
 `FIXES_LOG.md`, 2026-10-03.
+
+**Gateway door cube (2026-12-30).** `gateway.html` mounts `omega-door-cube.js`: a 9/9 day countdown, one button per
+nav section and a 3x3x3 cube whose front face links up to nine of that section's pages. Data is `window.OmegaAxis`
+(`nav.js`) only. Rendered headless at 375 and 1280px: 198 member-visible destinations reachable (redirect pages skipped; the old tile grid and omega-gateway.js removed), no page errors.
+Not verified on the live site or with an owner account.
 
 ## 2. Backend module inventory (93 `omega-*.js` files on disk, 88 injected by `bg.js`)
 

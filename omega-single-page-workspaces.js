@@ -14,7 +14,7 @@
     '/ascend.html':['academy','courses','focus','contributions','evolution','levels','phases','ascension','domain-mastery','clarity','flashcard','library','mentors','principles','reading','skills','vocabulary','architect','forge'],
     '/cosmos.html':['horoscope','elements','pantheons','houses','chronicle','dna','graph','map','mirror','oracle','realm','rune','tribe','realms','sculpture','cosmic-ledger'],
     '/vault.html':['wallet','subscriptions','ledger','blockchain','advertising','ad-network','sovereign-covenant'],
-    '/order.html':['family','heritage','bloodline','hall','sovereigns','factions','city','approvals','interface-omni'],
+    '/order.html':['family','heritage','bloodline','hall','factions','city','approvals','interface-omni'],
     '/services.html':['consultancy','contracts','publishing','marketing','events','travel','health','social','studio','creation-studio','project-studio','creator'],
     '/intel.html':['insight','research','prediction','intelligence','automation','graph-admin','atlas','cipher','codex','mindmap','nexus','pulse','sigma','signal','news'],
     '/arena.html':['sovereign-ai','agent-network','agents','analytics','queue','gaming'],
@@ -33,7 +33,7 @@
   var PANELS={
     '/ascend.html':'academy focus contributions evolution levels phases ascension domain-mastery clarity flashcard library mentors principles reading skills vocabulary architect forge courses',
     '/cosmos.html':'horoscope elements dna graph mirror oracle realm rune tribe realms sculpture cosmic-ledger houses chronicle',
-    '/order.html':'family heritage bloodline hall sovereigns factions city interface-omni',
+    '/order.html':'family heritage bloodline hall factions city interface-omni',
     '/services.html':'consultancy publishing marketing events social studio creation-studio travel',
     '/intel.html':'intelligence automation atlas cipher codex mindmap nexus pulse sigma signal news insight research prediction',
     '/govern.html':'governance roadmap ecosystem knowledge knowledge-loom maintenance control-center platform-kernel agent-operations ops architecture autonomous-insights lab design-system design-showcase design-lab',

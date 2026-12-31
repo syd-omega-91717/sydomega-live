@@ -111,7 +111,6 @@
     {t:'SOCIAL COMMUNITY',d:'Social hub posts member connections community activity',u:'/social.html',c:'PAGE'},
     {t:'SOVEREIGN AI COMMAND',d:'12 agent AI command centre sovereign intelligence',u:'/sovereign-ai.html',c:'PAGE'},
     {t:'SOVEREIGN COVENANT',d:'The founding covenant laws sovereign constitution',u:'/sovereign-covenant.html',c:'PAGE'},
-    {t:'SOVEREIGNS MEMBERS',d:'Member directory sovereign profiles community',u:'/sovereigns.html',c:'PAGE'},
     {t:'SUBSCRIPTIONS',d:'Subscription plans tier management Stripe billing',u:'/subscriptions.html',c:'PAGE'},
     {t:'TRAILERS PREVIEWS',d:'Sovereign universe trailers previews demos media',u:'/trailers.html',c:'PAGE'},
     {t:'TRAVEL GLOBAL',d:'Global presence travel system sovereign mobility',u:'/travel.html',c:'PAGE'},

@@ -4,7 +4,7 @@ import re
 import unittest
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
-DOORS = {"order": 10, "intel": 19, "govern": 16, "ascend": 19, "achieve": 17, "archive": 10}
+DOORS = {"order": 8, "intel": 19, "govern": 16, "ascend": 19, "achieve": 17, "archive": 10}
 
 
 class PictureDoors(unittest.TestCase):

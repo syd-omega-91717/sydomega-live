@@ -3,8 +3,8 @@
   "name": "Ω Page JavaScript Binding Audit",
   "status": "STATIC_SOURCE_CORRELATION_ONLY",
   "page_count": 243,
-  "control_count": 2395,
-  "direct_binding_count": 274,
+  "control_count": 2390,
+  "direct_binding_count": 273,
   "delegated_binding_count": 874,
   "missing_local_script_count": 0,
   "pages": [
@@ -14545,8 +14545,8 @@
     },
     {
       "page": "gateway.html",
-      "control_count": 2,
-      "controls_with_static_direct_bindings": 1,
+      "control_count": 1,
+      "controls_with_static_direct_bindings": 0,
       "unmatched_controls": [
         1
       ],
@@ -14561,38 +14561,18 @@
           "attributes": {},
           "type": null,
           "name": null
-        },
-        {
-          "control_id": 2,
-          "tag": "input",
-          "id": "gw-filter",
-          "classes": [],
-          "attributes": {},
-          "type": "search",
-          "name": null
         }
       ],
       "scripts": [
         "bg.js",
         "omega-analytics-init.js",
-        "omega-gateway.js",
+        "omega-door-cube.js",
         "omega-morph.js",
         "omega-speed-insights-init.js"
       ],
       "external_scripts": [],
       "missing_local_scripts": [],
-      "direct_bindings": [
-        {
-          "source": "omega-gateway.js",
-          "event": "input",
-          "selector": "gw-filter",
-          "selector_method": "getElementById",
-          "control_ids": [
-            2
-          ],
-          "binding_kind": "direct_variable"
-        }
-      ],
+      "direct_bindings": [],
       "delegated_bindings": [
         {
           "source": "bg.js",
@@ -16490,13 +16470,14 @@
     },
     {
       "page": "hall.html",
-      "control_count": 4,
+      "control_count": 5,
       "controls_with_static_direct_bindings": 0,
       "unmatched_controls": [
         1,
         2,
         3,
-        4
+        4,
+        5
       ],
       "controls": [
         {
@@ -16507,7 +16488,9 @@
             "active",
             "tab-btn"
           ],
-          "attributes": {},
+          "attributes": {
+            "data-tab": "overview"
+          },
           "type": null,
           "name": null
         },
@@ -16518,7 +16501,9 @@
           "classes": [
             "tab-btn"
           ],
-          "attributes": {},
+          "attributes": {
+            "data-tab": "roster"
+          },
           "type": null,
           "name": null
         },
@@ -16529,7 +16514,9 @@
           "classes": [
             "tab-btn"
           ],
-          "attributes": {},
+          "attributes": {
+            "data-tab": "throne"
+          },
           "type": null,
           "name": null
         },
@@ -16540,7 +16527,22 @@
           "classes": [
             "tab-btn"
           ],
-          "attributes": {},
+          "attributes": {
+            "data-tab": "elements"
+          },
+          "type": null,
+          "name": null
+        },
+        {
+          "control_id": 5,
+          "tag": "button",
+          "id": null,
+          "classes": [
+            "tab-btn"
+          ],
+          "attributes": {
+            "data-tab": "science"
+          },
           "type": null,
           "name": null
         }
@@ -28113,7 +28115,7 @@
     },
     {
       "page": "order.html",
-      "control_count": 10,
+      "control_count": 8,
       "controls_with_static_direct_bindings": 0,
       "unmatched_controls": [
         1,
@@ -28123,9 +28125,7 @@
         5,
         6,
         7,
-        8,
-        9,
-        10
+        8
       ],
       "controls": [
         {
@@ -28207,28 +28207,6 @@
         },
         {
           "control_id": 8,
-          "tag": "a",
-          "id": null,
-          "classes": [
-            "odoor"
-          ],
-          "attributes": {},
-          "type": null,
-          "name": null
-        },
-        {
-          "control_id": 9,
-          "tag": "a",
-          "id": null,
-          "classes": [
-            "odoor"
-          ],
-          "attributes": {},
-          "type": null,
-          "name": null
-        },
-        {
-          "control_id": 10,
           "tag": "a",
           "id": null,
           "classes": [
@@ -36496,56 +36474,17 @@
     },
     {
       "page": "sovereigns.html",
-      "control_count": 4,
+      "control_count": 1,
       "controls_with_static_direct_bindings": 0,
       "unmatched_controls": [
-        1,
-        2,
-        3,
-        4
+        1
       ],
       "controls": [
         {
           "control_id": 1,
-          "tag": "button",
+          "tag": "a",
           "id": null,
-          "classes": [
-            "active",
-            "tab-btn"
-          ],
-          "attributes": {},
-          "type": null,
-          "name": null
-        },
-        {
-          "control_id": 2,
-          "tag": "button",
-          "id": null,
-          "classes": [
-            "tab-btn"
-          ],
-          "attributes": {},
-          "type": null,
-          "name": null
-        },
-        {
-          "control_id": 3,
-          "tag": "button",
-          "id": null,
-          "classes": [
-            "tab-btn"
-          ],
-          "attributes": {},
-          "type": null,
-          "name": null
-        },
-        {
-          "control_id": 4,
-          "tag": "button",
-          "id": null,
-          "classes": [
-            "tab-btn"
-          ],
+          "classes": [],
           "attributes": {},
           "type": null,
           "name": null
@@ -36553,9 +36492,7 @@
       ],
       "scripts": [
         "bg.js",
-        "omega-analytics-init.js",
-        "omega-morph.js",
-        "omega-speed-insights-init.js"
+        "omega-morph.js"
       ],
       "external_scripts": [],
       "missing_local_scripts": [],

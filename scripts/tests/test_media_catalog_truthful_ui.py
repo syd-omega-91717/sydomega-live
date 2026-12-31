@@ -51,8 +51,8 @@ class MediaCatalogTruthfulUiTests(unittest.TestCase):
         tabs = re.findall(r'<button[^>]*class="mtab-btn[^"]*"[^>]*role="tab"', HTML)
         panels = re.findall(r'<div[^>]*class="mtab-panel[^"]*"[^>]*role="tabpanel"', HTML)
         self.assertIn('role="tablist"', HTML)
-        self.assertEqual(len(tabs), 4)
-        self.assertEqual(len(panels), 4)
+        self.assertEqual(len(tabs), 3)
+        self.assertEqual(len(panels), 3)
         self.assertIn("aria-selected=", HTML)
         self.assertIn("aria-controls=", HTML)
         for key in ("ArrowRight", "ArrowLeft", "Home", "End"):

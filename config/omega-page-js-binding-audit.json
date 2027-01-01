@@ -3,8 +3,8 @@
   "name": "Ω Page JavaScript Binding Audit",
   "status": "STATIC_SOURCE_CORRELATION_ONLY",
   "page_count": 243,
-  "control_count": 2386,
-  "direct_binding_count": 273,
+  "control_count": 2387,
+  "direct_binding_count": 274,
   "delegated_binding_count": 874,
   "missing_local_script_count": 0,
   "pages": [
@@ -26873,14 +26873,13 @@
     },
     {
       "page": "nutrition.html",
-      "control_count": 14,
-      "controls_with_static_direct_bindings": 0,
+      "control_count": 15,
+      "controls_with_static_direct_bindings": 1,
       "unmatched_controls": [
         1,
         2,
         3,
         4,
-        5,
         6,
         7,
         8,
@@ -26889,7 +26888,8 @@
         11,
         12,
         13,
-        14
+        14,
+        15
       ],
       "controls": [
         {
@@ -26939,6 +26939,17 @@
         },
         {
           "control_id": 5,
+          "tag": "a",
+          "id": "water-open",
+          "classes": [
+            "log-btn"
+          ],
+          "attributes": {},
+          "type": null,
+          "name": null
+        },
+        {
+          "control_id": 6,
           "tag": "input",
           "id": "off-search",
           "classes": [],
@@ -26947,7 +26958,7 @@
           "name": null
         },
         {
-          "control_id": 6,
+          "control_id": 7,
           "tag": "button",
           "id": "off-btn",
           "classes": [
@@ -26958,7 +26969,7 @@
           "name": null
         },
         {
-          "control_id": 7,
+          "control_id": 8,
           "tag": "input",
           "id": "food-name",
           "classes": [],
@@ -26967,7 +26978,7 @@
           "name": null
         },
         {
-          "control_id": 8,
+          "control_id": 9,
           "tag": "input",
           "id": "food-cal",
           "classes": [],
@@ -26976,7 +26987,7 @@
           "name": null
         },
         {
-          "control_id": 9,
+          "control_id": 10,
           "tag": "input",
           "id": "food-pro",
           "classes": [],
@@ -26985,7 +26996,7 @@
           "name": null
         },
         {
-          "control_id": 10,
+          "control_id": 11,
           "tag": "input",
           "id": "food-carb",
           "classes": [],
@@ -26994,7 +27005,7 @@
           "name": null
         },
         {
-          "control_id": 11,
+          "control_id": 12,
           "tag": "input",
           "id": "food-fat",
           "classes": [],
@@ -27003,7 +27014,7 @@
           "name": null
         },
         {
-          "control_id": 12,
+          "control_id": 13,
           "tag": "input",
           "id": "food-fiber",
           "classes": [],
@@ -27012,7 +27023,7 @@
           "name": null
         },
         {
-          "control_id": 13,
+          "control_id": 14,
           "tag": "select",
           "id": "food-meal",
           "classes": [],
@@ -27021,7 +27032,7 @@
           "name": null
         },
         {
-          "control_id": 14,
+          "control_id": 15,
           "tag": "button",
           "id": null,
           "classes": [
@@ -27037,14 +27048,24 @@
         "omega-analytics-init.js",
         "omega-canvas-hidpi.js",
         "omega-esc.js",
-        "omega-life-sync.js",
         "omega-morph.js",
         "omega-speed-insights-init.js",
         "omega-ui.js"
       ],
       "external_scripts": [],
       "missing_local_scripts": [],
-      "direct_bindings": [],
+      "direct_bindings": [
+        {
+          "source": "<inline>",
+          "event": "click",
+          "selector": "water-open",
+          "selector_method": "getElementById",
+          "control_ids": [
+            5
+          ],
+          "binding_kind": "direct_chain"
+        }
+      ],
       "delegated_bindings": [
         {
           "source": "bg.js",

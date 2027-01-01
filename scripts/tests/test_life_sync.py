@@ -27,11 +27,17 @@ class LifeSyncTest(unittest.TestCase):
         self.assertEqual((mood, other), (None, None))
 
     def test_each_tracker_saves_and_removes(self):
-        for page, kind in (('mood.html', 'mood'), ('sleep.html', 'sleep'), ('water.html', 'water'), ('nutrition.html', 'water')):
+        for page, kind in (('mood.html', 'mood'), ('sleep.html', 'sleep'), ('water.html', 'water')):
             html = text(page)
             for piece in ('src="/omega-life-sync.js"', "OmegaLifeSync.save('%s'" % kind, "OmegaLifeSync.remove('%s'" % kind,
                           'data-life-sync-status'):
                 self.assertIn(piece, html, (page, piece))
+
+    def test_nutrition_shows_water_and_does_not_log_it(self):
+        html = text('nutrition.html')
+        self.assertNotIn('OmegaLifeSync', html)
+        self.assertNotIn('water-cup', html)
+        self.assertIn('href="/water.html"', html)
 
     def test_older_browser_entries_are_never_sent_by_themselves(self):
         js = text('omega-life-sync.js')

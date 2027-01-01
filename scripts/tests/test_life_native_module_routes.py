@@ -12,13 +12,13 @@ def read(name):
 
 
 class LifeNativeModuleRoutes(unittest.TestCase):
-    def test_all_fourteen_life_panels_have_one_native_hub_route(self):
+    def test_all_fifteen_life_panels_have_one_native_hub_route(self):
         nav = read("nav.js")
         match = re.search(r"var NATIVE_PANEL_ROUTE=\{([^}]+)\}", nav)
         self.assertIsNotNone(match)
         routes = dict(re.findall(r"([a-zA-Z0-9_-]+):'([^']+)'", match.group(1)))
         expected = {"mylife", "dreams", "body", "workout", "sleep", "mood", "breath",
-                    "habits", "fasting", "gratitude", "water", "affirmations", "stoic", "rituals"}
+                    "habits", "fasting", "gratitude", "water", "nutrition", "affirmations", "stoic", "rituals"}
         self.assertEqual(set(routes), expected)
         self.assertEqual(set(routes.values()), {"life"})
         self.assertLess(nav.index("var nativeTarget=nativePanelTarget(rawHref);"),
@@ -33,16 +33,16 @@ class LifeNativeModuleRoutes(unittest.TestCase):
         panels = json.loads(match.group(1))
         keys = {row[0] for row in panels}
         expected = {"mylife", "dreams", "body", "workout", "sleep", "mood", "breath",
-                    "habits", "fasting", "gratitude", "water", "affirmations", "stoic", "rituals"}
+                    "habits", "fasting", "gratitude", "water", "nutrition", "affirmations", "stoic", "rituals"}
         self.assertEqual(keys, expected)
         self.assertIn('data-omega-panels-home="LIFE OVERVIEW"', html)
         ws = read("omega-single-page-workspaces.js")
         self.assertIn("'mylife','dreams','body'", ws)
-        self.assertIn("?'mylife dreams body workout sleep mood breath habits fasting gratitude water affirmations stoic rituals'.split(' ')", ws)
+        self.assertIn("?'mylife dreams body workout sleep mood breath habits fasting gratitude water nutrition affirmations stoic rituals'.split(' ')", ws)
         config = json.loads(read("config/omega-single-page-workspaces.json"))
         self.assertTrue(expected.issubset(set(config["workspaces"]["life"]["capabilities"])))
         bg = read("bg.js")
-        self.assertIn("life:'mylife dreams body workout sleep mood breath habits fasting gratitude water affirmations stoic rituals'", bg)
+        self.assertIn("life:'mylife dreams body workout sleep mood breath habits fasting gratitude water nutrition affirmations stoic rituals'", bg)
 
     def test_original_pages_and_private_feature_gates_remain(self):
         mylife, dreams = read("mylife.html"), read("dreams.html")

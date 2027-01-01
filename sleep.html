@@ -120,7 +120,7 @@
           <div class="form-grp">
             <label>SLEEP QUALITY (1–5)</label>
             <div class="star-row" id="starRow">
-              <span class="star" data-v="1">★</span><span class="star" data-v="2">★</span><span class="star" data-v="3">★</span><span class="star" data-v="4">★</span><span class="star" data-v="5">★</span>
+              <span class="star" data-v="1" role="button" tabindex="0" data-omega-press aria-label="Rate 1 of 5">★</span><span class="star" data-v="2" role="button" tabindex="0" data-omega-press aria-label="Rate 2 of 5">★</span><span class="star" data-v="3" role="button" tabindex="0" data-omega-press aria-label="Rate 3 of 5">★</span><span class="star" data-v="4" role="button" tabindex="0" data-omega-press aria-label="Rate 4 of 5">★</span><span class="star" data-v="5" role="button" tabindex="0" data-omega-press aria-label="Rate 5 of 5">★</span>
             </div>
           </div>
         </div>
@@ -273,18 +273,20 @@ var selectedDreamTags = new Set();
 })();
 
 document.getElementById('starRow').addEventListener('click',function(e){
-  if(e.target.classList.contains('star')){
-    starVal=+e.target.dataset.v;
+  var star=e.target.closest('.star');
+  if(star){
+    starVal=+star.dataset.v;
     document.querySelectorAll('.star').forEach(function(s){s.classList.toggle('lit',+s.dataset.v<=starVal);});
   }
 });
 document.querySelectorAll('.star').forEach(function(s){if(+s.dataset.v<=4)s.classList.add('lit');});
 
 document.getElementById('dreamTagSel').addEventListener('click',function(e){
-  if(e.target.classList.contains('dream-tag')){
-    var t=e.target.dataset.t;
-    if(selectedDreamTags.has(t)){selectedDreamTags.delete(t);e.target.classList.remove('sel');}
-    else{selectedDreamTags.add(t);e.target.classList.add('sel');}
+  var tag=e.target.closest('.dream-tag');
+  if(tag){
+    var t=tag.dataset.t;
+    if(selectedDreamTags.has(t)){selectedDreamTags.delete(t);tag.classList.remove('sel');}
+    else{selectedDreamTags.add(t);tag.classList.add('sel');}
   }
 });
 

@@ -35,9 +35,10 @@
    The cursor-reactive hotspot (--mx, --my) is already injected by bg.js.
    v3 amplifies it with a visible prismatic glow layer. */
 
+/* Zero specificity: a page that positions its own panel (absolute, fixed) must win. */
+:where(.card,.kpi,.kpi-card,.panel,.module,.tile,.widget,.modal,.drawer,[class*="card"],[class*="panel"]){position:relative}
 .card, .kpi, .kpi-card, .panel, .module, .tile, .widget, .modal, .drawer,
 [class*="card"], [class*="panel"] {
-  position: relative;
   /* Preserve v2 base, add depth layer */
   --card-depth: radial-gradient(
     circle 280px at var(--mx, 50%) var(--my, 50%),

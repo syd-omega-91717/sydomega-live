@@ -15,17 +15,6 @@
 .axis-bar-fill{height:100%;transition:width .6s ease}
 .axis-note{font-size:12px;color:var(--muted);line-height:1.5}
 .axis-row{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:16px}
-.gate-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;margin-bottom:16px}
-.gate-card{border:1px solid var(--line);background:var(--surface);padding:12px;text-align:center;position:relative}
-.gate-card.reached{border-color:rgba(201,168,76,.35);background:linear-gradient(135deg,rgba(201,168,76,.06),var(--surface))}
-.gate-card.current{border-color:var(--cyan);box-shadow:0 0 12px rgba(0,229,255,.1)}
-.gate-card.locked{opacity:.5}
-.gate-num{font-family:var(--D);font-size:20px;color:var(--gold);margin-bottom:3px}
-.gate-card.current .gate-num{color:var(--cyan)}
-.gate-name{font-family:var(--M);font-size:12px;letter-spacing:2px;color:var(--muted);margin-bottom:4px}
-.gate-thresh{font-family:var(--M);font-size:12px;color:var(--gold)}
-.gate-card.current .gate-thresh{color:var(--cyan)}
-.gate-badge{position:absolute;top:6px;right:6px;font-size:12px}
 .ev-row{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid rgba(201,168,76,.07)}
 .ev-axis{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--M);font-size:12px;font-weight:700;flex-shrink:0}
 .ev-axis.A{background:rgba(201,168,76,.12);color:var(--gold);border:1px solid rgba(201,168,76,.3)}
@@ -58,8 +47,7 @@
     <div class="kpi-card" data-reveal="fade-up"><div class="kpi-val" id="ov-tasks">—</div><div class="kpi-label">TASKS COMPLETED</div></div>
     <div class="kpi-card" data-reveal="fade-up"><div class="kpi-val" id="ov-next">—</div><div class="kpi-label">NEXT GATE AT</div></div>
   </div>
-  <div class="sechead" style="margin-top:8px">12 GATES OF ASCENT</div>
-  <div class="gate-grid" id="gate-grid"></div>
+  <p style="margin-top:12px"><a class="btn btn-gold" href="/phases.html">SEE ALL TWELVE GATES &rarr;</a></p>
 </div>
 
 <div class="tab-panel" id="tab-axes">
@@ -120,20 +108,6 @@ function setTab(name){
   document.querySelectorAll('.tab-btn').forEach(function(b,i){b.classList.toggle('active',['overview','axes','events','science'][i]===name);});
   document.querySelectorAll('.tab-panel').forEach(function(p){p.classList.toggle('active',p.id==='tab-'+name);});
 }
-function renderGates(auth){
-  var gIdx=THRESHOLDS.findIndex(function(t){return auth<t;});if(gIdx<0)gIdx=12;
-  document.getElementById('gate-grid').innerHTML=THRESHOLDS.map(function(t,i){
-    var reached=auth>=t;
-    var current=i===gIdx-1||(gIdx===0&&i===0)||(gIdx===12&&i===11);
-    var cls='gate-card card'+(reached?' reached':'')+(current?' current':'')+(!reached&&!current?' locked':'');
-    return'<div class="'+cls+'">'
-      +(current?'<div class="gate-badge">&#9654;</div>':'')
-      +'<div class="gate-num">'+(i+1)+'</div>'
-      +'<div class="gate-name">'+GNAMES[i]+'</div>'
-      +'<div class="gate-thresh">'+t.toFixed(2)+' AUTH</div>'
-      +'</div>';
-  }).join('');
-}
 function renderAxes(a,b,c){
   function fmtA(v){return Number(v).toFixed(3);}
   function pct(v){return Math.min(100,Math.round((v/9)*100))+'%';}
@@ -178,7 +152,6 @@ async function boot(){
   document.getElementById('ov-auth').textContent=auth.toFixed(4);
   document.getElementById('ov-gate').textContent=gateName+' ('+(gIdx>0?gIdx:1)+'/12)';
   document.getElementById('ov-next').textContent=gIdx<12?nextThresh.toFixed(2)+' AUTH':'APEX';
-  renderGates(auth);
   renderAxes(a,b,c);
   try{
     var{count}=await sb.from('task_completions').select('id',{count:'exact',head:true}).eq('user_id',u.id);

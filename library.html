@@ -347,7 +347,7 @@ function renderCurated(){
         <div style="font-family:var(--M);font-size:12px;letter-spacing:1px;color:rgba(138,134,118,.6);margin-bottom:4px">${b.author} · ${b.year} · <em>${b.cat}</em></div>
         <div style="font-family:var(--M);font-size:12px;letter-spacing:.8px;color:rgba(138,134,118,.5);line-height:1.6">${b.why}</div>
       </div>
-      <button class="add-btn" onclick="addToShelf({key:'curated-${i}',title:'${b.title.replace(/'/g,'&#39;')}',author:'${b.author.replace(/'/g,'&#39;')}',year:'${b.year}',cover:'',source:'curated'})">+ ADD</button>
+      <button class="add-btn" onclick="addToShelf(${JSON.stringify({key:'curated-'+i,title:b.title,author:b.author,year:b.year,cover:'',source:'curated'}).replace(/&/g,'&amp;').replace(/"/g,'&quot;')})">+ ADD</button>
     </div>`).join('');
 }
 

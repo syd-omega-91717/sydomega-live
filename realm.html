@@ -21,7 +21,7 @@
 .realm-stat{display:flex;justify-content:space-between;margin-bottom:4px}
 .realm-stat .k{font-size:12px;letter-spacing:1px;color:var(--muted)}
 .realm-stat .v{font-size:12px;color:var(--ink);font-weight:700}
-.realm-elems{bottom:12px;left:50%;transform:translateX(-50%);display:flex;gap:8px;flex-wrap:wrap;justify-content:center;max-width:90vw}
+.realm-elems{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);display:flex;gap:8px;flex-wrap:wrap;justify-content:center;max-width:90vw}
 .realm-elem-btn{font-size:12px;letter-spacing:1.5px;padding:5px 10px;border:1px solid rgba(201,168,76,.2);background:rgba(10,10,15,.85);color:var(--muted);cursor:pointer;transition:.18s;pointer-events:all}
 .realm-elem-btn:hover,.realm-elem-btn.active{border-color:var(--solar);color:var(--solar);background:rgba(201,168,76,.08)}
 .realm-info{top:12px;right:12px;width:clamp(150px,17vw,190px)}
@@ -41,6 +41,15 @@
 .elem-sigil-big{font-size:28px;margin-bottom:6px}
 .elem-card-name{font-family:var(--D);font-size:var(--fs-2,14px);color:var(--ec,var(--gold));margin-bottom:4px}
 .elem-card-desc{font-size:12px;color:var(--muted);line-height:1.6}
+/* Phone: the panels cannot float over the sphere without covering each other, so they stack under it. */
+@media(max-width:700px){
+  .realm-wrap{flex-direction:column;overflow:visible}
+  .realm-wrap #realm-canvas{height:340px;flex:none}
+  .realm-wrap .realm-hud{position:static;height:auto;display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:8px}
+  .realm-wrap .realm-panel,.realm-wrap .realm-elems{position:static;width:auto;max-width:none;transform:none}
+  .realm-wrap .realm-elems{grid-column:1/-1;order:-1;pointer-events:auto}
+  .realm-wrap .realm-hints{grid-column:1/-1}
+}
 </style>
 </head>
 <body>

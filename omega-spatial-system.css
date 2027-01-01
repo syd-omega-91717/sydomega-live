@@ -51,7 +51,9 @@ html[data-omega-visual="active"] body::before{content:"";position:fixed;inset:0;
 
 /* Existing cards/panels gain physical depth without taking ownership of
    their transform animations. */
-.omega-cinematic :where(.card,.kpi,.kpi-card,.panel,.module,.module-card,.tile,.section-card,.glass,.omega-depth-card){position:relative;transform-style:flat;isolation:isolate;box-shadow:0 1px 0 rgba(255,255,255,.045) inset,0 var(--omega-spatial-depth) 42px rgba(0,0,0,.20),0 0 0 1px rgba(201,168,76,.025)}
+/* Zero specificity: a page that positions its own panel (absolute, fixed) must win. */
+:where(.omega-cinematic) :where(.card,.kpi,.kpi-card,.panel,.module,.module-card,.tile,.section-card,.glass,.omega-depth-card){position:relative}
+.omega-cinematic :where(.card,.kpi,.kpi-card,.panel,.module,.module-card,.tile,.section-card,.glass,.omega-depth-card){transform-style:flat;isolation:isolate;box-shadow:0 1px 0 rgba(255,255,255,.045) inset,0 var(--omega-spatial-depth) 42px rgba(0,0,0,.20),0 0 0 1px rgba(201,168,76,.025)}
 .omega-cinematic :where(.card,.kpi,.kpi-card,.panel,.module,.module-card,.tile,.section-card,.glass,.omega-depth-card)::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:-1;transform:translateZ(-10px) scale(.985);background:linear-gradient(145deg,rgba(201,168,76,.055),transparent 34%,rgba(0,229,255,.028));filter:blur(1px);opacity:.8}
 .omega-cinematic :where(.card,.kpi,.kpi-card,.panel,.module,.module-card,.tile,.section-card,.glass,.omega-depth-card):hover{box-shadow:0 2px 0 rgba(255,255,255,.065) inset,0 24px 58px rgba(0,0,0,.28),0 0 32px var(--omega-spatial-glow)}
 

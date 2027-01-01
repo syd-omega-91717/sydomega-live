@@ -54,7 +54,14 @@ function pick(lines) {
 }
 
 const root = typeof window !== 'undefined' ? window : null;
-if (root) root.OmegaLifeToday = { build: build, pick: pick };
+/* firstStep(profile, done) -> 'name' | 'task' | null. A new member's next step, from their own rows only: no name yet, then no
+   completed task yet. An unknown count (a failed read) claims nothing, and the owner is never shown it. Pure, no DOM. */
+function firstStep(profile, done) {
+  if (!profile || profile.is_owner) return null;
+  if (!String(profile.display_name || '').trim()) return 'name';
+  return done === 0 ? 'task' : null;
+}
+if (root) root.OmegaLifeToday = { build: build, pick: pick, firstStep: firstStep };
 if (!root || typeof document === 'undefined') return;
 
 function el(tag, cls, text) { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; }
@@ -77,6 +84,44 @@ function card(line, hasRows) {
   c.hidden = false;
   raise(c, Boolean(line) && line.rank < 4);
 }
+/* The same card carries the first steps. Something of the member's own that is due still comes first. */
+let me = null; // { client, id, profile, done }
+function first(line) {
+  const c = document.getElementById('dtn-card');
+  const t = document.getElementById('dtn-text'), a = document.getElementById('dtn-go'), k = document.getElementById('dtn-kicker');
+  if (!c || !t || !a || !k) return;
+  const old = document.getElementById('dtn-name'); if (old) old.remove();
+  a.hidden = false;
+  const step = me && firstStep(me.profile, me.done);
+  if (!step || (line && line.rank < 4)) return;
+  c.dataset.kind = 'first';
+  k.textContent = tr('ltd_first_k', 'First steps');
+  if (step === 'task') {
+    t.textContent = tr('ltd_first_task', 'Complete your first task. It starts your score.');
+    a.href = '/gaming.html'; a.textContent = tr('ltd_first_go', 'Choose a task');
+  } else {
+    t.textContent = tr('ltd_first_name', 'What should we call you?');
+    a.hidden = true;
+    const f = el('form', 'dtn-name'); f.id = 'dtn-name';
+    const input = el('input'); input.type = 'text'; input.required = true; input.maxLength = 40; input.autocomplete = 'nickname';
+    input.setAttribute('aria-label', t.textContent);
+    const save = el('button', 'btn btn-fill', tr('ltd_first_save', 'Save name')); save.type = 'submit';
+    const note = el('span', 'dtn-note'); note.setAttribute('role', 'status');
+    f.append(input, save, note);
+    f.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const name = input.value.trim(); if (!name) return;
+      save.disabled = true;
+      const res = await me.client.from('profiles').update({ display_name: name }).eq('id', me.id).select('id');
+      save.disabled = false;
+      if (res.error || !res.data || !res.data.length) { note.textContent = tr('ltd_first_err', 'Could not save your name. Please try again.'); return; }
+      me.profile.display_name = name;
+      if (me.redraw) me.redraw();
+    });
+    c.appendChild(f);
+  }
+  c.hidden = false;
+}
 /* Something of the member's own is due: a one-line strip above the Sky, not a card a screen and a half down.
    omega-calm-home.js mounts the Sky after an urgent card when it runs second; this moves the card when it runs first. */
 function raise(c, urgent) {
@@ -92,22 +137,28 @@ async function run() {
   if (!c || typeof c.from !== 'function') return;
   const { data: sess } = await c.auth.getSession();
   if (!sess || !sess.session) return;
-  const [g, i, d, p] = await Promise.all([
+  const uid = sess.session.user.id;
+  const [pr, tc, g, i, d, p] = await Promise.all([
+    c.from('profiles').select('display_name,is_owner').eq('id', uid).maybeSingle(),
+    c.from('task_completions').select('id', { count: 'exact', head: true }).eq('user_id', uid),
     c.from('member_goals').select('title,status,target_date'),
     c.from('member_profile_items').select('title,status,review_on'),
     c.from('member_daily_entries').select('entry_date'),
     c.from('member_people').select('first_name,last_contact_on,keep_in_touch_days')
   ]);
+  me = { client: c, id: uid, profile: pr.error ? null : pr.data, done: tc.error ? null : tc.count };
   // a failed read hides that source only; if every read failed the panel stays hidden rather than claiming "nothing to do"
-  if (g.error && i.error && d.error && p.error) return;
+  if (g.error && i.error && d.error && p.error) { first(null); return; }
   const rows = [g.error ? [] : g.data, i.error ? [] : i.data, d.error ? [] : d.data, p.error ? [] : p.data];
-  draw(box, panel, rows);
-  document.addEventListener('omega:lang', () => draw(box, panel, rows));
+  me.redraw = () => draw(box, panel, rows);
+  me.redraw();
+  document.addEventListener('omega:lang', me.redraw);
 }
 function draw(box, panel, rows) {
   const r = build(rows[0], rows[1], rows[2], rows[3], new Date());
   const top = pick(r.lines);
   card(top, r.total > 0);
+  first(top);
   if (!r.total) return;
   r.lines = r.lines.filter((l) => l !== top); // the card already says it; the list below holds the rest
   while (box.firstChild) box.removeChild(box.firstChild);

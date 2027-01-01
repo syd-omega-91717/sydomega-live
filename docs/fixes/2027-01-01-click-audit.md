@@ -25,3 +25,9 @@ checking about 9,000 controls: roughly 905 findings on the first pass.
 
 Left as they are: two canvas maps (`ecosystem`, the galactic game) are pointer-only drawings with no button role.
 Not checked: whether the live database returns rows behind each control; the member in this audit is a stub.
+
+## First steps card
+
+The dashboard's existing "Do this now" card now shows a new member their next step: set a name, then complete a first
+task. No screen let a member set `display_name`, although the column grant allows it. Anything of the member's own that
+is due still comes first; a failed read or an owner account shows no step.

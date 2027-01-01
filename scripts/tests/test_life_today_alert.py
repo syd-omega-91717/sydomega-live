@@ -28,6 +28,15 @@ class LifeTodayAlert(unittest.TestCase):
             have = json.loads(pack.read_text(encoding="utf-8"))
             self.assertEqual(sorted(KEYS - set(have.get("strings", have))), [], pack.name)
 
+    def test_first_steps_come_from_the_members_own_rows(self):
+        run = RUN.split("const goals")[0] + """
+const f = window.OmegaLifeToday.firstStep;
+console.log(JSON.stringify([f({display_name: ' '}, 0), f({display_name: 'A'}, 0), f({display_name: 'A'}, 3),
+  f({display_name: 'A'}, null), f({is_owner: true}, 0), f(null, 0)]));
+"""
+        out = subprocess.run(["node", "-e", run, str(ROOT / "omega-life-today.js")], capture_output=True, text=True, check=True)
+        self.assertEqual(json.loads(out.stdout), ["name", "task", None, None, None, None])
+
     def test_both_load_orders_put_an_urgent_card_above_the_sky(self):
         today = (ROOT / "omega-life-today.js").read_text(encoding="utf-8")
         home = (ROOT / "omega-calm-home.js").read_text(encoding="utf-8")

@@ -13,12 +13,6 @@
 .macro-label{font-family:var(--M);font-size:12px;letter-spacing:2px;color:var(--muted)}
 .macro-val{font-family:var(--M);font-size:12px;letter-spacing:1px;color:rgba(201,168,76,.7)}
 .water-track{border:1px solid rgba(201,168,76,.12);border-radius:2px;padding:20px;margin-bottom:20px}
-.water-cups{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
-.water-cup{width:38px;height:46px;border:1.5px solid rgba(201,168,76,.2);border-radius:0 0 6px 6px;cursor:pointer;transition:.12s;background:rgba(201,168,76,.03);position:relative;overflow:hidden}
-.water-cup.filled{background:rgba(100,160,220,.2);border-color:rgba(100,160,220,.4)}
-.water-cup::after{content:'▽';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-size:14px;opacity:.4}
-.water-cup.filled::after{opacity:1}
-.water-cup:hover{border-color:rgba(201,168,76,.5)}
 .water-label{font-family:var(--M);font-size:12px;letter-spacing:1.5px;color:var(--muted)}
 .water-count{font-family:var(--M);font-size:28px;letter-spacing:2px;color:rgba(100,160,220,.7)}
 .log-form{border:1px solid rgba(201,168,76,.1);border-radius:2px;padding:16px;margin-bottom:20px}
@@ -90,16 +84,13 @@
         <div class="ds-box kpi" data-reveal="depth-in"><div class="dv" id="ds-fiber">0g</div><div class="dl">FIBER</div><div class="dt">/25g+</div></div>
       </div>
 
-      <!-- Hydration -->
+      <!-- Hydration: the total only; water.html is where it is logged -->
       <div class="water-track">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
           <div style="font-family:var(--M);font-size:12px;letter-spacing:2px;color:var(--gold,#C9A84C)">▽ HYDRATION PROTOCOL</div>
-          <div><span class="water-count" id="water-count">0</span><span class="water-label"> / 8 GLASSES</span></div>
+          <div><span class="water-count" id="water-count">0</span><span class="water-label" id="water-goal"></span></div>
         </div>
-        <div class="water-cups" id="water-cups"></div><div data-life-sync-status role="status" style="font-family:var(--M);font-size:12px;letter-spacing:1px;margin-top:8px;min-height:1em"></div>
-        <div style="font-family:var(--M);font-size:12px;letter-spacing:1px;color:var(--muted);margin-top:8px">
-          TARGET: 8 × 250ml = 2L · CLICK EACH CUP TO TRACK
-        </div>
+        <a class="log-btn" id="water-open" href="/water.html" style="display:inline-block;text-decoration:none">LOG WATER →</a>
       </div>
 
       <!-- Quick add -->
@@ -223,7 +214,6 @@
 
 <script src="omega-ui.js"></script>
 <script src="/omega-esc.js"></script>
-<script src="/omega-life-sync.js"></script>
 <script type="module">
 var escOFF = (window.OmegaEsc && OmegaEsc.esc) || (() => '');
 const LOG_KEY   = 'omega_nutrition_log';
@@ -261,9 +251,9 @@ function migrateLegacyWater(){
   localStorage.removeItem(LEGACY_WATER_KEY);
 }
 migrateLegacyWater();
-/* Day -> cups, derived from the shared ml log. */
-function getWater(){ const out={}; waterLogs().forEach(l=>{const k=String(l.ts).slice(0,10);out[k]=(out[k]||0)+(Number(l.ml)||0);});
-  Object.keys(out).forEach(k=>{out[k]=Math.round(out[k]/CUP_ML);}); return out; }
+/* Today's water from the shared log, against the goal the water tab holds. */
+function todayLitres(){ const ml=waterLogs().filter(l=>String(l.ts).slice(0,10)===todayKey()).reduce((a,l)=>a+(Number(l.ml)||0),0); return +(ml/1000).toFixed(2); }
+function goalLitres(){ return (parseInt(localStorage.getItem('omega_water_goal'),10)||2500)/1000; }
 
 function getTodayEntries(){
   const log=getLog();
@@ -400,32 +390,14 @@ function renderSummary(){
 
 /* ── Water ── */
 function renderWater(){
-  const water=getWater();
-  const count=water[todayKey()]||0;
-  document.getElementById('water-count').textContent=count;
-  document.getElementById('water-cups').innerHTML=Array.from({length:8},(_,i)=>
-    `<div class="water-cup ${i<count?'filled':''}" onclick="toggleCup(${i})" aria-label="Set water intake to ${i+1} cup${i?'s':''}" aria-pressed="${i<count}"></div>`).join('');
+  document.getElementById('water-count').textContent=todayLitres();
+  document.getElementById('water-goal').textContent=' / '+goalLitres()+' L';
 }
-function toggleCup(i){
-  const key=todayKey();
-  const current=getWater()[key]||0;
-  const wantMl=(i<current?i:i+1)*CUP_ML;
-  /* Edit today's entries in the shared log: drop the newest until at or
-     under the target, then add the difference as one entry. */
-  let logs=waterLogs();
-  const todayMl=()=>logs.filter(l=>String(l.ts).slice(0,10)===key).reduce((a,l)=>a+(Number(l.ml)||0),0);
-  while(todayMl()>wantMl){
-    let idx=-1; logs.forEach((l,j)=>{ if(String(l.ts).slice(0,10)===key&&(idx<0||l.ts>=logs[idx].ts)) idx=j; });
-    if(idx<0) break; const gone=logs.splice(idx,1)[0];
-    if(window.OmegaLifeSync)window.OmegaLifeSync.remove('water',gone.id||gone.ts);
-  }
-  const gap=wantMl-todayMl();
-  if(gap>0){const entry={id:Date.now(),ts:new Date().toISOString(),ml:gap};logs.push(entry);
-    if(window.OmegaLifeSync)window.OmegaLifeSync.save('water',entry);}
-  localStorage.setItem(WATER_KEY,JSON.stringify(logs));
-  renderWater();
-}
-window.toggleCup=toggleCup;
+document.getElementById('water-open').addEventListener('click',function(e){
+  /* Inside Life, open the water tab in place. */
+  const host=document.getElementById('life-tools');
+  if(host&&host.__omegaPanels){ e.preventDefault(); location.hash='water'; }
+});
 
 /* ── Today's log ── */
 function renderTodayLog(){
@@ -475,11 +447,16 @@ function renderTrends(){
   drawLineChart('cal-chart',calData,labels,'rgba(201,168,76,.6)',TARGETS.cal);
   drawLineChart('pro-chart',proData,labels,'rgba(100,220,160,.6)',TARGETS.pro);
 
-  const avgCal=Math.round(calData.reduce((a,b)=>a+b,0)/days);
-  const avgPro=Math.round(proData.reduce((a,b)=>a+b,0)/days);
+  /* A day with nothing logged is unknown, not zero: average the logged days only. */
+  const logged=Object.keys(log).filter(k=>log[k].length>0);
+  const recent=[];
+  for(let i=0;i<days;i++){ const d=new Date(today);d.setDate(today.getDate()-i); const k=d.toISOString().slice(0,10); if(logged.includes(k)) recent.push(getDayTotals(log[k])); }
+  const avg=f=>recent.length?Math.round(recent.reduce((a,t)=>a+t[f],0)/recent.length):null;
+  const avgCal=avg('cal')??'—';
+  const avgPro=recent.length?avg('pro')+'g':'—';
   document.getElementById('trend-averages').innerHTML=`
     <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px">
-      ${[{l:'AVG CALORIES',v:avgCal,t:TARGETS.cal},{l:'AVG PROTEIN',v:avgPro+'g',t:TARGETS.pro+'g'},{l:'HYDRATION',v:(getWater()[todayKey()]||0)+'/8',t:'2L'},{l:'LOGGING DAYS',v:Object.keys(log).filter(k=>log[k].length>0).length,t:''}].map(s=>`
+      ${[{l:'CALORIES / LOGGED DAY',v:avgCal},{l:'PROTEIN / LOGGED DAY',v:avgPro},{l:'WATER TODAY',v:todayLitres()+' L'},{l:'LOGGING DAYS',v:logged.length}].map(s=>`
         <div style="border:1px solid rgba(201,168,76,.1);border-radius:2px;padding:12px;text-align:center">
           <div style="font-family:var(--M);font-size:var(--fs-4,20px);color:var(--gold)">${s.v}</div>
           <div style="font-family:var(--M);font-size:12px;letter-spacing:1.5px;color:var(--muted);margin-top:3px">${s.l}</div>

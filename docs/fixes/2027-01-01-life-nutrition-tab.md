@@ -9,4 +9,6 @@ tabs of `life.html`; only nutrition was missing, so no new page was made.
   four trackers' science tabs. It has one home, `evolution.html`.
 - Measured in Chromium at 1280 and 390 wide (stubbed Supabase): no page errors, no horizontal overflow;
   logging a food writes the same storage key as on the standalone page.
-- Left open: nutrition's water cups still show the same water log as the water tab.
+- Nutrition's water cups are removed: water is logged on the water tab only. Nutrition shows today's
+  litres against the water tab's goal (the cups assumed 2 L, the water tab defaults to 2.5 L).
+- Nutrition's 7-day averages divided by 7 however few days were logged; now by logged days.

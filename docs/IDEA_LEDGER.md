@@ -13,11 +13,11 @@ production serves it.
 | NEEDS_DECISION | 16 |
 | PROPOSED | 15 |
 | PARTIAL | 62 |
-| OPEN_GAP | 38 |
+| OPEN_GAP | 37 |
 | DORMANT | 1 |
 | SHIPPED | 47 |
 | DECIDED | 42 |
-| CLOSED | 27 |
+| CLOSED | 28 |
 | SUPERSEDED | 1 |
 | RND_OR_LORE | 175 |
 | REJECTED | 118 |
@@ -135,7 +135,7 @@ works this list top-down: it builds one LOW-RISK `PROPOSED` item per run and re-
 | I17 | IDEA_INTAKE.md | Let text areas grow with what the member writes (field-sizing: content) | opt-in shipped, not global. The global form in the original plan was built and measured on 2026-11-16 and rejected: across the 37 pages wit… |
 | I19 | IDEA_INTAKE.md | Member-collapsible panels as the real density control | built 2026-11-30 on the dashboard only: omega-collapse.js (:65 enhance adds a labelled aria-expanded button to a panel heading; :36 hides e… |
 
-### OPEN_GAP (38)
+### OPEN_GAP (37)
 
 | id | source | idea | evidence |
 |---|---|---|---|
@@ -151,7 +151,6 @@ works this list top-down: it builds one LOW-RISK `PROPOSED` item per run and re-
 | G17 | GAP_ANALYSIS.md S | eight personal identity values of the owner stayed in the git history of a public repository after the page w… | GAP_ANALYSIS.md section S |
 | G19 | GAP_ANALYSIS.md S | the canon holds two 12-rung ladders whose names collide: earned gates and priced tiers. | GAP_ANALYSIS.md section S |
 | G20 | GAP_ANALYSIS.md S | the Supabase connector in this environment is authorized for the wrong organisation, so no live check or appl… | GAP_ANALYSIS.md section S |
-| G21 | GAP_ANALYSIS.md S | members can write their own exam results, and a replay of the repo's migrations lets them forge certificates.… | GAP_ANALYSIS.md section S |
 | G22 | GAP_ANALYSIS.md S | any signed-in member can fill their own matrix and mint sovereign points by calling `advance_matrix(p_track,… | GAP_ANALYSIS.md section S |
 | G23 | GAP_ANALYSIS.md S | the owner's rule "nothing is visible without prior approval" does not hold for Studios text, and cannot hold… | GAP_ANALYSIS.md section S |
 | G25 | GAP_ANALYSIS.md S | no page-usage data since the Cloudflare cutover. Vercel Analytics recorded 3 to 9 visitors a day | GAP_ANALYSIS.md section S |
@@ -283,7 +282,7 @@ works this list top-down: it builds one LOW-RISK `PROPOSED` item per run and re-
 | B-MISSING | 999 blueprint | 608 declared point numbers that the source text does not contain | the owner re-supplied the full blueprint text on 2026-10-12; it is the same 1,231-line source indexed 2026-10-04 and numbers 391 unique points (+8 repeated numbers, +14 appendix Nodes). The other 608 numbers do not occur in it, so they are not extracted and will not be invented. |
 | I03 | IDEA_INTAKE.md | Extract the 608 unextracted 999-blueprint points | the owner re-supplied the full text 2026-10-12; it is the same source and does not contain those numbers, so none are invented (scripts/blu… |
 
-### CLOSED (27)
+### CLOSED (28)
 
 | id | source | idea | evidence |
 |---|---|---|---|
@@ -295,6 +294,7 @@ works this list top-down: it builds one LOW-RISK `PROPOSED` item per run and re-
 | G13 | GAP_ANALYSIS.md S | `life.html`'s mana did not measure the member: two of its five components read a platform-wide table, through… | GAP_ANALYSIS.md section S |
 | G16 | GAP_ANALYSIS.md S | `advertising.html` no longer sells "104,976-NODE REACH". Checked on `main` at `c618336`: the KPI reads `AUDIE… | GAP_ANALYSIS.md section S |
 | G18 | GAP_ANALYSIS.md S | the identity-document pages no longer contradict each other or overstate readiness. `kyc.html:114` already re… | GAP_ANALYSIS.md section S |
+| G21 | GAP_ANALYSIS.md S | members can no longer write exam results. `authenticated` has SELECT only on `exam_results` and no EXECUTE on… | GAP_ANALYSIS.md section S |
 | G24 | GAP_ANALYSIS.md S | the five pages the menu links no longer lack a dock. `ad-network`, `control-plane`, `creator`, `project-studi… | GAP_ANALYSIS.md section S |
 | G26 | GAP_ANALYSIS.md S | provider migration ledger and D1 financial retention schema reconciled; erasure remains dormant. | GAP_ANALYSIS.md section S |
 | G36 | GAP_ANALYSIS.md S | was: `omega_platform_events.event_id` is NOT NULL with no default live. 7 rows, | GAP_ANALYSIS.md section S |

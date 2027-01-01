@@ -39,8 +39,8 @@ class SupabaseLiveReconciliation(unittest.TestCase):
         migration_count = len(list((ROOT / "supabase/migrations").glob("*.sql")))
         inventory = MANIFEST["migration_inventory"]
         self.assertEqual(migration_count, inventory["repository_migration_count"])
-        self.assertEqual(inventory["repository_migration_count"], 451)
-        self.assertEqual(inventory["provider_applied_migration_count"], 451)
+        self.assertEqual(inventory["repository_migration_count"], 452)
+        self.assertEqual(inventory["provider_applied_migration_count"], 452)
         self.assertEqual(inventory["repository_only_versions"], [])
         self.assertEqual(inventory["provider_only_versions"], [])
         self.assertEqual(inventory["status"], "EXACT_PARITY")

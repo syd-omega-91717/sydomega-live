@@ -319,8 +319,9 @@ body::before{
 }
 
 /* Machined corner light. Pure paint; no geometry movement. */
+/* Zero specificity: a page that positions its own panel (absolute, fixed) must win. */
+:where(.card,.kpi,.kpi-card,.panel,.module,.tile,.widget){position:relative}
 .card,.kpi,.kpi-card,.panel,.module,.tile,.widget{
-  position:relative;
   overflow:hidden;
 }
 .card::after,.kpi::after,.kpi-card::after,.panel::after,.module::after,.tile::after,.widget::after{

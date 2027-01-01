@@ -33,8 +33,9 @@
 
    WHAT IT DOES NOT DO
 
-   It does not invent interactivity. It only makes elements that ALREADY
-   declare an onclick handler reachable by the keyboard. An element that is
+   It does not invent interactivity. It only makes elements that ALREADY have
+   a click handler reachable by the keyboard: an onclick attribute, or one of
+   the LISTENED selectors below, whose handler is attached from script. An element that is
    already operable -- a native control, or a div someone gave both tabindex
    and a key handler -- is left completely alone.
 
@@ -54,6 +55,17 @@
      merely runs script is a button. The distinction is not cosmetic -- it sets
      what a screen reader announces and which keys are expected to activate it
      (ARIA: link = Enter only, button = Enter and Space). */
+  /* Click targets wired with addEventListener, which no attribute reveals.
+     Found by clicking every control on every page (2026-12-31). Each also has
+     to show a pointer cursor, so a look-alike with no handler is not picked up. */
+  var LISTENED = '#on-back,#on-logout,#omega-guardian-badge,div.mtab-btn,div.tab-btn,div.ag-card,' +
+    'div.agent-card,div.agent-header,div.domain-card,div.elem-card,div.tech-card,div.mode-card,' +
+    'div.ex-card,span.cat-chip,span.ci-tag,div.chip,div.mood-btn,div[data-lattice],g.onm-node';
+
+  /* A backdrop that closes only when clicked itself is not a control. Giving it
+     role=button also made it match button styling, which showed a closed dialog. */
+  var BACKDROP = /event\.target\s*={2,3}\s*this/;
+
   var NAVIGATES = /location\s*\.\s*(href|assign|replace)|location\s*=|window\s*\.\s*open/;
 
   function alreadyOperable(el) {
@@ -81,7 +93,7 @@
 
   function upgrade(root) {
     var nodes;
-    try { nodes = (root || document).querySelectorAll('[onclick]'); }
+    try { nodes = (root || document).querySelectorAll('[onclick],' + LISTENED); }
     catch (e) { return 0; }
     var n = 0;
     for (var i = 0; i < nodes.length; i++) {
@@ -89,11 +101,16 @@
       if (NATIVE[el.tagName]) continue;
       if (el.hasAttribute('data-omega-kb')) continue;   /* already handled */
       if (alreadyOperable(el)) continue;                /* author did it properly */
+      var code = el.getAttribute('onclick');
+      if (code === null) {
+        if (el.hasAttribute('role') || el.hasAttribute('tabindex')) continue;
+        if (el.id !== 'omega-guardian-badge' && getComputedStyle(el).cursor !== 'pointer') continue;
+      } else if (BACKDROP.test(code)) continue;
 
       el.setAttribute('data-omega-kb', '1');
       if (el.getAttribute('tabindex') === null) el.setAttribute('tabindex', '0');
       if (!el.getAttribute('role')) {
-        el.setAttribute('role', NAVIGATES.test(el.getAttribute('onclick') || '') ? 'link' : 'button');
+        el.setAttribute('role', NAVIGATES.test(code || '') ? 'link' : 'button');
       }
       /* A control with no accessible name is announced as just "link" or
          "button". Fall back to title, which this estate uses widely, before

@@ -370,7 +370,7 @@ function renderResults(items,grid){
 
   grid.querySelectorAll('.art-card').forEach(function(card){
     card.addEventListener('click',function(e){
-      if(e.target.classList.contains('ac-bookmark'))return;
+      if(e.target.closest('.ac-bookmark'))return;
       var item=grid._items[parseInt(this.dataset.idx)];
       if(item)openModal(item);
     });

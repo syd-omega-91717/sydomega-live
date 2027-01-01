@@ -522,8 +522,8 @@ function buildMemberCards(rows){
     c.innerHTML='<div class="mc-rel">'+esc((m.relation||'FAMILY').toUpperCase())+'</div><div class="mc-name">'+esc(m.name)+'</div><div class="mc-sign">'+esc(m.sign||'SIGN NOT SET')+'</div><div class="mc-actions"><button class="mc-btn mc-heir-btn">'+((m.is_heir?'REMOVE SUCCESSOR LABEL':'MARK SUCCESSOR LABEL'))+'</button><button class="mc-btn mc-del">REMOVE</button></div>';
     const heirBtn=c.querySelector('.mc-heir-btn');heirBtn.dataset.id=m.id;heirBtn.dataset.heir=m.is_heir?1:0;
     const delBtn=c.querySelector('.mc-del');delBtn.dataset.id=m.id;
-    heirBtn.addEventListener('click',async e=>{const id=e.target.dataset.id;const h=e.target.dataset.heir==='1';let err=null;if(!h){err=(await sb.from('family_nodes').update({is_heir:false}).eq('user_id',uid)).error;if(!err)err=(await sb.from('family_nodes').update({is_heir:true}).eq('id',id).eq('user_id',uid)).error;}else{err=(await sb.from('family_nodes').update({is_heir:false}).eq('id',id).eq('user_id',uid)).error;}if(err)alert('Could not update the personal successor label. Try again.');boot();});
-    delBtn.addEventListener('click',async e=>{if(confirm('Remove node?')){const{error}=await sb.from('family_nodes').delete().eq('id',e.target.dataset.id).eq('user_id',uid);if(error)alert('Could not remove node. Try again.');boot();}});
+    heirBtn.addEventListener('click',async e=>{const id=e.currentTarget.dataset.id;const h=e.currentTarget.dataset.heir==='1';let err=null;if(!h){err=(await sb.from('family_nodes').update({is_heir:false}).eq('user_id',uid)).error;if(!err)err=(await sb.from('family_nodes').update({is_heir:true}).eq('id',id).eq('user_id',uid)).error;}else{err=(await sb.from('family_nodes').update({is_heir:false}).eq('id',id).eq('user_id',uid)).error;}if(err)alert('Could not update the personal successor label. Try again.');boot();});
+    delBtn.addEventListener('click',async e=>{const delId=e.currentTarget.dataset.id;if(confirm('Remove node?')){const{error}=await sb.from('family_nodes').delete().eq('id',delId).eq('user_id',uid);if(error)alert('Could not remove node. Try again.');boot();}});
     g.appendChild(c);
   });
 }

@@ -216,18 +216,16 @@
     });
   }
 
-  /* ── AUTO-MARK ALL LIVING OBJECTS ─────────────────────────────── */
+  /* ── MARK LIVING OBJECTS ──────────────────────────────────────── */
+  /* Only an element that names a registered object with a destination becomes interactive.
+     A stat tile or card without one keeps no pointer, tab stop or popup. */
   function markLivingObjects(){
-    var selectors=['.kpi','.agent-card','.module-card','.tier-card','.policy-card','.risk-card','.tech-card','.horizon-card','.gate-card','.math-card','.slo-card','.ev-row:not(.ev-head)'];
-    selectors.forEach(function(sel){
-      document.querySelectorAll(sel).forEach(function(el){
-        if(!el.dataset.living){
-          var id=el.id||el.querySelector('[id]')?.id||sel.replace('.','');
-          el.dataset.living=id;
-          el.classList.add('data-living');
-        }
-        attach(el);
-      });
+    document.querySelectorAll('[data-living]').forEach(function(el){
+      var obj=OBJECTS[el.dataset.living];
+      if(!obj||!obj.page||el.dataset.oaAttached) return;
+      attach(el);
+      if(!el.matches('a,button')&&!el.getAttribute('role')) el.setAttribute('role','link');
+      if(!el.matches('a[href],[data-nav-action],[onclick]')) el.addEventListener('click',function(){location.href=obj.page;});
     });
   }
 

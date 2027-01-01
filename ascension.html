@@ -38,18 +38,8 @@
         <div class="kpi" data-reveal="fade-up"><div class="kpi-n" id="k-pct">--</div><div class="kpi-l">% TO APEX</div></div>
       </div>
 
-      <div class="osc-stage" data-omega-sculpture="ascension" data-sculpt-height="min(50vh,420px)"
-           data-sculpt-tier-progress="0" data-sculpt-tier-color="#C9A84C"
-           data-sculpt-label="The ascension tiers rendered as a tower climbing from Initiate to Ascendant, each tier a band of the structure">
-        <div class="osc-cap">
-          <b>THE ASCENT</b>
-          <span>A tower, not a ladder &middot; Initiate to Ascendant</span>
-        </div>
-      </div>
-
       <div class="sechead">9 STAGES OF SOVEREIGN ASCENSION</div>
-
-      <div id="stage-grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px"></div>
+      <ol id="stage-stack" class="gstack" aria-label="The nine stages of ascension, highest first"></ol>
 
       <div style="margin-top:18px;border:1px solid var(--line);background:rgba(10,10,15,.5);border-top:3px solid var(--gold);padding:18px;border-radius:2px">
         <div class="sechead" style="border:none;padding-bottom:8px;margin-bottom:10px">AUTHORITY FORMULA</div>
@@ -182,6 +172,7 @@
 .sci-body{font-size:12px;line-height:1.7;color:var(--ink);opacity:.8}
 </style>
 <script src="/omega-esc.js"></script>
+<script src="/omega-stack.js"></script>
 <script type="module">
 const esc = (window.OmegaEsc && OmegaEsc.esc) || (() => '');
 import{createClient}from'/vendor/supabase-js.js';
@@ -209,27 +200,16 @@ function currentStage(auth){
   return STAGES[0];
 }
 
+/* One layer per stage, highest on top, strung on a single axis of light. */
 function renderStages(auth){
   var st=currentStage(auth);
-  var grid=document.getElementById('stage-grid');
-  grid.innerHTML=STAGES.map(function(s){
-    var active=s.n===st.n;
-    var unlocked=auth>=s.min;
-    var pct=unlocked?Math.min(100,Math.round((Math.min(auth,s.max)-s.min)/(s.max-s.min)*100)):0;
-    return '<div style="border:1px solid '+(active?s.color:'var(--line)')+';background:rgba(10,10,15,'+(active?'.7':'.4')+');padding:14px;border-radius:2px'+(active?';box-shadow:0 0 12px '+s.color+'33':'')+'">'
-      +'<div style="display:flex;align-items:center;gap:8px;margin-bottom:8px">'
-      +'<div style="font-family:var(--M);font-size:12px;letter-spacing:2px;color:var(--muted)">STAGE '+s.n+'</div>'
-      +(active?'<div style="font-family:var(--M);font-size:12px;letter-spacing:2px;background:'+s.color+';color:#000;padding:1px 5px">CURRENT</div>':'')
-      +(unlocked&&!active?'<div style="font-family:var(--M);font-size:12px;color:var(--green)">&check; CLEARED</div>':'')
-      +'</div>'
-      +'<div style="font-family:var(--D);font-size:var(--fs-2,14px);color:'+s.color+';margin-bottom:4px">'+s.title+'</div>'
-      +'<div style="font-family:var(--M);font-size:12px;color:var(--muted);margin-bottom:8px">AUTH &ge; '+s.min.toFixed(4)+'</div>'
-      +'<div style="font-size:12px;color:var(--ink);opacity:.75;margin-bottom:10px">'+s.desc+'</div>'
-      +'<div style="background:rgba(255,255,255,.06);border-radius:2px;height:4px">'
-      +'<div style="height:4px;background:'+s.color+';border-radius:2px;width:'+pct+'%;transition:width .5s"></div></div>'
-      +'<div style="font-family:var(--M);font-size:12px;color:var(--muted);margin-top:3px">'+pct+'% complete</div>'
-      +'</div>';
-  }).join('');
+  OmegaStack.render(document.getElementById('stage-stack'),STAGES.map(function(s){
+    var now=s.n===st.n,done=s.n<st.n,next=STAGES[s.n];
+    return {name:s.n+' · '+s.title,color:s.color,state:now?'now':done?'open':'',
+      meta:'FROM '+s.min.toFixed(4)+' AUTH · '+(now?'YOU ARE HERE':done?'CLEARED':'LOCKED'),
+      desc:now?s.desc:'',
+      next:now&&auth<APEX?((next?next.min:APEX)-auth).toFixed(4)+' AUTH to '+(next?next.title:'APEX'):''};
+  }));
 }
 
 function drawAuthCanvas(a,b,c,auth){

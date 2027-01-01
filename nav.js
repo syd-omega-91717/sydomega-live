@@ -317,7 +317,7 @@
           ['hall','HALL OF THE ORDER','/hall.html'],['factions','FACTIONS','/factions.html'],
           ['city','CITY','/city.html'],['contacts','CONTACTS','/contacts.html','folded'],['network','NETWORK','/network.html','folded'],['approvals','APPROVALS','/approvals.html','owner'],['interface-omni','CONTROL DECK','/interface-omni.html','folded']]},
     {key:'life', icon:'\u2665', label:'LIFE', href:'/life.html', col:'#00E5FF',
-     sub:[['life','LIFE HOME','/life.html'],['body','BODY','/body.html','folded'],['physiology','PHYSIOLOGY','/physiology.html'],['workout','WORKOUT','/workout.html','folded'],['nutrition','NUTRITION','/nutrition.html'],['sleep','SLEEP','/sleep.html','folded'],['mood','MOOD','/mood.html','folded'],['breath','BREATHWORK','/breath.html','folded'],['habits','HABITS','/habits.html','folded'],['journal','JOURNAL','/journal.html'],['dreams','GOALS & DREAMS','/dreams.html'],['mylife','MY LIFE','/mylife.html'],['rituals','RITUALS','/rituals.html'],['fasting','FASTING','/fasting.html','folded'],['targets','GOALS & TARGETS','/targets.html'],['weekly','WEEKLY REVIEW','/weekly.html'],['affirmations','AFFIRMATIONS','/affirmations.html','folded'],['gratitude','GRATITUDE','/gratitude.html','folded'],['oath','OATH','/oath.html'],['stoic','STOIC PRACTICE','/stoic.html','folded'],['water','HYDRATION','/water.html','folded']]},
+     sub:[['life','LIFE HOME','/life.html'],['body','BODY','/body.html','folded'],['physiology','PHYSIOLOGY','/physiology.html'],['workout','WORKOUT','/workout.html','folded'],['nutrition','NUTRITION','/nutrition.html','folded'],['sleep','SLEEP','/sleep.html','folded'],['mood','MOOD','/mood.html','folded'],['breath','BREATHWORK','/breath.html','folded'],['habits','HABITS','/habits.html','folded'],['journal','JOURNAL','/journal.html'],['dreams','GOALS & DREAMS','/dreams.html'],['mylife','MY LIFE','/mylife.html'],['rituals','RITUALS','/rituals.html'],['fasting','FASTING','/fasting.html','folded'],['targets','GOALS & TARGETS','/targets.html'],['weekly','WEEKLY REVIEW','/weekly.html'],['affirmations','AFFIRMATIONS','/affirmations.html','folded'],['gratitude','GRATITUDE','/gratitude.html','folded'],['oath','OATH','/oath.html'],['stoic','STOIC PRACTICE','/stoic.html','folded'],['water','HYDRATION','/water.html','folded']]},
     {key:'services',icon:'\u2726', label:'SERVICES', href:'/services.html',col:'#3fb27f',
      sub:[['services','ALL SERVICES','/services.html'],['consultancy','CONSULTANCY','/consultancy.html'],['contracts','COMMISSIONS','/contracts.html'],['marketing','MARKETING','/marketing.html'],['social','SOCIAL HUB','/social.html'],['events','EVENTS','/events.html'],['travel','TRAVEL','/travel.html','folded'],['health','HEALTH SERVICE','/health.html','folded']]},
     {key:'intel',   icon:'\u25CF', label:'INTELLIGENCE',    href:'/intel.html',col:'#AB82F2',
@@ -678,7 +678,7 @@
   var HUB_FRAMING=false;
   var NATIVE_PANEL_ROUTE={
     mylife:'life',dreams:'life',body:'life',workout:'life',sleep:'life',mood:'life',
-    breath:'life',habits:'life',fasting:'life',gratitude:'life',water:'life',
+    breath:'life',habits:'life',fasting:'life',gratitude:'life',water:'life',nutrition:'life',
     affirmations:'life',stoic:'life',rituals:'life'
   };
   function nativePanelTarget(rawHref){

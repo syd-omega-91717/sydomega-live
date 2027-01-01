@@ -350,9 +350,9 @@ class OmegaDomainHubWorkspaces(unittest.TestCase):
         actual = panel_config["panels"]
         self.assertEqual(actual, expected)
         panel_ids = [page_id for values in actual.values() for page_id in values]
-        self.assertEqual(len(panel_ids), 106)
+        self.assertEqual(len(panel_ids), 107)
         self.assertEqual(len(panel_ids), len(set(panel_ids)))
-        self.assertEqual(panel_config["counts"], {"embedded_modules": 106, "hub_sections": 11})
+        self.assertEqual(panel_config["counts"], {"embedded_modules": 107, "hub_sections": 11})
         self.assertFalse(set(panel_ids) & protected)
         self.assertTrue(set(actual).issubset({hub["section"] for hub in self.matrix["hubs"]}))
         for page_id in panel_ids:
@@ -370,8 +370,8 @@ class OmegaDomainHubWorkspaces(unittest.TestCase):
         panel_config = json.loads((ROOT / "config" / "omega-domain-hub-panels.json").read_text(encoding="utf-8"))
         embedded = sum(len(values) for values in panel_config["panels"].values())
         self.assertEqual(len(specialist_rows), 185)
-        self.assertEqual(embedded, 106)
-        self.assertEqual(len(specialist_rows) - embedded, 79)
+        self.assertEqual(embedded, 107)
+        self.assertEqual(len(specialist_rows) - embedded, 78)
 
         for contract in (
             "panelConfig.panels[hub.section]",

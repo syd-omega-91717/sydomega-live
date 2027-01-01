@@ -76,8 +76,8 @@ class OmegaPanels(unittest.TestCase):
         self.assertIsNotNone(m)
         tabs = json.loads(m.group(1))
         by_key = {row[0]: row for row in tabs}
-        self.assertEqual(len(tabs), 14)
-        self.assertEqual(set(by_key), {"mylife", "dreams", "body", "workout", "sleep", "mood", "breath", "fasting", "water", "habits", "gratitude", "affirmations", "stoic", "rituals"})
+        self.assertEqual(len(tabs), 15)
+        self.assertEqual(set(by_key), {"mylife", "dreams", "body", "workout", "sleep", "mood", "breath", "fasting", "water", "nutrition", "habits", "gratitude", "affirmations", "stoic", "rituals"})
         self.assertEqual(by_key["mylife"][3], "PERSONAL")
         self.assertEqual(by_key["dreams"][3], "PERSONAL")
         self.assertIn('data-omega-panels-home="LIFE OVERVIEW"', LIFE)

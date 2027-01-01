@@ -63,7 +63,7 @@
    scripts/tests/test_one_home.py holds this table equal to the tabs. */
 (function(){
   var H={
-    life:'mylife dreams body workout sleep mood breath habits fasting gratitude water affirmations stoic rituals',
+    life:'mylife dreams body workout sleep mood breath habits fasting gratitude water nutrition affirmations stoic rituals',
     achieve:'leaderboard domain-mastery grades levels phases ascension kings triads hercules my-quests quest-progress seasonal-events',
     ascend:'academy focus contributions evolution clarity flashcard library mentors principles reading skills vocabulary architect forge courses',
     cosmos:'horoscope elements dna graph mirror oracle realm rune tribe realms sculpture cosmic-ledger houses chronicle',

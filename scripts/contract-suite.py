@@ -184,7 +184,7 @@ GATES = [
      'the Celestial Covenants concept page claims no sensor, release or sale, publishes no confidential franchise fact, and stays inside the media nav',
      ['scripts/tests/test_celestial_covenants_truth.py']),
     ('exam-results-member-write-closed',
-     'members cannot mint certificates, Knowledge-axis progress or points from client-supplied exam scores: guarded revokes proposed, no caller, no other writer',
+     'members cannot mint certificates, Knowledge-axis progress or points from client-supplied exam scores: revokes applied, no caller, no other writer',
      ['scripts/tests/test_exam_results_member_write_closed.py']),
     ('kyc-intake-truth',
      'profile.html and its seven translation tables do not call closed identity-document intake active, compliant or ready',

@@ -320,6 +320,11 @@ def _top_level_keys(obj_body):
     return keys
 
 
+# A table's window ends at the next query builder, including a dynamic one (`.from(s.table)`), whose columns
+# cannot be attributed to the table named before it.
+NEXT_FROM = re.compile(r"(?<!Array)(?<!Buffer)\.from\(")
+
+
 def validate_client_calls(schema):
     """Scan all .html/.js files for .select()/.insert()/.update()/.upsert()/.rpc() calls.
 
@@ -356,7 +361,7 @@ def validate_client_calls(schema):
             # activity_type and title (they belong to activity_feed, selected
             # further down omega-live.js).
             search_start = from_match.end()
-            nxt = re.search(r"\.from\(['\"]\w+['\"]\)", content[search_start:])
+            nxt = NEXT_FROM.search(content[search_start:])
             window_end = search_start + (nxt.start() if nxt else len(content) - search_start)
             for pattern, op_type, is_write in patterns:
                 for match in re.finditer(pattern, content[search_start:window_end]):
@@ -400,7 +405,7 @@ def validate_client_calls(schema):
                 continue
 
             search_start = from_match.end()
-            nxt = re.search(r"\.from\(['\"]\w+['\"]\)", content[search_start:])
+            nxt = NEXT_FROM.search(content[search_start:])
             window_end = search_start + (nxt.start() if nxt else len(content) - search_start)
             for pattern, op_type, is_write in patterns:
                 for match in re.finditer(pattern, content[search_start:window_end]):

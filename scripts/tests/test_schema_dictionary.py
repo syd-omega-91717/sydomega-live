@@ -140,5 +140,14 @@ class SchemaDictionaryTests(unittest.TestCase):
         self.assertIn("bad_column", out)
 
 
+    def test_a_dynamic_from_ends_the_previous_tables_window(self):
+        self.fx.write_sql("s.sql", "CREATE TABLE public.days (id uuid, mood int);")
+        self.fx.write_html("p.js", "c.from('days').select('id');\nc.from(s.table).update({ status: 1 });\n")
+        _, out = self.fx.run()
+        self.assertNotIn("status", out)
+        self.fx.write_html("p.js", "c.from('days').select('id');\nArray.from(x);\nq.update({ status: 1 });\n")
+        self.assertIn("status", self.fx.run()[1], "Array.from must not end the window")
+
+
 if __name__ == "__main__":
     unittest.main()

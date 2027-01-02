@@ -1,5 +1,6 @@
 {
   "_comment": [
+    "2027-01-01: the four member_* tables below were added from a live read; the rest is still the 2026-11-22 capture.",
     "GENERATED snapshot of the live public schema (table -> ordered column names).",
     "",
     "WHY THIS FILE EXISTS. scripts/schema-dictionary.py gates the single most",
@@ -17,8 +18,12 @@
   "_captured": "2026-11-22",
   "_project": "ydqhzvvoyufiiqvzcjns",
   "_relkinds": "r,v,m,p (tables, views, materialized views, partitioned tables)",
-  "_table_count": 297,
+  "_table_count": 301,
   "tables": {
+    "public.member_daily_entries": ["id", "user_id", "entry_date", "mood", "energy", "win", "struggle", "plan", "created_at", "updated_at"],
+    "public.member_goals": ["id", "user_id", "kind", "title", "note", "horizon", "status", "target_date", "created_at", "updated_at"],
+    "public.member_people": ["id", "user_id", "first_name", "relationship", "last_contact_on", "keep_in_touch_days", "created_at", "updated_at"],
+    "public.member_profile_items": ["id", "user_id", "section", "title", "note", "status", "review_on", "created_at", "updated_at"],
     "public.news": [
       "id",
       "title",
